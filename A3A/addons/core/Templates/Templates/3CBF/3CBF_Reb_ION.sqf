@@ -43,6 +43,26 @@ private _hasLawsOfWar = "orange" in A3A_enabledDLC;
 
 #include "3CBF_Reb_Vehicle_Attributes.sqf"
 
+/////////////////////////////////////
+//             Petros              //
+/////////////////////////////////////
+
+["petrosIdentity", createHashMapFromArray[
+    ["face", "WhiteHead_18"],
+    ["speaker", "Male01ENGB"],
+    ["pitch", 1.0],
+    ["firstName", "Francis P."],
+    ["lastName", "Blackwell"]
+]] call _fnc_saveToTemplate;
+
+["petrosGoggles", "UK3CB_G_Ballistic_Shemagh_White_Gloves_Tan"] call _fnc_saveToTemplate;
+["petrosHeadgear", "UK3CB_H_MilCap_ION_BLK"] call _fnc_saveToTemplate;
+["petrosUniform", "UK3CB_ION_B_U_Tshirt_Uniform_03_URB"] call _fnc_saveToTemplate;
+["petrosVest", "UK3CB_ION_B_V_TacVest_blk_06"] call _fnc_saveToTemplate;
+
+["petrosPrimary", ["UK3CB_G3SG1_RIS", 5]] call _fnc_saveToTemplate;
+["petrosSecondary", ["UK3CB_USP", 2]] call _fnc_saveToTemplate;
+
 //////////////////////////////////////
 //       Antistasi Plus Stuff       //
 //////////////////////////////////////
