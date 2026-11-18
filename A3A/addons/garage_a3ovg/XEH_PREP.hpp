@@ -2,6 +2,7 @@ PREP(checkResupply);
 PREP(confirmPlacement);
 PREP(garageVehicle);
 PREP(garageVehicles);
+PREP(migrateHRGarage);
 PREP(onGameDeleted);
 PREP(onGameLoad);
 PREP(onGameNew);
