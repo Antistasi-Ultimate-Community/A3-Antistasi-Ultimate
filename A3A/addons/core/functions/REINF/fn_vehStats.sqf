@@ -19,17 +19,18 @@ if (_this select 0 == "mount") exitWith {
 			if (_transporte) then {
 				if (leader _groupX in _veh) then {
 						_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
-						{[_x] orderGetIn false; [_x] allowGetIn false} forEach units _groupX;
-				        _groupX setVariable ["A3A_forceDismount", true];
+						{[_x] orderGetIn false; [_x] allowGetIn false; _x enableAI "AUTOCOMBAT"} forEach units _groupX;
+				        _groupX setVariable ["A3A_forceDismount", true]; _groupX setVariable ["A3A_forceMount", nil, true]; [_veh, [_veh getVariable ["A3A_unloadInCombat", true], false]] remoteExec ["setUnloadInCombat", _veh]; _veh setVariable ["A3A_unloadInCombat", nil, true];
 				} else {
 						_textX = format [localize "STR_A3A_reinf_vehStat_boarding_1",groupId _groupX,_textX];
-						{[_x] orderGetIn true; [_x] allowGetIn true} forEach units _groupX;
-					    _groupX setVariable ["A3A_forceDismount", nil];
+						{[_x] orderGetIn true; [_x] allowGetIn true; _x disableAI "AUTOCOMBAT"} forEach units _groupX; _groupX setBehaviourStrong "AWARE";
+					    _groupX setVariable ["A3A_forceDismount", nil]; _groupX setVariable ["A3A_forceMount", true, true]; if (isNil {_veh getVariable "A3A_unloadInCombat"}) then {_veh setVariable ["A3A_unloadInCombat", canUnloadInCombat _veh, true]}; [_veh, [false, false]] remoteExec ["setUnloadInCombat", _veh];
 					};
 			} else {
 				if (leader _groupX in _veh) then {
 					_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
-					_groupX setVariable ["A3A_forceDismount", true];
+					_groupX setVariable ["A3A_forceDismount", true]; _groupX setVariable ["A3A_forceMount", nil, true]; [_veh, [_veh getVariable ["A3A_unloadInCombat", true], false]] remoteExec ["setUnloadInCombat", _veh]; _veh setVariable ["A3A_unloadInCombat", nil, true];
+					{_x enableAI "AUTOCOMBAT"} forEach units _groupX;
 					if (canMove _veh) then {
 						{[_x] orderGetIn false; [_x] allowGetIn false} forEach assignedCargo _veh;
 					} else {
@@ -38,8 +39,8 @@ if (_this select 0 == "mount") exitWith {
 					}
 				} else {
 					_textX = format [localize "STR_A3A_reinf_vehStat_boarding_1",groupId _groupX,_textX];
-					{[_x] orderGetIn true; [_x] allowGetIn true} forEach units _groupX;
-				_groupX setVariable ["A3A_forceDismount", nil];
+					{[_x] orderGetIn true; [_x] allowGetIn true; _x disableAI "AUTOCOMBAT"} forEach units _groupX; _groupX setBehaviourStrong "AWARE";
+				_groupX setVariable ["A3A_forceDismount", nil]; _groupX setVariable ["A3A_forceMount", true, true]; if (isNil {_veh getVariable "A3A_unloadInCombat"}) then {_veh setVariable ["A3A_unloadInCombat", canUnloadInCombat _veh, true]}; [_veh, [false, false]] remoteExec ["setUnloadInCombat", _veh];
 				};
 			};
 		};
