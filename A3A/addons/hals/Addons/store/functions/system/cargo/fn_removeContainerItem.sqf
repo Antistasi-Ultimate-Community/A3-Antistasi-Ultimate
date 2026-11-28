@@ -1,6 +1,5 @@
 /*
 	Function: HALs_store_fnc_removeContainerItem
-	Author: HallyG
 	Removes up to the given number of an item from a container.
 
 	The container's cargo is read once, the items are removed from that copy,
