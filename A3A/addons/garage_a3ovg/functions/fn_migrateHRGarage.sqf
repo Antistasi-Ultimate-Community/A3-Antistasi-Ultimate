@@ -46,7 +46,7 @@ _hrData params [
     ["_sources", [[],[],[]], [[]]] // ! not used, handled automagically by A3OVG
 ];
 
-Info_1("Migrating HR Garage save data to A3OVG (%1 categories).", count _categories);
+Info_1("Migrating HR Garage save data to A3OVG (%1 categories).",count _categories);
 
 // Create vehicle object, apply saved state, then give to A3OVG to store vehicle object in garage
 // Unlike HR_Garage, damage / fuel is not restored automatically when sources present in garage

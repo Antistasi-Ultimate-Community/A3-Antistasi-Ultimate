@@ -32,7 +32,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(_serverID isEqualType false) exitWith { Error_1("%1: old-style save system unsupported by A3OVG.",QFUNC(onGameDeleted)) };
 
-Info_3("Deleting saved game serverID: %1, campaignID: %2, mapName: %3", _serverID, _campaignID, _mapName);
+Info_3("Deleting saved game serverID: %1, campaignID: %2, mapName: %3",_serverID,_campaignID,_mapName);
 
 [_campaignID] call A3OVG_fnc_purgePrefix;
 
