@@ -1,51 +1,116 @@
-[32m INFO[0m Config loaded for Antistasi Ultimate 12.4.2.0
-[32m INFO[0m Running checks
-[32m INFO[0m Validated 4 files for binarization
-[32m INFO[0m Rapified 177 addon configs
-[32m INFO[0m Compiled 2301 sqf files
-[32m INFO[0m Checked 15 stringtables
+ INFO Config loaded for Antistasi Ultimate 12.4.2.0
+ INFO Running checks
+ INFO Validated 4 files for binarization
+ INFO Rapified 178 addon configs
+ INFO Compiled 2309 sqf files
+ INFO Checked 15 stringtables
 help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsPresetChanged.sqf:38:10
+   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:31:47
    Γöé
-38 Γöé if ( ( { !(_x isEqualTo "") } count _equiped ) isEqualTo 0 ) then { _equiped = [] };
-   Γöé          ^ unneeded not
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsTurretToggle.sqf:29:16
-   Γöé
-29 Γöé if (_switch && !(HR_GRG_Turrets isEqualTo [])) then {
-   Γöé                ^ unneeded not
+31 Γöé     case AmmoSource: { HR_GRG_hasAmmoSource = !((HR_GRG_Sources#0) isEqualTo []); publicVariable "HR_GRG_hasAmmoSource" };
+   Γöé                                               ^ unneeded not
 
 
 help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:48:12
+   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:32:47
    Γöé
-48 Γöé         && !((_x#3) isEqualTo [])
-   Γöé            ^ unneeded not
+32 Γöé     case FuelSource: { HR_GRG_hasFuelSource = !((HR_GRG_Sources#1) isEqualTo []); publicVariable "HR_GRG_hasFuelSource" };
+   Γöé                                               ^ unneeded not
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:33:51
+   Γöé
+33 Γöé     case RepairSource: { HR_GRG_hasRepairSource = !((HR_GRG_Sources#2) isEqualTo []); publicVariable "HR_GRG_hasRepairSource" };
+   Γöé                                                   ^ unneeded not
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:40:4
+   Γöé
+40 Γöé if !(_lock isEqualTo "") exitWith {["STR_HR_GRG_Feedback_sellVehicle_locked"] remoteExecCall ["HR_GRG_fnc_hint", _player];};
+   Γöé    ^ unneeded not
 
 
 help[L-S04]: `configfile` does not match the wiki's case
-    ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:169:107
+    ΓöîΓöÇ addons/garage/Core/fn_reloadCategory.sqf:36:33
     Γöé
-169 Γöé     _textCtrl ctrlSetStructuredText composeText [localize "STR_HR_GRG_Pylons_noPylons", lineBreak,"    ", cfgDispName(typeOf HR_GRG_previewVeh)];
-    Γöé                                                                                                           ^ non-standard command case
+ 36 Γöé     _ctrl lbSetPicture [_index, cfgIcon(_class)];
+    Γöé                                 ^ non-standard command case
     Γöé
-    ΓöîΓöÇ addons/garage/CfgDefines.inc:6:9
+    ΓöîΓöÇ addons/garage/CfgDefines.inc:124:9
     Γöé
-  6 Γöé #define GRID_NOUISCALE_W (pixelW * pixelGridNoUIScale * pixelScale)
-    Γöé         ---------------- defined here
+124 Γöé #define cfgIcon(className) getText(configfile >> "CfgVehicles" >> className >> "picture")
+    Γöé         ------- defined here
     Γöé
     = try: configFile
 
 
-help[L-S04]: `Default` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Refuel/fn_prefix.sqf:40:5
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Core/fn_reloadCategory.sqf:41:8
    Γöé
-40 Γöé     Default {str (floor _number) + _baseUnit};
-   Γöé     ^^^^^^^ non-standard command case
+41 Γöé     if !( _checkedOut isEqualTo "" ) then {
+   Γöé        ^ unneeded not
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Core/fn_reloadCategory.sqf:52:8
    Γöé
-   = try: default
+52 Γöé     if !( _lockedUID isEqualTo "" ) then {
+   Γöé        ^ unneeded not
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+    ΓöîΓöÇ addons/garage/Core/fn_getCatIndex.sqf:32:22
+    Γöé
+ 32 Γöé private _editorCat = cfgEditorCat(_class);
+    Γöé                      ^ non-standard command case
+    Γöé
+    ΓöîΓöÇ addons/garage/CfgDefines.inc:127:9
+    Γöé
+127 Γöé #define cfgEditorCat(className) getText(configfile >> "CfgVehicles" >> className >> "editorSubCategory")
+    Γöé         ------------ defined here
+    Γöé
+    = try: configFile
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Core/fn_reloadPreview.sqf:29:12
+   Γöé
+29 Γöé         if !(_x isEqualTo HR_GRG_previewCam) then {detach _x; deleteVehicle _x};
+   Γöé            ^ unneeded not
+
+
+help[L-S19]: Unneeded Not
+    ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:299:12
+    Γöé
+299 Γöé         if !(HR_GRG_CP_pylons isEqualTo []) then {
+    Γöé            ^ unneeded not
+
+
+help[L-S19]: Unneeded Not
+    ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:370:12
+    Γöé
+370 Γöé         if !(_inArea isEqualTo []) exitWith { true call _hide; HR_GRG_validPlacement = 2 };
+    Γöé            ^ unneeded not
+
+
+help[L-S25]: Unoptimized `count` array comparison
+   ΓöîΓöÇ addons/garage/StatePreservation/fn_getAmmoData.sqf:51:9
+   Γöé
+51 Γöé     if (count _originalMags == 0) then { [] breakOut "main" };        // may as well keep this one
+   Γöé         ^^^^^^^^^^^^^^^^^^^^^^^^ unoptimized comparison
+   Γöé
+   = try: _originalMags isEqualTo []
+
+
+help[L-S04]: `setPylonLoadOut` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/StatePreservation/fn_setAmmoData.sqf:59:14
+   Γöé
+59 Γöé     _vehicle setPylonLoadOut [_index, _mag, false, _turret]; //claims effect local, actually global
+   Γöé              ^^^^^^^^^^^^^^^ non-standard command case
+   Γöé
+   = try: setPylonLoadout
 
 
 help[L-S25]: Unoptimized `count` array comparison
@@ -210,287 +275,397 @@ help[L-S19]: Unneeded Not
    Γöé    ^ unneeded not
 
 
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_reloadPreview.sqf:29:12
+help[L-S04]: `Default` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Refuel/fn_prefix.sqf:40:5
    Γöé
-29 Γöé         if !(_x isEqualTo HR_GRG_previewCam) then {detach _x; deleteVehicle _x};
+40 Γöé     Default {str (floor _number) + _baseUnit};
+   Γöé     ^^^^^^^ non-standard command case
+   Γöé
+   = try: default
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsTurretToggle.sqf:29:16
+   Γöé
+29 Γöé if (_switch && !(HR_GRG_Turrets isEqualTo [])) then {
+   Γöé                ^ unneeded not
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:48:12
+   Γöé
+48 Γöé         && !((_x#3) isEqualTo [])
    Γöé            ^ unneeded not
 
 
-help[L-S19]: Unneeded Not
-    ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:299:12
-    Γöé
-299 Γöé         if !(HR_GRG_CP_pylons isEqualTo []) then {
-    Γöé            ^ unneeded not
-
-
-help[L-S19]: Unneeded Not
-    ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:370:12
-    Γöé
-370 Γöé         if !(_inArea isEqualTo []) exitWith { true call _hide; HR_GRG_validPlacement = 2 };
-    Γöé            ^ unneeded not
-
-
 help[L-S04]: `configfile` does not match the wiki's case
-    ΓöîΓöÇ addons/garage/Core/fn_reloadCategory.sqf:36:33
+    ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:169:107
     Γöé
- 36 Γöé     _ctrl lbSetPicture [_index, cfgIcon(_class)];
-    Γöé                                 ^ non-standard command case
+169 Γöé     _textCtrl ctrlSetStructuredText composeText [localize "STR_HR_GRG_Pylons_noPylons", lineBreak,"    ", cfgDispName(typeOf HR_GRG_previewVeh)];
+    Γöé                                                                                                           ^ non-standard command case
     Γöé
-    ΓöîΓöÇ addons/garage/CfgDefines.inc:124:9
+    ΓöîΓöÇ addons/garage/CfgDefines.inc:6:9
     Γöé
-124 Γöé #define cfgIcon(className) getText(configfile >> "CfgVehicles" >> className >> "picture")
-    Γöé         ------- defined here
+  6 Γöé #define GRID_NOUISCALE_W (pixelW * pixelGridNoUIScale * pixelScale)
+    Γöé         ---------------- defined here
     Γöé
     = try: configFile
 
 
 help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_reloadCategory.sqf:41:8
+   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsPresetChanged.sqf:38:10
    Γöé
-41 Γöé     if !( _checkedOut isEqualTo "" ) then {
-   Γöé        ^ unneeded not
+38 Γöé if ( ( { !(_x isEqualTo "") } count _equiped ) isEqualTo 0 ) then { _equiped = [] };
+   Γöé          ^ unneeded not
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé           ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé           ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé           ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé           ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé           ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé           ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé                                                                                                   ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé                                                                                                   ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé                                                                                                   ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé                                                                                                   ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé                                                                                                   ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
+   Γöé
+30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
+   Γöé                                                                                                   ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   Γöé
+32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+   Γöé                             ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   Γöé
+32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+   Γöé                             ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   Γöé
+32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+   Γöé                             ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   Γöé
+32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+   Γöé                             ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   Γöé
+32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+   Γöé                             ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   Γöé
+32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+   Γöé                             ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
+   Γöé
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
+   Γöé
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
+   Γöé
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
+   Γöé
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
+   Γöé
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
+   Γöé
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
 
 
 help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_reloadCategory.sqf:52:8
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:51
    Γöé
-52 Γöé     if !( _lockedUID isEqualTo "" ) then {
-   Γöé        ^ unneeded not
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:40:4
-   Γöé
-40 Γöé if !(_lock isEqualTo "") exitWith {["STR_HR_GRG_Feedback_sellVehicle_locked"] remoteExecCall ["HR_GRG_fnc_hint", _player];};
-   Γöé    ^ unneeded not
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:31:47
-   Γöé
-31 Γöé     case AmmoSource: { HR_GRG_hasAmmoSource = !((HR_GRG_Sources#0) isEqualTo []); publicVariable "HR_GRG_hasAmmoSource" };
-   Γöé                                               ^ unneeded not
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:32:47
-   Γöé
-32 Γöé     case FuelSource: { HR_GRG_hasFuelSource = !((HR_GRG_Sources#1) isEqualTo []); publicVariable "HR_GRG_hasFuelSource" };
-   Γöé                                               ^ unneeded not
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:33:51
-   Γöé
-33 Γöé     case RepairSource: { HR_GRG_hasRepairSource = !((HR_GRG_Sources#2) isEqualTo []); publicVariable "HR_GRG_hasRepairSource" };
+29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
    Γöé                                                   ^ unneeded not
 
 
-help[L-S04]: `configfile` does not match the wiki's case
-    ΓöîΓöÇ addons/garage/Core/fn_getCatIndex.sqf:32:22
-    Γöé
- 32 Γöé private _editorCat = cfgEditorCat(_class);
-    Γöé                      ^ non-standard command case
-    Γöé
-    ΓöîΓöÇ addons/garage/CfgDefines.inc:127:9
-    Γöé
-127 Γöé #define cfgEditorCat(className) getText(configfile >> "CfgVehicles" >> className >> "editorSubCategory")
-    Γöé         ------------ defined here
-    Γöé
-    = try: configFile
-
-
-help[L-S25]: Unoptimized `count` array comparison
-   ΓöîΓöÇ addons/garage/StatePreservation/fn_getAmmoData.sqf:51:9
-   Γöé
-51 Γöé     if (count _originalMags == 0) then { [] breakOut "main" };        // may as well keep this one
-   Γöé         ^^^^^^^^^^^^^^^^^^^^^^^^ unoptimized comparison
-   Γöé
-   = try: _originalMags isEqualTo []
-
-
-help[L-S04]: `setPylonLoadOut` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/StatePreservation/fn_setAmmoData.sqf:59:14
-   Γöé
-59 Γöé     _vehicle setPylonLoadOut [_index, _mag, false, _turret]; //claims effect local, actually global
-   Γöé              ^^^^^^^^^^^^^^^ non-standard command case
-   Γöé
-   = try: setPylonLoadout
-
-
 help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
    Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé           ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé           ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé           ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé           ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé           ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:11
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé           ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé                                                                                                   ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé                                                                                                   ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé                                                                                                   ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé                                                                                                   ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé                                                                                                   ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:30:99
-   Γöé
-30 Γöé     if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };
-   Γöé                                                                                                   ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
-   Γöé
-32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
    Γöé                             ^ non-standard command case
    Γöé
    ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
@@ -502,9 +677,9 @@ help[L-S04]: `tolower` does not match the wiki's case
 
 
 help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
    Γöé
-32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
    Γöé                             ^ non-standard command case
    Γöé
    ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
@@ -516,9 +691,9 @@ help[L-S04]: `gettext` does not match the wiki's case
 
 
 help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
    Γöé
-32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
    Γöé                             ^ non-standard command case
    Γöé
    ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
@@ -530,9 +705,9 @@ help[L-S04]: `configfile` does not match the wiki's case
 
 
 help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
    Γöé
-32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
    Γöé                             ^ non-standard command case
    Γöé
    ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
@@ -544,9 +719,9 @@ help[L-S04]: `tolower` does not match the wiki's case
 
 
 help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
    Γöé
-32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
    Γöé                             ^ non-standard command case
    Γöé
    ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
@@ -558,9 +733,9 @@ help[L-S04]: `gettext` does not match the wiki's case
 
 
 help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_switchTexture.sqf:32:29
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
    Γöé
-32 Γöé _ctrl lbSetPicture [_index, checkboxTextures#1];
+30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
    Γöé                             ^ non-standard command case
    Γöé
    ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
@@ -569,6 +744,226 @@ help[L-S04]: `configfile` does not match the wiki's case
    Γöé         ---------------- defined here
    Γöé
    = try: configFile
+
+
+help[L-S04]: `lbsize` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:32:21
+   Γöé
+32 Γöé for "_i" from 0 to (lbsize _ctrl - 1) do {
+   Γöé                     ^^^^^^ non-standard command case
+   Γöé
+   = try: lbSize
+
+
+help[L-S04]: `pushback` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:33:12
+   Γöé
+33 Γöé     _anims pushback (_ctrl lbdata _i);
+   Γöé            ^^^^^^^^ non-standard command case
+   Γöé
+   = try: pushBack
+
+
+help[L-S04]: `lbdata` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:33:28
+   Γöé
+33 Γöé     _anims pushback (_ctrl lbdata _i);
+   Γöé                            ^^^^^^ non-standard command case
+   Γöé
+   = try: lbData
+
+
+help[L-S04]: `pushback` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:12
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé            ^^^^^^^^ non-standard command case
+   Γöé
+   = try: pushBack
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                      ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                      ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                      ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                      ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                      ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                      ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `lbpicture` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:51
+   Γöé
+34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
+   Γöé                                                   ^^^^^^^^^ non-standard command case
+   Γöé
+   = try: lbPicture
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S04]: `tolower` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: toLower
+
+
+help[L-S04]: `gettext` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: getText
+
+
+help[L-S04]: `configfile` does not match the wiki's case
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                         ^ non-standard command case
+   Γöé
+   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
+   Γöé
+66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
+   Γöé         ---------------- defined here
+   Γöé
+   = try: configFile
+
+
+help[L-S19]: Unneeded Not
+   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:51
+   Γöé
+28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
+   Γöé                                                   ^ unneeded not
 
 
 help[L-S04]: `tolower` does not match the wiki's case
@@ -1493,401 +1888,6 @@ help[L-S04]: `configfile` does not match the wiki's case
     = try: configFile
 
 
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:25
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:29:51
-   Γöé
-29 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                                                   ^ unneeded not
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
-   Γöé
-30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
-   Γöé                             ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
-   Γöé
-30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
-   Γöé                             ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
-   Γöé
-30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
-   Γöé                             ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
-   Γöé
-30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
-   Γöé                             ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
-   Γöé
-30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
-   Γöé                             ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:30:29
-   Γöé
-30 Γöé _ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];
-   Γöé                             ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `lbsize` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:32:21
-   Γöé
-32 Γöé for "_i" from 0 to (lbsize _ctrl - 1) do {
-   Γöé                     ^^^^^^ non-standard command case
-   Γöé
-   = try: lbSize
-
-
-help[L-S04]: `pushback` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:33:12
-   Γöé
-33 Γöé     _anims pushback (_ctrl lbdata _i);
-   Γöé            ^^^^^^^^ non-standard command case
-   Γöé
-   = try: pushBack
-
-
-help[L-S04]: `lbdata` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:33:28
-   Γöé
-33 Γöé     _anims pushback (_ctrl lbdata _i);
-   Γöé                            ^^^^^^ non-standard command case
-   Γöé
-   = try: lbData
-
-
-help[L-S04]: `pushback` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:12
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé            ^^^^^^^^ non-standard command case
-   Γöé
-   = try: pushBack
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                      ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                      ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                      ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                      ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                      ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:22
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                      ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `lbpicture` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_toggleAnim.sqf:34:51
-   Γöé
-34 Γöé     _anims pushback (checkboxTextures find (_ctrl lbpicture _i));
-   Γöé                                                   ^^^^^^^^^ non-standard command case
-   Γöé
-   = try: lbPicture
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S04]: `tolower` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: toLower
-
-
-help[L-S04]: `gettext` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: getText
-
-
-help[L-S04]: `configfile` does not match the wiki's case
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:25
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                         ^ non-standard command case
-   Γöé
-   ΓöîΓöÇ addons/garage/CfgDefines.inc:66:9
-   Γöé
-66 Γöé #define checkboxTextures [tolower gettext (configfile >> "RscCheckBox" >> "textureUnchecked"),tolower gettext (configfile >> "RscCheckBox" >> "textureChecked")]
-   Γöé         ---------------- defined here
-   Γöé
-   = try: configFile
-
-
-help[L-S19]: Unneeded Not
-   ΓöîΓöÇ addons/garage/Extras/fn_requestMount.sqf:28:51
-   Γöé
-28 Γöé private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };
-   Γöé                                                   ^ unneeded not
-
-
 warning[FNL]: File `\addons\garage\Public\fn_initGarage.sqf` is missing a newline at the end
  = help: Run `hemtt utils fnl` to insert newlines at the end of files
 
@@ -1904,30 +1904,155 @@ warning[FNL]: File `\addons\garage\Stringtable.xml` is missing a newline at the 
  = help: Run `hemtt utils fnl` to insert newlines at the end of files
 
 
+warning[L-C14]: There are 10 unused external classes
+ = note: A list has been generated in .hemttout/unused_external_classes.txt, use `hemtt check -Lc14` to output warnings
+
+
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsChanged.sqf:27:51
+   ΓöîΓöÇ addons/garage/Core/fn_addUser.sqf:32:27
    Γöé
-27 Γöé Trace_2("Pylon changed Ctrl: %1 | Index: %2",_ctrl , _index);
-   Γöé                                                   ^ padding a macro argument
+32 Γöé Trace_1("Adding user: %1", _client);
+   Γöé                           ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_1`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_releaseAllVehicles.sqf:25:47
+   Γöé
+25 Γöé Trace_1("Releasing all vehicles with UID: %1", _UID);
+   Γöé                                               ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_1`
+
+
+warning[L-S05]: assignment to if can be replaced with select
+   ΓöîΓöÇ addons/garage/Core/fn_confirm.sqf:32:20
+   Γöé
+32 Γöé     private _fnc = if (!isNull _veh) then {"HR_GRG_fnc_removeFromPool"} else {"HR_GRG_fnc_releaseAllVehicles"};
+   Γöé                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use select
+   Γöé
+   = note: the if and else blocks only return constant values
+           select is faster in this case
+   = try: ["HR_GRG_fnc_releaseAllVehicles", "HR_GRG_fnc_removeFromPool"] select (! isNull _veh)
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:29:77
+   Γöé
+29 Γöé Trace_2("Attempting to toggle lock for vehicle at cat: %1 | Vehicle ID: %2", _catIndex, _vehUID);
+   Γöé                                                                             ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_2`
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsChanged.sqf:27:53
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:29:88
    Γöé
-27 Γöé Trace_2("Pylon changed Ctrl: %1 | Index: %2",_ctrl , _index);
-   Γöé                                                     ^ padding a macro argument
+29 Γöé Trace_2("Attempting to toggle lock for vehicle at cat: %1 | Vehicle ID: %2", _catIndex, _vehUID);
+   Γöé                                                                                        ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_2`
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Pylons/fn_updatePylons.sqf:33:29
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:149
    Γöé
-33 Γöé Trace_1("Pylon Loadout: %1", HR_GRG_Pylons);
+38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
+   Γöé                                                                                                                                                     ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_5`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:158
+   Γöé
+38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
+   Γöé                                                                                                                                                              ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_5`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:166
+   Γöé
+38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
+   Γöé                                                                                                                                                                      ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_5`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:173
+   Γöé
+38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
+   Γöé                                                                                                                                                                             ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_5`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:187
+   Γöé
+38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
+   Γöé                                                                                                                                                                                           ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_5`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:54:70
+   Γöé
+54 Γöé Info_3("Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3", _vehUID, name _player, (_UID isNotEqualTo ""));
+   Γöé                                                                      ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:54:79
+   Γöé
+54 Γöé Info_3("Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3", _vehUID, name _player, (_UID isNotEqualTo ""));
+   Γöé                                                                               ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:54:93
+   Γöé
+54 Γöé Info_3("Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3", _vehUID, name _player, (_UID isNotEqualTo ""));
+   Γöé                                                                                             ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:34:48
+   Γöé
+34 Γöé     default { Info_1("Invalid source type: %1", _source) };
+   Γöé                                                ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_1`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_removeUser.sqf:32:29
+   Γöé
+32 Γöé Trace_1("Removing user: %1", _client);
    Γöé                             ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
@@ -1935,37 +2060,149 @@ warning[PW3]: padding a macro argument
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:95:51
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:32:82
    Γöé
-95 Γöé     Trace_1("Adding pylon controls for pylon: %1", configName _x);
-   Γöé                                                   ^ padding a macro argument
+32 Γöé Trace_3("Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3", _catIndex, _vehUID, _class);
+   Γöé                                                                                  ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_1`
-
-
-warning[L-S30]: Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`
-   ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:41:23
-   Γöé
-41 Γöé private _pylonsCfg = (configFile >> "CfgVehicles" >> typeOf HR_GRG_previewVeh >> "Components" >> "TransportPylonsComponent");
-   Γöé                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use configOf
-   Γöé
-   = try: configOf HR_GRG_previewVeh
-
-
-warning[L-S30]: Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`
-    ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:169:107
-    Γöé
-169 Γöé     _textCtrl ctrlSetStructuredText composeText [localize "STR_HR_GRG_Pylons_noPylons", lineBreak,"    ", cfgDispName(typeOf HR_GRG_previewVeh)];
-    Γöé                                                                                                           ^ use configOf
-    Γöé
-    = try: configOf fgDispName(
+   = note: occurred in: `Trace_3`
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:41:35
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:32:93
    Γöé
-41 Γöé     Trace_1("Needed capacity: %1", _neededCapacity);
+32 Γöé Trace_3("Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3", _catIndex, _vehUID, _class);
+   Γöé                                                                                             ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:32:102
+   Γöé
+32 Γöé Trace_3("Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3", _catIndex, _vehUID, _class);
+   Γöé                                                                                                      ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:51:67
+   Γöé
+51 Γöé Info_4("Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.", _vehUID, name _player, _refund,_class);
+   Γöé                                                                   ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:51:76
+   Γöé
+51 Γöé Info_4("Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.", _vehUID, name _player, _refund,_class);
+   Γöé                                                                            ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:51:90
+   Γöé
+51 Γöé Info_4("Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.", _vehUID, name _player, _refund,_class);
+   Γöé                                                                                          ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:28:73
+   Γöé
+28 Γöé Trace_3("Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3", _UID, _catIndex, _vehUID);
+   Γöé                                                                         ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:28:79
+   Γöé
+28 Γöé Trace_3("Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3", _UID, _catIndex, _vehUID);
+   Γöé                                                                               ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:28:90
+   Γöé
+28 Γöé Trace_3("Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3", _UID, _catIndex, _vehUID);
+   Γöé                                                                                          ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:43:74
+   Γöé
+43 Γöé Trace_3("Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3", _catIndex, _vehUID, _UID);
+   Γöé                                                                          ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:43:85
+   Γöé
+43 Γöé Trace_3("Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3", _catIndex, _vehUID, _UID);
+   Γöé                                                                                     ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:43:94
+   Γöé
+43 Γöé Trace_3("Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3", _catIndex, _vehUID, _UID);
+   Γöé                                                                                              ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_getCatIndex.sqf:24:96
+   Γöé
+24 Γöé if ( !isClass (configFile >> "CfgVehicles" >> _class) ) exitWith { Error_1("Invalid Input: %1", _class); -1 };
+   Γöé                                                                                                ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Error_1`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_validateGarage.sqf:38:41
+   Γöé
+38 Γöé     Info_1("Removing invalid class: %1", _vehicle#1);
+   Γöé                                         ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_1`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_reloadPreview.sqf:42:35
+   Γöé
+42 Γöé Trace_1("ReloadPreview - Veh: %1", _veh);
    Γöé                                   ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
@@ -1973,44 +2210,171 @@ warning[PW3]: padding a macro argument
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:47:71
+   ΓöîΓöÇ addons/garage/Core/fn_reloadPreview.sqf:45:37
    Γöé
-47 Γöé         Error_1("Fuel source vehicle %1 not found in source category", _sourceUID);
-   Γöé                                                                       ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Error_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:57:30
-   Γöé
-57 Γöé     Trace_1("Fuel cargo: %1", _fuelCargo);
-   Γöé                              ^ padding a macro argument
+45 Γöé Trace_1("Preview vehicle State: %1", _veh#4);
+   Γöé                                     ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_1`
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:83:38
+   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:52:76
    Γöé
-83 Γöé Trace_1("setting vehicle fuel to %1", 1 - (_neededCapacity/_maxFuel));
+52 Γöé         Trace_3("Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3", _catIndex, _vehUID, _vehicles#1);
+   Γöé                                                                            ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:52:87
+   Γöé
+52 Γöé         Trace_3("Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3", _catIndex, _vehUID, _vehicles#1);
+   Γöé                                                                                       ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:52:96
+   Γöé
+52 Γöé         Trace_3("Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3", _catIndex, _vehUID, _vehicles#1);
+   Γöé                                                                                                ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_3`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:67:46
+   Γöé
+67 Γöé Trace_2("r.Broadcast - Ctrl: %1 | Active: %2" , _ctrl, ctrlEnabled _ctrl);
+   Γöé                                              ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_2`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:67:48
+   Γöé
+67 Γöé Trace_2("r.Broadcast - Ctrl: %1 | Active: %2" , _ctrl, ctrlEnabled _ctrl);
+   Γöé                                                ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_2`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:67:55
+   Γöé
+67 Γöé Trace_2("r.Broadcast - Ctrl: %1 | Active: %2" , _ctrl, ctrlEnabled _ctrl);
+   Γöé                                                       ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_2`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:26:54
+   Γöé
+26 Γöé Trace_1("Removing vehicles from garage with UID: %1", _UID);
+   Γöé                                                      ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_1`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:54
+   Γöé
+74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
+   Γöé                                                      ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:68
+   Γöé
+74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
+   Γöé                                                                    ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:74
+   Γöé
+74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
+   Γöé                                                                          ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:85
+   Γöé
+74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
+   Γöé                                                                                     ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Info_4`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:44:98
+   Γöé
+44 Γöé if (!isNil "HR_GRG_placing" && {HR_GRG_placing}) exitWith {Error_1("already placing, params: %1", _this)};
+   Γöé                                                                                                  ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Error_1`
+
+
+warning[L-S12]: Invalid argument type for `[U:terminate]`
+   ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:70:5
+   Γöé
+70 Γöé     terminate HR_GRG_keyHint;
+   Γöé     ^^^^^^^^^ type not expected
+   Γöé
+   = note: found    Nil
+           expected ScriptHandle, Number
+
+
+warning[L-S07]: using `select` where `parseNumber` is more appropriate
+   ΓöîΓöÇ addons/garage/StatePreservation/fn_getDamage.sqf:28:25
+   Γöé
+28 Γöé private _restoreState = [0,1] select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair);
+   Γöé                         ^^^^^^ use `parseNumber`
+   Γöé
+   = try: parseNumber (HR_GRG_hasRepairSource && ! HR_GRG_ServiceDisabled_Repair)
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/StatePreservation/fn_prepPylons.sqf:43:38
+   Γöé
+43 Γöé Trace_1("Removing pylon weapons: %1", _toRemove);
    Γöé                                      ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_1`
 
 
-warning[L-S05]: assignment to if can be replaced with select
-   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:61:24
+warning[L-S07]: using `select` where `parseNumber` is more appropriate
+   ΓöîΓöÇ addons/garage/StatePreservation/fn_setDamage.sqf:30:25
    Γöé
-61 Γöé         _fuelData set [if (A3A_hasAce) then {2} else {1}, 0];
-   Γöé                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use select
+30 Γöé private _restoreState = [0,1] select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair);
+   Γöé                         ^^^^^^ use `parseNumber`
    Γöé
-   = note: the if and else blocks only return constant values
-           select is faster in this case
-   = try: [1, 2] select (A3A_hasAce)
+   = try: parseNumber (HR_GRG_hasRepairSource && ! HR_GRG_ServiceDisabled_Repair)
 
 
 warning[PW3]: padding a macro argument
@@ -7222,59 +7586,9 @@ warning[PW1]: redefining macro
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:26:54
+   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:41:35
    Γöé
-26 Γöé Trace_1("Removing vehicles from garage with UID: %1", _UID);
-   Γöé                                                      ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:54
-   Γöé
-74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
-   Γöé                                                      ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:68
-   Γöé
-74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
-   Γöé                                                                    ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:74
-   Γöé
-74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
-   Γöé                                                                          ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_removeFromPool.sqf:74:85
-   Γöé
-74 Γöé     Info_4("By: %1 [%2] | Type: %3 | Vehicle ID: %4", name _player, _UID, _dispName, _x#1);
-   Γöé                                                                                     ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_reloadPreview.sqf:42:35
-   Γöé
-42 Γöé Trace_1("ReloadPreview - Veh: %1", _veh);
+41 Γöé     Trace_1("Needed capacity: %1", _neededCapacity);
    Γöé                                   ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
@@ -7282,39 +7596,78 @@ warning[PW3]: padding a macro argument
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_reloadPreview.sqf:45:37
+   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:47:71
    Γöé
-45 Γöé Trace_1("Preview vehicle State: %1", _veh#4);
-   Γöé                                     ^ padding a macro argument
+47 Γöé         Error_1("Fuel source vehicle %1 not found in source category", _sourceUID);
+   Γöé                                                                       ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Error_1`
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:57:30
+   Γöé
+57 Γöé     Trace_1("Fuel cargo: %1", _fuelCargo);
+   Γöé                              ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_1`
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:44:98
+   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:83:38
    Γöé
-44 Γöé if (!isNil "HR_GRG_placing" && {HR_GRG_placing}) exitWith {Error_1("already placing, params: %1", _this)};
-   Γöé                                                                                                  ^ padding a macro argument
+83 Γöé Trace_1("setting vehicle fuel to %1", 1 - (_neededCapacity/_maxFuel));
+   Γöé                                      ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
-   = note: occurred in: `Error_1`
+   = note: occurred in: `Trace_1`
 
 
-warning[L-S12]: Invalid argument type for `[U:terminate]`
-   ΓöîΓöÇ addons/garage/Core/fn_confirmPlacement.sqf:70:5
+warning[L-S05]: assignment to if can be replaced with select
+   ΓöîΓöÇ addons/garage/Refuel/fn_refuelVehicleFromSources.sqf:61:24
    Γöé
-70 Γöé     terminate HR_GRG_keyHint;
-   Γöé     ^^^^^^^^^ type not expected
+61 Γöé         _fuelData set [if (A3A_hasAce) then {2} else {1}, 0];
+   Γöé                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use select
    Γöé
-   = note: found    Nil
-           expected ScriptHandle, Number
+   = note: the if and else blocks only return constant values
+           select is faster in this case
+   = try: [1, 2] select (A3A_hasAce)
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_removeUser.sqf:32:29
+   ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:95:51
    Γöé
-32 Γöé Trace_1("Removing user: %1", _client);
+95 Γöé     Trace_1("Adding pylon controls for pylon: %1", configName _x);
+   Γöé                                                   ^ padding a macro argument
+   Γöé
+   = note: padding a macro argument is likely unintended
+   = note: occurred in: `Trace_1`
+
+
+warning[L-S30]: Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`
+   ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:41:23
+   Γöé
+41 Γöé private _pylonsCfg = (configFile >> "CfgVehicles" >> typeOf HR_GRG_previewVeh >> "Components" >> "TransportPylonsComponent");
+   Γöé                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use configOf
+   Γöé
+   = try: configOf HR_GRG_previewVeh
+
+
+warning[L-S30]: Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`
+    ΓöîΓöÇ addons/garage/Pylons/fn_reloadPylons.sqf:169:107
+    Γöé
+169 Γöé     _textCtrl ctrlSetStructuredText composeText [localize "STR_HR_GRG_Pylons_noPylons", lineBreak,"    ", cfgDispName(typeOf HR_GRG_previewVeh)];
+    Γöé                                                                                                           ^ use configOf
+    Γöé
+    = try: configOf fgDispName(
+
+
+warning[PW3]: padding a macro argument
+   ΓöîΓöÇ addons/garage/Pylons/fn_updatePylons.sqf:33:29
+   Γöé
+33 Γöé Trace_1("Pylon Loadout: %1", HR_GRG_Pylons);
    Γöé                             ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
@@ -7322,372 +7675,23 @@ warning[PW3]: padding a macro argument
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_validateGarage.sqf:38:41
+   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsChanged.sqf:27:51
    Γöé
-38 Γöé     Info_1("Removing invalid class: %1", _vehicle#1);
-   Γöé                                         ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:52:76
-   Γöé
-52 Γöé         Trace_3("Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3", _catIndex, _vehUID, _vehicles#1);
-   Γöé                                                                            ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:52:87
-   Γöé
-52 Γöé         Trace_3("Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3", _catIndex, _vehUID, _vehicles#1);
-   Γöé                                                                                       ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:52:96
-   Γöé
-52 Γöé         Trace_3("Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3", _catIndex, _vehUID, _vehicles#1);
-   Γöé                                                                                                ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:67:46
-   Γöé
-67 Γöé Trace_2("r.Broadcast - Ctrl: %1 | Active: %2" , _ctrl, ctrlEnabled _ctrl);
-   Γöé                                              ^ padding a macro argument
+27 Γöé Trace_2("Pylon changed Ctrl: %1 | Index: %2",_ctrl , _index);
+   Γöé                                                   ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_2`
 
 
 warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:67:48
+   ΓöîΓöÇ addons/garage/Pylons/fn_pylonsChanged.sqf:27:53
    Γöé
-67 Γöé Trace_2("r.Broadcast - Ctrl: %1 | Active: %2" , _ctrl, ctrlEnabled _ctrl);
-   Γöé                                                ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_2`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_receiveBroadcast.sqf:67:55
-   Γöé
-67 Γöé Trace_2("r.Broadcast - Ctrl: %1 | Active: %2" , _ctrl, ctrlEnabled _ctrl);
-   Γöé                                                       ^ padding a macro argument
+27 Γöé Trace_2("Pylon changed Ctrl: %1 | Index: %2",_ctrl , _index);
+   Γöé                                                     ^ padding a macro argument
    Γöé
    = note: padding a macro argument is likely unintended
    = note: occurred in: `Trace_2`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:29:77
-   Γöé
-29 Γöé Trace_2("Attempting to toggle lock for vehicle at cat: %1 | Vehicle ID: %2", _catIndex, _vehUID);
-   Γöé                                                                             ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_2`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:29:88
-   Γöé
-29 Γöé Trace_2("Attempting to toggle lock for vehicle at cat: %1 | Vehicle ID: %2", _catIndex, _vehUID);
-   Γöé                                                                                        ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_2`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:149
-   Γöé
-38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
-   Γöé                                                                                                                                                     ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_5`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:158
-   Γöé
-38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
-   Γöé                                                                                                                                                              ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_5`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:166
-   Γöé
-38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
-   Γöé                                                                                                                                                                      ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_5`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:173
-   Γöé
-38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
-   Γöé                                                                                                                                                                             ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_5`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:38:187
-   Γöé
-38 Γöé     if (_player call HR_GRG_canOverrideLock) exitWith { _UID = ""; Info_5("Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]", _vehUID, _owner, _lock, name _player, _UID); true };
-   Γöé                                                                                                                                                                                           ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_5`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:54:70
-   Γöé
-54 Γöé Info_3("Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3", _vehUID, name _player, (_UID isNotEqualTo ""));
-   Γöé                                                                      ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:54:79
-   Γöé
-54 Γöé Info_3("Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3", _vehUID, name _player, (_UID isNotEqualTo ""));
-   Γöé                                                                               ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_toggleLock.sqf:54:93
-   Γöé
-54 Γöé Info_3("Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3", _vehUID, name _player, (_UID isNotEqualTo ""));
-   Γöé                                                                                             ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:32:82
-   Γöé
-32 Γöé Trace_3("Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3", _catIndex, _vehUID, _class);
-   Γöé                                                                                  ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:32:93
-   Γöé
-32 Γöé Trace_3("Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3", _catIndex, _vehUID, _class);
-   Γöé                                                                                             ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:32:102
-   Γöé
-32 Γöé Trace_3("Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3", _catIndex, _vehUID, _class);
-   Γöé                                                                                                      ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:51:67
-   Γöé
-51 Γöé Info_4("Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.", _vehUID, name _player, _refund,_class);
-   Γöé                                                                   ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:51:76
-   Γöé
-51 Γöé Info_4("Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.", _vehUID, name _player, _refund,_class);
-   Γöé                                                                            ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_sellVehGRG.sqf:51:90
-   Γöé
-51 Γöé Info_4("Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.", _vehUID, name _player, _refund,_class);
-   Γöé                                                                                          ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_4`
-
-
-warning[L-S05]: assignment to if can be replaced with select
-   ΓöîΓöÇ addons/garage/Core/fn_confirm.sqf:32:20
-   Γöé
-32 Γöé     private _fnc = if (!isNull _veh) then {"HR_GRG_fnc_removeFromPool"} else {"HR_GRG_fnc_releaseAllVehicles"};
-   Γöé                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use select
-   Γöé
-   = note: the if and else blocks only return constant values
-           select is faster in this case
-   = try: ["HR_GRG_fnc_releaseAllVehicles", "HR_GRG_fnc_removeFromPool"] select (! isNull _veh)
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_addUser.sqf:32:27
-   Γöé
-32 Γöé Trace_1("Adding user: %1", _client);
-   Γöé                           ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:28:73
-   Γöé
-28 Γöé Trace_3("Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3", _UID, _catIndex, _vehUID);
-   Γöé                                                                         ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:28:79
-   Γöé
-28 Γöé Trace_3("Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3", _UID, _catIndex, _vehUID);
-   Γöé                                                                               ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:28:90
-   Γöé
-28 Γöé Trace_3("Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3", _UID, _catIndex, _vehUID);
-   Γöé                                                                                          ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:43:74
-   Γöé
-43 Γöé Trace_3("Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3", _catIndex, _vehUID, _UID);
-   Γöé                                                                          ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:43:85
-   Γöé
-43 Γöé Trace_3("Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3", _catIndex, _vehUID, _UID);
-   Γöé                                                                                     ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_requestSelectionChange.sqf:43:94
-   Γöé
-43 Γöé Trace_3("Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3", _catIndex, _vehUID, _UID);
-   Γöé                                                                                              ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_3`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_declairSources.sqf:34:48
-   Γöé
-34 Γöé     default { Info_1("Invalid source type: %1", _source) };
-   Γöé                                                ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Info_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_releaseAllVehicles.sqf:25:47
-   Γöé
-25 Γöé Trace_1("Releasing all vehicles with UID: %1", _UID);
-   Γöé                                               ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/Core/fn_getCatIndex.sqf:24:96
-   Γöé
-24 Γöé if ( !isClass (configFile >> "CfgVehicles" >> _class) ) exitWith { Error_1("Invalid Input: %1", _class); -1 };
-   Γöé                                                                                                ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Error_1`
-
-
-warning[PW3]: padding a macro argument
-   ΓöîΓöÇ addons/garage/StatePreservation/fn_prepPylons.sqf:43:38
-   Γöé
-43 Γöé Trace_1("Removing pylon weapons: %1", _toRemove);
-   Γöé                                      ^ padding a macro argument
-   Γöé
-   = note: padding a macro argument is likely unintended
-   = note: occurred in: `Trace_1`
-
-
-warning[L-S07]: using `select` where `parseNumber` is more appropriate
-   ΓöîΓöÇ addons/garage/StatePreservation/fn_setDamage.sqf:30:25
-   Γöé
-30 Γöé private _restoreState = [0,1] select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair);
-   Γöé                         ^^^^^^ use `parseNumber`
-   Γöé
-   = try: parseNumber (HR_GRG_hasRepairSource && ! HR_GRG_ServiceDisabled_Repair)
-
-
-warning[L-S07]: using `select` where `parseNumber` is more appropriate
-   ΓöîΓöÇ addons/garage/StatePreservation/fn_getDamage.sqf:28:25
-   Γöé
-28 Γöé private _restoreState = [0,1] select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair);
-   Γöé                         ^^^^^^ use `parseNumber`
-   Γöé
-   = try: parseNumber (HR_GRG_hasRepairSource && ! HR_GRG_ServiceDisabled_Repair)
 
 
 warning[PW3]: padding a macro argument
