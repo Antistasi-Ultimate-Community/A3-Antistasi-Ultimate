@@ -22,6 +22,10 @@ options.ignore = [
     "addPublicVariableEventHandler" # Only used in one place (initClient) where it's using main syntax, not broken alt syntax
 ]
 
+[lints.sqf.function_undefined]
+severity = "Error"
+options.ignore = []
+
 [lints.sqf.var_all_caps]
 options.ignore = [
     "PATCOM_*", "SA_TOW_*", "HR_GRG_*", "A3A_IDC_*", "A3A_IDD_*", "SPACER", "SDKSL", "SDKMG", "SDKGL"
