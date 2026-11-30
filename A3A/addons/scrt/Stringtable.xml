@@ -7315,7 +7315,7 @@
                 <Korean>근처에 적이 있는 지역을 선택하지 마십시오!\n\n게임 경험은 시작 위치에 따라 많이 달라집니다.</Korean>
                 <Chinesesimp>不要选择附近有敌人的区域！\n\n不同的起始位置，游戏体验变化很大。</Chinesesimp>
                 <Turkish>Yakınında düşman bulunan bölgeleri seçmeyin!\n\nOyun deneyimi, farklı başlangıç konumlarına göre büyük ölçüde değişir.</Turkish>
-                </Key>
+            </Key>
             <Key ID="STR_hints_new_game_header">
                 <Original>Initial HQ Placement Selection</Original>
                 <French>Sélection initiale de l'emplacement du QG</French>
@@ -7730,7 +7730,7 @@
                 <Korean>%1은 방어 예비 병력이 부족합니다</Korean>
                 <Chinesesimp>%1 防御储备短缺</Chinesesimp>
                 <Turkish>%1 grubunun savunma rezervleri azalıyor</Turkish>
-                </Key>
+            </Key>
             <Key ID="STR_intel_discount">
                 <Original>We have found some information about undiscovered hidden smuggler routes and gave them to Arms Dealer. In return, he paid us for information and increased discount by %1 percent for any item in his store.</Original>
                 <French>Nous avons trouvé des informations sur des routes de contrebande cachées et nous les avons données au marchand d'armes. En retour, il nous a payé pour les informations et a augmenté la remise de %1 pour cent pour n'importe quel article dans son magasin de vente d'armes.</French>
@@ -11643,34 +11643,34 @@
             </Key>
             <Key ID="STR_params_distanceForAirAttack">
                 <Original>Distance for air attack missions</Original>
-                <Russian>Дистанция для миссий воздушной атаки</Russian>
-                <Chinesesimp>空袭任务的距离</Chinesesimp>
-                <Korean>공격 임무의 거리</Korean>
                 <French>Distance pour les missions d'attaque aérienne</French>
+                <Russian>Дистанция для миссий воздушной атаки</Russian>
+                <Korean>공격 임무의 거리</Korean>
+                <Chinesesimp>空袭任务的距离</Chinesesimp>
                 <Turkish>Hava saldırısı görevleri için mesafe</Turkish>
             </Key>
             <Key ID="STR_params_distanceForAirAttack_tooltip">
                 <Original>The furthest distance the AI can attack from using helicopters or planes</Original>
-                <Russian>Максимальная дистанция, с которой ИИ может атаковать с помощью вертолётов или самолётов</Russian>
-                <Chinesesimp>AI使用直升机或飞机攻击的最远距离</Chinesesimp>
-                <Korean>AI가 헬리콥터나 비행기를 사용하여 공격할 수 있는 가장 먼 거리</Korean>
                 <French>La distance la plus éloignée à laquelle l'IA peut attaquer en utilisant des hélicoptères ou des avions</French>
+                <Russian>Максимальная дистанция, с которой ИИ может атаковать с помощью вертолётов или самолётов</Russian>
+                <Korean>AI가 헬리콥터나 비행기를 사용하여 공격할 수 있는 가장 먼 거리</Korean>
+                <Chinesesimp>AI使用直升机或飞机攻击的最远距离</Chinesesimp>
                 <Turkish>Yapay zekanın helikopter veya uçak kullanarak saldırabileceği en uzak mesafe</Turkish>
             </Key>
             <Key ID="STR_params_distanceForLandAttack">
                 <Original>Distance for land attack missions</Original>
-                <Russian>Дистанция для миссий наземной атаки</Russian>
-                <Chinesesimp>地面攻击任务的距离</Chinesesimp>
-                <Korean>지상 공격 임무의 거리</Korean>
                 <French>Distance pour les missions d'attaque terrestre</French>
+                <Russian>Дистанция для миссий наземной атаки</Russian>
+                <Korean>지상 공격 임무의 거리</Korean>
+                <Chinesesimp>地面攻击任务的距离</Chinesesimp>
                 <Turkish>Karasal saldırı görevleri için mesafe</Turkish>
             </Key>
             <Key ID="STR_params_distanceForLandAttack_tooltip">
                 <Original>The furthest distance the AI can attack from using trucks and armor</Original>
-                <Russian>Максимальная дистанция, с которой ИИ может атаковать с помощью грузовиков и бронетехники</Russian>
-                <Chinesesimp>AI使用卡车和装甲攻击的最远距离</Chinesesimp>
-                <Korean>AI가 트럭과 장갑차를 사용하여 공격할 수 있는 가장 먼 거리</Korean>
                 <French>La distance la plus éloignée à laquelle l'IA peut attaquer en utilisant des camions et des blindés</French>
+                <Russian>Максимальная дистанция, с которой ИИ может атаковать с помощью грузовиков и бронетехники</Russian>
+                <Korean>AI가 트럭과 장갑차를 사용하여 공격할 수 있는 가장 먼 거리</Korean>
+                <Chinesesimp>AI使用卡车和装甲攻击的最远距离</Chinesesimp>
                 <Turkish>Yapay zekanın kamyon ve zırhlı araç kullanarak saldırabileceği en uzak mesafe</Turkish>
             </Key>
             <Key ID="STR_params_distanceMission">
@@ -16090,7 +16090,7 @@
                 <Korean>경차량 공수</Korean>
                 <Chinesesimp>空投轻型载具</Chinesesimp>
                 <Turkish>Hafif Araç Hava İndirmesi</Turkish>
-                </Key>
+            </Key>
             <Key ID="STR_commander_menu_lva_tooltip">
                 <Original>A plane flies over and drops a two-seated light vehicle at the specified position.</Original>
                 <French>L'avion survole et dépose un véhicule léger à deux places à l'endroit spécifié.</French>
