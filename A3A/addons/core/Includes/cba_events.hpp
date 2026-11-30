@@ -383,6 +383,24 @@
 #define CBA_EVENT_SERVER_AGGROUPDATE_DONE QUOTE(TRIPLES(PREFIX_CONST,event,serverAggroupdateDone))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED
+        Triggered after an object (building) is repaired.
+
+    Parameters:
+        0: object - the object that was repaired <OBJECT>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED QUOTE(TRIPLES(PREFIX_CONST,event,serverBuilderObjectRepaired))
+
+/* -------------------------------------------
     Event: CBA_EVENT_SERVER_CREATE_REBEL_CONTROL
         Triggered when a rebel control (watchpost, emplacements, etc.) is
         established (i.e.: HC moved to task point and control is built).
