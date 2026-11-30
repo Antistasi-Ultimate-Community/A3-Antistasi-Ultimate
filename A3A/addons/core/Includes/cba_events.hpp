@@ -843,4 +843,23 @@
 ------------------------------------------- */
 #define CBA_EVENT_SERVER_STARTUP QUOTE(TRIPLES(PREFIX_CONST,event,serverStartup))
 
+/* -------------------------------------------
+    Event: CBA_EVENT_SERVER_TIERWAR_CHANGED
+        Triggered after the war level changed.
+
+    Parameters:
+        0: newTier - the new war tier <NUMBER>
+        1: oldTier - the previous war tier <NUMBER>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_TIERWAR_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,serverTierwarChanged))
+
 #endif // __HAVE_CBA_EVENTS_HPP__
