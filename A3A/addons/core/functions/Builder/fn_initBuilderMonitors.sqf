@@ -56,7 +56,7 @@ while { true } do {
         {
             params["_object"];
 
-            [CBA_CLIENT_EVENT_TEARDOWN_OBJECT_DESTROYED, [_object]] call FUNCMAIN(triggerLocalEvent);
+            [CBA_EVENT_CLIENT_TEARDOWN_OBJECT_DESTROYED, [_object]] call FUNCMAIN(triggerLocalEvent);
             [{ deleteVehicle _this }, _object] call CBA_fnc_execNextFrame;
         },
         {},

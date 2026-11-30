@@ -298,7 +298,7 @@
 #define CBA_EVENT_CLIENT_TEARDOWN_MODE_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownModeChanged))
 
 /* -------------------------------------------
-    Event: CBA_CLIENT_EVENT_TEARDOWN_OBJECT_DESTROYED
+    Event: CBA_EVENT_CLIENT_TEARDOWN_OBJECT_DESTROYED
         Triggered before a base object is destroyed during teardown mode.
 
     Parameters:
@@ -313,7 +313,7 @@
     Recipients:
         Client
 ------------------------------------------- */
-#define CBA_CLIENT_EVENT_TEARDOWN_OBJECT_DESTROYED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownObjectDestroyed))
+#define CBA_EVENT_CLIENT_TEARDOWN_OBJECT_DESTROYED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownObjectDestroyed))
 
 /* -------------------------------------------
     Event: CBA_EVENT_CLIENT_UNDERCOVER_CHANGED
