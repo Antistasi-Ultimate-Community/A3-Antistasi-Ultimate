@@ -383,6 +383,27 @@
 #define CBA_EVENT_SERVER_AGGROUPDATE_DONE QUOTE(TRIPLES(PREFIX_CONST,event,serverAggroupdateDone))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT
+        Triggered after an object is built.
+
+        After the "build" hold action/progress bar on a plank object is
+        complete.
+
+    Parameters:
+        0: object - the object that was built <OBJECT>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT QUOTE(TRIPLES(PREFIX_CONST,event,serverBuilderObjectBuilt))
+
+/* -------------------------------------------
     Event: CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED
         Triggered after an object (building) is repaired.
 

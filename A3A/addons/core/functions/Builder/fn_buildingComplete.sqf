@@ -67,5 +67,6 @@ if (_buildClass isEqualTo (A3A_faction_reb get "flag")) then {
 };
 
 [_building, QGVAR(onBuildingCompleted)] call _runCallback;
+[CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT, [_building]] call FUNCMAIN(triggerLocalEvent);
 
 nil;
