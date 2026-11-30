@@ -165,6 +165,28 @@
 #define CBA_EVENT_CLIENT_IMPORTEXPORT_JSONTOHASHMAP QUOTE(TRIPLES(PREFIX_CONST,event,clientImportExportJsonToHashmap))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_CLIENT_OBJECT_ACTION_ADDED
+        Triggered after a scroll-menu action is added to an object.
+
+        User actions are added by `A3A_fnc_flagAction`. This client-only event
+        may be used to add additional actions to whatever object.
+
+    Parameters:
+        0: object - the object the action was added to <OBJECT>
+        1: actionType - the type of action added <STRING>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Client
+    
+    Recipients:
+        Client
+------------------------------------------- */
+#define CBA_EVENT_CLIENT_OBJECT_ACTION_ADDED QUOTE(TRIPLES(PREFIX_CONST,event,clientObjectActionAdded))
+
+/* -------------------------------------------
     Event: CBA_EVENT_CLIENT_PLAYER_LOAD
         Triggered when the server loads players' personal save data.
 
