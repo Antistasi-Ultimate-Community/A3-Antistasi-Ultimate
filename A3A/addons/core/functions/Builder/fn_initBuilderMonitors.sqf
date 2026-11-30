@@ -46,7 +46,7 @@ while { true } do {
     cursorObject setVariable ["A3A_build_removeAction", true];
     [
         cursorObject,
-        "Destroy",
+        localize "STR_A3A_teardownModeDestroyObject_text",
         "a3\ui_f\data\igui\cfg\actions\repair_ca.paa",
         "a3\ui_f\data\igui\cfg\actions\repair_ca.paa",
         QUOTE((isNull objectParent player) && { player getVariable[ARR_2(QQGVAR(isTeardownActive),false)] }),
@@ -54,9 +54,10 @@ while { true } do {
         {},
         {},
         {
-            // refund? Nah
-            // Just delete the thing, let server clear out the array on saving
-            deleteVehicle (_this#0);
+            params["_object"];
+
+            [CBA_CLIENT_EVENT_TEARDOWN_OBJECT_DESTROYED, [_object]] call FUNCMAIN(triggerLocalEvent);
+            [{ deleteVehicle _this }, _object] call CBA_fnc_execNextFrame;
         },
         {},
         [],

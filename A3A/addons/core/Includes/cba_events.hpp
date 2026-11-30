@@ -298,6 +298,24 @@
 #define CBA_EVENT_CLIENT_TEARDOWN_MODE_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownModeChanged))
 
 /* -------------------------------------------
+    Event: CBA_CLIENT_EVENT_TEARDOWN_OBJECT_DESTROYED
+        Triggered before a base object is destroyed during teardown mode.
+
+    Parameters:
+        0: object - the object that was destroyed <OBJECT>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Client
+    
+    Recipients:
+        Client
+------------------------------------------- */
+#define CBA_CLIENT_EVENT_TEARDOWN_OBJECT_DESTROYED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownObjectDestroyed))
+
+/* -------------------------------------------
     Event: CBA_EVENT_CLIENT_UNDERCOVER_CHANGED
         Triggered when the player changes undercover status.
 
