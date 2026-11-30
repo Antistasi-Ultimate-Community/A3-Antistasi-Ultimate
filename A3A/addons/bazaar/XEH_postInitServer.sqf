@@ -17,41 +17,4 @@ INFO("[ABZ] Hooking into CBA server init done event");
 INFO("[ABZ] Hooking into CBA server game save event");
 [CBA_EVENT_SERVER_GAME_SAVE, { call ABZ_fnc_onEventServerGameSave }] call FUNCMAIN(addEventHandler);
 
-// ! Leaving the rest of this commented (for now) in case of implementation issues.
-/*
-missionNamespace setVariable ["ABZ_bootFunc", {
-    [] spawn {
-        sleep 5;	// let Antistasi finish stamping its factions/arsenal
-        call ABZ_fnc_buildPool;
-        call ABZ_fnc_buildVehPool;
-        call ABZ_fnc_dealerReach;	// build the Arms Dealer lookup here, scheduled, not mid-restock
-        call ABZ_fnc_load;
-        call ABZ_fnc_queueSave;	// starts the save loop (on Antistasi: commits with each Antistasi save)
-        call ABZ_fnc_publishStalls;
-        [] spawn ABZ_fnc_vendorLoop;
-        [] spawn ABZ_fnc_seizureLoop;
-    };
-}];
-
-// Use Antistasi Ultimate's official "server init done" hook when present
-// (guarantees factions, towns and the campaign ID are set); otherwise a
-// plain delay.
-if (!isNil "A3A_fnc_onServerInitDone") then {
-    [{ [] call (missionNamespace getVariable "ABZ_bootFunc") }] call A3A_fnc_onServerInitDone;
-} else {
-    [] spawn {
-        sleep 10;
-        [] call (missionNamespace getVariable "ABZ_bootFunc");
-    };
-};
-
-// periodic autosave so restock timers and crate positions stay fresh
-[] spawn {
-    while { true } do {
-        sleep 300;
-        call ABZ_fnc_queueSave;
-    };
-};
-*/
-
 nil;
