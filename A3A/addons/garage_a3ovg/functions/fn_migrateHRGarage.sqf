@@ -20,24 +20,21 @@ Environment:
 Author:
     jwoodruff40
 ---------------------------------------------------------------------------- */
-Debug_1("%1: starting HR Garage --> A3OVG migration check.",QFUNC(migrateHRGarage));
+Info("Starting HR Garage --> A3OVG migration check.");
 
 if (!isServer) exitWith {};
 
-private _storage = [] call A3OVG_core_fnc_getStorage;
-
-
 // Check if we need to migrate HR Garage data to A3OVG
-private _migrated = _storage call ["read", ["garage_migrated", ""]];
-if (!isNil "_migrated" && {_migrated isEqualType false} && {_migrated}) exitWith {
-    Debug("HR Garage data already migrated to A3OVG, skipping.");
+private _migrated = missionNamespace getVariable [QGVAR(migrated), false];
+if (_migrated) exitWith {
+    Info("HR Garage data already migrated to A3OVG, skipping.");
 };
 
-private _hrData = ["HR_Garage"] call A3A_fnc_returnSavedStat;
+private _hrData = ["HR_Garage"] call FUNCMAIN(returnSavedStat);
 
 if (isNil "_hrData" || { !(_hrData isEqualType []) } || { _hrData isEqualTo [] }) exitWith {
     Info("No HR Garage data found in campaign save; marking migration as complete.");
-    _storage call ["write", ["garage_migrated", "", true]];
+    GVAR(migrated) = true;
 };
 
 _hrData params [
@@ -173,8 +170,7 @@ private _skipped = 0;
 } forEach _categories;
 
 // mark garage migration as complete
-// TODO: move to a flag in campaign data when we move the garage data itself into campaign data / savePluginsData
-_storage call ["write", ["garage_migrated", "", true]];
+GVAR(migrated) = true;
 
 Info_2("HR Garage --> A3OVG migration complete: %1 vehicles migrated, %2 skipped.",_migrated,_skipped);
 

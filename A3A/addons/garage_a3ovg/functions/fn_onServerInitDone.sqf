@@ -34,7 +34,11 @@ if !assert(_serverID isEqualType false) exitWith { Error_1("%1: old-style save s
 
 Info_3("Server init done. serverID: %1, campaignID: %2, mapName: %3",_serverID,_campaignID,_mapName);
 
-[_campaignID] call A3OVG_fnc_setStoragePrefix;
+// The storage_au storage adapter stores a3ovg data in the campaign save data hashmap itself,
+// so no need to maintain a per-campaign prefix
+if !([] call EFUNC(garage_a3ovg_storage_au,isActive)) then {
+    [_campaignID] call A3OVG_fnc_setStoragePrefix;
+};
 
 // Migrate legacy HR Garage save data (if any) before loading the garage, so
 // migrated vehicles are included in the initial vehicle TOC.

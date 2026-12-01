@@ -22,6 +22,10 @@ Author:
 ---------------------------------------------------------------------------- */
 Debug_2("%1: %2",QFUNC(onGameSaved),_this);
 
+// If we're using the storage_au storage adapter, A3OVG data is stored in the campaign save hashmap itself via the onGameSave handler
+// No need to commit changes here after save is finalized
+if ([] call EFUNC(garage_a3ovg_storage_au,isActive)) exitWith {};
+
 Info("Saving A3OVG garage data.");
 
 [] call A3OVG_fnc_commitChanges;

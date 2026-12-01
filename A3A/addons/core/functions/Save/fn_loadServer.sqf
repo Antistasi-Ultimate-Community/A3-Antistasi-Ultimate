@@ -93,7 +93,8 @@ if (isServer) then {
 		"version",
 		"watchpostsFIA",
 		"weather",
-		"wurzelGarrison"
+		"wurzelGarrison",
+		QEGVAR(garage_a3ovg, migrated)
 	];
 
 	{ publicVariable _x } forEach [

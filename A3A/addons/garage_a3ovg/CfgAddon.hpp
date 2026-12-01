@@ -9,7 +9,7 @@ class A3OVG_Config: A3OVG_Config_Base {
     };
 
     class Storage: Storage {
-        defaultAdapter = QUOTE(Adapter_NS);
+        defaultAdapter = QUOTE(Adapter_AU);
 
         class Adapter_NS: Adapter_NS {
             autoCommit = 0;
