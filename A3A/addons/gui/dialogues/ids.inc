@@ -1,3 +1,5 @@
+#ifndef A3A_GUI_IDS_INC
+#define A3A_GUI_IDS_INC
 /*
 Maintainer: DoomMetal
     Contains IDDs and IDCs for the GUI.
@@ -238,8 +240,6 @@ Maintainer: DoomMetal
 ///////////////////////////
 
 // Request Mission
-#define A3A_IDD_REQUESTMISSIONDIALOG 9000
-#define A3A_IDC_REQUESTMISSIONMAIN 9001
 
 // Recruit
 #define A3A_IDD_RECRUITDIALOG 9100
@@ -400,6 +400,10 @@ Maintainer: DoomMetal
 #define	A3A_IDC_BUYSTATICVEHICLEMORTAR 	            10371
 #define	A3A_IDC_STATICVEHICLESGROUPMORTAR 	        10372
 
+// Search box
+#define	A3A_IDC_BLACKMARKETSEARCH_EDITBOX 	        10380
+#define	A3A_IDC_BLACKMARKETSEARCH_BUTTON 	        10381
+
 // Load last save
 #define A3A_IDC_LOADDIALOG 9400
 
@@ -559,3 +563,5 @@ Maintainer: DoomMetal
 #define A3A_IDC_EDITZONES_AIRPORTSCHECKBOX 9903
 #define A3A_IDC_EDITZONES_RESOURCESCHECKBOX 9904
 #define A3A_IDC_EDITZONES_FACTORIESCHECKBOX 9905
+#define A3A_IDC_EDITZONES_SEAPORTSCHECKBOX 9906
+#endif
