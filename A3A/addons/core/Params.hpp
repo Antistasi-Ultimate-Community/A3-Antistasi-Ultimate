@@ -561,7 +561,7 @@ class Params
         texts[] = {};
         default = 0;
     };
-    class A3A_distanceForAirAttack: AIParams
+    class GVAR(distanceForAirAttack): AIParams
     {
         title = "$STR_params_distanceForAirAttack";
         tooltip = "$STR_params_distanceForAirAttack_tooltip";
@@ -570,7 +570,7 @@ class Params
         default = 10000;
         lockInGame = 1;
     };
-    class A3A_distanceForLandAttack: AIParams
+    class GVAR(distanceForLandAttack): AIParams
     {
         title = "$STR_params_distanceForLandAttack";
         tooltip = "$STR_params_distanceForLandAttack_tooltip";
