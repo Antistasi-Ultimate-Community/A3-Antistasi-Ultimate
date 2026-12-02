@@ -25,11 +25,9 @@ GVAR(despawnQueue) = [];
     _x hideObjectGlobal true;
 } forEach [boxX, flagX, vehicleBox, mapX, petros];
 
-switch (toLower worldName) do {
-	case "cam_lao_nam": {};
-	case "vn_khe_sanh": {mapX setObjectTextureGlobal [0,"Pictures\Mission\whiteboard.paa"];};
-	default {mapX setObjectTextureGlobal [0,"Pictures\Mission\whiteboard.jpg"];};
-};
+private _wbImage = "Pictures\Mission\whiteboard.paa";
+if (!fileExists _wbImage) then { _wbImage = "Pictures\Mission\whiteboard.jpg" };
+mapX setObjectTextureGlobal [0, _wbImage];
 
 enableSaving [false,false];
 
@@ -390,6 +388,7 @@ if(A3A_hasZen) then
 
             //now add the logging to the module
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;
 };
@@ -405,6 +404,7 @@ if(A3A_hasACE) then
 
             //now add the logging to the module
             [[getAssignedCuratorLogic _unit]] remoteExecCall ["A3A_fnc_initZeusLogging",0];
+            [[getAssignedCuratorLogic _unit]] remoteExecCall ["SCRT_fnc_build_initZeusPersistence", 0, true];
         };
     }] call CBA_fnc_addEventHandler;
 };
