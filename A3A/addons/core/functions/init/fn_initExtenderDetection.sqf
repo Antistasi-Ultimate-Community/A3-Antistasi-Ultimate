@@ -39,6 +39,7 @@ private _ignore = [
     QUOTE(DOUBLES(PREFIX,zeus))
 ] apply { toLowerANSI _x };
 
+private _validation = missionNamespace getVariable[QFUNC(validateExtenderCompat), { false }];
 private _extenders = QUOTE(
     (getArray(_x >> 'requiredAddons') apply { toLowerANSI _x } arrayIntersect _ignore) isNotEqualTo []
 ) configClasses(configFile >> "CfgPatches") select {
@@ -46,7 +47,7 @@ private _extenders = QUOTE(
     private _addon = toLowerANSI configName _x;
     _ignore findIf { _addon find _x isEqualTo 0 } isEqualTo -1;
 } apply {
-    [_x] call FUNC(validateExtenderCompat);
+    [_x] call _validation;
 };
 
 GVAR(extendersLoaded) = _extenders apply {
