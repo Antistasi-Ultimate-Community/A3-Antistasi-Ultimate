@@ -9,6 +9,11 @@ include = [
     "README.md",
     "mod.cpp"
 ]
+exclude = [
+    "*.psd",
+    "*.xcf"
+]
+
 
 [lints.sqf]
 reasign_reserved_variable = "Warning" # All existing cleaned up, warn on new instance
@@ -21,6 +26,10 @@ severity = "Warning"
 options.ignore = [
     "addPublicVariableEventHandler" # Only used in one place (initClient) where it's using main syntax, not broken alt syntax
 ]
+
+[lints.sqf.function_undefined]
+severity = "Error"
+options.ignore = []
 
 [lints.sqf.var_all_caps]
 options.ignore = [

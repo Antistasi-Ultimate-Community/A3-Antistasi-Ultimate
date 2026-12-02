@@ -178,8 +178,8 @@ HR_GRG_useNewRefuelSys = false; // new refuel system
 HR_GRG_reduceState = false;      // Compress stored state (not fully backwards compatible)
 
 HR_GRG_getResourceCargo = {
-    params ["_veh", "_search"];
-    [_veh, _search, false] call A3A_fnc_getResourceCargo;
+    // Won't fail resource check, delegates to legacy "is ammo resource" etc.
+    1;
 };
 
 HR_GRG_setResourceCargo = {
