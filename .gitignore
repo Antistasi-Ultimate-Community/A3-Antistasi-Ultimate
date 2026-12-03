@@ -11,9 +11,6 @@
 *.blend1
 AntistasiBuilder.cfg
 
-#hemtt local build tag
-a3a/.local
-
 #Ignore mission files that have been copied to A3-Antistasi
 A3-Antistasi/description.ext
 A3-Antistasi/mission.sqm
