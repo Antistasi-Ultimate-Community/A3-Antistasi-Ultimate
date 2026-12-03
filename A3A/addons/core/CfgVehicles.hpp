@@ -40,6 +40,12 @@ class CfgVehicles
     };
     // </Force building placer to ignore surface normals and use their up vectors>
 
+    // It's in the buildable objects list but won't survive multiple save/load
+    // iterations without this flag
+    class Land_CzechHedgehog_01_new_F: ThingX {
+        GVAR(isBuilding) = 1;
+    };
+
     class A3AP_Box_Syndicate_Ammo_F : Box_Syndicate_Ammo_F {
         armor = 2000;
     };
