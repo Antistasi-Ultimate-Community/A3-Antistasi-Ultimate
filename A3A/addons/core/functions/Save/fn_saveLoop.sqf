@@ -273,7 +273,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
 ["resourcesFIA", _resourcesBackground] call A3A_fnc_setStatVariable;
 ["hr", _hrBackground] call A3A_fnc_setStatVariable;
 
-[QEGVAR(garage_a3ovg, migrated), EGVAR(garage_a3ovg, migrated), false] call A3A_fnc_setStatVariable;
+[QEGVAR(garage_a3ovg,migrated), EGVAR(garage_a3ovg,migrated), false] call A3A_fnc_setStatVariable;
 
 _arrayEst = [];
 
