@@ -1780,7 +1780,7 @@ switch _mode do {
 
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "CreateItem":{
-		_params params ["_display","_ctrlList","_index","_item","_amount",["_searchReset", true]];
+		_params params ["_display","_ctrlList","_index","_item","_amount",["_rebuild", true]];
 		if (_item isEqualTo "") exitWith {};
 
 		private _xCfg = switch _index do {
