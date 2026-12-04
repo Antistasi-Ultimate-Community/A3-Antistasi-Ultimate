@@ -371,4 +371,4 @@ class CfgPatches
 #include "cfgEditorSubcategories.hpp"
 #include "cfgVehicles.hpp"
 #include "cfgGroups.hpp"
-#include "cfgFunctions.hpp"
+#include "CfgFunctions.hpp"
