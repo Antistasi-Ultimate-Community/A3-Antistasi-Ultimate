@@ -34,7 +34,7 @@ if (_classname isEqualTo "") exitWith {};
 if (isNull _container) exitWith {};
 if (_price < 0) exitWith {};
 
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineResinclDesign.inc"
 
 try {
 	// Fetch current trader
