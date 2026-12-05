@@ -7,7 +7,7 @@ class CfgPatches {
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         // kind of dirty to make the addon require its own subaddon, but we need to ensure the storage adapter is loaded
-        requiredAddons[] = {"A3A_core", "A3OVG_api", QUOTE(DOUBLES(ADDON,storage_au))};
+        requiredAddons[] = {"A3A_core", "a3ovg_api", QUOTE(DOUBLES(ADDON,storage_au))};
         skipWhenMissingDependencies = 1;
         author = AUTHOR;
         authors[] = { AUTHORS };
