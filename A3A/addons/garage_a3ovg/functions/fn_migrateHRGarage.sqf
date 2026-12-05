@@ -149,7 +149,7 @@ private _skipped = 0;
             ([_tempVehicle] + _customization) call BIS_fnc_initVehicle;
         };
 
-        private _vehicle = [_tempVehicle] call A3OVG_vehicle_fnc_new;
+        private _vehicle = [_tempVehicle] call a3ovg_vehicle_fnc_new;
 
         // HR Garage stores lock UID but no owner; A3OVG *requires* owner UID but does not require lock UID
         _vehicle call ["setOwner", [_lockUID]];

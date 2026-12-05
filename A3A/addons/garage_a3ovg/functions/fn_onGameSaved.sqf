@@ -28,6 +28,6 @@ if ([] call EFUNC(garage_a3ovg_storage_au,isActive)) exitWith {};
 
 Info("Saving A3OVG garage data.");
 
-[] call A3OVG_fnc_commitChanges;
+[] call a3ovg_fnc_commitChanges;
 
 nil;

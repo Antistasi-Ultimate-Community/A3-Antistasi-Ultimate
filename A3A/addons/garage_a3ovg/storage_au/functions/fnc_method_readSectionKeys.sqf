@@ -4,7 +4,7 @@ Function: A3A_garage_a3ovg_storage_au_fnc_method_readSectionKeys
 
 Description:
     Get all keys in given section from storage backend.
-    This method is a straight-up copy of A3OVG_storage_ns_fnc_method_readSectionKeys.
+    This method is a straight-up copy of a3ovg_storage_ns_fnc_method_readSectionKeys.
 
 Parameters:
     0: _section - The section name from which to retrieve keys <STRING>

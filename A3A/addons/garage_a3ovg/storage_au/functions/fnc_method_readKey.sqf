@@ -4,7 +4,7 @@ Function: A3A_garage_a3ovg_storage_au_fnc_method_readKey
 
 Description:
     Read value from in-memory hashmap.
-    This method is a straight-up copy of A3OVG_storage_ns_fnc_method_readKey.
+    This method is a straight-up copy of a3ovg_storage_ns_fnc_method_readKey.
 
 Parameters:
     0: _section - Section name <STRING>

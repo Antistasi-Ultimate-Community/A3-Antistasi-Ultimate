@@ -4,7 +4,7 @@ Function: A3A_garage_a3ovg_storage_au_fnc_method_writeKey
 
 Description:
     Write value to in-memory hashmap. Persisted in campaign save data on campaign save.
-    This method is a straight-up copy of A3OVG_storage_ns_fnc_method_writeKey.
+    This method is a straight-up copy of a3ovg_storage_ns_fnc_method_writeKey.
 
 Parameters:
     0: _section - Section name <STRING>

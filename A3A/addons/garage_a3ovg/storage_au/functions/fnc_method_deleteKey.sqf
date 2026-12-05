@@ -4,7 +4,7 @@ Function: A3A_garage_a3ovg_storage_au_fnc_method_deleteKey
 
 Description:
     Delete all entries associated with given key from namespace storage backend.
-    This method is a straight-up copy of A3OVG_storage_ns_fnc_method_deleteKey.
+    This method is a straight-up copy of a3ovg_storage_ns_fnc_method_deleteKey.
 
 Parameters:
     0: _section - Section name <STRING>

@@ -18,7 +18,7 @@ Environment:
 Author:
     Creep'nCrunch / jwoodruff40
 ---------------------------------------------------------------------------- */
-private _adapterConfig = localNamespace getVariable ["A3OVG_core_configVerifiedStorage", configNull];
+private _adapterConfig = localNamespace getVariable ["a3ovg_core_configVerifiedStorage", configNull];
 if (isNull _adapterConfig) exitWith { false };
 
 getText (_adapterConfig >> "className") isEqualTo QSUBADDON;
