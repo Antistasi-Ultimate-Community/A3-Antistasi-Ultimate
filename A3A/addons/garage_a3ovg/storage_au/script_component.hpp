@@ -1,6 +1,5 @@
 #define COMPONENT garage_a3ovg
 #define SUBCOMPONENT storage_au
-#define FUNCTION_NAME_INSERT fnc
 #include "\x\A3A\addons\core\Includes\script_mod.hpp"
 
 #ifndef METHOD_ABSTRACT
