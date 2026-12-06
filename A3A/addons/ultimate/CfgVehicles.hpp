@@ -356,7 +356,7 @@ class ThingX;
 class A3U_Pallet: ThingX {
     scope = 2;
     scopeCurator = 2;
-    displayName = $STR_A3U_MODEL_PALLET;
+    displayName = "$STR_A3U_MODEL_PALLET";
     editorCategory = "A3U_EditorCategory";
     editorSubcategory = "A3U_EditorSubcategoryLogistics";
     placement = "slope";
@@ -383,7 +383,7 @@ class A3U_Pallet: ThingX {
 };
 
 class A3U_Pallet_Crate: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_PALLET_CRATE;
+    displayName = "$STR_A3U_MODEL_PALLET_CRATE";
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Crate.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Crate.jpg);
@@ -399,7 +399,7 @@ class A3U_Pallet_Crate: A3U_Pallet {
 };
 
 class A3U_Pallet_Boxes: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_PALLET_BOXES;
+    displayName = "$STR_A3U_MODEL_PALLET_BOXES";
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Boxes.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Boxes.jpg);
@@ -415,7 +415,7 @@ class A3U_Pallet_Boxes: A3U_Pallet {
 };
 
 class A3U_Pallet_Pipes: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_PALLET_PIPES;
+    displayName = "$STR_A3U_MODEL_PALLET_PIPES";
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Pipes.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Pipes.jpg);
@@ -431,7 +431,7 @@ class A3U_Pallet_Pipes: A3U_Pallet {
 };
 
 class A3U_Pallet_Planks: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_PALLET_PLANKS;
+    displayName = "$STR_A3U_MODEL_PALLET_PLANKS";
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Planks.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Planks.jpg);
@@ -447,7 +447,7 @@ class A3U_Pallet_Planks: A3U_Pallet {
 };
 
 class A3U_Pallet_Tank: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_PALLET_TANK;
+    displayName = "$STR_A3U_MODEL_PALLET_TANK";
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Tank.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Tank.jpg);
@@ -463,7 +463,7 @@ class A3U_Pallet_Tank: A3U_Pallet {
 };
 
 class A3U_Pallet_Ammo: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_PALLET_AMMO;
+    displayName = "$STR_A3U_MODEL_PALLET_AMMO";
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Ammo.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Ammo.jpg);
@@ -479,7 +479,7 @@ class A3U_Pallet_Ammo: A3U_Pallet {
 };
 
 class A3U_Small_Pallet: A3U_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet.jpg);
@@ -500,7 +500,7 @@ class A3U_Small_Pallet: A3U_Pallet {
 };
 
 class A3U_Small_Pallet_Crate: A3U_Small_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET_CRATE;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET_CRATE";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Crate.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Crate.jpg);
@@ -516,7 +516,7 @@ class A3U_Small_Pallet_Crate: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Crates: A3U_Small_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET_CRATES;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET_CRATES";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Crates.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Crates.jpg);
@@ -532,7 +532,7 @@ class A3U_Small_Pallet_Crates: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Boxes: A3U_Small_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET_BOXES;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET_BOXES";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Boxes.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Boxes.jpg);
@@ -548,7 +548,7 @@ class A3U_Small_Pallet_Boxes: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Planks: A3U_Small_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET_PLANKS;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET_PLANKS";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Planks.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Planks.jpg);
@@ -564,7 +564,7 @@ class A3U_Small_Pallet_Planks: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Barrels: A3U_Small_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET_BARRELS;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET_BARRELS";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Barrels.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Barrels.jpg);
@@ -580,7 +580,7 @@ class A3U_Small_Pallet_Barrels: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Ammo: A3U_Small_Pallet {
-    displayName = $STR_A3U_MODEL_SMALL_PALLET_AMMO;
+    displayName = "$STR_A3U_MODEL_SMALL_PALLET_AMMO";
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Ammo.p3d);
     editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Ammo.jpg);
