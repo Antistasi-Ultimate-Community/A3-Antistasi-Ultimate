@@ -356,11 +356,12 @@ class ThingX;
 class A3U_Pallet: ThingX {
     scope = 2;
     scopeCurator = 2;
-    displayName = "Pallet";
+    displayName = $STR_A3U_MODEL_PALLET;
     editorCategory = "A3U_EditorCategory";
     editorSubcategory = "A3U_EditorSubcategoryLogistics";
     placement = "slope";
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet.jpg);
     simulation = "thingx";
     armor = 150;
 
@@ -382,22 +383,26 @@ class A3U_Pallet: ThingX {
 };
 
 class A3U_Pallet_Crate: A3U_Pallet {
-    displayName = "Pallet (Crate)";
+    displayName = $STR_A3U_MODEL_PALLET_CRATE;
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Crate.p3d);
-    hiddenSelections[] = {"camo1"};
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Crate.jpg);
+    hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
-        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Crate_co.paa)
     };
     hiddenSelectionsMaterials[] = {
-        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Crate.rvmat)
     };
 };
 
 class A3U_Pallet_Boxes: A3U_Pallet {
-    displayName = "Pallet (Boxes)";
+    displayName = $STR_A3U_MODEL_PALLET_BOXES;
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Boxes.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Boxes.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -410,9 +415,10 @@ class A3U_Pallet_Boxes: A3U_Pallet {
 };
 
 class A3U_Pallet_Pipes: A3U_Pallet {
-    displayName = "Pallet (Pipes)";
+    displayName = $STR_A3U_MODEL_PALLET_PIPES;
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Pipes.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Pipes.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -425,9 +431,10 @@ class A3U_Pallet_Pipes: A3U_Pallet {
 };
 
 class A3U_Pallet_Planks: A3U_Pallet {
-    displayName = "Pallet (Planks)";
+    displayName = $STR_A3U_MODEL_PALLET_PLANKS;
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Planks.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Planks.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -440,9 +447,10 @@ class A3U_Pallet_Planks: A3U_Pallet {
 };
 
 class A3U_Pallet_Tank: A3U_Pallet {
-    displayName = "Pallet (Fluid Tank)";
+    displayName = $STR_A3U_MODEL_PALLET_TANK;
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Tank.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Tank.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -455,9 +463,10 @@ class A3U_Pallet_Tank: A3U_Pallet {
 };
 
 class A3U_Pallet_Ammo: A3U_Pallet {
-    displayName = "Pallet (Ammunition)";
+    displayName = $STR_A3U_MODEL_PALLET_AMMO;
 
     model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Ammo.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Pallet_Ammo.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -470,9 +479,10 @@ class A3U_Pallet_Ammo: A3U_Pallet {
 };
 
 class A3U_Small_Pallet: A3U_Pallet {
-    displayName = "Small Pallet";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet.jpg);
     hiddenSelections[] = {"camo1"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
@@ -490,35 +500,42 @@ class A3U_Small_Pallet: A3U_Pallet {
 };
 
 class A3U_Small_Pallet_Crate: A3U_Small_Pallet {
-    displayName = "Small Pallet (Crate)";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET_CRATE;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Crate.p3d);
-    hiddenSelections[] = {"camo1"};
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Crate.jpg);
+    hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
-        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Crate_co.paa)
     };
     hiddenSelectionsMaterials[] = {
-        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Crate.rvmat)
     };
 };
 
 class A3U_Small_Pallet_Crates: A3U_Small_Pallet {
-    displayName = "Small Pallet (Crates)";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET_CRATES;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Crates.p3d);
-    hiddenSelections[] = {"camo1"};
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Crates.jpg);
+    hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
-        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Crate_co.paa)
     };
     hiddenSelectionsMaterials[] = {
-        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Crate.rvmat)
     };
 };
 
 class A3U_Small_Pallet_Boxes: A3U_Small_Pallet {
-    displayName = "Small Pallet (Boxes)";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET_BOXES;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Boxes.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Boxes.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -531,9 +548,10 @@ class A3U_Small_Pallet_Boxes: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Planks: A3U_Small_Pallet {
-    displayName = "Small Pallet (Planks)";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET_PLANKS;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Planks.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Planks.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -546,9 +564,10 @@ class A3U_Small_Pallet_Planks: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Barrels: A3U_Small_Pallet {
-    displayName = "Small Pallet (Barrels)";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET_BARRELS;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Barrels.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Barrels.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
@@ -561,9 +580,10 @@ class A3U_Small_Pallet_Barrels: A3U_Small_Pallet {
 };
 
 class A3U_Small_Pallet_Ammo: A3U_Small_Pallet {
-    displayName = "Small Pallet (Ammunition)";
+    displayName = $STR_A3U_MODEL_SMALL_PALLET_AMMO;
 
     model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Ammo.p3d);
+    editorPreview = QPATHTOFOLDER(data\models\EditorPreviews\A3U_Small_Pallet_Ammo.jpg);
     hiddenSelections[] = {"camo1","camo2"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),

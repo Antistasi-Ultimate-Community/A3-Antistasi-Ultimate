@@ -1009,4 +1009,188 @@
             <French>Confirmer la cargaison</French>
         </Key>
     </Package>
+    <Package name="Models">
+        <Key ID="STR_A3U_MODEL_PALLET">
+            <Original>Pallet</Original>
+            <German>Palette</German>
+            <French>Palette</French>
+            <Italian>Bancale</Italian>
+            <Spanish>Palé</Spanish>
+            <Polish>Paleta</Polish>
+            <Czech>Paleta</Czech>
+            <Russian>Поддон</Russian>
+            <Turkish>Palet</Turkish>
+            <Korean>팔레트</Korean>
+            <Chinesesimp>托盘</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_PALLET_CRATE">
+            <Original>Pallet (Crate)</Original>
+            <German>Palette (Kiste)</German>
+            <French>Palette (Caisse)</French>
+            <Italian>Bancale (Cassa)</Italian>
+            <Spanish>Palé (Caja)</Spanish>
+            <Polish>Paleta (Skrzynia)</Polish>
+            <Czech>Paleta (Bedna)</Czech>
+            <Russian>Поддон (Ящик)</Russian>
+            <Turkish>Palet (Sandık)</Turkish>
+            <Korean>팔레트 (상자)</Korean>
+            <Chinesesimp>托盘（板条箱）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_PALLET_BOXES">
+            <Original>Pallet (Boxes)</Original>
+            <German>Palette (Kartons)</German>
+            <French>Palette (Cartons)</French>
+            <Italian>Bancale (Scatole)</Italian>
+            <Spanish>Palé (Cajas de cartón)</Spanish>
+            <Polish>Paleta (Kartony)</Polish>
+            <Czech>Paleta (Krabice)</Czech>
+            <Russian>Поддон (Коробки)</Russian>
+            <Turkish>Palet (Kutular)</Turkish>
+            <Korean>팔레트 (박스)</Korean>
+            <Chinesesimp>托盘（纸箱）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_PALLET_PIPES">
+            <Original>Pallet (Pipes)</Original>
+            <German>Palette (Rohre)</German>
+            <French>Palette (Tuyaux)</French>
+            <Italian>Bancale (Tubi)</Italian>
+            <Spanish>Palé (Tuberías)</Spanish>
+            <Polish>Paleta (Rury)</Polish>
+            <Czech>Paleta (Trubky)</Czech>
+            <Russian>Поддон (Трубы)</Russian>
+            <Turkish>Palet (Borular)</Turkish>
+            <Korean>팔레트 (파이프)</Korean>
+            <Chinesesimp>托盘（管材）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_PALLET_PLANKS">
+            <Original>Pallet (Planks)</Original>
+            <German>Palette (Bretter)</German>
+            <French>Palette (Planches)</French>
+            <Italian>Bancale (Assi)</Italian>
+            <Spanish>Palé (Tablones)</Spanish>
+            <Polish>Paleta (Deski)</Polish>
+            <Czech>Paleta (Prkna)</Czech>
+            <Russian>Поддон (Доски)</Russian>
+            <Turkish>Palet (Kalaslar)</Turkish>
+            <Korean>팔레트 (판자)</Korean>
+            <Chinesesimp>托盘（木板）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_PALLET_TANK">
+            <Original>Pallet (Fluid Tank)</Original>
+            <German>Palette (Flüssigkeitstank)</German>
+            <French>Palette (Citerne)</French>
+            <Italian>Bancale (Cisterna)</Italian>
+            <Spanish>Palé (Tanque de líquidos)</Spanish>
+            <Polish>Paleta (Zbiornik na ciecze)</Polish>
+            <Czech>Paleta (Nádrž na kapaliny)</Czech>
+            <Russian>Поддон (Цистерна)</Russian>
+            <Turkish>Palet (Sıvı Tankı)</Turkish>
+            <Korean>팔레트 (액체 탱크)</Korean>
+            <Chinesesimp>托盘（液体储罐）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_PALLET_AMMO">
+            <Original>Pallet (Ammunition)</Original>
+            <German>Palette (Munition)</German>
+            <French>Palette (Munitions)</French>
+            <Italian>Bancale (Munizioni)</Italian>
+            <Spanish>Palé (Munición)</Spanish>
+            <Polish>Paleta (Amunicja)</Polish>
+            <Czech>Paleta (Munice)</Czech>
+            <Russian>Поддон (Боеприпасы)</Russian>
+            <Turkish>Palet (Mühimmat)</Turkish>
+            <Korean>팔레트 (탄약)</Korean>
+            <Chinesesimp>托盘（弹药）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET">
+            <Original>Small Pallet</Original>
+            <German>Kleine Palette</German>
+            <French>Petite palette</French>
+            <Italian>Bancale piccolo</Italian>
+            <Spanish>Palé pequeño</Spanish>
+            <Polish>Mała paleta</Polish>
+            <Czech>Malá paleta</Czech>
+            <Russian>Малый поддон</Russian>
+            <Turkish>Küçük Palet</Turkish>
+            <Korean>소형 팔레트</Korean>
+            <Chinesesimp>小型托盘</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET_CRATE">
+            <Original>Small Pallet (Crate)</Original>
+            <German>Kleine Palette (Kiste)</German>
+            <French>Petite palette (Caisse)</French>
+            <Italian>Bancale piccolo (Cassa)</Italian>
+            <Spanish>Palé pequeño (Caja)</Spanish>
+            <Polish>Mała paleta (Skrzynia)</Polish>
+            <Czech>Malá paleta (Bedna)</Czech>
+            <Russian>Малый поддон (Ящик)</Russian>
+            <Turkish>Küçük Palet (Sandık)</Turkish>
+            <Korean>소형 팔레트 (상자)</Korean>
+            <Chinesesimp>小型托盘（板条箱）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET_CRATES">
+            <Original>Small Pallet (Crates)</Original>
+            <German>Kleine Palette (Kisten)</German>
+            <French>Petite palette (Caisses)</French>
+            <Italian>Bancale piccolo (Casse)</Italian>
+            <Spanish>Palé pequeño (Cajas)</Spanish>
+            <Polish>Mała paleta (Skrzynie)</Polish>
+            <Czech>Malá paleta (Bedny)</Czech>
+            <Russian>Малый поддон (Ящики)</Russian>
+            <Turkish>Küçük Palet (Sandıklar)</Turkish>
+            <Korean>소형 팔레트 (여러 상자)</Korean>
+            <Chinesesimp>小型托盘（多个板条箱）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET_BOXES">
+            <Original>Small Pallet (Boxes)</Original>
+            <German>Kleine Palette (Kartons)</German>
+            <French>Petite palette (Cartons)</French>
+            <Italian>Bancale piccolo (Scatole)</Italian>
+            <Spanish>Palé pequeño (Cajas de cartón)</Spanish>
+            <Polish>Mała paleta (Kartony)</Polish>
+            <Czech>Malá paleta (Krabice)</Czech>
+            <Russian>Малый поддон (Коробки)</Russian>
+            <Turkish>Küçük Palet (Kutular)</Turkish>
+            <Korean>소형 팔레트 (박스)</Korean>
+            <Chinesesimp>小型托盘（纸箱）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET_PLANKS">
+            <Original>Small Pallet (Planks)</Original>
+            <German>Kleine Palette (Bretter)</German>
+            <French>Petite palette (Planches)</French>
+            <Italian>Bancale piccolo (Assi)</Italian>
+            <Spanish>Palé pequeño (Tablones)</Spanish>
+            <Polish>Mała paleta (Deski)</Polish>
+            <Czech>Malá paleta (Prkna)</Czech>
+            <Russian>Малый поддон (Доски)</Russian>
+            <Turkish>Küçük Palet (Kalaslar)</Turkish>
+            <Korean>소형 팔레트 (판자)</Korean>
+            <Chinesesimp>小型托盘（木板）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET_BARRELS">
+            <Original>Small Pallet (Barrels)</Original>
+            <German>Kleine Palette (Fässer)</German>
+            <French>Petite palette (Fûts)</French>
+            <Italian>Bancale piccolo (Fusti)</Italian>
+            <Spanish>Palé pequeño (Barriles)</Spanish>
+            <Polish>Mała paleta (Beczki)</Polish>
+            <Czech>Malá paleta (Sudy)</Czech>
+            <Russian>Малый поддон (Бочки)</Russian>
+            <Turkish>Küçük Palet (Variller)</Turkish>
+            <Korean>소형 팔레트 (드럼통)</Korean>
+            <Chinesesimp>小型托盘（油桶）</Chinesesimp>
+        </Key>
+        <Key ID="STR_A3U_MODEL_SMALL_PALLET_AMMO">
+            <Original>Small Pallet (Ammunition)</Original>
+            <German>Kleine Palette (Munition)</German>
+            <French>Petite palette (Munitions)</French>
+            <Italian>Bancale piccolo (Munizioni)</Italian>
+            <Spanish>Palé pequeño (Munición)</Spanish>
+            <Polish>Mała paleta (Amunicja)</Polish>
+            <Czech>Malá paleta (Munice)</Czech>
+            <Russian>Малый поддон (Боеприпасы)</Russian>
+            <Turkish>Küçük Palet (Mühimmat)</Turkish>
+            <Korean>소형 팔레트 (탄약)</Korean>
+            <Chinesesimp>小型托盘（弹药）</Chinesesimp>
+        </Key>
+    </Package>
 </Project>
