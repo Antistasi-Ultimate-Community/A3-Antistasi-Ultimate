@@ -7315,7 +7315,7 @@
                 <Korean>근처에 적이 있는 지역을 선택하지 마십시오!\n\n게임 경험은 시작 위치에 따라 많이 달라집니다.</Korean>
                 <Chinesesimp>不要选择附近有敌人的区域！\n\n不同的起始位置，游戏体验变化很大。</Chinesesimp>
                 <Turkish>Yakınında düşman bulunan bölgeleri seçmeyin!\n\nOyun deneyimi, farklı başlangıç konumlarına göre büyük ölçüde değişir.</Turkish>
-                </Key>
+            </Key>
             <Key ID="STR_hints_new_game_header">
                 <Original>Initial HQ Placement Selection</Original>
                 <French>Sélection initiale de l'emplacement du QG</French>
@@ -7730,7 +7730,7 @@
                 <Korean>%1은 방어 예비 병력이 부족합니다</Korean>
                 <Chinesesimp>%1 防御储备短缺</Chinesesimp>
                 <Turkish>%1 grubunun savunma rezervleri azalıyor</Turkish>
-                </Key>
+            </Key>
             <Key ID="STR_intel_discount">
                 <Original>We have found some information about undiscovered hidden smuggler routes and gave them to Arms Dealer. In return, he paid us for information and increased discount by %1 percent for any item in his store.</Original>
                 <French>Nous avons trouvé des informations sur des routes de contrebande cachées et nous les avons données au marchand d'armes. En retour, il nous a payé pour les informations et a augmenté la remise de %1 pour cent pour n'importe quel article dans son magasin de vente d'armes.</French>
@@ -16058,7 +16058,7 @@
                 <Korean>경차량 공수</Korean>
                 <Chinesesimp>空投轻型载具</Chinesesimp>
                 <Turkish>Hafif Araç Hava İndirmesi</Turkish>
-                </Key>
+            </Key>
             <Key ID="STR_commander_menu_lva_tooltip">
                 <Original>A plane flies over and drops a two-seated light vehicle at the specified position.</Original>
                 <French>L'avion survole et dépose un véhicule léger à deux places à l'endroit spécifié.</French>
@@ -18637,12 +18637,12 @@
                 <Chinesesimp>劫持或摧毁装甲车</Chinesesimp>
                 <Turkish>Zırhlı Aracı Çal veya İmha Et</Turkish>
             </Key>
-			<Key ID="STR_A3A_Missions_LOG_Airdrop_task_desc">
+            <Key ID="STR_A3A_Missions_LOG_Airdrop_task_desc">
                 <Original>A plane will drop some cargo at %1. Go there and throw any smoke grenade on ground, the pilot will notice the signal and drop the cargo. Bring the cargo back to HQ. Do this before %2.</Original>
-                <Russian>Наш самолёт сбросит полезный груз на %1. Идите туда и укажите точную позицию сброса любой дымовой гранатой, пилот заметит сигнал и сбросит груз. Привезите груз в штаб. Сделайте это до %2.</Russian>
-                <Chinesesimp>我们的飞机将在 %1 空投一些货物。 去那里并在地面上扔任何烟雾弹，飞行员会注意到信号并放下货物。 把货物运到总部。 在 %2 之前执行此任务。</Chinesesimp>
-                <Korean>우리 비행기가 %1에서 어떤 화물을 떨어뜨릴 것입니다. 가서 아무 연막탄을 땅에 던지면 조종사가 신호를 알아보고 화물을 떨굴 것입니다. 화물을 본부로 가져오십시오. %2 이전에 완료하십시오.</Korean>
                 <French>Notre avion va déposer une cargaison à %1. Allez-y et lancez une grenade fumigène sur le sol, le pilote remarquera le signal et larguera la cargaison. Apportez la cargaison au QG. Faites-le avant %2.</French>
+                <Russian>Наш самолёт сбросит полезный груз на %1. Идите туда и укажите точную позицию сброса любой дымовой гранатой, пилот заметит сигнал и сбросит груз. Привезите груз в штаб. Сделайте это до %2.</Russian>
+                <Korean>우리 비행기가 %1에서 어떤 화물을 떨어뜨릴 것입니다. 가서 아무 연막탄을 땅에 던지면 조종사가 신호를 알아보고 화물을 떨굴 것입니다. 화물을 본부로 가져오십시오. %2 이전에 완료하십시오.</Korean>
+                <Chinesesimp>我们的飞机将在 %1 空投一些货物。 去那里并在地面上扔任何烟雾弹，飞行员会注意到信号并放下货物。 把货物运到总部。 在 %2 之前执行此任务。</Chinesesimp>
                 <Turkish>Bir uçak %1 mevkisine kargo bırakacak. Oraya gidin ve yere bir sis bombası atın; pilot sinyali fark edecek ve kargoyu bırakacaktır. Kargoyu karargaha geri getirin. Bunu %2 vaktinden önce yapın.</Turkish>
             </Key>
             <Key ID="STR_A3A_Missions_LOG_Airdrop_task_header">
