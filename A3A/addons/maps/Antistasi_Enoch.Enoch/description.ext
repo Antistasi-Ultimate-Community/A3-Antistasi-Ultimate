@@ -1,4 +1,4 @@
-#include "..\missionDescription\master.hpp"
+#include "..\MissionDescription\master.hpp"
 
 OnLoadName = "$STR_antistasi_mission_info_livonia_mapname_short_text";
 OnLoadMission = "$STR_antistasi_mission_info_livonia_blurb_text";
@@ -21,9 +21,9 @@ class CfgDiscordRichPresence
 //DLC: https://store.steampowered.com/app/1021790/Arma_3_Contact/?snr=1_16_16_creator_curatorfeatureddiscount&curator_clanid=2799889
 class CfgNotifications
 {
-    #include "..\missionDescription\CfgNotificationsContents.hpp"
+    #include "..\MissionDescription\CfgNotificationsContents.hpp"
 };
 
 class CfgDebriefing {
-    #include "..\missionDescription\CfgDebriefingContents.hpp"
+    #include "..\MissionDescription\CfgDebriefingContents.hpp"
 };

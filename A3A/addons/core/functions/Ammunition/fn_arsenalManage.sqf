@@ -1,5 +1,5 @@
 if (!isServer) exitWith {};
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 private _updated = "";
 private _item = objNull;
