@@ -368,6 +368,9 @@ class A3U_Pallet: ThingX {
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
     };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
+    };
     slingLoadCargoMemoryPoints[] = {"sling_1", "sling_2", "sling_3", "sling_4"};
     
     class A3A_Logistics_Cargo {
@@ -386,6 +389,9 @@ class A3U_Pallet_Crate: A3U_Pallet {
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
     };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
+    };
 };
 
 class A3U_Pallet_Boxes: A3U_Pallet {
@@ -396,6 +402,10 @@ class A3U_Pallet_Boxes: A3U_Pallet {
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Boxes_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Boxes.rvmat)
     };
 };
 
@@ -408,6 +418,10 @@ class A3U_Pallet_Pipes: A3U_Pallet {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Pipes_co.paa)
     };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Pipes.rvmat)
+    };
 };
 
 class A3U_Pallet_Planks: A3U_Pallet {
@@ -419,6 +433,40 @@ class A3U_Pallet_Planks: A3U_Pallet {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Planks_co.paa)
     };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Planks.rvmat)
+    };
+};
+
+class A3U_Pallet_Tank: A3U_Pallet {
+    displayName = "Pallet (Fluid Tank)";
+
+    model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Tank.p3d);
+    hiddenSelections[] = {"camo1","camo2"};
+    hiddenSelectionsTextures[] = {
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Tank_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Tank.rvmat)
+    };
+};
+
+class A3U_Pallet_Ammo: A3U_Pallet {
+    displayName = "Pallet (Ammunition)";
+
+    model = QPATHTOFOLDER(data\models\A3U_Large_Pallet\A3U_Pallet_Ammo.p3d);
+    hiddenSelections[] = {"camo1","camo2"};
+    hiddenSelectionsTextures[] = {
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Ammo_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Ammo.rvmat)
+    };
 };
 
 class A3U_Small_Pallet: A3U_Pallet {
@@ -428,6 +476,9 @@ class A3U_Small_Pallet: A3U_Pallet {
     hiddenSelections[] = {"camo1"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
     };
     
     class A3A_Logistics_Cargo {
@@ -446,6 +497,9 @@ class A3U_Small_Pallet_Crate: A3U_Small_Pallet {
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
     };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
+    };
 };
 
 class A3U_Small_Pallet_Crates: A3U_Small_Pallet {
@@ -455,6 +509,9 @@ class A3U_Small_Pallet_Crates: A3U_Small_Pallet {
     hiddenSelections[] = {"camo1"};
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat)
     };
 };
 
@@ -467,6 +524,10 @@ class A3U_Small_Pallet_Boxes: A3U_Small_Pallet {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Boxes_co.paa)
     };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Boxes.rvmat)
+    };
 };
 
 class A3U_Small_Pallet_Planks: A3U_Small_Pallet {
@@ -477,5 +538,39 @@ class A3U_Small_Pallet_Planks: A3U_Small_Pallet {
     hiddenSelectionsTextures[] = {
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
         QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Planks_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Planks.rvmat)
+    };
+};
+
+class A3U_Small_Pallet_Barrels: A3U_Small_Pallet {
+    displayName = "Small Pallet (Barrels)";
+
+    model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Barrels.p3d);
+    hiddenSelections[] = {"camo1","camo2"};
+    hiddenSelectionsTextures[] = {
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Barrels_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Barrels.rvmat)
+    };
+};
+
+class A3U_Small_Pallet_Ammo: A3U_Small_Pallet {
+    displayName = "Small Pallet (Ammunition)";
+
+    model = QPATHTOFOLDER(data\models\A3U_Small_Pallet\A3U_Small_Pallet_Ammo.p3d);
+    hiddenSelections[] = {"camo1","camo2"};
+    hiddenSelectionsTextures[] = {
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_co.paa),
+        QPATHTOFOLDER(data\models\Textures\A3U_Pallet_Ammo_co.paa)
+    };
+    hiddenSelectionsMaterials[] = {
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet.rvmat),
+        QPATHTOFOLDER(data\models\Textures\rvmats\A3U_Pallet_Ammo.rvmat)
     };
 };
