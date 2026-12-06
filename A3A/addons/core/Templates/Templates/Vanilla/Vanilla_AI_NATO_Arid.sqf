@@ -1,3 +1,5 @@
+#pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
+
 private _hasWs = "ws" in A3A_enabledDLC;
 private _hasMarksman = "mark" in A3A_enabledDLC;
 private _hasTanks = "tank" in A3A_enabledDLC;
@@ -63,7 +65,7 @@ private _planesAA = ["B_Plane_CAS_01_dynamicLoadout_F"];
 private _planesLargeAA = [];
 
 private _planesTransport = [];
-private _gunship = [];
+private _planesGunship = [];
 
 private _transportHelicopters = ["B_Heli_Transport_01_F"];
 
@@ -96,6 +98,24 @@ private _staticAT = ["B_static_AT_F", "B_GMG_01_high_F"];
 ["staticAA", ["B_static_AA_F"]] call _fnc_saveToTemplate;
 ["staticMortars", ["B_Mortar_01_F"]] call _fnc_saveToTemplate;
 private _howitzers = [];
+
+if (_hasJets) then {
+    _planesAA pushBack "B_Plane_Fighter_01_Stealth_F";
+    _planesCAS pushBack "B_Plane_Fighter_01_F";
+};
+
+if (_hasApex) then {
+    _planesGunship pushBack "B_T_VTOL_01_armed_F";
+    _planesTransport pushBack "B_T_VTOL_01_infantry_F";
+};
+
+if (_hasHelicopters) then {
+    _transportHelicopters pushBack "B_Heli_Transport_03_F";
+};
+
+if (_hasTanks) then {
+    _lightTanks append ["B_AFV_Wheeled_01_cannon_F", "B_AFV_Wheeled_01_up_cannon_F"];
+};
 
 if (_hasRF) then {
     _basic pushBack "B_Pickup_rf";
@@ -133,7 +153,7 @@ if (_hasWS) then {
 ["vehiclesGunBoats", _gunBoat] call _fnc_saveToTemplate;
 ["vehiclesPlanesLargeCAS", _planesLargeCAS] call _fnc_saveToTemplate;
 ["vehiclesPlanesLargeAA", _planesLargeAA] call _fnc_saveToTemplate;
-["vehiclesPlanesGunship", _gunship] call _fnc_saveToTemplate;
+["vehiclesPlanesGunship", _planesGunship] call _fnc_saveToTemplate;
 ["vehiclesTransportBoats", _transportBoat] call _fnc_saveToTemplate;
 ["vehiclesMilitiaTrucks", _militiaTrucks] call _fnc_saveToTemplate;
 ["vehiclesMilitiaLightArmed", _militiaLightArmed] call _fnc_saveToTemplate;
@@ -175,17 +195,23 @@ if (_hasWS) then {
 #include "Vanilla_Vehicle_Attributes.sqf"
 
 ["animations", [
-    #include "..\vehicleAnimations\vehicleAnimations_Vanilla.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_WS.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_RF.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_EF.sqf"
+    #include "..\vehicleAnimations\vehicleAnimations_Vanilla.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_WS.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_RF.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_EF.inc"
 ]] call _fnc_saveToTemplate;
 
 ["variants", [
-    #include "..\vehicleVariants\Vanilla_NATO_Arid\RF_NATO_Arid.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Arid\Vanilla_NATO_Arid.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Arid\WS_NATO_Arid.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Arid\EF_NATO_Arid.sqf"
+    #include "..\vehicleVariants\Vanilla_NATO_Arid\RF_NATO_Arid.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Arid\Vanilla_NATO_Arid.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Arid\WS_NATO_Arid.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Arid\EF_NATO_Arid.inc"
 ]] call _fnc_saveToTemplate;
 
 /////////////////////

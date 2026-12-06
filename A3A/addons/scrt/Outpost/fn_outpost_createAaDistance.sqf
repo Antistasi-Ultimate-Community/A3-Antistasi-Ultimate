@@ -29,7 +29,7 @@ private _veh = objNull;
 
 //overriden static position and direction
 private _staticPositionInfo = staticPositions getVariable [_markerX, []];
-if (!(_staticPositionInfo isEqualTo [])) then {
+if (_staticPositionInfo isNotEqualTo []) then {
     private _staticPosition = _staticPositionInfo select 0;
     private _staticDirection = _staticPositionInfo select 1;
     _veh = createVehicle [_aaClass, _positionX, [], 0, "CAN_COLLIDE"];
@@ -61,7 +61,7 @@ _groupX setCombatMode "YELLOW";
 
 [_veh, teamPlayer] call A3A_fnc_AIVEHinit;
 
-["locationSpawned", [_markerX, "RebelAaEmpl", true]] call EFUNC(Events,triggerEvent);
+[CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelAaEmpl", true]] call FUNCMAIN(triggerLocalEvent);
 
 waitUntil {
 	sleep 1; 
@@ -93,4 +93,6 @@ deleteGroup _groupX;
 	deleteVehicle _x;
 } forEach _props;
 
-["locationSpawned", [_markerX, "RebelAaEmpl", false]] call EFUNC(Events,triggerEvent);
+[CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelAaEmpl", false]] call FUNCMAIN(triggerLocalEvent);
+
+nil;

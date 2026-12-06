@@ -39,7 +39,7 @@ HR_GRG_Cnd_isAirbase  = {
     and (HR_GRG_accessPoint inArea _x)}) > 0 
     || count (milbases select {(sidesX getVariable [_x,sideUnknown] == teamPlayer) 
     and (HR_GRG_accessPoint inArea _x)}) > 0 
-    || count (A3A_buildingsToSave select {typeOf _x in ["A3AU_RebHelipad_Square_F", "A3AU_RebHelipad_Circle_F"] 
+    || count (A3A_buildingsToSave select {typeOf _x isKindOf "A3AU_RebHelipad_base_F"
     && HR_GRG_accessPoint distance2D _x <= 100}) > 0
 };
 
@@ -178,8 +178,8 @@ HR_GRG_useNewRefuelSys = false; // new refuel system
 HR_GRG_reduceState = false;      // Compress stored state (not fully backwards compatible)
 
 HR_GRG_getResourceCargo = {
-    params ["_veh", "_search"];
-    [_veh, _search, false] call A3A_fnc_getResourceCargo;
+    // Won't fail resource check, delegates to legacy "is ammo resource" etc.
+    1;
 };
 
 HR_GRG_setResourceCargo = {

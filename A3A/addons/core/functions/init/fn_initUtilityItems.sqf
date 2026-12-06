@@ -17,7 +17,7 @@ private _medCrate = FactionGet(reb,"vehicleMedicalBox");
 private _medTent = FactionGet(reb,"vehicleHealthStation");
 private _ammoStation = FactionGet(reb,"vehicleAmmoStation");
 private _repairStation = FactionGet(reb,"vehicleRepairStation");
-private _reviveKitBox = FactionGet(reb, "reviveKitBox");
+private _reviveKitBox = FactionGet(reb,"reviveKitBox");
 private _lootCrate = [FactionGet(reb,"lootCrate"), lootCratePrice];
 private _lightSource = [FactionGet(reb,"vehicleLightSource"), 100];
 
@@ -37,7 +37,7 @@ _items append [
     [_medTent#0, _medTent#1, localize "STR_A3AP_buyvehdialog_medical_tent", "heal", ["place", "move", "rotate", "pack"]],
     [_ammoStation#0, _ammoStation#1, localize "STR_A3AP_buyvehdialog_ammo_station", "rearm", ["cmmdr", "ammo", "place", "move", "rotate", "save"]],
     [_repairStation#0, _repairStation#1, localize "STR_A3AP_buyvehdialog_repair_station", "repair", ["cmmdr", "place", "move", "rotate", "pack", "save"]],
-    [_lightSource#0, _lightSource#1, localize "STR_A3AP_buyvehdialog_light", "", ["move"]]
+    [_lightSource#0, _lightSource#1, localize "STR_A3AP_buyvehdialog_light", "light", ["move"]]
     // TODO: get larger box from somewhere
 ];
 
@@ -66,7 +66,7 @@ if(A3A_hasACE) then {
 // Add packed variants so that they can be initialized properly
 {
     private _packClass = getText (configFile >> "A3A" >> "A3A_Logistics_Packable" >> _x#0 >> "packObject");
-    if (_packClass == "") then { Error_1("Packable item %1 has no packed object", _x#0); continue };
+    if (_packClass == "") then { Error_1("Packable item %1 has no packed object",_x#0); continue };
     _items pushBack [_packClass, -1, "", "", ["move", "unpack"]];
 } forEach (_items select { "pack" in _x#4 });
 

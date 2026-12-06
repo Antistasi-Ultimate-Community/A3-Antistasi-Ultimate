@@ -1,3 +1,5 @@
+#pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
+
 private _hasWs = "ws" in A3A_enabledDLC;
 private _hasMarksman = "mark" in A3A_enabledDLC;
 private _hasTanks = "tank" in A3A_enabledDLC;
@@ -159,15 +161,19 @@ private _howitzers = [];
 #include "WS_Vehicle_Attributes.sqf"
 
 ["animations", [
-    #include "..\vehicleAnimations\vehicleAnimations_Vanilla.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_WS.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_RF.sqf"
+    #include "..\vehicleAnimations\vehicleAnimations_Vanilla.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_WS.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_RF.inc"
 ]] call _fnc_saveToTemplate;
 
 ["variants", [
-    #include "..\vehicleVariants\Vanilla_NATO_Arid\Vanilla_NATO_Arid.sqf",
-    #include "..\vehicleVariants\WS_NATO_UNA\WS_NATO_UNA.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Arid\EF_NATO_Arid.sqf"
+    #include "..\vehicleVariants\Vanilla_NATO_Arid\Vanilla_NATO_Arid.inc"
+    ,
+    #include "..\vehicleVariants\WS_NATO_UNA\WS_NATO_UNA.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Arid\EF_NATO_Arid.inc"
 ]] call _fnc_saveToTemplate;
 
 /////////////////////
@@ -223,7 +229,7 @@ private _regularFaces = [
 "WhiteHead_05","WhiteHead_06","WhiteHead_07","WhiteHead_08",
 "WhiteHead_09","WhiteHead_11","WhiteHead_12","WhiteHead_14",
 "WhiteHead_15","WhiteHead_16","WhiteHead_18","WhiteHead_19","WhiteHead_20",
-"WhiteHead_21","WhiteHead_22","WhiteHead_23", "WhiteHead_24", "WhiteHead_25",
+"WhiteHead_21","WhiteHead_23", "WhiteHead_24", "WhiteHead_25",
 "WhiteHead_26", "WhiteHead_27", "WhiteHead_28", "WhiteHead_29", "WhiteHead_30", 
 "WhiteHead_31", "WhiteHead_32",
 "TanoanHead_A3_01",

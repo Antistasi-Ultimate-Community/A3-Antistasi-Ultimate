@@ -1,3 +1,5 @@
+#pragma hemtt ignore_variables ["_fnc_saveNames","_fnc_createLoadoutData","_fnc_copyLoadoutData","_fnc_generateAndSaveUnitsToTemplate","_fnc_saveToTemplate"]
+
 private _hasWs = "ws" in A3A_enabledDLC;
 private _hasMarksman = "mark" in A3A_enabledDLC;
 private _hasLawsOfWar = "orange" in A3A_enabledDLC;
@@ -97,6 +99,19 @@ private _staticAT = ["B_T_Static_AT_F","B_GMG_01_high_F"];
 ["staticMortars", ["B_T_Mortar_01_F"]] call _fnc_saveToTemplate;
 private _howitzers = [];
 
+if (_hasJets) then {
+    _planesAA pushBack "B_Plane_Fighter_01_Stealth_F";
+    _planesCAS pushBack "B_Plane_Fighter_01_F";
+};
+
+if (_hasHelicopters) then {
+    _transportHelicopters pushBack "B_Heli_Transport_03_F";
+};
+
+if (_hasTanks) then {
+    _lightTanks append ["B_T_AFV_Wheeled_01_cannon_F", "B_T_AFV_Wheeled_01_up_cannon_F"];
+};
+
 if (_hasRF) then {
     _basic pushBack "B_T_Pickup_rf";
     _unarmedVehicles append ["B_T_Pickup_rf", "B_T_Pickup_Comms_rf"];
@@ -171,17 +186,23 @@ if (_hasWS) then {
 #include "Vanilla_Vehicle_Attributes.sqf"
 
 ["animations", [
-    #include "..\vehicleAnimations\vehicleAnimations_Vanilla.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_WS.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_RF.sqf",
-    #include "..\vehicleAnimations\vehicleAnimations_EF.sqf"
+    #include "..\vehicleAnimations\vehicleAnimations_Vanilla.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_WS.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_RF.inc"
+    ,
+    #include "..\vehicleAnimations\vehicleAnimations_EF.inc"
 ]] call _fnc_saveToTemplate;
 
 ["variants", [
-    #include "..\vehicleVariants\Vanilla_NATO_Tropical\RF_NATO_Tropical.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Tropical\Vanilla_NATO_Tropical.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Tropical\WS_NATO_Tropical.sqf",
-    #include "..\vehicleVariants\Vanilla_NATO_Tropical\EF_NATO_Tropical.sqf"
+    #include "..\vehicleVariants\Vanilla_NATO_Tropical\RF_NATO_Tropical.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Tropical\Vanilla_NATO_Tropical.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Tropical\WS_NATO_Tropical.inc"
+    ,
+    #include "..\vehicleVariants\Vanilla_NATO_Tropical\EF_NATO_Tropical.inc"
 ]] call _fnc_saveToTemplate;
 
 /////////////////////

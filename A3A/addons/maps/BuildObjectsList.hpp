@@ -1,3 +1,5 @@
+#ifndef A3A_BUILDOBJECTSLIST_HPP
+#define A3A_BUILDOBJECTSLIST_HPP
 //Era Modifiers (Depends on map not modset)
 #define BUILDABLES_MODERN_GREEN \
     {"$STR_antistasi_dialogs_construction_menu_category_military", "\A3\EditorPreviews_F\Data\CfgVehicles\Land_Cargo_Tower_V1_F.jpg", { \
@@ -174,7 +176,9 @@
     }}, \
     {"$STR_antistasi_dialogs_construction_menu_category_helipads", "\A3\EditorPreviews_F\Data\CfgVehicles\Land_HelipadCircle_F.jpg", { \
         {"A3AU_RebHelipad_Square_F", 5000}, \
-        {"A3AU_RebHelipad_Circle_F", 5000} \
+        {"A3AU_RebHelipad_SquareNC_F", 5000}, \
+        {"A3AU_RebHelipad_Circle_F", 5000}, \
+        {"A3AU_RebHelipad_CircleNC_F", 5000} \
     }}, \
     {"$STR_antistasi_dialogs_construction_menu_category_terrain_modifiers", "\A3\EditorPreviews_F\Data\CfgVehicles\Land_Axe_F.jpg", { \
         {"A3AU_VegetationCleaner_VerySmall_F", 250}, \
@@ -194,3 +198,4 @@
         {QEGVAR(ultimate,BaseVehicleSpawnHelperArrow), 275}, \
         {QEGVAR(ultimate,BaseAssemblyAreaSign), 275} \
     }}
+#endif
