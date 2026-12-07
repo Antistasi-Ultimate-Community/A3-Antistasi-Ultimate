@@ -32,7 +32,7 @@ assigned items = [map, gps/uav term, radio, compass, watch, nvg]
 */
 
 #include "..\..\script_component.hpp"
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 FIX_LINE_NUMBERS()
 
 params ["_unit", "_recruitType", ["_forceClass", ""]];

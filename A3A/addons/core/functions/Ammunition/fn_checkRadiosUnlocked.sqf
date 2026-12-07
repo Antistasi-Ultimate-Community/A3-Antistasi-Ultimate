@@ -7,7 +7,7 @@
     Outputs
         True if Radios are unlocked in the arsenal, false otherwise.
 */
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 // ACRE doesn't use the standard radio slot. We need to bypass the check for this and just set haveRadio to true if ACRE is enabled -Hazey
 if (A3A_hasACRE) then {
