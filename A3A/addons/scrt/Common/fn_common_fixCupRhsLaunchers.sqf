@@ -4,7 +4,7 @@ FIX_LINE_NUMBERS()
 if (!("specialCUP" in A3A_factionEquipFlags) && !("specialRHS" in A3A_factionEquipFlags)) exitWith {};
 
 //looks like this is needed to grab weapons from arsenal
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 private _brokenLaunchers = (jna_dataList select IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON) select {
     private _weaponClass = toLowerANSI (_x select 0);
