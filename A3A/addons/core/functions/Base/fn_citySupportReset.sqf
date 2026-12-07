@@ -2,7 +2,7 @@
 FIX_LINE_NUMBERS()
 if (!isServer) exitWith {Error("Server-only function miscalled")};
 
-waitUntil {!cityIsSupportChanging};
+waitUntil {sleep 1; !cityIsSupportChanging};
 cityIsSupportChanging = true;
 
 params ["_pos", "_isRebel"];
@@ -16,7 +16,7 @@ private _cityData = A3A_townData get _city;
 if (isNil "_cityData" || {!(_cityData isEqualType [])}) exitWith
 {
 	cityIsSupportChanging = false;
-    Error_1("No data found for city %1", _city);
+    Error_1("No data found for city %1",_city);
 };
 _cityData params ["_numCiv", "_numVeh", "_supportGov", "_supportReb"];
 
@@ -28,9 +28,9 @@ if (_isRebel) then {
 	_supportReb = 0;
 };
 
-private _cityData = [_numCiv, _numVeh, _supportGov, _supportReb];
+_cityData = [_numCiv, _numVeh, _supportGov, _supportReb];
 
 A3A_townData set [_city, _cityData]; publicVariable "A3A_townData";
 cityIsSupportChanging = false;
 [_city] call A3A_fnc_mrkUpdate;
-true
+true;

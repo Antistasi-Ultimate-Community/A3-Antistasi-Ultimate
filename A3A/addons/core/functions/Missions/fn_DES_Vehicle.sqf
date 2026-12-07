@@ -40,10 +40,13 @@ if (spawner getVariable _markerX == 0) then
 {
 _truckCreated = true;
 _size = [_markerX] call A3A_fnc_sizeMarker;
-_pos = [];
-if (_size > 40) then {_pos = [_positionX, 10, _size, 10, 0, 0.3, 0] call BIS_Fnc_findSafePos} else {_pos = _positionX findEmptyPosition [10,60,_typeVehX]};
+_pos = if (_size > 40) then {
+    [_positionX, 10, _size, 10, 0, 0.3, 0] call BIS_Fnc_findSafePos
+} else {
+    _positionX findEmptyPosition [10,60,_typeVehX]
+};
 _veh = createVehicle [_typeVehX, _pos, [], 0, "NONE"];
-_veh allowdamage false;
+_veh allowDamage false;
 _veh setDir random 360;
 [_veh, _sideX] call A3A_fnc_AIVEHinit;
 
@@ -61,11 +64,23 @@ for "_i" from 1 to 3 do {
 if (_difficultX) then {
 	_groupX addVehicle _veh;
 } else {
-	waitUntil {sleep 1;({leader _groupX knowsAbout _x > 1.4} count ([distanceSPWN,0,leader _groupX,teamPlayer] call A3A_fnc_distanceUnits) > 0) or (dateToNumber date > _dateLimitNum) or (not alive _veh) or ({(_x getVariable ["spawner",false]) and (side group _x == teamPlayer)} count crew _veh > 0)};
-	if ({leader _groupX knowsAbout _x > 1.4} count ([distanceSPWN,0,leader _groupX,teamPlayer] call A3A_fnc_distanceUnits) > 0) then {_groupX addVehicle _veh;};
+    private _nearUnits = [distanceSPWN,0,leader _groupX,teamPlayer] call A3A_fnc_distanceUnits;
+	waitUntil {
+	    sleep 1;
+	    ((_nearUnits select {leader _groupX knowsAbout _x > 1.4}) isNotEqualTo []) ||
+	    {dateToNumber date > _dateLimitNum} ||
+	    {not alive _veh} ||
+	    {((crew _veh) select {(_x getVariable ["spawner",false]) and (side group _x == teamPlayer)} isNotEqualTo [])}
+	};
+	if ((_nearUnits select {leader _groupX knowsAbout _x > 1.4}) isNotEqualTo []) then { _groupX addVehicle _veh };
 };
 
-waitUntil {sleep 1;(dateToNumber date > _dateLimitNum) or (not alive _veh) or ({(_x getVariable ["spawner",false]) and (side group _x == teamPlayer)} count crew _veh > 0)};
+waitUntil {
+    sleep 1;
+    (dateToNumber date > _dateLimitNum) ||
+    {not alive _veh} ||
+    {((crew _veh) select {(_x getVariable ["spawner",false]) and (side group _x == teamPlayer)}) isNotEqualTo []}
+};
 
 if ((not alive _veh) or ({(_x getVariable ["spawner",false]) and (side group _x == teamPlayer)} count crew _veh > 0)) then
 	{
@@ -131,7 +146,6 @@ if ((not alive _veh) or ({(_x getVariable ["spawner",false]) and (side group _x 
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	[5*_bonus,theBoss] call A3A_fnc_addScorePlayer;
 	[200*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
-	};
 }
 else
 {

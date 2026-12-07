@@ -164,7 +164,7 @@ if (_sideX == Occupants) then {
 		private _bonusAmount = round (_countX*_bonus/2);
 		[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
 		[(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
-		{[_x] join _groupPOW; [_x] orderGetin false} forEach _POWs;
+		{[_x] join _groupPOW; [_x] orderGetIn false} forEach _POWs;
 		[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	} else {
 		[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
@@ -191,7 +191,7 @@ if (_sideX == Occupants) then {
 		private _bonusAmount = round (_countX*_bonus/2);
 		[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
 		[(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
-		{[_x] join _groupPOW; [_x] orderGetin false} forEach _POWs;
+		{[_x] join _groupPOW; [_x] orderGetIn false} forEach _POWs;
 		[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	};
 };

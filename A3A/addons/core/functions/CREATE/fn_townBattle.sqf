@@ -170,7 +170,7 @@ if (random 100 < 15) then {
 
 waitUntil [
     {
-        (call SCRT_fnc_misc_getRebelPlayers) findIf {_x inArea [_posDest, 1500, 1500, 0, false]} != -1
+        ((call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_posDest, 1500, 1500, 0, false]) isNotEqualTo []
     }, 
     -1, 
     5
@@ -219,9 +219,7 @@ if (time > _missionExpireTime) exitWith {
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
 
     [_vipVehicle] spawn A3A_fnc_VEHDespawner;
-    {deleteVehicle _x} forEach _effectsUnits;
-    {deleteVehicle _x} forEach _effectsVehicle;
-    {deleteVehicle _x} forEach _effectsFire;
+    {deleteVehicle _x} forEach (_effectsUnits + _effectsVehicle + _effectsFire);
     { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
 };
 
@@ -230,9 +228,7 @@ if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call A3A_fnc_canFight)) e
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
 
     [_vipVehicle] spawn A3A_fnc_VEHDespawner;
-    {deleteVehicle _x} forEach _effectsUnits;
-    {deleteVehicle _x} forEach _effectsVehicle;
-    {deleteVehicle _x} forEach _effectsFire;
+    {deleteVehicle _x} forEach (_effectsUnits + _effectsVehicle + _effectsFire);
     { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
 };
 
