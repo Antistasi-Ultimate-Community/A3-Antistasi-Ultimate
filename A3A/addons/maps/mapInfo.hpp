@@ -24,7 +24,7 @@ class mapInfo {
 	#include "Antistasi_tem_anizay.tem_anizay\mapInfo.hpp"
 	#include "Antistasi_SPE_Normandy.SPE_Normandy\mapInfo.hpp"
 	#include "Antistasi_lingor3.lingor3\mapInfo.hpp"
-	#include "Antistasi_lythium.lythium\mapInfo.hpp"
+	#include "Antistasi_Lythium.Lythium\mapInfo.hpp"
 	#include "Antistasi_Panthera3.Panthera3\mapInfo.hpp"
 	#include "Antistasi_Winthera3.Winthera3\mapInfo.hpp"
 	#include "Antistasi_abramia.abramia\mapInfo.hpp"
@@ -68,6 +68,7 @@ class mapInfo {
 	#include "Antistasi_egl_laghisola.egl_laghisola\mapInfo.hpp"
 	#include "Antistasi_UMB_Armavir.UMB_Armavir\mapInfo.hpp"
 	#include "Antistasi_d41_ruegen.d41_ruegen\mapInfo.hpp"
-	#include "Antistasi_IslaPera.IslaPera\mapinfo.hpp"
+	#include "Antistasi_IslaPera.IslaPera\mapInfo.hpp"
 	#include "Antistasi_brf_sumava_winter.brf_sumava_winter\mapInfo.hpp"
+	#include "Antistasi_zimma.zimma\mapInfo.hpp"
 };
