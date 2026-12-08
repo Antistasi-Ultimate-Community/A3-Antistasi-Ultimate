@@ -203,7 +203,7 @@ for "_i" from 0 to round(random [4,5,6]) do {
 
     _effectsFire append _fire;
     _effectsVehicle pushBack _vehicle;
-    _effectsUnits pushBack _units;
+    _effectsUnits append _units;
 
     uiSleep 3;
 };
