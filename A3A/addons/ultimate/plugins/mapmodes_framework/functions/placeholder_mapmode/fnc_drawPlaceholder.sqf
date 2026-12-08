@@ -2,7 +2,7 @@
 	Function: A3A_ultimate_mapmodes_framework_fnc_drawPlaceholder
 	
 	Description:
-	    to BE REMOVED | DEV TEST PROVIDER MAPMODE:
+	    TO BE REMOVED | DEV TEST PROVIDER MAPMODE:
 	    Creates twenty translucent purple circles on the first draw after activation
 	    and reuses their cached positions until the provider is disabled.
 	

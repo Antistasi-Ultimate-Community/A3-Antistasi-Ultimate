@@ -51,35 +51,35 @@ if !assert(params [
 	["_deactivate", nil, [{}]],
 	["_order", 100, [0]],
 	["_icon", "", [""]]
-	]) exitWith {
-		false
-	};
-	if (_id isEqualTo "" || {
-		_label isEqualTo ""
-	} || {
-		!finite _order
-	}) exitWith {
-		false
-	};
-	private _official = getArray (configFile >> "A3U" >> "MapmodesFramework" >> "officialIds");
-	if !(_id in _official || {
-		(_id find "_") > 0
-	}) exitWith {
-		false
-	};
-	private _registry = missionNamespace getVariable [QGVAR(registry), createHashMap];
-	if (_id in _registry) exitWith {
-		false
-	};
-	_registry set [_id, [_label, _activate, _deactivate, _order, _id in _official, _icon]];
-	missionNamespace setVariable [QGVAR(registry), _registry];
-	[] call FUNC(refreshModes);
-	if (!(missionNamespace getVariable [QGVAR(explicitSelection), false]) && {
-		!(missionNamespace getVariable [QGVAR(restored), false])
-	} && {
-		_id isEqualTo (missionNamespace getVariable [QGVAR(preferred), ""])
-	}) then {
-		missionNamespace setVariable [QGVAR(restored), true];
-		[_id, false] call FUNC(selectMode);
-	};
-	true
+]) exitWith {
+	false
+};
+if (_id isEqualTo "" || {
+	_label isEqualTo ""
+} || {
+	!finite _order
+}) exitWith {
+	false
+};
+private _official = getArray (configFile >> "A3U" >> "MapmodesFramework" >> "officialIds");
+if !(_id in _official || {
+	(_id find "_") > 0
+}) exitWith {
+	false
+};
+private _registry = missionNamespace getVariable [QGVAR(registry), createHashMap];
+if (_id in _registry) exitWith {
+	false
+};
+_registry set [_id, [_label, _activate, _deactivate, _order, _id in _official, _icon]];
+missionNamespace setVariable [QGVAR(registry), _registry];
+[] call FUNC(refreshModes);
+if (!(missionNamespace getVariable [QGVAR(explicitSelection), false]) && {
+	!(missionNamespace getVariable [QGVAR(restored), false])
+} && {
+	_id isEqualTo (missionNamespace getVariable [QGVAR(preferred), ""])
+}) then {
+	missionNamespace setVariable [QGVAR(restored), true];
+	[_id, false] call FUNC(selectMode);
+};
+true

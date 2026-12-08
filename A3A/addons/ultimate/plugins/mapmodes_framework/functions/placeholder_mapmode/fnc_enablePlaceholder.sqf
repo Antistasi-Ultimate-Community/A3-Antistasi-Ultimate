@@ -2,7 +2,7 @@
 	Function: A3A_ultimate_mapmodes_framework_fnc_enablePlaceholder
 	
 	Description:
-	    to BE REMOVED | DEV TEST PROVIDER MAPMODE:
+	    TO BE REMOVED | DEV TEST PROVIDER MAPMODE:
 	    Enables the provider and installs its map-opening handler. Repeated activation
 	    reuses existing data and handlers; visual data is created by the first draw.
 	

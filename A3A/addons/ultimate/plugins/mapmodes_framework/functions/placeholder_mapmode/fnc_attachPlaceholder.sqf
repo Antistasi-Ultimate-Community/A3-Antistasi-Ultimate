@@ -2,7 +2,7 @@
 	Function: A3A_ultimate_mapmodes_framework_fnc_attachPlaceholder
 	
 	Description:
-	    to BE REMOVED | DEV TEST PROVIDER MAPMODE:
+	    TO BE REMOVED | DEV TEST PROVIDER MAPMODE:
 	    Attaches the test provider's owned draw handler to a live main-map control.
 	    Reuses an existing attachment and handles map display recreation.
 	

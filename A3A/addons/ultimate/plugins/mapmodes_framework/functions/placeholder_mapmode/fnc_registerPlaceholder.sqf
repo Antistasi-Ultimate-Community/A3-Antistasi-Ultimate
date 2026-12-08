@@ -2,7 +2,7 @@
 	Function: A3A_ultimate_mapmodes_framework_fnc_registerPlaceholder
 	
 	Description:
-	    to BE REMOVED | DEV TEST PROVIDER MAPMODE:
+	    TO BE REMOVED | DEV TEST PROVIDER MAPMODE:
 	    Registers the development provider once at client postInit through the same
 	    public API as an extender, independently of other registered providers.
 	

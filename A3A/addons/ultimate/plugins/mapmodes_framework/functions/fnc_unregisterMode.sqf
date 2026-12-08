@@ -35,20 +35,20 @@ if !(_this isEqualType [] && {
 };
 if !assert(params [
 	["_id", nil, [""]]
-	]) exitWith {
-		false
-	};
-	private _registry = missionNamespace getVariable [QGVAR(registry), createHashMap];
-	if !(_id in _registry) exitWith {
-		false
-	};
-	private _removed = true;
-	if (_id isEqualTo (missionNamespace getVariable [QGVAR(active), ""])) then {
-		_removed = ["", false] call FUNC(selectMode);
-	};
-	if (!_removed) exitWith {
-		false
-	};
-	_registry deleteAt _id;
-	[] call FUNC(refreshModes);
-	true
+]) exitWith {
+	false
+};
+private _registry = missionNamespace getVariable [QGVAR(registry), createHashMap];
+if !(_id in _registry) exitWith {
+	false
+};
+private _removed = true;
+if (_id isEqualTo (missionNamespace getVariable [QGVAR(active), ""])) then {
+	_removed = ["", false] call FUNC(selectMode);
+};
+if (!_removed) exitWith {
+	false
+};
+_registry deleteAt _id;
+[] call FUNC(refreshModes);
+true

@@ -2,7 +2,7 @@
 	Function: A3A_ultimate_mapmodes_framework_fnc_disablePlaceholder
 	
 	Description:
-	    to BE REMOVED | DEV TEST PROVIDER MAPMODE:
+	    TO BE REMOVED | DEV TEST PROVIDER MAPMODE:
 	    Disables the provider, removes only its owned draw and map-opening handlers, 
 	    and clears cached circles and attachment state. Safe to repeat.
 	
