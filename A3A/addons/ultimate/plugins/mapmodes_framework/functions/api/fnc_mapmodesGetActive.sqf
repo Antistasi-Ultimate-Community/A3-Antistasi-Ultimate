@@ -22,7 +22,7 @@
 
 #include "..\..\script_component.hpp"
 if (!hasInterface || {
-	!(_this isEqualTo [])
+	_this isNotEqualTo []
 }) exitWith {
 	""
 };
