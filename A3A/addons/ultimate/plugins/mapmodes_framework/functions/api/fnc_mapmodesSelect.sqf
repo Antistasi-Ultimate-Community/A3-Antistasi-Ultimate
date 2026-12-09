@@ -27,5 +27,11 @@
 #include "..\..\script_component.hpp"
 if !assert(params[
 	["_id", nil, [""]]
+	]) exitWith {
+		false
+	};
+private _result = false;
+isNil { _result = _this call FUNC(selectMode); };
+_result
 
 call FUNC(selectMode);
