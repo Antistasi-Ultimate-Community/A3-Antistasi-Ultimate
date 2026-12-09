@@ -170,11 +170,23 @@ if (random 100 < 15) then {
 
 waitUntil [
     {
-        ((call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_posDest, 1500, 1500, 0, false]) isNotEqualTo []
-    }, 
-    -1, 
+        ((call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_posDest, 1500, 1500, 0, false]) isNotEqualTo [] ||
+        {time > _missionExpireTime} ||
+        {!([_vip] call A3A_fnc_canFight)} ||
+        {(_vip distance2D _posDest) > _sizeFail}
+    },
+    -1,
     5
-];
+ ];
+
+ if (
+    time > _missionExpireTime ||
+    {!([_vip] call A3A_fnc_canFight)} ||
+    {(_vip distance2D _posDest) > _sizeFail}
+) exitWith {
+    [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
+    [_vipVehicle] spawn A3A_fnc_VEHDespawner;
+ };
 
 {
     if (_forEachIndex >= 100) exitWith {};
