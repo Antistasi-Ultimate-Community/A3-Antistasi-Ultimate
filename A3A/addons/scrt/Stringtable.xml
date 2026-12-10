@@ -1293,6 +1293,15 @@
                 <Korean>건물 배치기 - Z-단계 증가</Korean>
                 <Chinesesimp>建筑放置器 - 增加Z轴步长</Chinesesimp>
             </Key>
+            <Key ID="STR_A3A_teardownModeDestroyObject_text">
+                <Original>Destroy</Original>
+                <French>Détruire</French>
+                <Russian>Уничтожить</Russian>
+                <German>Zerstören</German>
+                <Korean>파괴</Korean>
+                <Chinesesimp>摧毁</Chinesesimp>
+                <Turkish>Yık</Turkish>
+            </Key>
             <Key ID="STR_A3A_teardownModeDisabled_text">
                 <Original>Teardown mode is now DISABLED.</Original>
                 <French>Le mode démolition est maintenant DÉSACTIVÉ.</French>
