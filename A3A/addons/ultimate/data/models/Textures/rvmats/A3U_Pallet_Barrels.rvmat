@@ -3,7 +3,7 @@ diffuse[] = {1, 1, 1, 1};
 forcedDiffuse[] = {0, 0, 0, 0};
 emmisive[] = {0, 0, 0, 1};
 specular[] = {1, 1, 1, 1};
-specularPower = 40;
+specularPower = 60;
 PixelShaderID = "Super";
 VertexShaderID = "Super";
 
