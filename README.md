@@ -26,5 +26,5 @@
 
   [Workshop Release](https://play.antistasiultimate.com)
 
-  [Extender Modding](https://github.com/Westalgie/A3UExtender)
+  [Extender Modding](https://github.com/Antistasi-Ultimate-Community/a3ue-blank-template)
 <hr>

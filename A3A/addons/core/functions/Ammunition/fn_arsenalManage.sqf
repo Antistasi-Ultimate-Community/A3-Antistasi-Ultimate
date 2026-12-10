@@ -1,5 +1,5 @@
 if (!isServer) exitWith {};
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 private _updated = "";
 private _item = objNull;
@@ -93,7 +93,7 @@ private _categoriesToPublish = createHashMap;
 } forEach _allExceptNVs;
 
 call A3A_fnc_checkRadiosUnlocked;
-unlockedOptics = [unlockedOptics,[],{getNumber (configfile >> "CfgWeapons" >> _x >> "ItemInfo" >> "mass")},"DESCEND"] call BIS_fnc_sortBy;
+unlockedOptics = [unlockedOptics,[],{getNumber (configFile >> "CfgWeapons" >> _x >> "ItemInfo" >> "mass")},"DESCEND"] call BIS_fnc_sortBy;
 
 //NVG Unlocking is special
 //Unlock the non-thermal NVG with the highest count if the total is greater than minWeaps

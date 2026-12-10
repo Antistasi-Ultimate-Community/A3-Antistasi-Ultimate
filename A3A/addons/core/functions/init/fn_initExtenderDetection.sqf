@@ -39,6 +39,7 @@ private _ignore = [
     QUOTE(DOUBLES(PREFIX,zeus))
 ] apply { toLowerANSI _x };
 
+private _validation = missionNamespace getVariable[QFUNC(validateExtenderCompat), { false }];
 private _extenders = QUOTE(
     (getArray(_x >> 'requiredAddons') apply { toLowerANSI _x } arrayIntersect _ignore) isNotEqualTo []
 ) configClasses(configFile >> "CfgPatches") select {
@@ -46,7 +47,7 @@ private _extenders = QUOTE(
     private _addon = toLowerANSI configName _x;
     _ignore findIf { _addon find _x isEqualTo 0 } isEqualTo -1;
 } apply {
-    [_x] call FUNC(validateExtenderCompat);
+    [_x] call _validation;
 };
 
 GVAR(extendersLoaded) = _extenders apply {
@@ -73,9 +74,9 @@ if (GVAR(extendersLoaded) isEqualTo []) then {
     Info_2("Found %1 extenders. %2 of which have compatibility issues.",count GVAR(extendersLoaded),count GVAR(extendersLoadedInvalid));
     {
         if (_x get "compatStatus" isEqualTo 0) then {
-            Info_5("#%1: %2 [title: %3, author: %4, version: %5]", _forEachIndex, _x, _x get "name", _x get "author", _x get "version");
+            Info_5("#%1: %2 [title: %3, author: %4, version: %5]",_forEachIndex,_x,_x get "name",_x get "author",_x get "version");
         } else {
-            Info_6("#%1: %2 [title: %3, author: %4, version: %5] (incompatible: %6)", _forEachIndex, _x, _x get "name", _x get "author", _x get "version", _x get "compatReason");
+            Info_6("#%1: %2 [title: %3, author: %4, version: %5] (incompatible: %6)",_forEachIndex,_x,_x get "name",_x get "author",_x get "version",_x get "compatReason");
         };
     } forEach GVAR(extendersLoaded);
 };

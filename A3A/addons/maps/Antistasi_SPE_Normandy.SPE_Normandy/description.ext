@@ -1,9 +1,9 @@
-#include "..\missionDescription\master.hpp"
+#include "..\MissionDescription\master.hpp"
 
-OnLoadName = $STR_antistasi_mission_info_SPE_Normandy_mapname_short_text;
-OnLoadMission = $STR_antistasi_mission_info_SPE_Normandy_blurb_text;
-briefingName = $STR_antistasi_mission_info_SPE_Normandy_mapname_text;
-overviewText = $STR_antistasi_mission_info_SPE_Normandy_description_text;
+OnLoadName = "$STR_antistasi_mission_info_SPE_Normandy_mapname_short_text";
+OnLoadMission = "$STR_antistasi_mission_info_SPE_Normandy_blurb_text";
+briefingName = "$STR_antistasi_mission_info_SPE_Normandy_mapname_text";
+overviewText = "$STR_antistasi_mission_info_SPE_Normandy_description_text";
 loadScreen = LOAD_SCREEN_IMAGE;
 overviewPicture = OVERVIEW_IMAGE;
 
@@ -21,9 +21,9 @@ class CfgDiscordRichPresence
 //DLC: https://store.steampowered.com/app/1175380/Arma_3_Creator_DLC_Spearhead_1944/
 class CfgNotifications
 {
-    #include "..\missionDescription\CfgNotificationsContents.hpp"
+    #include "..\MissionDescription\CfgNotificationsContents.hpp"
 };
 
 class CfgDebriefing {
-    #include "..\missionDescription\CfgDebriefingContents.hpp"
+    #include "..\MissionDescription\CfgDebriefingContents.hpp"
 };
