@@ -178,6 +178,12 @@ if (isNull _stash) exitWith {
 _stash setPosATL [_stashPos select 0, _stashPos select 1, 0];
 _stash allowDamage false;
 
+private _contentsTexture = getText (configOf _stash >> "A3U_StashTextures" >> _stashType);
+if (_contentsTexture != "") then {
+	_stash setObjectTextureGlobal [0, _contentsTexture];
+};
+_stash setObjectTextureGlobal [1, surfaceTexture (getPosWorld _stash)];
+
 switch (_stashType) do {
 	case "weapons": {
 		private _wepNum = 15 + round(random 25);

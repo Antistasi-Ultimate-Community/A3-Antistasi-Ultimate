@@ -390,6 +390,12 @@ class A3U_Stash: ReammoBox_F {
         QPATHTOFOLDER(data\models\A3U_Stash\A3U_Stash_co.paa),
         "#(argb,8,8,3)color(0.5,0.5,0.5,1)"
     };
+    class A3U_StashTextures {
+        money = QPATHTOFOLDER(data\models\A3U_Stash\A3U_Stash_Money_co.paa);
+        weapons = QPATHTOFOLDER(data\models\A3U_Stash\A3U_Stash_Weapons_co.paa);
+        explosives = QPATHTOFOLDER(data\models\A3U_Stash\A3U_Stash_Explosives_co.paa);
+        gear = QPATHTOFOLDER(data\models\A3U_Stash\A3U_Stash_Gear_co.paa);
+    };
 
     maximumLoad = 999999;
     transportMaxWeapons = 9999;
@@ -402,6 +408,6 @@ class A3U_Stash: ReammoBox_F {
     class TransportBackpacks {};
     class EventHandlers
     {
-        init = "if (isServer) then { private _obj = _this select 0; _obj setObjectTextureGlobal [1, surfaceTexture (getPosWorld _obj)]; _obj enableSimulationGlobal false; };";
+        init = "if (isServer) then { private _obj = _this select 0; _obj setObjectTextureGlobal [1, surfaceTexture (getPosWorld _obj)]; };";
     };
 };
