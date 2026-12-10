@@ -11641,6 +11641,38 @@
                 <Chinesesimp>禁用虚拟火炮和 PATCOM 火炮。\n虚拟火炮在技术上存在于世界中，但几乎无法被合理反制。\nPATCOM 火炮是对实体火炮的 AI 控制，导致不公平的精度和反应速度。</Chinesesimp>
                 <Turkish>Sanal ve PATCOM topçusunu devre dışı bırakır.\nSanal topçu teknik olarak dünyada vardır, ancak makul şekilde karşılık verilemez.\nPATCOM topçusu, fiziksel topçunun yapay zekâ tarafından yönetilmesidir ve adil olmayan isabet ve tepki süresine yol açar.</Turkish>
             </Key>
+            <Key ID="STR_params_distanceForAirAttack">
+                <Original>Distance for air attack missions</Original>
+                <French>Distance pour les missions d'attaque aérienne</French>
+                <Russian>Дистанция для миссий воздушной атаки</Russian>
+                <Korean>공격 임무의 거리</Korean>
+                <Chinesesimp>空袭任务的距离</Chinesesimp>
+                <Turkish>Hava saldırısı görevleri için mesafe</Turkish>
+            </Key>
+            <Key ID="STR_params_distanceForAirAttack_tooltip">
+                <Original>The furthest distance the AI can attack from using helicopters or planes</Original>
+                <French>La distance la plus éloignée à laquelle l'IA peut attaquer en utilisant des hélicoptères ou des avions</French>
+                <Russian>Максимальная дистанция, с которой ИИ может атаковать с помощью вертолётов или самолётов</Russian>
+                <Korean>AI가 헬리콥터나 비행기를 사용하여 공격할 수 있는 가장 먼 거리</Korean>
+                <Chinesesimp>AI使用直升机或飞机攻击的最远距离</Chinesesimp>
+                <Turkish>Yapay zekanın helikopter veya uçak kullanarak saldırabileceği en uzak mesafe</Turkish>
+            </Key>
+            <Key ID="STR_params_distanceForLandAttack">
+                <Original>Distance for land attack missions</Original>
+                <French>Distance pour les missions d'attaque terrestre</French>
+                <Russian>Дистанция для миссий наземной атаки</Russian>
+                <Korean>지상 공격 임무의 거리</Korean>
+                <Chinesesimp>地面攻击任务的距离</Chinesesimp>
+                <Turkish>Karasal saldırı görevleri için mesafe</Turkish>
+            </Key>
+            <Key ID="STR_params_distanceForLandAttack_tooltip">
+                <Original>The furthest distance the AI can attack from using trucks and armor</Original>
+                <French>La distance la plus éloignée à laquelle l'IA peut attaquer en utilisant des camions et des blindés</French>
+                <Russian>Максимальная дистанция, с которой ИИ может атаковать с помощью грузовиков и бронетехники</Russian>
+                <Korean>AI가 트럭과 장갑차를 사용하여 공격할 수 있는 가장 먼 거리</Korean>
+                <Chinesesimp>AI使用卡车和装甲攻击的最远距离</Chinesesimp>
+                <Turkish>Yapay zekanın kamyon ve zırhlı araç kullanarak saldırabileceği en uzak mesafe</Turkish>
+            </Key>
             <Key ID="STR_params_distanceMission">
                 <Original>Mission Distance</Original>
                 <French>Distance de la mission</French>
@@ -12103,6 +12135,22 @@
                 <Russian>Создаёт указанное количество вариантов снаряжения для каждого типа ИИ-бойцов. Большее значение повышает разнообразие, но может существенно увеличить время загрузки.</Russian>
                 <Korean>단위 유형별로 생성되는 AI 커스텀 로드아웃 수입니다. 값이 클수록 다양성은 증가하지만 로드 시간이 길어집니다.</Korean>
                 <Chinesesimp>每种单位类型生成的AI自定义装备数量。更高数值增加多样性但会显著增加加载时间。</Chinesesimp>
+            </Key>
+            <Key ID="STR_params_lockAmmoBoxes">
+                <Original>Lock ammo boxes</Original>
+                <French>Verrouiller les caisses de munitions</French>
+                <Russian>Блокировка ящиков с боеприпасами</Russian>
+                <Korean>탄약 상자 잠금</Korean>
+                <Chinesesimp>锁定弹药箱</Chinesesimp>
+                <Turkish>Cephane kutularını kilitle</Turkish>
+            </Key>
+            <Key ID="STR_params_lockAmmoBoxes_desc">
+                <Original>Should ammo boxes within enemy zones be locked automatically, requiring lockpicking by an engineer rebel?</Original>
+                <French>Les boîtes à munitions dans les zones ennemies doivent-elles être verrouillées automatiquement, nécessitant un crochetage par un ingénieur rebelle?</French>
+                <Russian>Должны ли ящики с боеприпасами внутри вражеских зон автоматически блокироваться, требуя взлома замков инженером-повстанцем?</Russian>
+                <Korean>적 구역 내 탄약 상자는 자동으로 잠가져서 엔지니어 반군이 자물쇠 따기를 해야 하나요?</Korean>
+                <Chinesesimp>敌方区域内的弹药箱是否应该自动上锁，需要工程师叛军开锁？</Chinesesimp>
+                <Turkish>Düşman bölgelerindeki cephane kutuları otomatik olarak kilitlenmeli mi, böylece bir mühendis isyancısı kilit açma gerektirmeli mi?</Turkish>
             </Key>
             <Key ID="STR_params_lootCrateDistance">
                 <Original>Loot crate gather distance</Original>
