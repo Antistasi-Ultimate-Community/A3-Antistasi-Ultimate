@@ -128,6 +128,7 @@ class CfgFunctions
             class citiesToCivPatrol {};
             class cityChangeSide {};
             class citySupportChange {};
+            class citySupportReset {};
             class commsMP {};
             class createBreachChargeText {};
             class createPetros {};

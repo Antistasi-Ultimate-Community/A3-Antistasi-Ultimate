@@ -130,6 +130,11 @@ DECLARE_SERVER_VAR(areInvadersDefeated,false);
 DECLARE_SERVER_VAR(areRivalsDefeated,false);
 DECLARE_SERVER_VAR(isRivalsDiscoveryQuestAssigned,false);
 
+// Town Data
+
+private _townData = createHashMapFromArray (([false] call A3A_fnc_getCityData) select 1);
+DECLARE_SERVER_VAR(A3A_townData,_townData);
+
 DECLARE_SERVER_VAR(townSkirmishes,[]);
 
 ////////////////////////////////////
