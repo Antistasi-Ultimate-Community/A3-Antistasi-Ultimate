@@ -15,7 +15,7 @@
         traderMarker
     
     Scope:
-        Server
+        Server (runs itself on the server if called from a client, so the cooldown is shared)
     
     Environment:
         Unscheduled
@@ -31,8 +31,13 @@
 
 params [["_origin", ""]];
 
+if (!isServer) exitWith {[_origin] remoteExec ["A3U_fnc_LOG_delivery_requestMission", 2]};
+
+// Hints go to the player who asked, or everyone if it was called on the server directly
+private _requester = [0, remoteExecutedOwner] select isRemoteExecuted;
+
 private _hasBeenRequested = missionNamespace getVariable ["A3A_cargo_hasBeenRequested", false];
-if (_hasBeenRequested) exitWith {[HINT_HEADER_BM, localize "STR_chats_mission_request_already_type"] remoteExec ["A3A_fnc_customHint", 0, false]};
+if (_hasBeenRequested) exitWith {[HINT_HEADER_BM, localize "STR_chats_mission_request_already_type"] remoteExec ["A3A_fnc_customHint", _requester, false]};
 
 private _areas = (outposts + seaports + milbases + airportsX + factories + resourcesX); // + citiesX?
 private _friendlyAreasAI = (watchpostsFIA + roadblocksFIA + hmgPostsFIA + aaPostsFIA + atPostsFIA);
@@ -54,7 +59,7 @@ if (_destinationAreas isEqualTo []) exitWith { // If we're STILL empty then RIP
     [
         HINT_HEADER_BM,
         localize "STR_A3A_Missions_LOG_Delivery_request_fail_viability_text"
-    ] remoteExec ["A3A_fnc_customHint", 0, false]
+    ] remoteExec ["A3A_fnc_customHint", _requester, false]
 };
 
 private _destination = selectRandom _destinationAreas;

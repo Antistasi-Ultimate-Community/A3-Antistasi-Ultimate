@@ -11,5 +11,9 @@ class cargo_vehicle : cargo_base
             weight = 0.4;
             cargo[] = {{"Land_TankEngine_01_F", 1}};
         };
+        class tank_pallet {
+            weight = 0.4;
+            cargo[] = {{"A3U_Pallet_Tank", 1}};
+        };
     };
 };

@@ -4,6 +4,8 @@
 
     The idea of this config is to create a list of cargo types that the logistics system can choose from
 
+    Cargo values (money per piece, explosive flag) live in CfgCargoValues.hpp, keyed by classname.
+
     We have the following classes and values, using cargo_potatoes as an example:
     class cargo_potatoes : cargo_base
     {
@@ -42,4 +44,6 @@ class CfgCargo
     #include "CfgCargoVehicle.hpp"
 
     #include "CfgCargoLowtech.hpp"
+
+    #include "CfgCargoValues.hpp" // Not a cargo category, skipped by getCargo
 };

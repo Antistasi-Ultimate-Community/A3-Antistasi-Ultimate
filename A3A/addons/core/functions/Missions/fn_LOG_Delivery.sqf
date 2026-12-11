@@ -133,8 +133,10 @@ private _fnc_failureCheck = {
     _functions params ["_fnc_cleanup", "_fnc_isCargoDead"];
     if ((time > _expireTime) || {([_cargoObjects] call _fnc_isCargoDead)}) exitWith {
         [_taskId, _cargoObjects, "FAILED"] call _fnc_cleanup;
+        true;
     };
-};
+    false;
+}; // Returns true if the mission failed (and has been cleaned up)
 
 // Check to start the next phase
 waitUntil {
@@ -145,7 +147,7 @@ waitUntil {
 };
 
 // Expiry/failure sanity check
-[_taskId, _cargoObjects, _missionExpireTime, _functions] call _fnc_failureCheck;
+if ([_taskId, _cargoObjects, _missionExpireTime, _functions] call _fnc_failureCheck) exitWith {};
 
 // Update task description
 [_taskId, _destination] call BIS_fnc_taskSetDestination;
@@ -165,7 +167,7 @@ waitUntil {
 }; // We could in theory also run a new thread on each cargo object to check if it's delivered, that way you can deliver one at a time
 
 // Expiry/failure sanity check
-[_taskId, _cargoObjects, _missionCompletionTime, _functions] call _fnc_failureCheck;
+if ([_taskId, _cargoObjects, _missionCompletionTime, _functions] call _fnc_failureCheck) exitWith {};
 
 // Add variable for _destination to confirm delivery, not used internally but for external checks (e.g framework). We could use the events system...
 private _destinationData = [true, _cargo]; // <bool>, <array<string>>
@@ -188,15 +190,21 @@ private _bonus = round (_distanceTravelled * 250);
 _payment = _payment + _bonus;
 
 // Get players "involved" (ish) and pay them
-private _playersInvolved = (call SCRT_fnc_misc_getRebelPlayers) inAreaArray ([_destination, _sizeComplete, _sizeComplete]);
+private _sizeDestination = 50 max ([_destination] call A3A_fnc_sizeMarker); // Origin's size was used before
+private _playersInvolved = (call SCRT_fnc_misc_getRebelPlayers) inAreaArray [_destinationPos, _sizeDestination, _sizeDestination];
 private _playersDivider = count _playersInvolved;
 
 Info_2("Delivery mission succeeded. Payment: %1 | Players Involved: %2",_payment,_playersInvolved);
 
-{
-    [round (7*tierWar), _x] call A3A_fnc_addScorePlayer;
-    [(_payment / _playersDivider), _x] call A3A_fnc_addMoneyPlayer;
-} forEach _playersInvolved;
+if (_playersDivider isEqualTo 0) then {
+    // Nobody stayed with the cargo, so the money goes to the faction instead
+    [0, _payment] remoteExec ["A3A_fnc_resourcesFIA", 2];
+} else {
+    {
+        [round (7*tierWar), _x] call A3A_fnc_addScorePlayer;
+        [(_payment / _playersDivider), _x] call A3A_fnc_addMoneyPlayer;
+    } forEach _playersInvolved;
+};
 
 // Clean up
 {deleteVehicle _x} forEach _cargoObjects;

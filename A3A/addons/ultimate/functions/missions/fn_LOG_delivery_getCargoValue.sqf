@@ -2,10 +2,7 @@
 
 params ["_cargo"];
 
-// We want to use logistics cfg and get the value there, instead of creating a new cfg
-private _config = [_cargo] call A3A_logistics_fnc_getCargoConfig;
+// Values live in CfgCargo >> cargoValues (config\cargo\CfgCargoValues.hpp)
+private _config = [_cargo] call A3U_fnc_LOG_delivery_getCargoValueConfig;
 
-private _cargoValue = getNumber (_config >> "cargoValue");
-if (_cargoValue isEqualTo 0) exitWith {500};
- 
-_cargoValue;
+getNumber (_config >> "cargoValue");

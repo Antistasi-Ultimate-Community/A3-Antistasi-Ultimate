@@ -69,6 +69,7 @@ class CfgFunctions
             class LOG_delivery_getCargo {};
             class LOG_delivery_getCargoExplosive {};
             class LOG_delivery_getCargoValue {};
+            class LOG_delivery_getCargoValueConfig {};
             class LOG_delivery_getData {};
             class LOG_delivery_requestCooldown {};
             class LOG_delivery_requestMission {};

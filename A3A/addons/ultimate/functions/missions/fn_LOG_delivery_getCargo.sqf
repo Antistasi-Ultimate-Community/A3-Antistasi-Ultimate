@@ -29,7 +29,7 @@
 params [["_cargoType", ""]];
 
 private _cfg = (configFile >> "A3U" >> "CfgCargo");
-private _cfgCondition = "!('base' in configName _x)";
+private _cfgCondition = "!('base' in configName _x) && {configName _x isNotEqualTo 'cargoValues'}";
 private _cfgConditionEra = ["modern", "lowTech"] select ("lowTech" in A3A_factionEquipFlags);
 
 _cfgCondition = _cfgCondition + " " + (format ["&& {'%1' in (getArray (_x >> 'flag'))}", _cfgConditionEra]);
@@ -67,9 +67,11 @@ _cfgCargoTypes apply {
 
 private _cargoTypeRandom = selectRandomWeighted _cargoTypesWeighted;
 private _cargoFull = selectRandom (_cargoTypes get _cargoTypeRandom);
-private _cargoNum = if !(_cargoFull#1 isEqualType "") then {_cargoFull#1} else {-1}; // If cargo isn't CLASS, AMOUNT, assume we are spawning multiple different classes
-private _cargo = _cargoFull#0;
+// {"class", amount} spawns amount of one class. {"classA", "classB", ...} spawns one of each listed class.
+private _isClassList = (_cargoFull#1) isEqualType "";
+private _cargoNum = [_cargoFull#1, -1] select _isClassList;
+private _cargo = [_cargoFull#0, _cargoFull] select _isClassList;
 
-diag_log [_cargoType, _cargoTypeRandom, _cargoFull];
+Debug_3("Delivery cargo picked: %1 > %2 > %3",_cargoType,_cargoTypeRandom,_cargoFull);
 
 [_cargo, _cargoNum]; // Make sure to give any possible cargo type a proper cargoValue
