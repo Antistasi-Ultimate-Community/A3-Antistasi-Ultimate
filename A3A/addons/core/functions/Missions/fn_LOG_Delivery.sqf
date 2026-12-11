@@ -10,7 +10,9 @@
     Params:
         _origin <STRING> <Default: "">
         _destination <STRING> <Default: "">
-        _cargo <ARRAY<STRING>> <Default: []>
+        _cargo <ARRAY> <Default: []> - custom cargo: ["classname", amount] or [["classA", "classB"], -1]. [] picks from CfgCargo
+        _cargoCount <NUMBER> <Default: -1> - number of cargo pieces (1-20). -1 uses the amount from config
+        _cargoType <STRING> <Default: ""> - "supplies", "armaments", "food" or "vehicleParts". "" picks one by weight
     
     Dependencies:
         traderMarker
@@ -23,12 +25,11 @@
     
     Usage:
         [traderMarker, selectRandom citiesX] spawn A3A_fnc_LOG_Delivery;
+        [traderMarker, _destination, [], 4, "food"] spawn A3A_fnc_LOG_Delivery; // 4 pieces of food cargo
     
     Return:
         N/A
 */
-
-// IDEA: Allow the user to select how many cargo pieces they want
 
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
@@ -47,7 +48,9 @@ private _fnc_cleanup = {
 //Mission: Deliver item(s)
 if (!isServer and hasInterface) exitWith{};
 
-params [["_origin", ""], ["_destination", ""], ["_cargo", []]];
+params [["_origin", ""], ["_destination", ""], ["_cargo", []], ["_cargoCount", -1], ["_cargoType", ""]];
+
+if (_cargoCount > 0) then {_cargoCount = round (_cargoCount min 20)}; // Sanity cap
 
 if (_origin isEqualTo "") exitWith {Error("Delivery mission failed: Invalid origin.")};
 if (_destination isEqualTo "") exitWith {Error("Delivery mission failed: Invalid destination.")};
@@ -87,9 +90,13 @@ private _posMission = [_originPos, 0, _sizeMin, 0, 0, 20, 0, [], [_originPos, _o
 [_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
 // Create objects to deliver
-private _cargoFull = if (_cargo isEqualTo []) then {[] call A3U_fnc_LOG_delivery_getCargo} else {_cargo};
+private _cargoFull = if (_cargo isEqualTo []) then {[_cargoType, _cargoCount] call A3U_fnc_LOG_delivery_getCargo} else {_cargo};
 private _cargoNum = _cargoFull#1;
 private _cargo = _cargoFull#0;
+_cargoType = _cargoFull param [2, [_cargoType, "custom"] select (_cargoType isEqualTo "")];
+
+// Requested count also overrides custom ["classname", amount] cargo
+if (_cargoCount > 0 && {_cargo isEqualType ""}) then {_cargoNum = _cargoCount};
 
 private _cargoObjects = [];
 
@@ -107,6 +114,9 @@ if (_cargoNum isNotEqualTo -1 && {!(_cargoNum isEqualType "")}) then { // Suppor
         _cargoObjects pushBack _cargoObject;
     } forEach _cargo;
 };
+
+{_x setVariable ["A3A_cargo_type", _cargoType, true]} forEach _cargoObjects;
+Info_3("Delivery mission cargo: %1 x%2 (%3)",_cargo,_cargoNum,_cargoType);
 
 // Cargo check functions
 private _fnc_isCargoAcknowledged = {
@@ -170,7 +180,7 @@ waitUntil {
 if ([_taskId, _cargoObjects, _missionCompletionTime, _functions] call _fnc_failureCheck) exitWith {};
 
 // Add variable for _destination to confirm delivery, not used internally but for external checks (e.g framework). We could use the events system...
-private _destinationData = [true, _cargo]; // <bool>, <array<string>>
+private _destinationData = [true, _cargo, _cargoType]; // <bool>, <string|array<string>>, <string>
 [_destination, _destinationData] call A3U_fnc_LOG_delivery_setData;
 
 // Calculate payment | We ideally want to give bonuses for both distance travelled and cargo type

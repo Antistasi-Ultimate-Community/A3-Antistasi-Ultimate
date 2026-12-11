@@ -222,6 +222,9 @@
             <Korean>화물 확인</Korean>
             <Chinesesimp>确认货物</Chinesesimp>
         </Key>
+        <Key ID="STR_A3A_Missions_LOG_Delivery_request_cooldown_text">
+            <Original>No deliveries are ready yet. Come back in %1 minutes.</Original>
+        </Key>
         <Key ID="STR_A3A_Missions_LOG_Delivery_request_fail_viability_text">
             <Original>There are no viable delivery areas. Please try again later.</Original>
         </Key>

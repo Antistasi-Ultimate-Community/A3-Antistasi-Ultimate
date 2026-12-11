@@ -7,7 +7,9 @@
         Currently attached to the black market/arms dealer. Works anywhere, really, as the BM controls all trade anyway
     
     Params:
-        _origin <STRING>
+        _origin <STRING> <Default: "">
+        _cargoType <STRING> <Default: ""> - "supplies", "armaments", "food" or "vehicleParts". "" picks one by weight
+        _cargoCount <NUMBER> <Default: -1> - number of cargo pieces (1-20). -1 uses the amount from config
     
     Dependencies:
         outposts | seaports | milbases | airportsX | factories | resourcesX
@@ -22,22 +24,27 @@
     
     Usage:
         [traderMarker] call A3U_fnc_LOG_delivery_requestMission;
+        [traderMarker, "armaments", 3] call A3U_fnc_LOG_delivery_requestMission;
     
     Return:
         N/A
 */
 
 #define HINT_HEADER_BM localize "STR_A3U_HOVER_BLACK_MARKET"
+#define REQUEST_COOLDOWN 5400 // Seconds between delivery requests (1.5 hours)
 
-params [["_origin", ""]];
+params [["_origin", ""], ["_cargoType", ""], ["_cargoCount", -1]];
 
-if (!isServer) exitWith {[_origin] remoteExec ["A3U_fnc_LOG_delivery_requestMission", 2]};
+if (!isServer) exitWith {[_origin, _cargoType, _cargoCount] remoteExec ["A3U_fnc_LOG_delivery_requestMission", 2]};
 
 // Hints go to the player who asked, or everyone if it was called on the server directly
 private _requester = [0, remoteExecutedOwner] select isRemoteExecuted;
 
-private _hasBeenRequested = missionNamespace getVariable ["A3A_cargo_hasBeenRequested", false];
-if (_hasBeenRequested) exitWith {[HINT_HEADER_BM, localize "STR_chats_mission_request_already_type"] remoteExec ["A3A_fnc_customHint", _requester, false]};
+private _cooldownEnd = missionNamespace getVariable ["A3A_cargo_requestCooldownEnd", 0];
+if (time < _cooldownEnd) exitWith {
+    private _minutesLeft = ceil ((_cooldownEnd - time) / 60);
+    [HINT_HEADER_BM, format [localize "STR_A3A_Missions_LOG_Delivery_request_cooldown_text", _minutesLeft]] remoteExec ["A3A_fnc_customHint", _requester, false];
+};
 
 private _areas = (outposts + seaports + milbases + airportsX + factories + resourcesX); // + citiesX?
 private _friendlyAreasAI = (watchpostsFIA + roadblocksFIA + hmgPostsFIA + aaPostsFIA + atPostsFIA);
@@ -64,6 +71,6 @@ if (_destinationAreas isEqualTo []) exitWith { // If we're STILL empty then RIP
 
 private _destination = selectRandom _destinationAreas;
 
-[[_origin, _destination], "A3A_fnc_LOG_Delivery"] remoteExec ["A3A_fnc_scheduler", 2];
+[[_origin, _destination, [], _cargoCount, _cargoType], "A3A_fnc_LOG_Delivery"] remoteExec ["A3A_fnc_scheduler", 2];
 
-[600] spawn A3U_fnc_LOG_delivery_requestCooldown; // 600 usual (10 minutes), prob best to make it a param
+[REQUEST_COOLDOWN] call A3U_fnc_LOG_delivery_requestCooldown;
