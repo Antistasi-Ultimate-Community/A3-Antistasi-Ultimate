@@ -42,7 +42,7 @@ private _friendlyAreas = (_friendlyAreasAI + _friendlyAreasOwned);
 if (!isNil "traderMarker") then {_friendlyAreas pushBack traderMarker};
 
 if (_origin isEqualTo "") then {
-    _origin = selectRandom (_friendlyAreas + "Synd_HQ");
+    _origin = selectRandom (_friendlyAreas + ["Synd_HQ"]);
 };
 
 private _originPos = getMarkerPos _origin;

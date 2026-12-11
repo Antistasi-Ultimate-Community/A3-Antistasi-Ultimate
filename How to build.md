@@ -22,7 +22,7 @@ possible, but deprecated. Using VS Code as an editor is recommended along with t
 * Run HEMTT commands from the repository's `A3A` directory, which contains
   `.hemtt/project.toml`, not the repository root.
 * The BI headers must be available in `A3A\include\a3\ui_f\hpp`:
-  `definecommoncolors.inc`, `definedikcodes.inc`, and `defineResinclDesign.inc`.
+  `definecommoncolors.inc`, `definedikcodes.inc`, and `defineresincldesign.inc`.
   Keep their directory structure intact in local and CI checkouts.
 
 ### Checking contributions

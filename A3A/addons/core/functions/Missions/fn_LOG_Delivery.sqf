@@ -191,7 +191,7 @@ _payment = _payment + _bonus;
 private _playersInvolved = (call SCRT_fnc_misc_getRebelPlayers) inAreaArray ([_destination, _sizeComplete, _sizeComplete]);
 private _playersDivider = count _playersInvolved;
 
-Info_2("Delivery mission succeeded. Payment: %1 | Players Involved: %2", _payment, _playersInvolved);
+Info_2("Delivery mission succeeded. Payment: %1 | Players Involved: %2",_payment,_playersInvolved);
 
 {
     [round (7*tierWar), _x] call A3A_fnc_addScorePlayer;

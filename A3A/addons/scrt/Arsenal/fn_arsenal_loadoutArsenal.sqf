@@ -12,8 +12,8 @@
 #include "..\defines.inc"
 FIX_LINE_NUMBERS()
 
-#include "\A3\ui_f\hpp\defineDIKCodes.inc"
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\definedikcodes.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 #define FADE_DELAY	0.15
 
@@ -1780,7 +1780,7 @@ switch _mode do {
 
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "CreateItem":{
-		_params params ["_display","_ctrlList","_index","_item","_amount",["_rebuild", true]];
+		_params params ["_display","_ctrlList","_index","_item","_amount",["_rebuild", false]];
 		if (_item isEqualTo "") exitWith {};
 
 		private _xCfg = switch _index do {

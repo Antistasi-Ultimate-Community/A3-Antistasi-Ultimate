@@ -164,6 +164,8 @@ class CfgFunctions
 			class jobPrice {};
 			class nearVendor {};
 			class shopTick {};
+			class playerActionsLoop {};
+
 			// --- v1.1.2 (the menu fills the screen) ---
 			class uiFit {};
 			class uiScale {};
