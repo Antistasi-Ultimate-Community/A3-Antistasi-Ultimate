@@ -8,6 +8,7 @@ class CfgPatches
         name = COMPONENT_NAME;
         magazines[] = {QGVAR(LockpickKit_MultiUse), QGVAR(LockpickKit_SingleUse)};
         units[] = {
+            "A3AU_Stash",
             "A3AU_RebHelipad_CircleNC_F",
             "A3AU_RebHelipad_Circle_F",
             "A3AU_RebHelipad_SquareNC_F",
@@ -17,7 +18,7 @@ class CfgPatches
         };
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3A_events"};
+        requiredAddons[] = {"A3A_events", "A3_Weapons_F", "A3_Structures_F"};
         author = AUTHOR;
         authors[] = { AUTHORS };
         authorUrl = "";
