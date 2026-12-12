@@ -32,6 +32,7 @@ class CBA_Extended_EventHandlers_base; // Needed for CfgVehicles.hpp
 
 class A3U
 {
+    #include "config\cargo\CfgCargo.hpp"
     #include "config\plane\cfgPlaneLoadouts.hpp"
     #include "config\cfgForbiddenItems.hpp"
     #include "config\trader\cfgTraderMods.hpp"
@@ -60,6 +61,10 @@ class CfgEditorSubcategories
 	class A3U_EditorSubcategoryStatics
 	{
 		displayName = "Static Holders";
+	};
+	class A3U_EditorSubcategoryLogistics
+	{
+		displayName = "Logistics";
 	};
 };
 

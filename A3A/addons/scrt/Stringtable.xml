@@ -18685,6 +18685,14 @@
                 <Chinesesimp>劫持或摧毁装甲车</Chinesesimp>
                 <Turkish>Zırhlı Aracı Çal veya İmha Et</Turkish>
             </Key>
+            <Key ID="STR_A3A_Missions_LOG_Airdrop_task_desc">
+                <Original>A plane will drop some cargo at %1. Go there and throw any smoke grenade on ground, the pilot will notice the signal and drop the cargo. Bring the cargo back to HQ. Do this before %2.</Original>
+                <French>Notre avion va déposer une cargaison à %1. Allez-y et lancez une grenade fumigène sur le sol, le pilote remarquera le signal et larguera la cargaison. Apportez la cargaison au QG. Faites-le avant %2.</French>
+                <Russian>Наш самолёт сбросит полезный груз на %1. Идите туда и укажите точную позицию сброса любой дымовой гранатой, пилот заметит сигнал и сбросит груз. Привезите груз в штаб. Сделайте это до %2.</Russian>
+                <Korean>우리 비행기가 %1에서 어떤 화물을 떨어뜨릴 것입니다. 가서 아무 연막탄을 땅에 던지면 조종사가 신호를 알아보고 화물을 떨굴 것입니다. 화물을 본부로 가져오십시오. %2 이전에 완료하십시오.</Korean>
+                <Chinesesimp>我们的飞机将在 %1 空投一些货物。 去那里并在地面上扔任何烟雾弹，飞行员会注意到信号并放下货物。 把货物运到总部。 在 %2 之前执行此任务。</Chinesesimp>
+                <Turkish>Bir uçak %1 mevkisine kargo bırakacak. Oraya gidin ve yere bir sis bombası atın; pilot sinyali fark edecek ve kargoyu bırakacaktır. Kargoyu karargaha geri getirin. Bunu %2 vaktinden önce yapın.</Turkish>
+            </Key>
             <Key ID="STR_A3A_Missions_LOG_Airdrop_task_header">
                 <Original>Catch Airdrop</Original>
                 <French>Attraper le largage</French>
