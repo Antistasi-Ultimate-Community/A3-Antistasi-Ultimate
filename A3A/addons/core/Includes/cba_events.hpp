@@ -165,6 +165,28 @@
 #define CBA_EVENT_CLIENT_IMPORTEXPORT_JSONTOHASHMAP QUOTE(TRIPLES(PREFIX_CONST,event,clientImportExportJsonToHashmap))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_CLIENT_OBJECT_ACTION_ADDED
+        Triggered after a scroll-menu action is added to an object.
+
+        User actions are added by `A3A_fnc_flagAction`. This client-only event
+        may be used to add additional actions to whatever object.
+
+    Parameters:
+        0: object - the object the action was added to <OBJECT>
+        1: actionType - the type of action added <STRING>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Client
+    
+    Recipients:
+        Client
+------------------------------------------- */
+#define CBA_EVENT_CLIENT_OBJECT_ACTION_ADDED QUOTE(TRIPLES(PREFIX_CONST,event,clientObjectActionAdded))
+
+/* -------------------------------------------
     Event: CBA_EVENT_CLIENT_PLAYER_LOAD
         Triggered when the server loads players' personal save data.
 
@@ -276,6 +298,24 @@
 #define CBA_EVENT_CLIENT_TEARDOWN_MODE_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownModeChanged))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_CLIENT_TEARDOWN_OBJECT_DESTROYED
+        Triggered before a base object is destroyed during teardown mode.
+
+    Parameters:
+        0: object - the object that was destroyed <OBJECT>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Client
+    
+    Recipients:
+        Client
+------------------------------------------- */
+#define CBA_EVENT_CLIENT_TEARDOWN_OBJECT_DESTROYED QUOTE(TRIPLES(PREFIX_CONST,event,clientTeardownObjectDestroyed))
+
+/* -------------------------------------------
     Event: CBA_EVENT_CLIENT_UNDERCOVER_CHANGED
         Triggered when the player changes undercover status.
 
@@ -341,6 +381,45 @@
         Server
 ------------------------------------------- */
 #define CBA_EVENT_SERVER_AGGROUPDATE_DONE QUOTE(TRIPLES(PREFIX_CONST,event,serverAggroupdateDone))
+
+/* -------------------------------------------
+    Event: CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT
+        Triggered after an object is built.
+
+        After the "build" hold action/progress bar on a plank object is
+        complete.
+
+    Parameters:
+        0: object - the object that was built <OBJECT>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT QUOTE(TRIPLES(PREFIX_CONST,event,serverBuilderObjectBuilt))
+
+/* -------------------------------------------
+    Event: CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED
+        Triggered after an object (building) is repaired.
+
+    Parameters:
+        0: object - the object that was repaired <OBJECT>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED QUOTE(TRIPLES(PREFIX_CONST,event,serverBuilderObjectRepaired))
 
 /* -------------------------------------------
     Event: CBA_EVENT_SERVER_CREATE_REBEL_CONTROL
@@ -763,5 +842,24 @@
         Server
 ------------------------------------------- */
 #define CBA_EVENT_SERVER_STARTUP QUOTE(TRIPLES(PREFIX_CONST,event,serverStartup))
+
+/* -------------------------------------------
+    Event: CBA_EVENT_SERVER_TIERWAR_CHANGED
+        Triggered after the war level changed.
+
+    Parameters:
+        0: newTier - the new war tier <NUMBER>
+        1: oldTier - the previous war tier <NUMBER>
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_TIERWAR_CHANGED QUOTE(TRIPLES(PREFIX_CONST,event,serverTierwarChanged))
 
 #endif // __HAVE_CBA_EVENTS_HPP__

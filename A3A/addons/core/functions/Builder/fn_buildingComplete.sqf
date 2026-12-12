@@ -49,6 +49,7 @@ if (!_finished) exitWith {
 if (!isNull _repairObj) exitWith {
     _repairObj call A3A_fnc_repairRuinedBuilding;
     [_repairObj, QGVAR(onBuildingRepaired)] call _runCallback;
+    [CBA_EVENT_SERVER_BUILDER_OBJECT_REPAIRED, [_repairObj]] call FUNCMAIN(triggerLocalEvent);
 };
 
 // Construction case, spawn the building
@@ -66,5 +67,6 @@ if (_buildClass isEqualTo (A3A_faction_reb get "flag")) then {
 };
 
 [_building, QGVAR(onBuildingCompleted)] call _runCallback;
+[CBA_EVENT_SERVER_BUILDER_OBJECT_BUILT, [_building]] call FUNCMAIN(triggerLocalEvent);
 
 nil;
