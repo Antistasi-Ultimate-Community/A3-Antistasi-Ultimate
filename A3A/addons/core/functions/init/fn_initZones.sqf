@@ -141,7 +141,7 @@ if (!_hardCodedAntennas) then {
                 _antenna removeAllEventHandlers "Killed";
 
                 citiesX apply {
-                    if ([antennas,_x] call BIS_fnc_nearestPosition == _antenna) then {
+                    if (([antennas,_x] call BIS_fnc_nearestPosition) == _antenna) then {
                         [_x, false] spawn A3A_fnc_blackout;
                     };
                 };
@@ -192,7 +192,7 @@ if (_posAntennas isNotEqualTo []) then {
 						_antenna removeAllEventHandlers "Killed";
 
 						citiesX apply {
-							if ([antennas, _x] call BIS_fnc_nearestPosition == _antenna) then {
+							if (([antennas, _x] call BIS_fnc_nearestPosition) == _antenna) then {
 								[_x, false] spawn A3A_fnc_blackout
 							};
 						};
