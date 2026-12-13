@@ -10,6 +10,59 @@ private _antennaBases = createHashMap;
     _antennaBases set [netId _x, _base];
 } forEach (antennas + antennasDead);
 
+// TRE: enemy radio towers are real radio jammers, added on this machine only. TRE works out their effect from distance,
+// terrain and the radio's band, so there is no fixed jam radius. Real ACRE2, TFAR and TRE versions without jammers use
+// the interference code further down.
+if (A3A_hasTRE && {!isNil "tre_api_fnc_addJammer"}) exitWith {
+    private _towerJammers = createHashMap;      // netId of the tower -> [jammer IDs, [owner side, settings] used to add them]
+    while {true} do {
+        // [[power (W), [lowest, highest] (MHz)], ...] for the current war level
+        private _settings = [];
+        if (missionNamespace getVariable ["A3A_towerJamming", true]) then {
+            private _powerMul = (missionNamespace getVariable ["A3A_jammingPower", 100]) / 100;
+            _settings = switch (true) do {
+                case (tierWar >= 8): { [[40000 * _powerMul, [30, 512]], [500 * _powerMul, [2400, 2483.5]]] };
+                case (tierWar >= 4): { [[20000 * _powerMul, [30, 512]]] };
+                default { [[2000 * _powerMul, [30, 88]]] };
+            };
+        };
+
+        // Live towers held by another side than ours
+        private _wanted = createHashMap;
+        if (_settings isNotEqualTo []) then {
+            {
+                private _owner = sidesX getVariable (_antennaBases get netId _x);
+                if (_owner != _sideX) then { _wanted set [netId _x, [_x, _owner]] };
+            } forEach antennas;
+        };
+
+        // Remove the jammers of towers that were destroyed or captured by us, or whose owner or war level changed
+        {
+            private _towerId = _x;
+            _y params ["_ids", "_key"];
+            private _want = _wanted getOrDefault [_towerId, []];
+            if (_want isEqualTo [] || {[_want select 1, _settings] isNotEqualTo _key}) then {
+                { [_x] call tre_api_fnc_removeJammer } forEach _ids;
+                _towerJammers deleteAt _towerId;
+            };
+        } forEach +_towerJammers;
+
+        {
+            private _towerId = _x;
+            _y params ["_tower", "_owner"];
+            if !(_towerId in _towerJammers) then {
+                private _ids = _settings apply {
+                    _x params ["_power", "_band"];
+                    [_tower, _power, _band, [_owner], false] call tre_api_fnc_addJammer
+                };
+                _towerJammers set [_towerId, [_ids - [""], [_owner, _settings]]];
+            };
+        } forEach _wanted;
+
+        sleep 10;
+    };
+};
+
 private _fnc_setInterference = {
     params ["_recInterference", "_sendInterference"];
     player setVariable ["tf_receivingDistanceMultiplicator", _recInterference];

@@ -12732,6 +12732,24 @@
                 <Korean>활성화하면 친구 플레이어가 지도에 표시됩니다.</Korean>
                 <Chinesesimp>启用时，友方玩家将在地图上显示。</Chinesesimp>
             </Key>
+            <Key ID="STR_params_towerJamming">
+                <Original>TRE: enemy radio towers jam radios</Original>
+            </Key>
+            <Key ID="STR_params_towerJamming_desc">
+                <Original>Only with TRE (Tactical Radio Environment). Enemy radio towers jam player radios: the closer you are to a tower, the shorter your radio range. Terrain between you and the tower protects you. The jammed bands and the power grow with the war level. Without TRE the normal tower interference is used.</Original>
+            </Key>
+            <Key ID="STR_params_jammingPower">
+                <Original>TRE: jamming strength</Original>
+            </Key>
+            <Key ID="STR_params_jammingPower_desc">
+                <Original>Only with TRE. Power of enemy radio tower and EW vehicle jammers.</Original>
+            </Key>
+            <Key ID="STR_params_ewVehicleTier">
+                <Original>TRE: enemy EW vehicles from war level</Original>
+            </Key>
+            <Key ID="STR_params_ewVehicleTier_desc">
+                <Original>Only with TRE. From this war level some enemy QRFs, attacks and convoys bring a vehicle with a radio jammer. Destroy it to get your radios back.</Original>
+            </Key>
             <Key ID="STR_params_server_friendlymarkers_title">
                 <Original>Enable Friendly Player Markers</Original>
                 <French>Activer les marqueurs de joueurs amicaux</French>

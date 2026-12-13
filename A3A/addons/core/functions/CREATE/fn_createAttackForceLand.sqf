@@ -82,6 +82,9 @@ for "_i" from 1 to _vehCount do {
     sleep 10;
 };
 
+// With TRE, one wheeled vehicle may carry a radio jammer
+[_vehicles] call A3A_fnc_addEWJammer;
+
 _vehicles spawn {
     sleep 60;
     // Free spawn places for any vehicles that still exist

@@ -2283,6 +2283,30 @@ class Params
         };
         default = 25;
     };
+    class A3A_towerJamming: MiscBalanceParams
+    {
+        title = "$STR_params_towerJamming";
+        tooltip = "$STR_params_towerJamming_desc";
+        values[] = {0,1};
+        texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","$STR_antistasi_dialogs_generic_button_yes_text"};
+        default = 1;
+    };
+    class A3A_jammingPower: MiscBalanceParams
+    {
+        title = "$STR_params_jammingPower";
+        tooltip = "$STR_params_jammingPower_desc";
+        values[] = {25,50,100,200,400};
+        texts[] = {"0.25x","0.5x","1.0x","2.0x","4.0x"};
+        default = 100;
+    };
+    class A3A_ewVehicleTier: MiscBalanceParams
+    {
+        title = "$STR_params_ewVehicleTier";
+        tooltip = "$STR_params_ewVehicleTier_desc";
+        values[] = {0,4,6,8};
+        texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","4","6","8"};
+        default = 6;
+    };
     class AIParamsSpacer2 : AllParams
     {
         type = "AI";
