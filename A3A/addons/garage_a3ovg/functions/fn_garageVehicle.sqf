@@ -22,7 +22,8 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(garageVehicle),_this);
 
-if !assert(isServer) exitWith {};
+if !(isServer) exitWith { _this remoteExecCall[QFUNC(garageVehicle), 2] };
+
 if !assert(params[
     ["_vehicleClass", nil, [""]]
 ]) exitWith {};
