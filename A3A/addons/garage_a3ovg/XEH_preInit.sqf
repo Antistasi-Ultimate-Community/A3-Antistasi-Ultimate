@@ -17,6 +17,9 @@ EFUNC(core,garageHasRepairSource) = { [A3OVG_RESUPPLY_REPAIR] call FUNC(checkRes
 // TODO: needs API?
 FUNC(garageIsPlacing) = { !isNil "a3ovg_pp_visual_placeVehicle" };
 
-FUNC(garageRefuelVehicle) = FUNC(refuelVehicle);
+FUNC(garageRefuelVehicle) = FUNC(vehicleRefuel);
+
+FUNC(garageVehicleStateSerialize) = FUNC(vehicleStateSerialize);
+FUNC(garageVehicleStateUnserialize) = FUNC(vehicleStateUnserialize);
 
 nil;

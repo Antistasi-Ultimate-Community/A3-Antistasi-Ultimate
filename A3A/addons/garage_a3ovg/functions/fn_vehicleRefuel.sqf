@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_refuelVehicle
+Function: A3A_garage_a3ovg_fnc_vehicleRefuel
 
 Description:
     Refuels a vehicle from available fuel sources.
@@ -21,9 +21,9 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(refuelVehicle),_this);
+TRACE_1(QFUNC(vehicleRefuel),_this);
 
-if !(isServer) exitWith { _this remoteExecCall[QFUNC(refuelVehicle), 2] };
+if !(isServer) exitWith { _this remoteExecCall[QFUNC(vehicleRefuel), 2] };
 
 if !assert(params[
     ["_vehicle", nil, [objNull]]

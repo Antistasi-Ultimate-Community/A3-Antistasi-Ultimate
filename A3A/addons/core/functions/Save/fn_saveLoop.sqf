@@ -315,7 +315,7 @@ _arrayEst = _arrayEst apply {
 
 	if !(_x isKindOf "Building") then {
 		_properties append[
-			[_x] call HR_GRG_fnc_getState,
+			[_x] call FUNC(garageVehicleStateSerialize),
 			[_x] call BIS_fnc_getVehicleCustomization,
 			_x in staticsToFlip
 		];
