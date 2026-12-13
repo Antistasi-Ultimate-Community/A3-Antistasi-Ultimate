@@ -71,23 +71,21 @@ if !(isNil "_extraMessage") then {
     createHashMapFromArray[
         [
             "callbackCheck",
-            [
-                {
-                    params["_vehicle","_position","_arguments"];
-                    if (isNil "_callbackCheck") exitWith {};
-                    private _result = ([_vehicle] + _arguments) call _callbackCheck;
+            {
+                params["_vehicle","_position","_arguments"];
+                if (isNil "_callbackCheck") exitWith {};
+                private _result = ([_vehicle] + _arguments) call _callbackCheck;
 
-                    if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
-                    if !assert(_result isEqualType []) exitWith {};
+                if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
+                if !assert(_result isEqualType []) exitWith {};
 
-                    private _first = _result findIf { _x select 0 };
-                    if (_first isEqualTo -1) exitWith {};
-                    private _entry = _result select _first;
-                    _entry params["","_message"];
+                private _first = _result findIf { _x select 0 };
+                if (_first isEqualTo -1) exitWith {};
+                private _entry = _result select _first;
+                _entry params["","_message"];
 
-                    throw _message;
-                }
-            ]
+                throw _message;
+            }
         ],
         [
             "callbackPlaced",
