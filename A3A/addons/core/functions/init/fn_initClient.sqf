@@ -470,7 +470,8 @@ if (_enableIntroAnimation) then { cutText ["","BLACK IN", 3] };
 if (isServer || (!isNil "theBoss" && {player isEqualTo theBoss}) || (call BIS_fnc_admin) > 0) then {  // Local Host || Commander || Dedicated Admin
     private _modsAndLoadText = [
         [A3A_hasTFAR || A3A_hasTFARBeta,"TFAR",localize "STR_A3A_initClient_mods_TFAR"],
-        [A3A_hasACRE,"ACRE",localize "STR_A3A_initClient_mods_ACRE"],
+        [A3A_hasACRE && !A3A_hasTRE,"ACRE",localize "STR_A3A_initClient_mods_ACRE"],
+        [A3A_hasTRE,"TRE",localize "STR_A3A_initClient_mods_TRE"],
         [A3A_hasACE,"ACE 3",localize "STR_A3A_initClient_mods_ACE"],
         [A3A_hasACEMedical,"ACE 3 Medical",localize "STR_A3A_initClient_mods_ACEMedical"]
     ] select {_x#0};

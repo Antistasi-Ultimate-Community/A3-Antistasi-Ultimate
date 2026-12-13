@@ -99,6 +99,8 @@ A3A_loadedTemplateInfoXML = [];
 //Radio Detection
 A3A_hasTFAR = isClass (configFile >> "CfgPatches" >> "task_force_radio");
 A3A_hasACRE = isClass (configFile >> "cfgPatches" >> "acre_main");
+//TRE is a fork of ACRE2 that also registers acre_main, the ACRE item classes and the acre_* functions, so it uses the ACRE code paths
+A3A_hasTRE = isClass (configFile >> "CfgPatches" >> "tre_main");
 A3A_hasTFARBeta = isClass (configFile >> "CfgPatches" >> "tfar_static_radios");
 if (A3A_hasTFARBeta) then {A3A_hasTFAR = false};
 //ACE Detection

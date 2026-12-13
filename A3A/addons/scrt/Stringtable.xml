@@ -2353,6 +2353,14 @@
                 <Chinesesimp>玩家将使用ACRE无线电。</Chinesesimp>
                 <Turkish>Oyuncular ACRE telsizlerini kullanacak.</Turkish>
             </Key>
+            <Key ID="STR_A3A_initClient_mods_TRE">
+                <Original>Players will use TRE radios.</Original>
+                <French>Les joueurs utilisent des radios TRE.</French>
+                <Russian>Игроки будут использовать рации TRE.</Russian>
+                <Korean>플레이어들은 TRE 라디오를 사용할 것입니다.</Korean>
+                <Chinesesimp>玩家将使用TRE无线电。</Chinesesimp>
+                <Turkish>Oyuncular TRE telsizlerini kullanacak.</Turkish>
+            </Key>
             <Key ID="STR_A3A_initClient_mods_TFAR">
                 <Original>Players will use TFAR radios.</Original>
                 <French>Les joueurs utilisent des radios TFAR.</French>
