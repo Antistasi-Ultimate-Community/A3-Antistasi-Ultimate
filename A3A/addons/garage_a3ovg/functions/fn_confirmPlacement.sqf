@@ -41,27 +41,25 @@ private _extraMessage = param[7, nil, [""]];
 private _vehicle = _className createVehicle[0, 0, 1000];
 
 // Attempt to attach any specified mounts to the vehicle
-if !(isNil "_mounts") then {
-    _mounts apply {
-        _x params["_mountClassName"];
+RETDEF(_mounts,[]) apply {
+    _x params["_mountClassName"];
 
-        private _mount = _mountClassName createVehicle[0, 0, 1000];
-        _mount enableSimulation false;
-        _mount allowDamage false;
+    private _mount = _mountClassName createVehicle[0, 0, 1000];
+    _mount enableSimulation false;
+    _mount allowDamage false;
 
-        private _nodes = [_vehicle, _mount] call A3A_Logistics_fnc_canLoad;
+    private _nodes = [_vehicle, _mount] call A3A_Logistics_fnc_canLoad;
 
-        if (_nodes isEqualType 0) then {
-            WARNING_3("failed to cargo load mount ""%1"" into ""%2"": canLoad returned %3",_mount,_vehicle,_nodes);
-            deleteVehicle _mount;
-            continue;
-        };
-
-        _mount setVariable["ownerX", getPlayerUID player, true];
-        [_mount, teamPlayer] call A3A_fnc_AIVEHinit;
-
-        [_nodes + [true]] remoteExecCall["A3A_Logistics_fnc_load", 2];
+    if (_nodes isEqualType 0) then {
+        WARNING_3("failed to cargo load mount ""%1"" into ""%2"": canLoad returned %3",_mount,_vehicle,_nodes);
+        deleteVehicle _mount;
+        continue;
     };
+
+    _mount setVariable["ownerX", getPlayerUID player, true];
+    [_mount, teamPlayer] call A3A_fnc_AIVEHinit;
+
+    [_nodes + [true]] remoteExecCall["A3A_Logistics_fnc_load", 2];
 };
 
 // Show extra message if provided as a lazy custom hint
@@ -74,21 +72,25 @@ if !(isNil "_extraMessage") then {
     createHashMapFromArray[
         [
             "callbackCheck",
-            {
-                params["_vehicle","_position","_arguments"];
-                if (isNil "_callbackCheck") exitWith {};
-                private _result = ([_vehicle] + _arguments) call _callbackCheck;
+            [
+                {
+                    params["_vehicle","_position","_parameters"];
+                    _parameters params["_callbackCheck","_arguments"];
+                    if (isNil "_callbackCheck") exitWith {};
+                    private _result = ([_vehicle] + _arguments) call _callbackCheck;
 
-                if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
-                if !assert(_result isEqualType []) exitWith {};
+                    if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
+                    if !assert(_result isEqualType []) exitWith {};
 
-                private _first = _result findIf { _x select 0 };
-                if (_first isEqualTo -1) exitWith {};
-                private _entry = _result select _first;
-                _entry params["","_message"];
+                    private _first = _result findIf { _x select 0 };
+                    if (_first isEqualTo -1) exitWith {};
+                    private _entry = _result select _first;
+                    _entry params["","_message"];
 
-                throw _message;
-            }
+                    throw _message;
+                },
+                [RETNIL(_callbackCheck), RETDEF(_arguments,[])]
+            ]
         ],
         [
             "callbackPlaced",
