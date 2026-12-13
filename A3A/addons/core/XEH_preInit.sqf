@@ -14,4 +14,6 @@ FUNC(garageHasAmmoSource) = { HR_GRG_hasAmmoSource };
 FUNC(garageHasFuelSource) = { HR_GRG_hasFuelSource };
 FUNC(garageHasRepairSource) = { HR_GRG_hasRepairSource };
 
+FUNC(garageIsPlacing) = { !(isNil "HR_GRG_placing") && {HR_GRG_placing} };
+
 nil;

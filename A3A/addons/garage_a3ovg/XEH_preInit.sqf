@@ -14,4 +14,7 @@ EFUNC(core,garageHasAmmoSource) = { [A3OVG_RESUPPLY_AMMO] call FUNC(checkResuppl
 EFUNC(core,garageHasFuelSource) = { [A3OVG_RESUPPLY_FUEL] call FUNC(checkResupply) };
 EFUNC(core,garageHasRepairSource) = { [A3OVG_RESUPPLY_REPAIR] call FUNC(checkResupply) };
 
+// TODO: needs API?
+FUNC(garageIsPlacing) = { !isNil "a3ovg_pp_visual_placeVehicle" };
+
 nil;
