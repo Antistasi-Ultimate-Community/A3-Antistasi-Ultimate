@@ -411,7 +411,8 @@
         Triggered when the game is loaded on the server.
 
         Third-party plugins (i.e., extenders) should retrieve their previously
-        stored save data from this event's hashmap parameter.
+        stored save data from this event's hashmap parameter. Executed in
+        scheduled environment.
 
     See:
         CBA_EVENT_SERVER_GAME_SAVE
