@@ -1,3 +1,3 @@
 PREP(onGameDeleted);
-PREP(onGameSaved);
+PREP(onGameSave);
 PREP(onServerInitDone);

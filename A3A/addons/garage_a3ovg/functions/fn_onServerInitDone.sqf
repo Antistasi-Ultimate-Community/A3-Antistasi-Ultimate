@@ -37,6 +37,6 @@ Info_3("Server init done. serverID: %1, campaignID: %2, mapName: %3", _serverID,
 [_campaignID] call a3ovg_fnc_setStoragePrefix;
 
 [CBA_EVENT_SERVER_GAME_DELETED, FUNC(onGameDeleted)] call FUNCMAIN(addEventHandler);
-[CBA_EVENT_SERVER_GAME_SAVED, FUNC(onGameSaved)] call FUNCMAIN(addEventHandler);
+[CBA_EVENT_SERVER_GAME_SAVE, FUNC(onGameSave)] call FUNCMAIN(addEventHandler);
 
 nil;
