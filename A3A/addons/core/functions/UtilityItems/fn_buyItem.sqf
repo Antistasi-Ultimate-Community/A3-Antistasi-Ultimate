@@ -70,4 +70,4 @@ if !("place" in _flags) exitWith
 };
 
 // Manual placement
-[_itemClass, _fnc_placed, {false}, [_unit, _price, _flags]] call FUNC(confirmPlacement);
+[_itemClass, _fnc_placed, {false}, [_unit, _price, _flags]] call FUNC(garageConfirmPlacement);

@@ -64,7 +64,7 @@ private _assignedVehicles =	[];
 {
 	private _veh = _x;
 	if !(typeOf _veh in FactionGet(all,"vehiclesReb")) then { continue };
-	[_veh] call FUNC(garageVehicle);
+	[_veh] call FUNC(garageAddVehicle);
 	{
 		if !(typeOf _x in FactionGet(all,"vehiclesReb")) then { continue };
 		_resourcesFIA = _resourcesFIA + (([typeOf _x] call A3A_fnc_vehiclePrice) / 2);

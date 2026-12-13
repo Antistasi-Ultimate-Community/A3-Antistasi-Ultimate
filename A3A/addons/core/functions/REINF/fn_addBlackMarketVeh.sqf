@@ -63,7 +63,7 @@ private _fnc_check = {
 
 if (_addToGarage) then {
 	[_typeVehX, _cost] call _fnc_buyVehicle;
-	[[_typeVehX]] remoteExecCall[QFUNC(garageVehicles), 2];
+	[[_typeVehX]] remoteExecCall[QFUNC(garageAddVehicles), 2];
 } else {
-	[_typeVehX, _fnc_placed, _fnc_check, [_cost, _fnc_buyVehicle], nil, nil, nil, _extraMessage] call FUNC(confirmPlacement);
+	[_typeVehX, _fnc_placed, _fnc_check, [_cost, _fnc_buyVehicle], nil, nil, nil, _extraMessage] call FUNC(garageConfirmPlacement);
 };

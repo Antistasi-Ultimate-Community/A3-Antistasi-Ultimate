@@ -32,7 +32,7 @@ if (isNil "_money" || {!(_money isEqualType 0)}) then {_money = initialPlayerMon
 // TODO: won't this duplicate vehicles?!
 private _garage = _playerHM get "personalGarage";
 if (isNil "_garage" || {!(_garage isEqualType [])}) then {_garage = []};
-[_garage, _playerId] call EFUNC(core,garageVehicles);
+[_garage, _playerId] call EFUNC(core,garageAddVehicles);
 
 _unit setVariable ["score", _score, true];
 _unit setUnitRank _rank;

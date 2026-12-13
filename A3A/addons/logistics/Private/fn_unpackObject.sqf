@@ -34,4 +34,4 @@ private _fnc_placed = {
 };
 
 _object hideObject true;
-[_itemClassName, _fnc_placed, {[false]}, [_object]] call EFUNC(core,confirmPlacement);
+[_itemClassName, _fnc_placed, {[false]}, [_object]] call EFUNC(core,garageConfirmPlacement);
