@@ -14,9 +14,6 @@ Environment: Any
 Public: Yes
 Dependencies:
     <Object> boxX - Vehicle box at hq init to variable in init field in sqm
-    <Boolean> HR_GRG_hasAmmoSource - flag if garage has stored ammo source
-    <Boolean> HR_GRG_hasRepairSource - flag if garage has stored repair source
-    <Boolean> HR_GRG_hasFuelSource - flag if garage has stored fuel source
     <Marker> respawnTeamPlayer - HQ marker
 
 Example:
@@ -69,20 +66,20 @@ private _hqVehicles = (vehicles inAreaArray [_posHQ, 150, 150]) select {
     _x setVariable ["A3A_reported", nil, true];
 } forEach _hqVehicles;
 
-if (HR_GRG_hasAmmoSource) then {
+if ([] call FUNC(garageHasAmmoSource)) then {
     {
         [_x,1] remoteExec ["setVehicleAmmo",_x];
     } forEach _hqVehicles;
 };
 
-if (HR_GRG_hasRepairSource) then {
+if ([] call FUNC(garageHasRepairSource)) then {
     {
         _x setDamage 0;
         if (_x getVariable ["incapacitated",false]) then {_x setVariable ["incapacitated",false,true]};
     } forEach _hqVehicles;
 };
 
-if (HR_GRG_hasFuelSource) then {
+if ([] call FUNC(garageHasFuelSource)) then {
     {
         [_x] remoteExecCall ["HR_GRG_fnc_refuelVehicleFromSources", 2];
         sleep 0.1; // delay to reduce broadcast spam
@@ -91,13 +88,13 @@ if (HR_GRG_hasFuelSource) then {
 
 private _additiveTexts = [localize "STR_A3A_base_vehicleBoxRestore_noreported"]; 
  
-if (HR_GRG_hasRepairSource) then { 
+if ([] call FUNC(garageHasRepairSource)) then { 
 	_additiveTexts pushBack (localize "STR_A3A_base_vehicleBoxRestore_repaired"); 
 }; 
-if (HR_GRG_hasAmmoSource) then { 
+if ([] call FUNC(garageHasAmmoSource)) then { 
 	_additiveTexts pushBack (localize "STR_A3A_base_vehicleBoxRestore_rearmed"); 
 }; 
-if (HR_GRG_hasFuelSource) then { 
+if ([] call FUNC(garageHasFuelSource)) then { 
 	_additiveTexts pushBack (localize "STR_A3A_base_vehicleBoxRestore_refueled"); 
 }; 
  

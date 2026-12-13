@@ -47,7 +47,7 @@ private _fnc_placed = {
 	player reveal _vehicle;
 	petros directSay "SentGenBaseUnlockVehicle";
 
-	if (!HR_GRG_hasFuelSource) then { 
+	if !([] call FUNC(garageHasFuelSource)) then { 
 		_vehicle setFuel random [0.10, 0.25, 0.35];
 	}; 
 

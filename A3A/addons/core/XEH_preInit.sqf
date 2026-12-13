@@ -10,4 +10,8 @@ FUNC(garageAddVehicles) = HR_GRG_fnc_addVehiclesByClass;
 
 FUNC(garageConfirmPlacement) = HR_GRG_fnc_confirmPlacement;
 
+FUNC(garageHasAmmoSource) = { HR_GRG_hasAmmoSource };
+FUNC(garageHasFuelSource) = { HR_GRG_hasFuelSource };
+FUNC(garageHasRepairSource) = { HR_GRG_hasRepairSource };
+
 nil;

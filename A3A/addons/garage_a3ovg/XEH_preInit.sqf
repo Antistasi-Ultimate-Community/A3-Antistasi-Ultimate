@@ -10,4 +10,8 @@ EFUNC(core,garageAddOpenAction) = a3ovg_fnc_userActionOpenGarageAdd;
 EFUNC(core,garageAddVehicles) = FUNC(garageVehicles);
 EFUNC(core,garageConfirmPlacement) = FUNC(confirmPlacement);
 
+EFUNC(core,garageHasAmmoSource) = { [A3OVG_RESUPPLY_AMMO] call FUNC(checkResupply) };
+EFUNC(core,garageHasFuelSource) = { [A3OVG_RESUPPLY_FUEL] call FUNC(checkResupply) };
+EFUNC(core,garageHasRepairSource) = { [A3OVG_RESUPPLY_REPAIR] call FUNC(checkResupply) };
+
 nil;
