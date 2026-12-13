@@ -29,9 +29,10 @@ if (!isNil "_saveRank" && { _saveRank isEqualType "" }) then {_rank = _saveRank}
 private _money = _playerHM get "moneyX";
 if (isNil "_money" || {!(_money isEqualType 0)}) then {_money = initialPlayerMoney};
 
+// TODO: won't this duplicate vehicles?!
 private _garage = _playerHM get "personalGarage";
 if (isNil "_garage" || {!(_garage isEqualType [])}) then {_garage = []};
-[_garage, _playerId] call HR_GRG_fnc_addVehiclesByClass;
+[_garage, _playerId] call EFUNC(core,garageVehicles);
 
 _unit setVariable ["score", _score, true];
 _unit setUnitRank _rank;

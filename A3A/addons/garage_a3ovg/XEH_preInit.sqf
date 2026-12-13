@@ -5,5 +5,6 @@ ADDON = false;
 ADDON = true;
 
 EFUNC(core,addGarageUserAction) = a3ovg_fnc_userActionOpenGarageAdd;
+EFUNC(core,garageVehicles) = FUNC(garageVehicles);
 
 nil;

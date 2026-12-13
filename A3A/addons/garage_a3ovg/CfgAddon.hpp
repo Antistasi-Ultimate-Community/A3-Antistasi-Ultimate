@@ -8,6 +8,11 @@ class A3OVG_Config: A3OVG_Config_Base {
         uiShowHint = QUOTE([ARR_2(QQUOTE($STR_A3OVG_Main_Title),_this select 0)] call FUNCMAIN(customHint));
     };
 
+    class Features: Features {
+        // Whether each faction has its own separate storage for vehicles
+        perFactionStorage = 0;
+    };
+
     class Storage: Storage {
         defaultAdapter = QUOTE(Adapter_NS);
 
