@@ -314,7 +314,14 @@ SET_PUBLIC_VAR(A3A_startupState,"completed");
 
 // Because CBA events are blocking, we can't have third party stuff block us 
 // from executing the stuff below. So we spawn it.
-[CBA_EVENT_SERVER_INIT_DONE, A3A_saveTarget] spawn FUNCMAIN(triggerLocalEvent);
+[] spawn {
+    [CBA_EVENT_SERVER_INIT_DONE, A3A_saveTarget] call FUNCMAIN(triggerLocalEvent);
+
+    if !(isNil QGVAR(saveDataPlugins)) then {
+        [CBA_EVENT_SERVER_GAME_LOAD, [GVAR(saveDataPlugins)]] call FUNCMAIN(triggerLocalEvent);
+        GVAR(saveDataPlugins) = nil; // free some memory
+    };
+};
 
 // ********************* Initialize loops *******************************************
 

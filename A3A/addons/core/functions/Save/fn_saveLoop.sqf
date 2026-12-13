@@ -585,7 +585,7 @@ _fuelAmountleftArray = [];
 ["petrosPosition", (getPosATL petros)] call A3A_fnc_setStatVariable;
 
 // Save third-party plugin data
-["saveDataPlugins", _saveDataPlugins] call A3A_fnc_setStatVariable;
+[QGVAR(saveDataPlugins), _saveDataPlugins] call A3A_fnc_setStatVariable;
 
 // Save world name for use in import / export functionality
 ["map", _worldName] call A3A_fnc_setStatVariable;
