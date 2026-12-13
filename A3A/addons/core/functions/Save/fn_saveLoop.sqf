@@ -593,12 +593,10 @@ _fuelAmountleftArray = [];
 // Store the entire save data hashmap as a single hashmap in the selected namespace
 _namespace setVariable [format ["A3A_saveData_%1", _campaignID], A3A_saveDataHM];
 
-[CBA_EVENT_SERVER_GAME_SAVED, []] call FUNCMAIN(triggerGlobalEvent);
-
-if (_saveToNewNamespace) then { saveMissionProfileNamespace } else { saveProfileNamespace };
-
 // Trigger local (server) event informing listeners that we're done saving the game, allowing them to perform actions with the finalized data
 [CBA_EVENT_SERVER_GAME_SAVED, [_saveToNewNamespace, _serverID, _campaignID, _worldName, RETNIL(_oldCampaignID)]] call FUNCMAIN(triggerLocalEvent);
+
+if (_saveToNewNamespace) then { saveMissionProfileNamespace } else { saveProfileNamespace };
 
 savingServer = false;
 _saveHintText = [
