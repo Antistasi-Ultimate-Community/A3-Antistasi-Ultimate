@@ -57,6 +57,9 @@ if !(isNil "_mounts") then {
             continue;
         };
 
+        _mount setVariable["ownerX", getPlayerUID player, true];
+        [_mount, teamPlayer] call A3A_fnc_AIVEHinit;
+
         [_nodes + [true]] remoteExecCall["A3A_Logistics_fnc_load", 2];
     };
 };
