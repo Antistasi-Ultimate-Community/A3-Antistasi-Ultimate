@@ -11,7 +11,7 @@ Parameters:
 Optional:
 
 Returns:
-    <ARRAY> The serialized state of the vehicle
+    <HASHMAP> The serialized state of the vehicle
 
 Environment:
     Client/Server, Unscheduled
@@ -26,8 +26,44 @@ if !assert(params[
 ]) exitWith {[]};
 if !assert(!isNull _vehicle) exitWith {[]};
 
-private _serialized = [];
+private _serialized = createHashMap;
 
+// Serialize ammo state of the vehicle; for resupply vehicles, only
+_serialized set["ammo", [
+    getAmmoCargo _vehicle,
+    if !(isNil "ace_rearm_fnc_getSupplyCount") then[{ [_vehicle] call ace_rearm_fnc_getSupplyCount }, { -1 }]
+]];
 
+// Serialize damage total and hit points
+_serialized set["damage", [
+    damage _vehicle,
+    getAllHitPointsDamage _vehicle select 0,
+    getAllHitPointsDamage _vehicle select 2
+]];
+
+// Serialize fuel state of the vehicle, cargo for resupply, ACE specific value
+_serialized set["fuel", [
+    fuel _vehicle,
+    getFuelCargo _vehicle,
+    _vehicle getVariable["ace_refuel_currentFuelCargo", getNumber(configOf _vehicle >> "ace_refuel_fuelCargo")]
+]];
+
+// If garage feature enabled, also serialize inventory
+if (getNumber(configFile >> "A3OVG_Config" >> "Features" >> "storeInventory") isNotEqualTo 0) then {
+    _serialized set["inventory", createHashMapFromArray[
+        ["backpack", getBackpackCargo _vehicle],
+        ["weapons", weaponsItemsCargo _vehicle],
+        ["magazines", getMagazineCargo _vehicle],
+        ["items", getItemCargo _vehicle]
+    ]];
+};
+
+// Serialize turret and pylon magazines
+_serialized set["magazines", [
+    // [magClass,turretPath,ammoCount]
+    magazinesAllTurrets _vehicle apply { _x select[0, 3] },
+    // [id,name,turretPath,magClass,ammoCount]
+    getAllPylonsInfo _vehicle apply { _x select[0, 5] }
+]];
 
 _serialized;
