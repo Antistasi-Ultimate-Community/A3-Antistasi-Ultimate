@@ -11,7 +11,7 @@ if (_constructionType isEqualTo "") exitWith {
     [localize "STR_A3A_reinf_buildCvc_header", localize "STR_A3A_reinf_build_error_empty_type"] call SCRT_fnc_misc_deniedHint;
 };
 
-if ([] call FUNC(garageIsPlacing)) exitWith {
+if ([] call EFUNC(core,garageIsPlacing)) exitWith {
     [localize "STR_A3A_reinf_buildCvc_header", localize "STR_A3AP_error_already_placing_generic"] call SCRT_fnc_misc_deniedHint;
 };
 
