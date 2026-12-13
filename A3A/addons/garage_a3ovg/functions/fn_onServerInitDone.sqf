@@ -30,9 +30,9 @@ if !assert(params[
     ["_campaignID", nil, [""]], 
     ["_mapName", nil, [""]]
 ]) exitWith {};
-if !assert(_serverID isEqualType false) exitWith { Error_1("%1: old-style save system unsupported by A3OVG.",QFUNC(onServerInitDone)) };
+if !assert(_serverID isEqualType false) exitWith { ERROR_1("%1: old-style save system unsupported by A3OVG.",QFUNC(onServerInitDone)) };
 
-INFO_3("Server init done. serverID: %1, campaignID: %2, mapName: %3", _serverID, _campaignID, _mapName);
+INFO_3("Server init done. serverID: %1, campaignID: %2, mapName: %3",_serverID,_campaignID,_mapName);
 
 [_campaignID] call a3ovg_fnc_setStoragePrefix;
 
