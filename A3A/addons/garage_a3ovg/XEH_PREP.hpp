@@ -1,3 +1,4 @@
+PREP(confirmPlacement);
 PREP(garageVehicle);
 PREP(garageVehicles);
 PREP(onGameDeleted);
