@@ -40,6 +40,27 @@ private _extraMessage = param[7, nil, [""]];
 
 private _vehicle = _className createVehicle[0, 0, 1000];
 
+// Attempt to attach any specified mounts to the vehicle
+if !(isNil "_mounts") then {
+    _mounts apply {
+        _x params["_mountClassName"];
+
+        private _mount = _mountClassName createVehicle[0, 0, 1000];
+        _mount enableSimulation false;
+        _mount allowDamage false;
+
+        private _nodes = [_vehicle, _mount] call A3A_Logistics_fnc_canLoad;
+
+        if (_nodes isEqualType 0) then {
+            WARNING_3("failed to cargo load mount ""%1"" into ""%2"": canLoad returned %3",_mount,_vehicle,_nodes);
+            deleteVehicle _mount;
+            continue;
+        };
+
+        [_nodes + [true]] remoteExecCall["A3A_Logistics_fnc_load", 2];
+    };
+};
+
 [
     _vehicle,
     createHashMapFromArray[
