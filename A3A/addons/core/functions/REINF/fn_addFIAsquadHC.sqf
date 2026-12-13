@@ -120,7 +120,7 @@ private _fnc_placed = {
 };
 
 private _vehiclePlacementMethod = if (getMarkerPos respawnTeamPlayer distance player < 50) then {
-    HR_GRG_fnc_confirmPlacement;
+    FUNC(confirmPlacement);
 } else {
     {
         private _helperData = ["hc", {
