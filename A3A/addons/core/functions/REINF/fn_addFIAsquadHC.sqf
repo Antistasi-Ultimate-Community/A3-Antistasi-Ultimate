@@ -139,7 +139,8 @@ private _vehiclePlacementMethod = if (getMarkerPos respawnTeamPlayer distance pl
             private _nodes = [_vehicle, _static] call A3A_Logistics_fnc_canLoad;
             if (_nodes isEqualType 0) exitWith {};
             (_nodes + [true]) call A3A_Logistics_fnc_load;
-            _static call HR_GRG_fnc_vehInit;
+            _static setVariable ["ownerX",getPlayerUID player,true];
+            [_static, teamPlayer] call A3A_fnc_AIVEHinit;
         };
 
         [_formatX, _idFormat, _special, _vehicle] spawn A3A_fnc_spawnHCGroup;
