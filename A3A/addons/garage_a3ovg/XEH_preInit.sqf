@@ -19,6 +19,7 @@ FUNC(garageIsPlacing) = { !isNil "a3ovg_pp_visual_placeVehicle" };
 
 FUNC(garageRefuelVehicle) = FUNC(vehicleRefuel);
 
+FUNC(garageVehicleIsRepairSource) = FUNC(vehicleIsRepairSource);
 FUNC(garageVehicleStateSerialize) = FUNC(vehicleStateSerialize);
 FUNC(garageVehicleStateUnserialize) = FUNC(vehicleStateUnserialize);
 

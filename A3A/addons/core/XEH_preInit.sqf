@@ -18,6 +18,7 @@ FUNC(garageIsPlacing) = { !(isNil "HR_GRG_placing") && {HR_GRG_placing} };
 
 FUNC(garageRefuelVehicle) = { _this remoteExecCall["HR_GRG_fnc_refuelVehicleFromSources", 2] };
 
+FUNC(garageVehicleIsRepairSource) = HR_GRG_fnc_isRepairSource;
 FUNC(garageVehicleStateSerialize) = HR_GRG_fnc_getState;
 FUNC(garageVehicleStateUnserialize) = HR_GRG_fnc_setState;
 

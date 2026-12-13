@@ -29,7 +29,7 @@ if((getMass _vehicle) > 10000) then {
     if (_nearVehicles isEqualTo []) then {
         _escape = true;
     } else {
-        if (_nearVehicles findIf {[_x] call HR_GRG_fnc_isRepairSource} != -1) then {
+        if (_nearVehicles findIf {[_x] call EFUNC(core,garageVehicleIsRepairSource)} != -1) then {
             _hasRepairConditions = true;
         };
     };

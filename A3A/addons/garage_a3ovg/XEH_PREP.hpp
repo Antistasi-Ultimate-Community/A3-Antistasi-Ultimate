@@ -7,6 +7,7 @@ PREP(onGameLoad);
 PREP(onGameNew);
 PREP(onGameSave);
 PREP(onServerInitDone);
+PREP(vehicleIsRepairSource);
 PREP(vehicleRefuel);
 PREP(vehicleStateSerialize);
 PREP(vehicleStateUnserialize);
