@@ -317,7 +317,9 @@ SET_PUBLIC_VAR(A3A_startupState,"completed");
 [] spawn {
     [CBA_EVENT_SERVER_INIT_DONE, A3A_saveTarget] call FUNCMAIN(triggerLocalEvent);
 
-    if !(isNil QGVAR(saveDataPlugins)) then {
+    if (isNil QGVAR(saveDataPlugins)) then {
+        [CBA_EVENT_SERVER_GAME_NEW, []] call FUNCMAIN(triggerLocalEvent);
+    } else {
         [CBA_EVENT_SERVER_GAME_LOAD, [GVAR(saveDataPlugins)]] call FUNCMAIN(triggerLocalEvent);
         GVAR(saveDataPlugins) = nil; // free some memory
     };

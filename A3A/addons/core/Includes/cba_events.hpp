@@ -432,6 +432,23 @@
 #define CBA_EVENT_SERVER_GAME_LOAD QUOTE(TRIPLES(PREFIX_CONST,event,serverGameLoad))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_SERVER_GAME_NEW
+        Triggered when a new game is created on the server after server init.
+
+    Parameters:
+
+    Broadcast:
+        No
+
+    Sent by:
+        Server
+    
+    Recipients:
+        Server
+------------------------------------------- */
+#define CBA_EVENT_SERVER_GAME_NEW QUOTE(TRIPLES(PREFIX_CONST,event,serverGameNew))
+
+/* -------------------------------------------
     Event: CBA_EVENT_SERVER_GAME_SAVE
         Triggered when the game is saved on the server.
 
