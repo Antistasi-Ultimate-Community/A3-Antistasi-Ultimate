@@ -32,7 +32,7 @@ if !assert(params[
 ]) exitWith {};
 if !assert(_serverID isEqualType false) exitWith { Error_1("%1: old-style save system unsupported by A3OVG.",QFUNC(onServerInitDone)) };
 
-Info_3("Server init done. serverID: %1, campaignID: %2, mapName: %3", _serverID, _campaignID, _mapName);
+INFO_3("Server init done. serverID: %1, campaignID: %2, mapName: %3", _serverID, _campaignID, _mapName);
 
 [_campaignID] call a3ovg_fnc_setStoragePrefix;
 

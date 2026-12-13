@@ -613,7 +613,9 @@
         set to "completed", but before loops and compatibility stuff happens.
 
     Parameters:
-        None
+        0: serverID - Antistasi server ID <STRING>
+        1: campaignID - Antistasi campaign ID (save game ID) <STRING>
+        2: worldName - map name <STRING>
 
     Broadcast:
         No
