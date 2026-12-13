@@ -61,6 +61,11 @@ if !(isNil "_mounts") then {
     };
 };
 
+// Show extra message if provided as a lazy custom hint
+if !(isNil "_extraMessage") then {
+    [localize "$STR_A3OVG_Main_Title", _extraMessage] call A3A_fnc_customHint;
+};
+
 [
     _vehicle,
     createHashMapFromArray[
