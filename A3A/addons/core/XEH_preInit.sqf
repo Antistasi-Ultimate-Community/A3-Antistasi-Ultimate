@@ -16,4 +16,6 @@ FUNC(garageHasRepairSource) = { HR_GRG_hasRepairSource };
 
 FUNC(garageIsPlacing) = { !(isNil "HR_GRG_placing") && {HR_GRG_placing} };
 
+FUNC(garageRefuelVehicle) = { _this remoteExecCall["HR_GRG_fnc_refuelVehicleFromSources", 2] };
+
 nil;

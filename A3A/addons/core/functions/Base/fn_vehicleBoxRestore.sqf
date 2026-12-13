@@ -81,7 +81,7 @@ if ([] call FUNC(garageHasRepairSource)) then {
 
 if ([] call FUNC(garageHasFuelSource)) then {
     {
-        [_x] remoteExecCall ["HR_GRG_fnc_refuelVehicleFromSources", 2];
+        [_x] call FUNC(garageRefuelVehicle);
         sleep 0.1; // delay to reduce broadcast spam
     } forEach _hqVehicles;
 };
