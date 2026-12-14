@@ -45,7 +45,7 @@ if (A3A_hasTRE && {!isNil "tre_api_fnc_addJammer"}) exitWith {
                 { [_x] call tre_api_fnc_removeJammer } forEach _ids;
                 _towerJammers deleteAt _towerId;
             };
-        } forEach +_towerJammers;
+        } forEach _towerJammers;
 
         {
             private _towerId = _x;
