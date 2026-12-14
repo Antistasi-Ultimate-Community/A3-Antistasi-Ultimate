@@ -36,11 +36,4 @@ INFO_3("Server init done. serverID: %1, campaignID: %2, mapName: %3",_serverID,_
 
 [_campaignID] call a3ovg_fnc_setStoragePrefix;
 
-// Migrate legacy HR Garage save data (if any) before loading the garage, so
-// migrated vehicles are included in the initial vehicle TOC.
-[] spawn {
-    call FUNC(migrateHRGarage);
-    call a3ovg_fnc_loadGarage;
-};
-
 nil;

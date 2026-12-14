@@ -25,6 +25,11 @@ if !assert(params[
     ["_saveData", nil, [createHashMap]]
 ]) exitWith {};
 
+// Migrate legacy HR Garage save data (if any) before loading the garage, so
+// migrated vehicles are included in the initial vehicle TOC.
+call FUNC(migrateHRGarage);
+
+// Load storage
 [] call a3ovg_fnc_loadGarage;
 
 nil;
