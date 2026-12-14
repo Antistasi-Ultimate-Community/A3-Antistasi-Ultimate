@@ -7,6 +7,7 @@ ADDON = true;
 INFO_1("A3 Open Vehicle Garage %1 detected.",getText(configFile >> "CfgPatches" >> "a3ovg_main" >> "versionStr"));
 
 EFUNC(core,garageAddOpenAction) = a3ovg_fnc_userActionOpenGarageAdd;
+EFUNC(core,garageAddVehicle) = FUNC(garageVehicle);
 EFUNC(core,garageAddVehicles) = FUNC(garageVehicles);
 EFUNC(core,garageConfirmPlacement) = FUNC(confirmPlacement);
 

@@ -366,7 +366,7 @@ class radioComm: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_put_garage_tooltip";
-			action = QUOTE(closeDialog 0; [[ARR_2(cursorObject,cursorTarget)] select isNull cursorObject] call EFUNC(core,garageAddVehicle));
+			action = QUOTE(closeDialog 0; [ARR_2([ARR_2(cursorObject,cursorTarget)] select isNull cursorObject,player)] call EFUNC(core,garageAddVehicle));
 		};
 
 		class l4Button: SimpleButton

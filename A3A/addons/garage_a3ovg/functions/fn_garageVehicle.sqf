@@ -6,10 +6,10 @@ Description:
     Adds vehicle to the garage.
 
 Parameters:
-    0: _vehicleClass - vehicle class name <STRING>
+    0: _vehicleObjectOrClass - vehicle object or class name <STRING,OBJECT>
 
 Optional:
-    1: _ownerID - getPlayerUID of the vehicle owner <STRING>
+    1: _owner - owner of the vehicle <OBJECT>
 
 Returns:
     Nothing
@@ -22,23 +22,23 @@ Author:
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(garageVehicle),_this);
 
-if !(isServer) exitWith { _this remoteExecCall[QFUNC(garageVehicle), 2] };
-
 if !assert(params[
-    ["_vehicleClass", nil, [""]]
+    ["_vehicleObjectOrClass", nil, ["", objNull]]
 ]) exitWith {};
+if !assert(_vehicleObjectOrClass isEqualType "" || { !isNull _vehicleObjectOrClass }) exitWith {};
 
-private _ownerID = param[1, nil, [""]];
-private _vehicle = _vehicleClass createVehicle[0, 0, 1000];
+private _owner = param[1, objNull, [objNull]];
 
-if !assert(!isNull _vehicle) exitWith { ERROR_1("Failed to create vehicle of class ""%1""",_vehicleClass) };
+if !(isServer) exitWith { [_vehicleObjectOrClass, _owner] remoteExecCall[QFUNC(garageVehicle), 2] };
 
-private _vehicles = [[_vehicle], objNull] call a3ovg_vehicle_fnc_garageServer;
+private _vehicle = _vehicleObjectOrClass;
 
-if !(isNil "_ownerID") then {
-    _vehicles apply {
-        _x call["setOwner", [_ownerID]];
-    };
+if (_vehicle isEqualType "") then {
+    _vehicle = _vehicle createVehicle[0, 0, 1000];
 };
+
+if !assert(!isNull _vehicle) exitWith { ERROR_1("Failed to create vehicle of class ""%1""",_vehicleObjectOrClass) };
+
+[[_vehicle], _owner] call a3ovg_vehicle_fnc_garageServer;
 
 nil;
