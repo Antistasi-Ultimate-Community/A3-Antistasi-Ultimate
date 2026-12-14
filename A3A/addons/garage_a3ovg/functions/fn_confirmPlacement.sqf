@@ -30,9 +30,10 @@ TRACE_1(QFUNC(confirmPlacement),_this);
 
 if !assert(params[
     ["_className", nil, [""]],
-    ["_callbackPlace", nil, [{}]],
-    ["_callbackCheck", nil, [{}]]
+    ["_callbackPlace", nil, [{}]]
 ]) exitWith {};
+
+private _callbackCheck = param[2, nil, [{}]];
 
 private _arguments = param[3, nil];
 private _mounts = param[4, nil, [[]]];
@@ -67,40 +68,42 @@ if !(isNil "_extraMessage") then {
     [localize "$STR_A3OVG_Main_Title", _extraMessage] call A3A_fnc_customHint;
 };
 
-[
-    _vehicle,
-    createHashMapFromArray[
+private _placementFncParams = createHashMapFromArray[
+    [
+        "callbackPlaced",
         [
-            "callbackCheck",
-            [
-                {
-                    params["_vehicle","_position","_parameters"];
-                    _parameters params["_callbackCheck","_arguments"];
-                    if (isNil "_callbackCheck") exitWith {};
-                    private _result = ([_vehicle] + _arguments) call _callbackCheck;
-
-                    if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
-                    if !assert(_result isEqualType []) exitWith {};
-
-                    _result params["_failed","_message"];
-                    if (_failed) throw _message;
-                },
-                [RETNIL(_callbackCheck), RETDEF(_arguments,[])]
-            ]
-        ],
-        [
-            "callbackPlaced",
-            [
-                {
-                    TRACE_1(QFUNC(callbackPlaced),_this);
-                    params["_vehicle","_position","_vdup","_parameters"];
-                    _parameters params["_callbackPlace","_arguments"];
-                    ([_vehicle] + _arguments) call _callbackPlace;
-                },
-                [RETNIL(_callbackPlace), RETDEF(_arguments,[])]
-            ]
+            {
+                TRACE_1(QFUNC(callbackPlaced),_this);
+                params["_vehicle","_position","_vdup","_parameters"];
+                _parameters params["_callbackPlace","_arguments"];
+                ([_vehicle] + _arguments) call _callbackPlace;
+            },
+            [RETNIL(_callbackPlace), RETDEF(_arguments,[])]
         ]
     ]
-] call a3ovg_pp_visual_fnc_playerPlaceVehicle;
+];
+
+if !(isNil "_callbackCheck") then {
+    _placementFncParams set[
+        "callbackCheck",
+        [
+            {
+                params["_vehicle","_position","_parameters"];
+                _parameters params["_callbackCheck","_arguments"];
+
+                private _result = ([_vehicle] + _arguments) call _callbackCheck;
+
+                if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
+                if !assert(_result isEqualType []) exitWith {};
+
+                _result params["_failed","_message"];
+                if (_failed) throw _message;
+            },
+            [_callbackCheck, RETDEF(_arguments,[])]
+        ]
+    ];
+};
+
+[_vehicle, _placementFncParams] call a3ovg_pp_visual_fnc_playerPlaceVehicle;
 
 nil;
