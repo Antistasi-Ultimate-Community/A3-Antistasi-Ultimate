@@ -82,12 +82,8 @@ if !(isNil "_extraMessage") then {
                     if (_result isEqualTo false || _result isEqualTo [false]) exitWith {};
                     if !assert(_result isEqualType []) exitWith {};
 
-                    private _first = _result findIf { _x select 0 };
-                    if (_first isEqualTo -1) exitWith {};
-                    private _entry = _result select _first;
-                    _entry params["","_message"];
-
-                    throw _message;
+                    _result params["_failed","_message"];
+                    if (_failed) throw _message;
                 },
                 [RETNIL(_callbackCheck), RETDEF(_arguments,[])]
             ]
