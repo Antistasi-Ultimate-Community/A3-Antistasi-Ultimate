@@ -30,5 +30,5 @@ if !assert(params[
     ["_resupplyType", nil, [""]]
 ]) exitWith { false };
 
-private _garage = a3ovg_fnc_getGarage;
+private _garage = [] call a3ovg_fnc_getGarage;
 _garage call["canResupply", [_resupplyType]];
