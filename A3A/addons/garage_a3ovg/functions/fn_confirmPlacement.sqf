@@ -92,10 +92,12 @@ if !(isNil "_extraMessage") then {
             "callbackPlaced",
             [
                 {
-                    params["_vehicle","_position","_vdup","_arguments"];
+                    TRACE_1(QFUNC(callbackPlaced),_this);
+                    params["_vehicle","_position","_vdup","_parameters"];
+                    _parameters params["_callbackPlace","_arguments"];
                     ([_vehicle] + _arguments) call _callbackPlace;
                 },
-                RETDEF(_arguments,[])
+                [RETNIL(_callbackPlace), RETDEF(_arguments,[])]
             ]
         ]
     ]
