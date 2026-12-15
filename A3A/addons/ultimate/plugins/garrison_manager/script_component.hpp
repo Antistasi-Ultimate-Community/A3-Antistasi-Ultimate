@@ -11,10 +11,6 @@
 #include "..\plugin.hpp"
 #include "\x\A3A\addons\ultimate\plugins\ui_builder\script_macros.hpp"
 
-// Access to functions of subcomponents
-#define ESFUNC(component1,subcomponent1,func1) TRIPLES(PREFIX,DOUBLES(component1,subcomponent1),DOUBLES(fnc,func1))
-#define QESFUNC(component1,subcomponent1,func1) QUOTE(ESFUNC(component1,subcomponent1,func1))
-
 #define FILTER_BASES 0
 #define FILTER_OUTPOSTS 1
 #define FILTER_RESOURCES 2
