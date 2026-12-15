@@ -80,7 +80,7 @@ _this spawn {
 
     private _display = findDisplay 12 createDisplay QGVAR(RscDisplayEmpty);
     private _config = configFile >> QGVAR(Config) >> "Dialog";
-    private _control = [_config, _display] call ESFUNC(util,ui_builder,buildUI);
+    private _control = [_config, _display] call ESFUNC(ultimate,ui_builder,buildUI);
 
 #ifdef __EVIL_BITCH_MONSTER_OF_DEATH__
     _control ctrlSetFade 0;

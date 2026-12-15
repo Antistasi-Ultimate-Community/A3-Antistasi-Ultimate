@@ -9,10 +9,10 @@ your config and an optional display and produces the desired element:
 
 ```sqf
 // Will create a new `RscDisplayEmpty` display when called this way
-my _dialog = [configFile >> QADDON >> "MyDialog1"] call ESFUNC(util,ui_builder,buildUI);
+my _dialog = [configFile >> QADDON >> "MyDialog1"] call ESFUNC(ultimate,ui_builder,buildUI);
 
 // Will make created elements be children of display 49 (escape menu)
-my _dialog = [configFile >> QADDON >> "MyDialog2", findDisplay 49] call ESFUNC(util,ui_builder,buildUI);
+my _dialog = [configFile >> QADDON >> "MyDialog2", findDisplay 49] call ESFUNC(ultimate,ui_builder,buildUI);
 ```
 
 ## Config class
