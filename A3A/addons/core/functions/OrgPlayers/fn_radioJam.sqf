@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+FIX_LINE_NUMBERS()
 #define JAM_RADIUS 1000
 #define JAM_STRENGTH 49
 
@@ -18,8 +20,8 @@ if (A3A_hasTRE && {!isNil "tre_api_fnc_addJammer"}) exitWith {
     while {true} do {
         // [[power (W), [lowest, highest] (MHz)], ...] for the current war level
         private _settings = [];
-        if (missionNamespace getVariable ["A3A_towerJamming", true]) then {
-            private _powerMul = (missionNamespace getVariable ["A3A_jammingPower", 100]) / 100;
+        if (EGVAR(ultimate,towerJamming)) then {
+            private _powerMul = EGVAR(ultimate,jammingPower) / 100;
             _settings = switch (true) do {
                 case (tierWar >= 8): { [[40000 * _powerMul, [30, 512]], [500 * _powerMul, [2400, 2483.5]]] };
                 case (tierWar >= 4): { [[20000 * _powerMul, [30, 512]]] };
@@ -36,16 +38,19 @@ if (A3A_hasTRE && {!isNil "tre_api_fnc_addJammer"}) exitWith {
             } forEach antennas;
         };
 
-        // Remove the jammers of towers that were destroyed or captured by us, or whose owner or war level changed
+        // Remove the jammers of towers that were destroyed or captured by us, or whose owner or war level changed.
+        // Entries are deleted after the loop: deleting from a hashmap inside its own forEach skips entries.
+        private _stale = [];
         {
             private _towerId = _x;
             _y params ["_ids", "_key"];
             private _want = _wanted getOrDefault [_towerId, []];
             if (_want isEqualTo [] || {[_want select 1, _settings] isNotEqualTo _key}) then {
                 { [_x] call tre_api_fnc_removeJammer } forEach _ids;
-                _towerJammers deleteAt _towerId;
+                _stale pushBack _towerId;
             };
         } forEach _towerJammers;
+        { _towerJammers deleteAt _x } forEach _stale;
 
         {
             private _towerId = _x;
