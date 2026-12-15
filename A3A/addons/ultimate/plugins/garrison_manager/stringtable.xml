@@ -249,13 +249,21 @@
             <Original>Squad Leader</Original>
             <German>Gruppenführer</German>
         </Key>
-        <Key ID="STR_A3A_Ultimate_Garrison_Manager_InUseWannaKick_Message">
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Launcher_FailedToKick_Message">
+            <Original>Failed to kick the current user out of the advanced garrison manager.</Original>
+            <German>Fehler beim Entfernen des aktuellen Benutzers aus dem erweiterten Garnisonsmanager.</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Launcher_InUseWannaKick_Message">
             <Original>The advanced garrison manager is currently in use by "%1".&lt;br /&gt;Do you want to kick them out of it?</Original>
             <German>Der Garnisonsmanager wird derzeit von "%1" verwendet.&lt;br /&gt;Möchten Sie ihn daraus entfernen?</German>
         </Key>
-        <Key ID="STR_A3A_Ultimate_Garrison_Manager_InUse_Message">
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Launcher_InUse_Message">
             <Original>The advanced garrison manager is currently in use by "%1".</Original>
             <German>Der Garnisonsmanager wird derzeit von "%1" verwendet.</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Launcher_NotTheBoss_Message">
+            <Original>You're not the rebel commander and can't recruit units.</Original>
+            <German>Du bist nicht Kommandierender der Rebellen und kannst keine Einheiten rekrutieren.</German>
         </Key>
         <Key ID="STR_A3A_Ultimate_Garrison_Manager_OpenManagerActionTitle">
             <Original>Open Advanced Garrison Manager</Original>
