@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onBtnRecruitClick
+Function: A3A_ultimate_garrison_manager_fnc_onBtnRecruitClick
 
 Description:
     CBA_EVENT_DIALOG_BTNRECRUIT_CLICK event handler

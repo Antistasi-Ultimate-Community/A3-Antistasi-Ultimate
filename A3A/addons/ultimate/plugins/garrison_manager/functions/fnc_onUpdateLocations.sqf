@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onUpdateLocations
+Function: A3A_ultimate_garrison_manager_fnc_onUpdateLocations
 
 Description:
     CBA_EVENT_UPDATE_LOCATIONS event handler

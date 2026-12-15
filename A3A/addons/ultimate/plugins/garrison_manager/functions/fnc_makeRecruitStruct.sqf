@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_makeRecruitStruct
+Function: A3A_ultimate_garrison_manager_fnc_makeRecruitStruct
 
 Description:
     Build structure for FUNC(recruitUnits) to work with

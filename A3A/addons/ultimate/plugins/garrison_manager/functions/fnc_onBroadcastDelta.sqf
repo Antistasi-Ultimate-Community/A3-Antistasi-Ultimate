@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onBroadcastDelta
+Function: A3A_ultimate_garrison_manager_fnc_onBroadcastDelta
 
 Description:
     CBA_EVENT_UPDATE_DELTA event handler

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_filterMarker
+Function: A3A_ultimate_garrison_manager_fnc_filterMarker
 
 Description:
     Filters a given marker based on the provided filters.

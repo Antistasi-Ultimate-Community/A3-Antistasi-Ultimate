@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onUpdateResources
+Function: A3A_ultimate_garrison_manager_fnc_onUpdateResources
 
 Description:
     CBA_EVENT_UPDATE_RESOURCES event handler

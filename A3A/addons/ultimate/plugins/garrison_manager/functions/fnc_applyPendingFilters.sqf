@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_applyPendingFilters
+Function: A3A_ultimate_garrison_manager_fnc_applyPendingFilters
 
 Description:
     Applies any pending filters to the location list

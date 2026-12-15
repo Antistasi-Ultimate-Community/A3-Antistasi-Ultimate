@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onDialogBuilt
+Function: A3A_ultimate_garrison_manager_fnc_onDialogBuilt
 
 Description:
     CBA_EVENT_DIALOG_BUILT event handler

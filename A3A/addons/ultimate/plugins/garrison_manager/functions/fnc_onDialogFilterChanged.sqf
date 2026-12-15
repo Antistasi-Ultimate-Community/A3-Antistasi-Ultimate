@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onDialogFilterChanged
+Function: A3A_ultimate_garrison_manager_fnc_onDialogFilterChanged
 
 Description:
     CBA_EVENT_DIALOG_FILTER_CHANGED event handler

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onShowMessage
+Function: A3A_ultimate_garrison_manager_fnc_onShowMessage
 
 Description:
     CBA_EVENT_SHOW_MESSAGE event handler

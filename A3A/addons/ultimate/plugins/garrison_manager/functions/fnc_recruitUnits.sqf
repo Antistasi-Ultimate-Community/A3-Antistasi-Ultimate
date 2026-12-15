@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_recruitUnits
+Function: A3A_ultimate_garrison_manager_fnc_recruitUnits
 
 Description:
     Recruit/dismiss units for given location

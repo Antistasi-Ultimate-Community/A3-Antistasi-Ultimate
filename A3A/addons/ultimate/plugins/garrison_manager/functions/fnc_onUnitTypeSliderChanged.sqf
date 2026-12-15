@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onUnitTypeSliderChanged
+Function: A3A_ultimate_garrison_manager_fnc_onUnitTypeSliderChanged
 
 Description:
     CBA_EVENT_DIALOG_UNITTYPE_SLIDER_CHANGED event handler

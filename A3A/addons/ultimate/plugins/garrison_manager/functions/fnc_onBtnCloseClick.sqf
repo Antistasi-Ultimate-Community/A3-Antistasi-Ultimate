@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onBtnCloseClick
+Function: A3A_ultimate_garrison_manager_fnc_onBtnCloseClick
 
 Description:
     CBA_EVENT_DIALOG_BTNCLOSE_CLICK event handler

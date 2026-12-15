@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onTerminateUI
+Function: A3A_ultimate_garrison_manager_fnc_onTerminateUI
 
 Description:
     CBA_EVENT_TERMINATE_UI event handler

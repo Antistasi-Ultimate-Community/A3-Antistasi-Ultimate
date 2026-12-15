@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_updateGarrisonInfo
+Function: A3A_ultimate_garrison_manager_fnc_updateGarrisonInfo
 
 Description:
     Update location lists' entry's garrison count

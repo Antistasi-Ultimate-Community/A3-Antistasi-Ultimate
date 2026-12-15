@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_garrison_rework_fnc_onToggleInteraction
+Function: A3A_ultimate_garrison_manager_fnc_onToggleInteraction
 
 Description:
     CBA_EVENT_TOGGLE_INTERACTION event handler
