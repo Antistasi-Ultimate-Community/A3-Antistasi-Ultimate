@@ -61,6 +61,10 @@ Author:
     #undef PATHTOF
     #define PATHTOF(var1) PATHTOF_SYS(PREFIX,COMPONENT_PATH_FRAGMENT,var1)
 
+    #ifndef QSUBADDON
+        #define QSUBADDON QUOTE(SUBADDON)
+    #endif // QSUBADDON
+
     // Localization strings macros
     #undef CSTRING
     #define CSTRING(var1) QUOTE(TRIPLES($STR,SUBADDON,var1))
