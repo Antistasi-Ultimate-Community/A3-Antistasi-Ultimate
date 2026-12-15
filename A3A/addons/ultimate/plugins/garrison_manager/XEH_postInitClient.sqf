@@ -16,4 +16,6 @@ GVAR(markerColorsCache) = createHashMapFromArray(["colorBLUFOR", "colorOPFOR", "
     [_x, getArray(configFile >> "CfgMarkerColors" >> _x >> "color") apply { call compile _x }];
 });
 
+[CBA_EVENT_CLIENT_INIT_DONE, LINKFUNC(onClientInitDone)] call FUNCMAIN(addEventHandler);
+
 nil;

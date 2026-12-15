@@ -4,6 +4,7 @@ PREP(makeRecruitStruct);
 PREP(onBtnCloseClick);
 PREP(onBtnRecruitClick);
 PREP(onBroadcastDelta);
+PREP(onClientInitDone);
 PREP(onDialogBuilt);
 PREP(onDialogFilterChanged);
 PREP(onDialogLoaded);

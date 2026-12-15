@@ -253,6 +253,10 @@
             <Original>The advanced garrison manager is currently in use by "%1".</Original>
             <German>Der Garnisonsmanager wird derzeit von "%1" verwendet.</German>
         </Key>
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_OpenManagerActionTitle">
+            <Original>Open Advanced Garrison Manager</Original>
+            <German>Erweiterten Garnisonsmanager öffnen</German>
+        </Key>
         <Key ID="STR_A3A_Ultimate_Garrison_Manager_Params_useAdvancedGarrisonManager">
             <Original>Use Advanced Garrison Manager</Original>
             <German>Erweiterte Garnisonsverwaltung verwenden</German>
