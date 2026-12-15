@@ -85,7 +85,7 @@ _this spawn {
     [{ player selectDiarySubject "Map" }] call CBA_fnc_execNextFrame;
 
     private _display = findDisplay 12 createDisplay QGVAR(RscDisplayEmpty);
-    private _config = configFile >> QGVAR(Config) >> "Dialog";
+    private _config = configFile >> QPREFIX >> QSUBADDON >> "Dialog";
     private _control = [_config, _display] call ESFUNC(ultimate,ui_builder,buildUI);
 
 #ifdef __EVIL_BITCH_MONSTER_OF_DEATH__
