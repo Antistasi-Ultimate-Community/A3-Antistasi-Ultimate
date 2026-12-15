@@ -11843,7 +11843,7 @@
                 <Original>TRE: enemy EW vehicles from war level</Original>
             </Key>
             <Key ID="STR_params_ewVehicleTier_desc">
-                <Original>Only with TRE. From this war level some enemy QRFs, attacks and convoys bring a vehicle with a radio jammer. Destroy it to get your radios back.</Original>
+                <Original>Requires TRE radio jamming. From this war level some enemy QRFs, attacks and convoys bring a vehicle with a radio jammer. Destroy it to get your radios back.</Original>
             </Key>
             <Key ID="STR_params_experimental">
                 <Original>EXPERIMENTAL OPTIONS</Original>
@@ -12117,7 +12117,7 @@
                 <Original>TRE: jamming strength</Original>
             </Key>
             <Key ID="STR_params_jammingPower_desc">
-                <Original>Only with TRE. Power of enemy radio tower and EW vehicle jammers.</Original>
+                <Original>Adjusts the power of enemy tower and vehicle jammers when TRE radio jamming is enabled.</Original>
             </Key>
             <Key ID="STR_params_limitWeaponsByUnitType">
                 <Original>Limit AI custom loadout weapon selections by unit type</Original>
@@ -13018,10 +13018,10 @@
                 <Turkish>ZAMANLAYICI SEÇENEKLERİ</Turkish>
             </Key>
             <Key ID="STR_params_towerJamming">
-                <Original>TRE: enemy radio towers jam radios</Original>
+                <Original>TRE: enable radio jamming</Original>
             </Key>
             <Key ID="STR_params_towerJamming_desc">
-                <Original>Only with TRE (Tactical Radio Environment). Enemy radio towers jam player radios: the closer you are to a tower, the shorter your radio range. Terrain between you and the tower protects you. The jammed bands and the power grow with the war level. Without TRE the normal tower interference is used.</Original>
+                <Original>Enables TRE jamming for enemy towers and allows EW vehicles at the configured war level. Enemy towers jam player radios: the closer you are to a tower, the shorter your radio range. Terrain between you and the tower protects you. The jammed bands and the power grow with the war level. When disabled or without TRE, normal tower interference applies.</Original>
             </Key>
             <Key ID="STR_params_townSkirmishChance">
                 <Original>Town Skirmish Chance</Original>

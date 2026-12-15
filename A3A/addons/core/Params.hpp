@@ -3223,7 +3223,7 @@ class Params
         tooltip = "$STR_params_ewVehicleTier_desc";
         values[] = {0,4,6,8};
         texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","4","6","8"};
-        default = 6;
+        default = 0;
         lockCondition = "!A3A_hasTRE;";
     };
 
