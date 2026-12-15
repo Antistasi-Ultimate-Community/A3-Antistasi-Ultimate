@@ -66,7 +66,7 @@ if (_units findIf {
 	(!isNull _vehicle) && {
 		_vehicle isKindOf "Boat" || !canMove _vehicle || {
 			if !(_vehicle isKindOf "StaticWeapon") then[{
-				!isPlayer _driver
+				!isPlayer _driver && isNull _driver
 			}, {
 				isNull objectParent player || { objectParent player isNotEqualTo attachedTo _vehicle }
 			}]
