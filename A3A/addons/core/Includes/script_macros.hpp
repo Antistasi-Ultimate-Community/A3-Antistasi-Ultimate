@@ -109,6 +109,11 @@ Author:
     #define PREPMAIN(var1) ['PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,var1))', 'FUNCMAIN(var1)'] call SLX_XEH_COMPILE_NEW
 #endif
 
+// Quote prefix
+#ifndef QPREFIX
+    #define QPREFIX QUOTE(PREFIX)
+#endif // QPREFIX
+
 // Quote quote
 #ifndef QQUOTE
     #define QQUOTE(var1) QUOTE(QUOTE(var1))
