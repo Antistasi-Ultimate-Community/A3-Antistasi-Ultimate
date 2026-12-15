@@ -181,11 +181,7 @@ if (_typeX == "rem") then {
 	] spawn SCRT_fnc_ui_showMessage;
 } else {
 	if (EGVAR(ultimate,useAdvancedGarrisonManager)) exitWith {
-		[] call EFUNC(ultimate_garrison_manager,openManager);
-
-		[{
-			[QUOTE(TRIPLES(PREFIX,ultimate_garrison_manager,event_preselectLocation)), _this] call CBA_fnc_localEvent;
-		}, [_site]] call CBA_fnc_execNextFrame;
+		[_site] call EFUNC(ultimate_garrison_manager,openManager);
 	};
 
 	positionXGarr = _site;
