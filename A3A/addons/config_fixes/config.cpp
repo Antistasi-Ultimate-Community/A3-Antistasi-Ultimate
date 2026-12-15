@@ -9,7 +9,7 @@ class CfgPatches
         units[] = {};
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3_Armor_F_Decade_MBT_02","A3_Weapons_F"};
+        requiredAddons[] = {"A3_Weapons_F"};
         author = AUTHOR;
         authors[] = { AUTHORS };
         authorUrl = "";
