@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="Ultimate_Garrison_Manager">
     <Package name="GarrisonRework">
-        <Key ID="STR_Ultimate_Garrison_Manager_Garrison_Rework_Component">
-            <Original>Garrison Management Component</Original>
-            <German>Garrison Management Komponente</German>
-        </Key>
         <Key ID="STR_Ultimate_Garrison_Manager_Garrison_Rework_Dialog_BtnRecruit_DisplayName">
             <Original>Recruit</Original>
             <German>Rekrutieren</German>
