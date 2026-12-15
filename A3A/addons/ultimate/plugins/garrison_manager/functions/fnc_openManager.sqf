@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garrison_rework_fnc_openManager
+Function: A3A_ultimate_garrison_manager_fnc_openManager
 
 Description:
     Open the advanced garrison manager dialog.
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [] call A3A_garrison_rework_fnc_openManager;
+    [] call A3A_ultimate_garrison_manager_fnc_openManager;
     (end example)
 
 Returns:
