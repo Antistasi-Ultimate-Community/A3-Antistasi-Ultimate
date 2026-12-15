@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="A3USPCM">
     <Package name="GarrisonRework">
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Component">
+            <Original>Advanced Garrison Manager</Original>
+            <German>Erweiterter Garnisonsmanager</German>
+        </Key>
         <Key ID="STR_A3A_Ultimate_Garrison_Manager_Dialog_BtnRecruit_DisplayName">
             <Original>Recruit</Original>
             <German>Rekrutieren</German>
