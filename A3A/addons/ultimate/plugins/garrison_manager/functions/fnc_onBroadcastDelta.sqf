@@ -33,12 +33,12 @@ private _controls = _rootControl getVariable QUIBVAR(controls);
 private _control = _controls get "RecruitingWarning";
 private _warnings = [];
 
-if (GVAR(hrBuffer) isEqualTo 0 && { _delta > (server getVariable "hr") }) then {
+if (GVAR(hrThreshold) isEqualTo 0 && { _delta > (server getVariable "hr") }) then {
     _warnings pushBack LLSTRING(Dialog_RecruitingWarning_HRDepleted);
 };
 
-if (GVAR(hrBuffer) isNotEqualTo 0 && { _delta + GVAR(hrBuffer) > (server getVariable "hr") }) then {
-    _warnings pushBack format[LLSTRING(Dialog_RecruitingWarning_HRBufferExceeded), GVAR(hrBuffer)];
+if (GVAR(hrThreshold) isNotEqualTo 0 && { _delta + GVAR(hrThreshold) > (server getVariable "hr") }) then {
+    _warnings pushBack format[LLSTRING(Dialog_RecruitingWarning_hrThresholdExceeded), GVAR(hrThreshold)];
 };
 
 if (server getVariable "resourcesFIA" < -(_display getVariable QGVAR(priceTag))) then {

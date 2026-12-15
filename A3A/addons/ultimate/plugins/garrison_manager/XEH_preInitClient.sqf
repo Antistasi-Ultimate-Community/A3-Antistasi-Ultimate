@@ -45,8 +45,8 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(hrBuffer), "SLIDER",
-    [LSTRING(Settings_hrBuffer_DisplayName), LSTRING(Settings_hrBuffer_Tooltip)],
+    QGVAR(hrThreshold), "SLIDER",
+    [LSTRING(Settings_hrThreshold_DisplayName), LSTRING(Settings_hrThreshold_Tooltip)],
     ["[Antistasi Ultimate]", LLSTRING(Component)],
     [0, 100, 10, 0], // min,max,default,decimals
     true, // global

@@ -133,13 +133,13 @@
             <Original>Recruitment failed to complete. Server request timed out.</Original>
             <German>Rekrutierung konnte nicht abgeschlossen werden. Serveranfrage zeitüberschritten.</German>
         </Key>
-        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Dialog_RecruitingWarning_HRBufferExceeded">
-            <Original>Number of recruited units would set HR below safety buffer of %1 HR.</Original>
-            <German>Die Anzahl der rekrutierten Einheiten würde HR unter die Grenze von %1 HR setzen.</German>
-        </Key>
         <Key ID="STR_A3A_Ultimate_Garrison_Manager_Dialog_RecruitingWarning_HRDepleted">
             <Original>You're recruiting more units than HR is available.</Original>
             <German>Du rekrutierst mehr Einheiten, als HR verfügbar ist.</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Dialog_RecruitingWarning_HRThresholdExceeded">
+            <Original>Number of recruited units would set HR below safety buffer of %1 HR.</Original>
+            <German>Die Anzahl der rekrutierten Einheiten würde HR unter die Grenze von %1 HR setzen.</German>
         </Key>
         <Key ID="STR_A3A_Ultimate_Garrison_Manager_Dialog_RecruitingWarning_InsufficientMoneyz">
             <Original>Insufficient funds to complete recruitment.</Original>
@@ -329,11 +329,11 @@
             <Original>Enable or disable the check for nearby enemies when managing the garrison.</Original>
             <German>Aktivieren oder Deaktivieren der Überprüfung auf nahe Feinde bei der Verwaltung der Garnison.</German>
         </Key>
-        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Settings_hrBuffer_DisplayName">
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Settings_hrThreshold_DisplayName">
             <Original>HR Buffer</Original>
             <German>HR-Puffer</German>
         </Key>
-        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Settings_hrBuffer_Tooltip">
+        <Key ID="STR_A3A_Ultimate_Garrison_Manager_Settings_hrThreshold_Tooltip">
             <Original>Keep HR above this threshold. Cannot recruit anymore units if you have less or equal to this many HR.</Original>
             <German>Hält HR über diesem Schwellenwert. Es können keine weiteren Einheiten rekrutiert werden, wenn weniger oder gleich viele HR vorhanden sind.</German>
         </Key>
