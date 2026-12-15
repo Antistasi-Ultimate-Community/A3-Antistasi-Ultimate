@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_buildUI
+Function: A3A_ultimate_ui_builder_fnc_buildUI
 
 Description:
     Dynamically build UI from config class
@@ -14,7 +14,7 @@ Optional:
 
 Example:
     (begin example)
-    [configFile >> QADDON >> "Dialog"] call A3USPCM_util_ui_builder_fnc_buildUI;
+    [configFile >> QADDON >> "Dialog"] call A3A_ultimate_ui_builder_fnc_buildUI;
     (end example)
 
 Returns:

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_parseControlProperty
+Function: A3A_ultimate_ui_builder_fnc_parseControlProperty
 
 Description:
     Convert "dynamic" control property strings into usable values

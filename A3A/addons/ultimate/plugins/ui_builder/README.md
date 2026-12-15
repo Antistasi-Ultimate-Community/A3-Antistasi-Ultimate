@@ -4,7 +4,7 @@ This (sub-)component provides a way to create UI elements also based on config,
 but with some flexibility and ease of use in mind. Also, such config does not
 "clutter" the root namespace but can be pulled from any sub-class.
 
-It provides a public function `A3USPCM_util_ui_builder_fnc_buildUI` which takes
+It provides a public function `A3A_ultimate_ui_builder_fnc_buildUI` which takes
 your config and an optional display and produces the desired element:
 
 ```sqf

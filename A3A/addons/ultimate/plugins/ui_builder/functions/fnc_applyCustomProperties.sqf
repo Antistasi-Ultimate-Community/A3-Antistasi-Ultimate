@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_applyCustomProperties
+Function: A3A_ultimate_ui_builder_fnc_applyCustomProperties
 
 Description:
     Apply user-defined properties from "Properties" class of the config.

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_buildControl
+Function: A3A_ultimate_ui_builder_fnc_buildControl
 
 Description:
     Build single UI control element from config

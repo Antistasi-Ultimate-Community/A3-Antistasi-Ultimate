@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_getNextIDC
+Function: A3A_ultimate_ui_builder_fnc_getNextIDC
 
 Description:
     Get the next available IDC based on the current IDC base.

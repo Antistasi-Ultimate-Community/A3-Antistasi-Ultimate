@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_dumpControl
+Function: A3A_ultimate_ui_builder_fnc_dumpControl
 
 Description:
     Dump control and children to RPT
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [_control] call A3USPCM_util_ui_builder_fnc_dumpControl;
+    [_control] call A3A_ultimate_ui_builder_fnc_dumpControl;
     (end example)
 
 Returns:

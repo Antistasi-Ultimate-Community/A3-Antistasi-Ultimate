@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3USPCM_util_ui_builder_fnc_applyTypeSpecific
+Function: A3A_ultimate_ui_builder_fnc_applyTypeSpecific
 
 Description:
     Apply type specific properties from config to UI element
