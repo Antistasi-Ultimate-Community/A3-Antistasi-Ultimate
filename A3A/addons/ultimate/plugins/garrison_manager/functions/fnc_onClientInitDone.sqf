@@ -28,7 +28,7 @@ if (EGVAR(ultimate,useAdvancedGarrisonManager)) then {
 
         missionNamespace getVariable "mapX" addAction[
             LLSTRING(OpenManagerActionTitle),
-            LINKFUNC(openManager),
+            { [] call FUNC(openManager) },
             nil,
             0,
             false,
