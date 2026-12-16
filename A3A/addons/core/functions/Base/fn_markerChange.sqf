@@ -64,6 +64,10 @@ if (_winner == teamPlayer) then
 	private _oldGarrison = units _loser select { _x getVariable ["markerX", ""] == _markerX };
 	{ [_x] remoteExec ["A3A_fnc_surrenderAction", _x] } forEach _oldGarrison;
 
+	// Remove AI from UAVs (radar, SAM, etc) on marker capture, so rebel AI doesn't destroy captured zone UAVs
+	private _uavs = allUnitsUAV select { side _x isEqualTo _loser && {_x inArea _markerX}};
+	_uavs apply { [_x] remoteExec ["deleteVehicleCrew", _x] };
+
 	// Cap to 0.6 max to reward captures without previous support calls
 	private _resources = [_loser, teamPlayer, _markerX, 0.6] call A3A_fnc_maxDefenceSpend;
 
