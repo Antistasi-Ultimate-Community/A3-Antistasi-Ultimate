@@ -1,9 +1,6 @@
 class PREFIX {
     class Params {
-        class AllParams {
-            class dependencies;
-        };
-        class BMParams: AllParams {};
+        class BMParams;
 
         class disableTrader: BMParams {
             class dependencies {
