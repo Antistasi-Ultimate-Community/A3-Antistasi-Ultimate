@@ -24,7 +24,7 @@
 
 #include "..\..\script_component.hpp"
 if (!hasInterface || {
-	_this isNotEqualTo []
+	_this isEqualTo []
 }) exitWith {
 	[]
 };
