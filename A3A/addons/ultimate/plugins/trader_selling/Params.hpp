@@ -6,7 +6,7 @@ class PREFIX {
         class BMParams: AllParams {};
 
         class disableTrader: BMParams {
-            class dependencies: dependencies {
+            class dependencies {
                 class vanillaArmsDealer;
                 class GVAR(sellPriceMultiplier): vanillaArmsDealer {};
             };
