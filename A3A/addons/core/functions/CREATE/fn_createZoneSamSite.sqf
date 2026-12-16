@@ -8,7 +8,7 @@
 	Params:
 		_markerX <STRING> Zone marker
 		_sideX <SIDE> Zone side
-		_destroyedCooldown <SCALAR> Seconds added to the zone's SAM respawn cooldown when a SAM vehicle is destroyed
+		_addedCooldown <SCALAR> Seconds added to the zone's SAM respawn cooldown when a SAM vehicle is destroyed
 	
 	Dependencies:
 		A3A_fnc_findSpawnPosition
@@ -32,7 +32,7 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-params ["_markerX", "_sideX", "_destroyedCooldown"];
+params ["_markerX", "_sideX", "_addedCooldown"];
 
 private _faction = Faction(_sideX);
 private _groups = [];
@@ -52,6 +52,8 @@ private _samType = _faction getOrDefault ["vehicleSam", ""];
 		default { _x };
 	};
 } forEach [_radarType, _samType];
+
+garrison setVariable [_markerX + "_addedCoolDown", _addedCooldown];
 
 // don't spawn if SAM was destroyed and still on cooldown
 if (garrison getVariable [_markerX + "_samDestroyedCD", 0] isNotEqualTo 0) exitWith { [_groups, _soldiers, _vehicles, _spawnsUsed] };
@@ -100,7 +102,8 @@ _spawnsUsed pushBack _spawnParameter#2;
 		if (_marker isNotEqualTo "") then {
 			private _varName = _marker + "_samDestroyedCD";
 			private _previousValue = garrison getVariable [_varName, 0];
-			garrison setVariable [_varName, (_previousValue + _destroyedCooldown), true];
+			private _addedCoolDown = garrison getVariable [_marker + "_addedCoolDown", 0];
+			garrison setVariable [_varName, (_previousValue + _addedCoolDown), true];
 		};
 	}];
 } forEach [_radarType, _samType];
