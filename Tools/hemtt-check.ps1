@@ -18,6 +18,8 @@
     The directory where the HEMTT check report will be saved.
 .PARAMETER Exclude
     An array of addon names to exclude from the HEMTT check (default: "garage").
+.PARAMETER NoBaseline
+    Skips baseline analysis and only reports current diagnostics.
 .PARAMETER Pedantic
     Enables pedantic mode for the HEMTT check.
 .PARAMETER Restore
@@ -34,6 +36,7 @@ param (
     [string]$Hemtt = 'hemtt',
     [string]$ReportDirectory = (Join-Path $PSScriptRoot '..\A3A\.hemttout\baseline-check'),
     [string[]]$Exclude = @("garage"),
+    [switch]$NoBaseline,
     [switch]$Pedantic,
     [switch]$Restore,
     [switch]$Help
@@ -196,7 +199,6 @@ function Invoke-HemttBaselineCheck {
         [string]$BaselinePath,
         [string]$Hemtt,
         [string]$ReportDirectory,
-        [switch]$Pedantic,
         [string[]]$Exclude
     )
 
@@ -213,15 +215,28 @@ function Invoke-HemttBaselineCheck {
     New-Item -ItemType Directory -Path $reportPath -Force | Out-Null
     Push-Location $project
     try {
-        $FullCommand = "$command check --no-color $(If ($Pedantic) { '-p' })"
+        $FullCommand = [System.Collections.ArrayList]@($command, "check", $(If ($Pedantic) { '-p' }))
         Verbose "Running HEMTT check with command: $FullCommand"
-        $output = @(& $command check --no-color $(If ($Pedantic) { '-p' }) 2>&1 | ForEach-Object { $_.ToString() })
+
+        if ($NoBaseline) {
+            Invoke-Expression ($FullCommand -join ' ')
+        } else {
+            $FullCommand.Add("--no-color") | Out-Null
+            $exe,$args = $FullCommand
+            $output = @(& $exe @args 2>&1 | ForEach-Object { $_.ToString() })
+        }
+
         $exitCode = $LASTEXITCODE
         Verbose "HEMTT check completed with exit code $exitCode"
     } finally {
         Pop-Location
         Restore-Addons -ProjectPath $ProjectPath -Exclude $Exclude
     }
+
+    if ($NoBaseline) {
+        Exit $exitCode
+    }
+    
     $currentText = $output -join "`n"
     $currentText | Set-Content -LiteralPath (Join-Path $reportPath 'hemtt-output.txt') -Encoding utf8
     $result = New-HemttCheckResult $baselineText $currentText $exitCode
@@ -244,7 +259,10 @@ function Invoke-HemttBaselineCheck {
         $output | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
     }
     # Write-Host "`nFull output and comparison: $reportPath"
-    return $result
+
+    if ($result.failed) {
+        Exit 1
+    }
 }
 
 if ($Restore) {
@@ -253,8 +271,9 @@ if ($Restore) {
 }
 
 $ErrorActionPreference = 'Stop'
-$result = Invoke-HemttBaselineCheck $ProjectPath $BaselinePath $Hemtt $ReportDirectory $Exclude $Pedantic
-
-if ($result.failed) {
-    Exit 1
-}
+Invoke-HemttBaselineCheck `
+    -ProjectPath $ProjectPath `
+    -BaselinePath $BaselinePath `
+    -Hemtt $Hemtt `
+    -ReportDirectory $ReportDirectory `
+    -Exclude $Exclude
