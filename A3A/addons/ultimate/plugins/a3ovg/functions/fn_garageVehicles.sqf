@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_garageVehicles
+Function: A3A_ultimate_a3ovg_fnc_garageVehicles
 
 Description:
     Adds vehicles to the garage based on their class.

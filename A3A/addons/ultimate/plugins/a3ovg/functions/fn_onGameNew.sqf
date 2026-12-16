@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_onGameNew
+Function: A3A_ultimate_a3ovg_fnc_onGameNew
 
 Description:
     Handles the event when a new game is created on the server.

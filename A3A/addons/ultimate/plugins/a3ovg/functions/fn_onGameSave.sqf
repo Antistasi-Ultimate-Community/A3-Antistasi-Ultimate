@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_onGameSave
+Function: A3A_ultimate_a3ovg_fnc_onGameSave
 
 Description:
     CBA event handler function called when a game is saved.

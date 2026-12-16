@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_migrateHRGarage
+Function: A3A_ultimate_a3ovg_fnc_migrateHRGarage
 
 Description:
     Migrates legacy HR Garage stored vehicle data to A3OVG.

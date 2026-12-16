@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_vehicleStateSerialize
+Function: A3A_ultimate_a3ovg_fnc_vehicleStateSerialize
 
 Description:
     Serializes the state of a vehicle

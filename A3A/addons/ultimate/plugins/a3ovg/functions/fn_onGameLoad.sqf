@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_onGameLoad
+Function: A3A_ultimate_a3ovg_fnc_onGameLoad
 
 Description:
     CBA_EVENT_SERVER_GAME_LOAD event handler

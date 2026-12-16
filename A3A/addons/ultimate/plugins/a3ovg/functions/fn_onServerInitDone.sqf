@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_onServerInitDone
+Function: A3A_ultimate_a3ovg_fnc_onServerInitDone
 
 Description:
     CBA event handler function called when server initialization is complete.

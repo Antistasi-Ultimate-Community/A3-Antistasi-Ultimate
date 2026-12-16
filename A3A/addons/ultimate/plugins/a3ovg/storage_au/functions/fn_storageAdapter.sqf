@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_storage_au_fnc_storageAdapter
+Function: A3A_ultimate_a3ovg_storage_au_fnc_storageAdapter
 
 Description:
     Storage adapter implementation for Antistasi Ultimate.

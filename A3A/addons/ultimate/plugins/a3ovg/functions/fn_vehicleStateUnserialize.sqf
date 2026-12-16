@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_vehicleStateUnserialize
+Function: A3A_ultimate_a3ovg_fnc_vehicleStateUnserialize
 
 Description:
     Unserializes the state of a vehicle

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_onGameDeleted
+Function: A3A_ultimate_a3ovg_fnc_onGameDeleted
 
 Description:
     CBA event handler function called when a saved game is deleted.

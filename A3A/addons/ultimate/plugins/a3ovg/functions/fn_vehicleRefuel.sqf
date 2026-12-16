@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_vehicleRefuel
+Function: A3A_ultimate_a3ovg_fnc_vehicleRefuel
 
 Description:
     Refuels a vehicle from available fuel sources.

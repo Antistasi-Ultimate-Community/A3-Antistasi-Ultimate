@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_checkResupply
+Function: A3A_ultimate_a3ovg_fnc_checkResupply
 
 Description:
     Check if garage can resupply vehicles
@@ -12,7 +12,7 @@ Optional:
 
 Example:
     (begin example)
-    [A3OVG_RESUPPLY_AMMO] call A3A_garage_a3ovg_fnc_checkResupply;
+    [A3OVG_RESUPPLY_AMMO] call A3A_ultimate_a3ovg_fnc_checkResupply;
     (end example)
 
 Returns:

@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_a3ovg_fnc_vehicleIsRepairSource
+Function: A3A_ultimate_a3ovg_fnc_vehicleIsRepairSource
 
 Description:
     Checks if a vehicle is a repair source
