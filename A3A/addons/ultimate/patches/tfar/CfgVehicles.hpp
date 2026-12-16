@@ -20,7 +20,7 @@ class CfgVehicles {
         destrType = "DestructNo";
         scope = 2;
         scopeCurator = 2;
-        model = QPATHTOFOLDER(patches\scr536.p3d);
+        model = QPATHTOFOLDER(patches\tfar\scr536.p3d);
         displayName = "SCR-536 Handie Talkie";
     };
 };

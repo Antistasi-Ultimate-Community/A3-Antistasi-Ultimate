@@ -7,7 +7,7 @@ class CfgWeapons {
         descriptionShort = "SCR-536";
         scope = 2;
         scopeCurator = 2;
-        model = QPATHTOFOLDER(patches\scr536.p3d);
+        model = QPATHTOFOLDER(patches\tfar\scr536.p3d);
         picture = QPATHTOFOLDER(patches\tfar\data\scr536_ca.paa);
         tf_prototype = 1;
         tf_range = 1000;
