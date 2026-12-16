@@ -6,10 +6,6 @@ class EditorData
 	scaleGridStep=1;
 	autoGroupingDist=10;
 	toggles=1025;
-	mods[]=
-	{
-		"3denEnhanced"
-	};
 	class ItemIDProvider
 	{
 		nextID=1454;
@@ -20,14 +16,14 @@ class EditorData
 	};
 	class LayerIndexProvider
 	{
-		nextID=412;
+		nextID=434;
 	};
 	class Camera
 	{
 		pos[]={2865.2764,70.832298,4870.1104};
-		dir[]={-0.69080424,-0.45422673,0.56255734};
-		up[]={-0.35221332,0.89088595,0.28682551};
-		aside[]={0.63145816,6.4028427e-09,0.77541232};
+		dir[]={-0.74518436,-0.46266571,0.48025465};
+		up[]={-0.38889864,0.8865326,0.25063658};
+		aside[]={0.54172206,2.3981556e-08,0.84056032};
 	};
 };
 binarizationWanted=0;
@@ -627,23 +623,6 @@ class Mission
 							angle=73.919968;
 							id=1387;
 							atlOffset=-0.00028038025;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 					};
 					id=0;
@@ -1734,7 +1713,7 @@ class Mission
 					colorName="ColorRed";
 					a=163.09485;
 					b=299.16492;
-					angle=178.80995;
+					angle=178.80994;
 					id=962;
 					atlOffset=0.010000229;
 				};
@@ -1820,23 +1799,6 @@ class Mission
 					b=3;
 					id=1394;
 					atlOffset=-2.9087067e-05;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="ENH_markerShape";
-							expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="NONE";
-								};
-							};
-						};
-						nAttributes=1;
-					};
 				};
 				class Item83
 				{
@@ -1851,23 +1813,6 @@ class Mission
 					angle=232.78598;
 					id=1404;
 					atlOffset=-0.0075035095;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="ENH_markerShape";
-							expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="NONE";
-								};
-							};
-						};
-						nAttributes=1;
-					};
 				};
 				class Item84
 				{
@@ -1882,23 +1827,6 @@ class Mission
 					angle=232.78598;
 					id=1396;
 					atlOffset=0.031036377;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="ENH_markerShape";
-							expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="NONE";
-								};
-							};
-						};
-						nAttributes=1;
-					};
 				};
 				class Item85
 				{
@@ -1912,23 +1840,6 @@ class Mission
 					b=5;
 					angle=308.95718;
 					id=1407;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="ENH_markerShape";
-							expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="NONE";
-								};
-							};
-						};
-						nAttributes=1;
-					};
 				};
 				class Item86
 				{
@@ -1942,23 +1853,6 @@ class Mission
 					b=5;
 					angle=311.55142;
 					id=1408;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="ENH_markerShape";
-							expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="NONE";
-								};
-							};
-						};
-						nAttributes=1;
-					};
 				};
 				class Item87
 				{
@@ -1970,26 +1864,9 @@ class Mission
 					colorName="ColorEAST";
 					a=159.40349;
 					b=187.97774;
-					angle=322.79639;
+					angle=322.79636;
 					id=1397;
 					atlOffset=-0.28747606;
-					class CustomAttributes
-					{
-						class Attribute0
-						{
-							property="ENH_markerShape";
-							expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-							class Value
-							{
-								class data
-								{
-									singleType="STRING";
-									value="NONE";
-								};
-							};
-						};
-						nAttributes=1;
-					};
 				};
 			};
 			id=11;
@@ -3403,23 +3280,6 @@ class Mission
 							b=1.7589999;
 							id=1371;
 							atlOffset=-0.31486511;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item23
 						{
@@ -3434,23 +3294,6 @@ class Mission
 							angle=340.71106;
 							id=1368;
 							atlOffset=-1.0964394;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item24
 						{
@@ -3465,23 +3308,6 @@ class Mission
 							angle=70.740692;
 							id=1369;
 							atlOffset=0.52562714;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item25
 						{
@@ -3509,23 +3335,6 @@ class Mission
 							angle=89.54998;
 							id=1381;
 							atlOffset=0.60506439;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item27
 						{
@@ -3538,23 +3347,6 @@ class Mission
 							b=1.7589999;
 							id=1383;
 							atlOffset=-0.31399918;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item28
 						{
@@ -3569,23 +3361,6 @@ class Mission
 							angle=269.53201;
 							id=1434;
 							atlOffset=0.60499954;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item29
 						{
@@ -3770,7 +3545,7 @@ class Mission
 							colorName="ColorGreen";
 							a=85.720116;
 							b=69.255821;
-							angle=228.3596;
+							angle=228.35959;
 							id=108;
 							atlOffset=-0.00319767;
 						};
@@ -4118,7 +3893,7 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=5;
-							angle=7.1199923;
+							angle=7.1199918;
 							id=667;
 							atlOffset=0.0057554245;
 						};
@@ -4531,23 +4306,6 @@ class Mission
 							angle=180.08595;
 							id=1365;
 							atlOffset=-0.097999573;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item66
 						{
@@ -4588,23 +4346,6 @@ class Mission
 							b=9.835;
 							angle=254.66701;
 							id=1374;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item69
 						{
@@ -4617,23 +4358,6 @@ class Mission
 							a=3;
 							b=3;
 							id=1430;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item70
 						{
@@ -4647,23 +4371,6 @@ class Mission
 							b=7.7719998;
 							angle=310.78101;
 							id=1427;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item71
 						{
@@ -4689,23 +4396,6 @@ class Mission
 							a=3;
 							b=3;
 							id=1440;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item73
 						{
@@ -4717,26 +4407,9 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=7.7880001;
-							angle=244.11299;
+							angle=244.11298;
 							id=1437;
 							atlOffset=-0.0004901886;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item74
 						{
@@ -4748,7 +4421,7 @@ class Mission
 							colorName="ColorGUER";
 							a=69.50563;
 							b=76.960976;
-							angle=333.00912;
+							angle=333.00909;
 							id=1438;
 						};
 						class Item75
@@ -4763,23 +4436,6 @@ class Mission
 							b=3;
 							id=1451;
 							atlOffset=0.00025081635;
-							class CustomAttributes
-							{
-								class Attribute0
-								{
-									property="ENH_markerShape";
-									expression="if (_value != 'NONE' && isServer) then {_this setMarkerShape _value}";
-									class Value
-									{
-										class data
-										{
-											singleType="STRING";
-											value="NONE";
-										};
-									};
-								};
-								nAttributes=1;
-							};
 						};
 						class Item76
 						{
@@ -10738,7 +10394,7 @@ class Mission
 							type="rectangle";
 							a=63.94352;
 							b=62.117893;
-							angle=91.720222;
+							angle=91.720215;
 							id=1424;
 							atlOffset=0.80842209;
 						};
@@ -10751,7 +10407,7 @@ class Mission
 							type="rectangle";
 							a=18.579231;
 							b=16.487377;
-							angle=91.720215;
+							angle=91.720207;
 							id=1425;
 							atlOffset=3.3980789;
 						};
@@ -21458,7 +21114,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4652.2109,17.437805,2824.8123};
-				angles[]={0,2.2383883,-0};
+				angles[]={0,2.2383883,0};
 			};
 			side="Empty";
 			flags=5;
@@ -21467,6 +21123,7 @@ class Mission
 			};
 			id=1402;
 			type="Land_Cargo_Tower_V1_F";
+			atlOffset=-4.7683716e-07;
 		};
 		class Item783
 		{
@@ -21646,7 +21303,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4735.481,48.386734,2710.1624};
-				angles[]={-0,3.2272303,0};
+				angles[]={0,3.2272303,0};
 			};
 			side="Empty";
 			flags=4;
@@ -21662,7 +21319,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4714.1768,9.2416286,2932.053};
-				angles[]={0,4.4943047,-0};
+				angles[]={0,4.4943047,0};
 			};
 			side="Empty";
 			flags=5;
@@ -21671,7 +21328,7 @@ class Mission
 			};
 			id=1411;
 			type="Land_Cargo_Patrol_V1_F";
-			atlOffset=-0.37844706;
+			atlOffset=-0.37844658;
 		};
 		class Item789
 		{
@@ -21679,7 +21336,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4768.3237,29.941092,2846.8088};
-				angles[]={0,0.15493685,-0};
+				angles[]={0,0.15493685,0};
 			};
 			side="Empty";
 			flags=5;
@@ -21695,7 +21352,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4770.9019,8.6210899,2966.8823};
-				angles[]={0,1.2911198,-0};
+				angles[]={0,1.2911198,0};
 			};
 			side="Empty";
 			flags=5;
@@ -21704,6 +21361,7 @@ class Mission
 			};
 			id=1413;
 			type="Land_GuardTower_02_F";
+			atlOffset=-4.7683716e-07;
 		};
 		class Item791
 		{
@@ -21711,7 +21369,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4659.772,27.788704,2941.4583};
-				angles[]={0,2.2383883,-0};
+				angles[]={0,2.2383883,0};
 			};
 			side="Empty";
 			flags=5;
@@ -21720,6 +21378,7 @@ class Mission
 			};
 			id=1414;
 			type="Land_Cargo_Tower_V1_F";
+			atlOffset=9.5367432e-07;
 		};
 		class Item792
 		{
@@ -21727,7 +21386,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={4580.416,19.974903,2838.6038};
-				angles[]={0,0.55236912,-0};
+				angles[]={0,0.55236912,0};
 			};
 			side="Empty";
 			flags=5;
@@ -21736,6 +21395,7 @@ class Mission
 			};
 			id=1416;
 			type="Land_Cargo_Patrol_V1_F";
+			atlOffset=-9.5367432e-07;
 		};
 		class Item793
 		{
@@ -21786,7 +21446,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={667.09399,9.9799995,6976.061};
-				angles[]={-0,2.6480112,0};
+				angles[]={0,2.6480112,0};
 			};
 			side="Empty";
 			flags=4;
@@ -21802,7 +21462,7 @@ class Mission
 			class PositionInfo
 			{
 				position[]={9988.9043,14.54063,1328.1207};
-				angles[]={0,1.4363358,-0};
+				angles[]={0,1.4363358,0};
 			};
 			side="Empty";
 			flags=5;
