@@ -66,7 +66,7 @@ class scr536_radio_dialog
     class image: RscBackPicture
     {
         idc = 100200;
-        text = "x\A3A\addons\ultimate\patches\tfar\data\radio_paper_background_ca.paa";
+        text = QPATHTOFOLDER(patches\tfar\data\radio_paper_background_ca.paa);
         moving = 1;
         x = QUOTE(0.304062 * safezoneW + safezoneX);
         y = QUOTE(0.225 * safezoneH + safezoneY);
