@@ -1,4 +1,5 @@
 .vscode/
+.exclude/
 .github/*
 !.github/workflows/
 .hemttout/
