@@ -350,6 +350,9 @@ private _typeVehX = selectRandom ( switch true do {
 private _LeadText = localize "STR_marker_convoy_lead_vehicle";
 private _vehLead = [_typeVehX, _LeadText] call _fnc_spawnConvoyVehicle;
 
+// With TRE, one escort vehicle may carry a radio jammer
+[_vehiclesX - [_vehObj], 0.5] call A3A_fnc_addEWJammer;
+
 // Apply convoy resource cost, if it's from attack or defence pool
 if (_resPool != "legacy") then {
     private _resources = 10 * count _soldiers;
