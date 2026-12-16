@@ -70,13 +70,11 @@ switch (_varName) do {
     case 'aggressionOccupants': {
         aggressionLevelOccupants = _varValue select 0;
         aggressionStackOccupants = +(_varValue select 1);
-        [true] spawn A3A_fnc_calculateAggression;
     };
 
     case 'aggressionInvaders': {
         aggressionLevelInvaders = _varValue select 0;
         aggressionStackInvaders = +(_varValue select 1);
-        [true] spawn A3A_fnc_calculateAggression;
     };
 
     case 'inactivityRivals': {
