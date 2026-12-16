@@ -30,7 +30,7 @@ private _data = createHashMap;
 
 private _pluginsData = ["saveDataPlugins"] call FUNCMAIN(returnSavedStat);
 if (!isNil "_pluginsData" && { _pluginsData isEqualType createHashMap }) then {
-    private _savedData = _pluginsData get QADDON;
+    private _savedData = _pluginsData get QSUBADDON;
     if (isNil "_savedData") exitWith {};
     if !(_savedData isEqualType createHashMap) exitWith {
         Error("A3OVG save data is invalid; initializing empty garage.");

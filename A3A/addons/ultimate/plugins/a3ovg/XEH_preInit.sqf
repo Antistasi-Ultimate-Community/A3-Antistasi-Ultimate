@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 
-ADDON = false;
+SUBADDON = false;
 #include "XEH_PREP.hpp"
-ADDON = true;
+SUBADDON = true;
 
 INFO_1("A3 Open Vehicle Garage %1 detected.",getText(configFile >> "CfgPatches" >> "a3ovg_main" >> "versionStr"));
 
