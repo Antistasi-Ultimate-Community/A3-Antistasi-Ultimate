@@ -17,7 +17,7 @@ class CfgPatches
         };
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3A_events"};
+        requiredAddons[] = {"A3A_core","A3A_events"};
         author = AUTHOR;
         authors[] = { AUTHORS };
         authorUrl = "";
