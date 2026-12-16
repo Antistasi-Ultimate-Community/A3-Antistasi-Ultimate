@@ -506,6 +506,7 @@ class CfgFunctions
 
         class ModsAndDLC {
             file = QPATHTOFOLDER(functions\ModsAndDLC);
+            class addEWJammer {};
             class darkMapFix {};
             class getModOfConfigClass {};
         };

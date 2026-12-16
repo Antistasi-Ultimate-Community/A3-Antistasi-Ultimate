@@ -3199,6 +3199,33 @@ class Params
         texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","$STR_antistasi_dialogs_generic_button_yes_text"};
         default = 0;
     };
+    class EGVAR(ultimate,towerJamming) : ExperimentalParams
+    {
+        title = "$STR_params_towerJamming";
+        tooltip = "$STR_params_towerJamming_desc";
+        values[] = {0,1};
+        texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","$STR_antistasi_dialogs_generic_button_yes_text"};
+        default = 0;
+        lockCondition = "!A3A_hasTRE;";
+    };
+    class EGVAR(ultimate,jammingPower) : ExperimentalParams
+    {
+        title = "$STR_params_jammingPower";
+        tooltip = "$STR_params_jammingPower_desc";
+        values[] = {25,50,100,200,400};
+        texts[] = {"0.25x","0.5x","1.0x","2.0x","4.0x"};
+        default = 100;
+        lockCondition = "!A3A_hasTRE;";
+    };
+    class EGVAR(ultimate,ewVehicleTier) : ExperimentalParams
+    {
+        title = "$STR_params_ewVehicleTier";
+        tooltip = "$STR_params_ewVehicleTier_desc";
+        values[] = {0,4,6,8};
+        texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","4","6","8"};
+        default = 0;
+        lockCondition = "!A3A_hasTRE;";
+    };
 
     class DevelopmentParamsSpacer : AllParams
     {
