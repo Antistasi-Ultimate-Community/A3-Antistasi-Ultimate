@@ -32,7 +32,7 @@
 #include "vehicles_android.hpp"
 #include "vehicles_cwriiibaf.hpp"
 #include "vehicles_cwriiiusmc.hpp"
-#include "vehicles_noraf.hpp"
+#include "vehicles_NorAF.hpp"
 #include "vehicles_hafm.hpp"
 #include "vehicles_ffp.hpp"
 #include "vehicles_apex.hpp"

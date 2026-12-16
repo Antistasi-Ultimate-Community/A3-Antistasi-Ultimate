@@ -41,3 +41,14 @@ _veh setVariable ["owner",_groupX,true];
 
 leader _groupX assignAsDriver _veh;
 {[_x] orderGetIn true; [_x] allowGetIn true} forEach units _groupX;
+
+// Keep the squad in its vehicle while it is ordered to mount (same as _fnc_keepMounted in fn_vehStats)
+{_x disableAI "AUTOCOMBAT"} forEach units _groupX;
+_groupX setBehaviourStrong "AWARE";
+_groupX setVariable ["A3A_forceDismount", nil];
+_groupX setVariable ["A3A_forceMount", true, true];
+// Vehicles unload their cargo when the group sees enemies. Turn that off, keeping the vehicle's own setting for dismount.
+if (isNil {_veh getVariable "A3A_unloadInCombat"}) then {
+	_veh setVariable ["A3A_unloadInCombat", canUnloadInCombat _veh, true];
+};
+[_veh, [false, false]] remoteExec ["setUnloadInCombat", _veh];

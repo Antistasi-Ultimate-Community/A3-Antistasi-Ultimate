@@ -1170,6 +1170,15 @@
                 <Chinesesimp>Antistasi Ultimate - Republic of Yulakia</Chinesesimp>
                 <Turkish>Antistasi Ultimate - Republic of Yulakia</Turkish>
             </Key>
+            <Key ID="STR_antistasi_mission_info_zimma_blurb_text">
+                <Original>Gonna be a Red Christmas...</Original>
+            </Key>
+            <Key ID="STR_antistasi_mission_info_zimma_mapname_short_text">
+                <Original>Antistasi Ultimate Zimma</Original>
+            </Key>
+            <Key ID="STR_antistasi_mission_info_zimma_mapname_text">
+                <Original>Antistasi Ultimate - Christmas Island</Original>
+            </Key>
         </Container>
     </Package>
 </Project>

@@ -21,7 +21,7 @@ class A3A {
 };
 
 
-#define A3A_Mission(MAPNAME, BRIEFINGLOCSTRING) class Antistasi_##MAPNAME { briefingName = BRIEFINGLOCSTRING; directory = QUOTE(x\A3A\addons\maps\Antistasi_##MAPNAME##.##MAPNAME); };
+#define A3A_Mission(MAPNAME, BRIEFINGLOCSTRING) class Antistasi_##MAPNAME { briefingName = BRIEFINGLOCSTRING; directory = QUOTE(x\A3A\addons\maps\DOUBLES(Antistasi,MAPNAME).MAPNAME); };
 
 class CfgMissions
 {
@@ -97,6 +97,7 @@ class CfgMissions
 		A3A_Mission(d41_ruegen, "Antistasi Ultimate - Ruegen")
 		A3A_Mission(IslaPera, "Antistasi Ultimate - IslaPera")
 		A3A_Mission(brf_sumava_winter, "Antistasi Ultimate - Sumava Winter")
+		A3A_Mission(zimma, "Antistasi Ultimate - Christmas Island")
 #if __A3_DEBUG__
         A3A_Mission(Stratis, $STR_antistasi_mission_info_Stratis_mapname_text)
 #endif

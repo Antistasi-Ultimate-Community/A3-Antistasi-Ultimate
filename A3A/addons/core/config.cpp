@@ -202,7 +202,7 @@ class A3A {
 
 #include "keybinds.hpp"
 
-#include "Scripts\MagRepack\MagRepack_config.hpp"
+#include "Scripts\MagRepack\MagRepack_Config.hpp"
 
 class CfgMPGameTypes 
 {

@@ -4,6 +4,29 @@ if (hcSelected player isEqualTo []) exitWith {
 private ["_groupX","_veh","_textX","_unitsX"];
 
 if (_this select 0 == "mount") exitWith {
+	// Keep the squad in its vehicle while it is ordered to mount (fn_attackDrillAI checks A3A_forceMount)
+	private _fnc_keepMounted = {
+		params ["_groupX", "_veh"];
+		{_x disableAI "AUTOCOMBAT"} forEach units _groupX;
+		_groupX setBehaviourStrong "AWARE";
+		_groupX setVariable ["A3A_forceDismount", nil];
+		_groupX setVariable ["A3A_forceMount", true, true];
+		// Vehicles unload their cargo when the group sees enemies. Turn that off, keeping the vehicle's own setting for dismount.
+		if (isNil {_veh getVariable "A3A_unloadInCombat"}) then {
+			_veh setVariable ["A3A_unloadInCombat", canUnloadInCombat _veh, true];
+		};
+		[_veh, [false, false]] remoteExec ["setUnloadInCombat", _veh];
+	};
+	// Undo _fnc_keepMounted
+	private _fnc_releaseMount = {
+		params ["_groupX", "_veh"];
+		{_x enableAI "AUTOCOMBAT"} forEach units _groupX;
+		_groupX setVariable ["A3A_forceDismount", true];
+		_groupX setVariable ["A3A_forceMount", nil, true];
+		[_veh, [_veh getVariable ["A3A_unloadInCombat", true], false]] remoteExec ["setUnloadInCombat", _veh];
+		_veh setVariable ["A3A_unloadInCombat", nil, true];
+	};
+
 	_textX = "";
 	{
 		_groupX = _x;
@@ -18,18 +41,18 @@ if (_this select 0 == "mount") exitWith {
 			if (count allTurrets [_veh, false] > 0) then {_transporte = false};
 			if (_transporte) then {
 				if (leader _groupX in _veh) then {
-						_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
-						{[_x] orderGetIn false; [_x] allowGetIn false} forEach units _groupX;
-				        _groupX setVariable ["A3A_forceDismount", true];
+					_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
+					{[_x] orderGetIn false; [_x] allowGetIn false} forEach units _groupX;
+					[_groupX, _veh] call _fnc_releaseMount;
 				} else {
-						_textX = format [localize "STR_A3A_reinf_vehStat_boarding_1",groupId _groupX,_textX];
-						{[_x] orderGetIn true; [_x] allowGetIn true} forEach units _groupX;
-					    _groupX setVariable ["A3A_forceDismount", nil];
-					};
+					_textX = format [localize "STR_A3A_reinf_vehStat_boarding_1",groupId _groupX,_textX];
+					{[_x] orderGetIn true; [_x] allowGetIn true} forEach units _groupX;
+					[_groupX, _veh] call _fnc_keepMounted;
+				};
 			} else {
 				if (leader _groupX in _veh) then {
 					_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
-					_groupX setVariable ["A3A_forceDismount", true];
+					[_groupX, _veh] call _fnc_releaseMount;
 					if (canMove _veh) then {
 						{[_x] orderGetIn false; [_x] allowGetIn false} forEach assignedCargo _veh;
 					} else {
@@ -39,7 +62,7 @@ if (_this select 0 == "mount") exitWith {
 				} else {
 					_textX = format [localize "STR_A3A_reinf_vehStat_boarding_1",groupId _groupX,_textX];
 					{[_x] orderGetIn true; [_x] allowGetIn true} forEach units _groupX;
-				_groupX setVariable ["A3A_forceDismount", nil];
+					[_groupX, _veh] call _fnc_keepMounted;
 				};
 			};
 		};

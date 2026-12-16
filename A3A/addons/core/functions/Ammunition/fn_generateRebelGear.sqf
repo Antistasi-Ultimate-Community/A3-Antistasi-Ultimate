@@ -25,7 +25,7 @@
 */
 
 #include "..\..\script_component.hpp"
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"     // jna_datalist indices
+#include "\a3\ui_f\hpp\defineresincldesign.inc"     // jna_datalist indices
 FIX_LINE_NUMBERS()
 if (!isServer) exitWith { Error("Server-only function miscalled") };
 Info("Started updating A3A_rebelGear");

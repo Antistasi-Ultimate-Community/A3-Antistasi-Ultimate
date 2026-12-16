@@ -169,7 +169,8 @@ while {true} do
 				if (_exit) exitWith {};
 				} forEach units _groupX;
 				};
-			if !(isNull(_transporte)) then
+			// Don't kick the squad out of its vehicle on contact if the player ordered it to mount (fn_vehStats / fn_addSquadVeh)
+			if (!(isNull(_transporte)) and !(_groupX getVariable ["A3A_forceMount",false])) then
 				{
 				if !(_transporte isKindOf "Tank") then
 					{

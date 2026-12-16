@@ -34,7 +34,7 @@ if (_classname isEqualTo "") exitWith {};
 if (isNull _container) exitWith {};
 if (_price < 0) exitWith {};
 
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 try {
 	// Fetch current trader
@@ -102,13 +102,7 @@ try {
 
     // Check that player has the item
     // Remove items from unit
-	private _amount = 0;
-	private _continue = true;
-
-	for [{private _i = 0}, { _i < floor _amt && _continue}, {_i = _i + 1}] do {
-		private _removed = [_container, _classname] call HALs_store_fnc_removeContainerItem;
-		if (_removed) then {_amount = _amount + 1} else {_continue = false};
-	};
+	private _amount = [_container, _classname, floor _amt] call HALs_store_fnc_removeContainerItem;
 
 	if (_amount < 1) then {throw ["Unable to sell item."]};
 

@@ -1,6 +1,6 @@
 #include "defineCommon.inc"
-#include "\A3\ui_f\hpp\defineDIKCodes.inc"
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\definedikcodes.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
 ///////////////////////////////////////////////////////////////////////////////////////////

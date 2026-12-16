@@ -1,5 +1,5 @@
 #include "..\UILayouts\ids.inc"
-#include "\A3\Ui_f\hpp\defineResinclDesign.inc"
+#include "\a3\ui_f\hpp\defineresincldesign.inc"
 
 disableSerialization;
 

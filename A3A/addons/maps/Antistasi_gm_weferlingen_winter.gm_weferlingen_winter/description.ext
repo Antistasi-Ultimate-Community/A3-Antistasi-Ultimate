@@ -1,4 +1,4 @@
-#include "..\missionDescription\master.hpp"
+#include "..\MissionDescription\master.hpp"
 
 OnLoadName = "$STR_antistasi_mission_info_weferlingen_mapname_short_text";
 OnLoadMission = "$STR_antistasi_mission_info_weferlingen_blurb_text";
@@ -21,9 +21,9 @@ class CfgDiscordRichPresence
 //DLC: https://store.steampowered.com/app/1042220/Arma_3_Creator_DLC_Global_Mobilization__Cold_War_Germany/
 class CfgNotifications
 {
-    #include "..\missionDescription\CfgNotificationsContents.hpp"
+    #include "..\MissionDescription\CfgNotificationsContents.hpp"
 };
 
 class CfgDebriefing {
-    #include "..\missionDescription\CfgDebriefingContents.hpp"
+    #include "..\MissionDescription\CfgDebriefingContents.hpp"
 };
