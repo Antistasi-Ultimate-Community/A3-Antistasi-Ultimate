@@ -6,7 +6,7 @@
     This script compares the current HEMTT diagnostics against a baseline to identify new warnings, errors, and other issues.
 
 .NOTES
-    Maintainer: jwoodruff40
+    Maintainers: jwoodruff40, UnseenKill
 
 .PARAMETER ProjectPath
     The HEMTT basepath (where .hemtt configuration is located).
@@ -16,16 +16,42 @@
     The path to the HEMTT executable.
 .PARAMETER ReportDirectory
     The directory where the HEMTT check report will be saved.
+.PARAMETER Exclude
+    An array of addon names to exclude from the HEMTT check (default: "garage").
+.PARAMETER NoBaseline
+    Skips baseline analysis and only reports current diagnostics.
+.PARAMETER Pedantic
+    Enables pedantic mode for the HEMTT check.
+.PARAMETER Restore
+    Restores previously moved-aside addons and exit. Use if this script died and failed to auto-restore them.
+.PARAMETER Help
+    Displays this help message.
 #>
 
 #Requires -Version 7.0
-[CmdletBinding()]
 param (
+    [Parameter(HelpMessage="I'm just here to enable PWSH ""common variables"" support")]
     [string]$ProjectPath = (Join-Path $PSScriptRoot '..\A3A'),
     [string]$BaselinePath = (Join-Path $PSScriptRoot '..\A3A\.hemtt\baseline.txt'),
     [string]$Hemtt = 'hemtt',
-    [string]$ReportDirectory = (Join-Path $PSScriptRoot '..\A3A\.hemttout\baseline-check')
+    [string]$ReportDirectory = (Join-Path $PSScriptRoot '..\A3A\.hemttout\baseline-check'),
+    [string[]]$Exclude = @("garage"),
+    [switch]$NoBaseline,
+    [switch]$Pedantic,
+    [switch]$Restore,
+    [switch]$Help
 )
+
+if ($Help) {
+    Get-Help $PSCommandPath -Detailed
+    Exit
+}
+
+function Verbose($message) {
+    if ($VerbosePreference) {
+        Write-Host $message -ForegroundColor Cyan
+    }
+}
 
 function Get-HemttDiagnostics {
     param ([AllowEmptyString()][string]$Text)
@@ -127,13 +153,58 @@ function New-HemttCheckResult {
     }
 }
 
+function Restore-Addons {
+    param(
+        [string]$ProjectPath,
+        [string[]]$Exclude
+    )
+
+    Verbose "Restoring excluded addons ..."
+
+    foreach ($addon in $Exclude) {
+        $addonPath = "$ProjectPath\\..\\.exclude\\$addon"
+        if (Test-Path -Path $addonPath) {
+            Verbose "Restoring addon '$addon' ..."
+            Move-Item -Path $addonPath -Destination "$ProjectPath\\addons\\$addon" -Force
+        }
+    }
+}
+
+function Move-Addons {
+    param(
+        [string]$ProjectPath,
+        [string[]]$Exclude
+    )
+
+    Verbose "Moving excluded addons ..."
+
+    $DestinationPath = "$ProjectPath\\..\\.exclude"
+
+    if (!(Test-Path -Path $DestinationPath)) {
+        New-Item -Path $DestinationPath -ItemType Directory -Force | Out-Null
+    }
+
+    foreach ($addon in $Exclude) {
+        $addonPath = "$ProjectPath\\addons\\$addon"
+        if (Test-Path -Path $addonPath) {
+            Verbose "Moving addon '$addon' to .exclude ..."
+            Move-Item -Path $addonPath -Destination "$DestinationPath\\$addon" -Force
+        }
+    }
+}
+
 function Invoke-HemttBaselineCheck {
     param (
         [string]$ProjectPath,
         [string]$BaselinePath,
         [string]$Hemtt,
-        [string]$ReportDirectory
+        [string]$ReportDirectory,
+        [string[]]$Exclude
     )
+
+    Verbose "Running for project in $ProjectPath ..."
+
+    Move-Addons -ProjectPath $ProjectPath -Exclude $Exclude
 
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
@@ -144,11 +215,28 @@ function Invoke-HemttBaselineCheck {
     New-Item -ItemType Directory -Path $reportPath -Force | Out-Null
     Push-Location $project
     try {
-        $output = @(& $command check --no-color 2>&1 | ForEach-Object { $_.ToString() })
+        $FullCommand = [System.Collections.ArrayList]@($command, "check", $(If ($Pedantic) { '-p' }))
+        Verbose "Running HEMTT check with command: $FullCommand"
+
+        if ($NoBaseline) {
+            Invoke-Expression ($FullCommand -join ' ')
+        } else {
+            $FullCommand.Add("--no-color") | Out-Null
+            $exe,$args = $FullCommand
+            $output = @(& $exe @args 2>&1 | ForEach-Object { $_.ToString() })
+        }
+
         $exitCode = $LASTEXITCODE
+        Verbose "HEMTT check completed with exit code $exitCode"
     } finally {
         Pop-Location
+        Restore-Addons -ProjectPath $ProjectPath -Exclude $Exclude
     }
+
+    if ($NoBaseline) {
+        Exit $exitCode
+    }
+    
     $currentText = $output -join "`n"
     $currentText | Set-Content -LiteralPath (Join-Path $reportPath 'hemtt-output.txt') -Encoding utf8
     $result = New-HemttCheckResult $baselineText $currentText $exitCode
@@ -171,12 +259,21 @@ function Invoke-HemttBaselineCheck {
         $output | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
     }
     # Write-Host "`nFull output and comparison: $reportPath"
-    return $result
+
+    if ($result.failed) {
+        Exit 1
+    }
 }
 
-if ($MyInvocation.InvocationName -ne '.') {
-    $ErrorActionPreference = 'Stop'
-    $result = Invoke-HemttBaselineCheck $ProjectPath $BaselinePath $Hemtt $ReportDirectory
-    if ($result.failed) { exit 1 }
-    exit 0
+if ($Restore) {
+    Restore-Addons -ProjectPath $ProjectPath -Exclude $Exclude
+    Exit 0
 }
+
+$ErrorActionPreference = 'Stop'
+Invoke-HemttBaselineCheck `
+    -ProjectPath $ProjectPath `
+    -BaselinePath $BaselinePath `
+    -Hemtt $Hemtt `
+    -ReportDirectory $ReportDirectory `
+    -Exclude $Exclude

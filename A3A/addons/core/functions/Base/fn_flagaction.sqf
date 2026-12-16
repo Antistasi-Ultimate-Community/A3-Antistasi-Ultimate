@@ -336,4 +336,6 @@ switch _typeX do
     };
 };
 
+[CBA_EVENT_CLIENT_OBJECT_ACTION_ADDED, [_flag, _typeX]] call FUNCMAIN(triggerLocalEvent);
+
 _actionX
