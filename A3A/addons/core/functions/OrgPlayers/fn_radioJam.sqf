@@ -13,7 +13,7 @@ private _antennaBases = createHashMap;
 } forEach (antennas + antennasDead);
 
 // TRE handles interference locally. A save can still have tower jamming enabled after TRE is unloaded.
-if (A3A_hasTRE && {EGVAR(ultimate,towerJamming)}) exitWith {
+if (A3A_hasTRE && EGVAR(ultimate,towerJamming)) exitWith {
     private _towerJammers = createHashMap;      // tower netId -> [jammer IDs, [owner, settings]]
     while {true} do {
         // [[power (W), [lowest, highest] (MHz)], ...] for the current war level
