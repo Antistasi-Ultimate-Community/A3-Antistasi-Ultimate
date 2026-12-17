@@ -18,6 +18,6 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(method_getNamespace),_this);
+METHOD_PREAMBLE(method_getNamespace);
 
 _self get "_namespace";
