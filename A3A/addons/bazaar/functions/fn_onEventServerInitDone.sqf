@@ -85,7 +85,7 @@ private _fnc_load = {
         private _j = _x select 12;
         if (_j isNotEqualTo []) then {
             if ((toLower (_j select 0)) in _dealerReach) then {
-                Debug_2("[ABZ] Dropped trader #%1's saved job (%2): the Arms Dealer sells it",_x select 0,_j select 0);
+                Debug_2("Dropped trader #%1's saved job (%2): the Arms Dealer sells it",_x select 0,_j select 0);
                 _x set [12, []];
             } else {
                 if ((_j select 2) < (_j select 1)) then { _jobNames set [toLower (_j select 0), true] };
@@ -98,7 +98,7 @@ private _fnc_load = {
                 !((_x select 0) isEqualType "") || {(([_x select 0] call ABZ_fnc_yields) findIf { _x in _jobNames }) == -1}
             };
             if (count _keep < count (_x select 6)) then {
-                Debug_2("[ABZ] Trader #%1: %2 saved row(s) set aside for an open job",_x select 0,(count (_x select 6)) - (count _keep));
+                Debug_2("Trader #%1: %2 saved row(s) set aside for an open job",_x select 0,(count (_x select 6)) - (count _keep));
                 _x set [6, _keep];
             };
         } forEach ABZ_vendors;
@@ -141,7 +141,7 @@ private _fnc_load = {
     } forEach _rs;
     call ABZ_fnc_runPublish;
 
-    Info_5("[ABZ] Restored %1 trader(s), %2 sealed crate(s) and %3 smuggling run(s) on %4 (%5)",_n,_m,count ABZ_runs,worldName,_campaignID);
+    Info_5("Restored %1 trader(s), %2 sealed crate(s) and %3 smuggling run(s) on %4 (%5)",_n,_m,count ABZ_runs,worldName,_campaignID);
     if (_n > 0 || {_m > 0}) then {
         ["ABZ_chat", [format ["[Bazaar] Restored %1 trader(s) and %2 sealed crate(s).", _n, _m]]] call CBA_fnc_globalEvent;
     };

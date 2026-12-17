@@ -40,7 +40,7 @@ _u addEventHandler ["Local", {
 		[_unit] call ABZ_fnc_vendorPrep;
 	} else {
 		if (isServer && {!isNull group _unit}) then {
-			Warning_2("[ABZ] Trader #%1 left the server (owner %2) - taking him back",_unit getVariable [ARR_2("ABZ_vendorId",-1)],owner _unit);
+			Warning_2("Trader #%1 left the server (owner %2) - taking him back",_unit getVariable [ARR_2("ABZ_vendorId",-1)],owner _unit);
 			(group _unit) setGroupOwner 2;
 		};
 	};
@@ -72,4 +72,4 @@ private _fnc_prop = {
 ["Land_Sunshade_F", [0.9, 2.3], 0] call _fnc_prop;
 
 ABZ_vendorObjs set [_id, [_u, _props]];
-Info_3("[ABZ] Trader %1 (#%2) spawned at %3",_vname,_id,_town);
+Info_3("Trader %1 (#%2) spawned at %3",_vname,_id,_town);

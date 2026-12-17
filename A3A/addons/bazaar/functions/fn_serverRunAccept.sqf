@@ -52,7 +52,7 @@ call ABZ_fnc_runPublish;
 [format [localize "STR_A3U_Bazaar_Runs_ContractTaken",
 	_d select 5, _d select 1, _km, ceil (_secs / 60), _pay]] call _fnc_say;
 call _fnc_refresh;
-//ServerInfo_9("[ABZ] %1 took smuggling run #%2: trader #%3 (%4) -> #%5 (%6), %7 km, $%8, %9 s",name _player,_runId,_id,_e select 1,_destId,_d select 1,_km,_pay,_secs);
+//ServerInfo_9("%1 took smuggling run #%2: trader #%3 (%4) -> #%5 (%6), %7 km, $%8, %9 s",name _player,_runId,_id,_e select 1,_destId,_d select 1,_km,_pay,_secs);
 // ! Leaving this for now only because we don't have a _9 macro
-diag_log format ["[ABZ] %1 took smuggling run #%2: trader #%3 (%4) -> #%5 (%6), %7 km, $%8, %9 s", name _player, _runId, _id, _e select 1, _destId, _d select 1, _km, _pay, _secs];
+diag_log format ["[A3A] (bazaar) INFO: %1 took smuggling run #%2: trader #%3 (%4) -> #%5 (%6), %7 km, $%8, %9 s", name _player, _runId, _id, _e select 1, _destId, _d select 1, _km, _pay, _secs];
 call ABZ_fnc_queueSave;

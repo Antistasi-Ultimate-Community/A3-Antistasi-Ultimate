@@ -9,7 +9,7 @@
 if (!isServer) exitWith {};
 ABZ_vehPool = [];
 if !(call ABZ_fnc_isAntistasi) exitWith {
-	Error("[ABZ] Vehicle catalog: not an Antistasi mission - no military vehicles");
+	Error("Vehicle catalog: not an Antistasi mission - no military vehicles");
 };
 
 // category -> template keys. Order inside a category does not matter; a
@@ -71,4 +71,4 @@ private _counts = createHashMap;
 	_counts set [_y select 0, (_counts getOrDefault [_y select 0, 0]) + 1];
 } forEach _found;
 
-Debug_3("[ABZ] Vehicle catalog: %1 military vehicles %2 (%3 template entries skipped: UAV/artillery/supply/static/invalid)",count ABZ_vehPool,toArray _counts,_skipped);
+Debug_3("Vehicle catalog: %1 military vehicles %2 (%3 template entries skipped: UAV/artillery/supply/static/invalid)",count ABZ_vehPool,toArray _counts,_skipped);

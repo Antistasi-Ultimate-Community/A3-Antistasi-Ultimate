@@ -29,5 +29,5 @@ if (missionNamespace getVariable ["ABZ_announce", true]) then {
 	};
 	["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_FreshStock", _e select 5, _e select 1, _jobTxt]]] call CBA_fnc_globalEvent;
 };
-Info_4("[ABZ] Trader %1 (#%2) restocked at %3 (%4 slots)",_e select 5,_id,_e select 1,count (_e select 6));
+Info_4("Trader %1 (#%2) restocked at %3 (%4 slots)",_e select 5,_id,_e select 1,count (_e select 6));
 call ABZ_fnc_queueSave;

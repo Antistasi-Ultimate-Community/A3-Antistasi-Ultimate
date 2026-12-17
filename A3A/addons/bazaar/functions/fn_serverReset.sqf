@@ -27,5 +27,5 @@ call ABZ_fnc_buildVehPool;
 call ABZ_fnc_publishStalls;
 
 ["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_Reset", name _player]]] call CBA_fnc_globalEvent;
-ServerInfo_1("[ABZ] Reset by %1",name _player);
+ServerInfo_1("Reset by %1",name _player);
 call ABZ_fnc_queueSave;
