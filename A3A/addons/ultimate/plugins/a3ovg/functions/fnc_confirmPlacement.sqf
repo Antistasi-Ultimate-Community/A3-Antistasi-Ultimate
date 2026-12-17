@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_garage_ovg_fnc_confirmPlacement
+Function: A3A_ultimate_a3ovg_fnc_confirmPlacement
 
 Description:
     Used to visually place bought vehicles/items into world.
