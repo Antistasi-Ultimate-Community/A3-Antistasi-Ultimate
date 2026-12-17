@@ -38,10 +38,5 @@
 
 
 #include "..\..\script_component.hpp"
-if (!hasInterface || {
-	_this isNotEqualTo []
-}) exitWith {
-	false
-};
 
 call FUNC(registerMode);
