@@ -30,13 +30,8 @@ if !assert(params[
     ["_campaignID", nil, [""]], 
     ["_mapName", nil, [""]]
 ]) exitWith {};
-if !assert(_serverID isEqualType false) exitWith { ERROR_1("%1: old-style save system unsupported by A3OVG.",QFUNC(onGameDeleted)) };
 
 INFO_3("Deleting saved game serverID: %1, campaignID: %2, mapName: %3",_serverID,_campaignID,_mapName);
-
-// If we're using the storage_au storage adapter, a3ovg data is stored in - and deleted with - the campaign save hashmap itself
-// No need for a dedicated A3OVG purge method
-if ([] call ESFUNC(ultimate,a3ovg_storage,isActive)) exitWith {};
 
 [_campaignID] call a3ovg_fnc_purgePrefix;
 
