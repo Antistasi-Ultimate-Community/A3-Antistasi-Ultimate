@@ -109,7 +109,7 @@ private _fnc_applyState = {
 
 private _migrated = 0;
 private _skipped = 0;
-{
+_categories apply {
     // should be hashmap of vehicle UID : vehicle data;
     // but may be array of [vehicle UID, vehicle data] depending on exactly when and where this code runs due to save conversion routines,
     // so check just in case we refactor when / where this code is called
@@ -119,7 +119,7 @@ private _skipped = 0;
         _x apply { _x param [1, []] }
     };
 
-    {
+    _storedVehicles apply {
         _x params [
             ["_displayName", "", [""]],
             ["_className", "", [""]],
@@ -149,15 +149,18 @@ private _skipped = 0;
             ([_tempVehicle] + _customization) call BIS_fnc_initVehicle;
         };
 
-        private _vehicle = [_tempVehicle] call A3OVG_vehicle_fnc_new;
+        private _vehicle = [_tempVehicle] call a3ovg_vehicle_fnc_new;
 
-        // HR Garage stores lock UID but no owner; A3OVG *requires* owner UID but does not require lock UID
-        _vehicle call ["setOwner", [_lockUID]];
-        if (_lockUID isNotEqualTo "") then {
-            _vehicle call ["setLocked", [_lockUID]];
+        _vehicle call["setFaction", [sideUnknown]];
+
+        if (_lockUID isEqualTo "") then {
+            _vehicle call["setOwner", [objNull]];
+        } else {
+            _vehicle call["setOwner", [_lockUID]];
+            _vehicle call["setLocked", [_lockUID]];
         };
 
-        if (_vehicle call ["write", []]) then {
+        if (_vehicle call["write", []]) then {
             Debug_2("Migrated vehicle %1 (%2) to A3OVG.",_displayName,_className);
             _migrated = _migrated + 1;
         } else {
@@ -166,8 +169,8 @@ private _skipped = 0;
         };
 
         deleteVehicle _tempVehicle;
-    } forEach _storedVehicles;
-} forEach _categories;
+    };
+};
 
 // mark garage migration as complete
 GVAR(migrated) = true;
