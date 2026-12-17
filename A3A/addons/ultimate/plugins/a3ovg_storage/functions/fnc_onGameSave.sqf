@@ -25,17 +25,15 @@ if !assert(params[
     ["_saveData", nil, [createHashMap]]
 ]) exitWith {};
 
-if (!isServer) exitWith {};
-
-if !([] call FUNC(isActive)) exitWith {};
-
-private _storage = [] call A3OVG_core_fnc_getStorage;
+private _storage = [] call a3ovg_core_fnc_getStorage;
 
 // Save a deep copy of the garage data so later changes don't affect the saved campaign data until the next save
-private _garageData = +(_storage call ["getStorage", []]);
+private _garageData = +(_storage call["getStorage", []]);
 
-_saveData set [QSUBADDON, _garageData];
+TRACE_1(QFUNC(onGameSave),_garageData);
 
-Info("Saved A3OVG garage data to campaign save.");
+_saveData set[QSUBADDON, _garageData];
+
+INFO("Saved A3OVG garage data to campaign save.");
 
 nil;

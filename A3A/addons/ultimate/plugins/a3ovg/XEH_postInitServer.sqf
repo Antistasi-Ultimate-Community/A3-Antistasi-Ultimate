@@ -1,9 +1,6 @@
 #include "script_component.hpp"
+#include "\z\a3ovg\addons\main\cba_events.hpp"
 
-[CBA_EVENT_SERVER_GAME_DELETED, FUNC(onGameDeleted)] call FUNCMAIN(addEventHandler);
-[CBA_EVENT_SERVER_GAME_LOAD, FUNC(onGameLoad)] call FUNCMAIN(addEventHandler);
-[CBA_EVENT_SERVER_GAME_NEW, FUNC(onGameNew)] call FUNCMAIN(addEventHandler);
-[CBA_EVENT_SERVER_GAME_SAVE, FUNC(onGameSave)] call FUNCMAIN(addEventHandler);
-[CBA_EVENT_SERVER_INIT_DONE, FUNC(onServerInitDone)] call FUNCMAIN(addEventHandler);
+[A3OVG_EVENT_GARAGE_LOADED_AFTER, LINKFUNC(onGarageLoadedAfter)] call FUNCMAIN(addEventHandler);
 
 nil;

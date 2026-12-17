@@ -1,9 +1,7 @@
-PREP(isActive);
-PREP(method_deleteKey);
-PREP(method_getStorage);
-PREP(method_initialize);
-PREP(method_readKey);
-PREP(method_readSectionKeys);
-PREP(method_writeKey);
+PREP(method_getNamespace);
+PREP(method_saveNamespace);
+PREP(onGameLoad);
+PREP(onGameNew);
 PREP(onGameSave);
+PREP(onServerInitDone);
 PREP(storageAdapter);

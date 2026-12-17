@@ -203,8 +203,5 @@ if (isServer) then {
 
 	statsLoaded = 0; publicVariable "statsLoaded";
 	petros allowDamage true;
-
-	{specialVarLoads deleteAt _x;} forEach (keys specialVarLoads);
-	specialVarLoads = nil;
 };
 Info("loadServer Completed.");

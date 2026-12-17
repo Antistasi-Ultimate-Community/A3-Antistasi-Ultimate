@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_ultimate_a3ovg_fnc_onServerInitDone
+Function: A3A_ultimate_a3ovg_storage_fnc_onServerInitDone
 
 Description:
     CBA event handler function called when server initialization is complete.
@@ -30,14 +30,9 @@ if !assert(params[
     ["_campaignID", nil, [""]], 
     ["_mapName", nil, [""]]
 ]) exitWith {};
-if !assert(_serverID isEqualType false) exitWith { ERROR_1("%1: old-style save system unsupported by A3OVG.",QFUNC(onServerInitDone)) };
 
 INFO_3("Server init done. serverID: %1, campaignID: %2, mapName: %3",_serverID,_campaignID,_mapName);
 
-// The storage_au storage adapter stores a3ovg data in the campaign save data hashmap itself,
-// so no need to maintain a per-campaign prefix
-if !([] call ESFUNC(ultimate,a3ovg_storage,isActive)) then {
-    [_campaignID] call a3ovg_fnc_setStoragePrefix;
-};
+[_campaignID] call a3ovg_fnc_setStoragePrefix;
 
 nil;
