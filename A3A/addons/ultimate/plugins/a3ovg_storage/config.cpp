@@ -15,5 +15,5 @@ class CfgPatches {
     };
 };
 
-#include "config.hpp"
+#include "CfgAddon.hpp"
 #include "CfgEventHandlers.hpp"
