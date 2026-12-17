@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_ultimate_a3ovg_storage_au_fnc_method_readKey
+Function: A3A_ultimate_a3ovg_storage_fnc_method_readKey
 
 Description:
     Read value from in-memory hashmap.

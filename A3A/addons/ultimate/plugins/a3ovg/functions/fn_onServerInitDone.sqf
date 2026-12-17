@@ -36,7 +36,7 @@ INFO_3("Server init done. serverID: %1, campaignID: %2, mapName: %3",_serverID,_
 
 // The storage_au storage adapter stores a3ovg data in the campaign save data hashmap itself,
 // so no need to maintain a per-campaign prefix
-if !([] call EFUNC(garage_a3ovg_storage_au,isActive)) then {
+if !([] call ESFUNC(ultimate,a3ovg_storage,isActive)) then {
     [_campaignID] call a3ovg_fnc_setStoragePrefix;
 };
 

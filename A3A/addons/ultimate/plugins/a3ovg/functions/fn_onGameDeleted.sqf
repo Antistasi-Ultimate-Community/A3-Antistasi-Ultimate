@@ -36,7 +36,7 @@ INFO_3("Deleting saved game serverID: %1, campaignID: %2, mapName: %3",_serverID
 
 // If we're using the storage_au storage adapter, a3ovg data is stored in - and deleted with - the campaign save hashmap itself
 // No need for a dedicated A3OVG purge method
-if ([] call EFUNC(garage_a3ovg_storage_au,isActive)) exitWith {};
+if ([] call ESFUNC(ultimate,a3ovg_storage,isActive)) exitWith {};
 
 [_campaignID] call a3ovg_fnc_purgePrefix;
 

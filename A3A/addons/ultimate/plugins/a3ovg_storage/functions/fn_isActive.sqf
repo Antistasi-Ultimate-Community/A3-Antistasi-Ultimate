@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_ultimate_a3ovg_storage_au_fnc_isActive
+Function: A3A_ultimate_a3ovg_storage_fnc_isActive
 
 Description:
     Returns whether A3OVG is configured to use the AU campaign save storage.
