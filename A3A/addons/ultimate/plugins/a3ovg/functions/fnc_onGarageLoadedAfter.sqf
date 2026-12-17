@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_ultimate_a3ovg_fnc_migrateHRGarage
+Function: A3A_ultimate_a3ovg_fnc_onGarageLoadedAfter
 
 Description:
     Migrates legacy HR Garage stored vehicle data to A3OVG.
@@ -20,20 +20,22 @@ Environment:
 Author:
     jwoodruff40
 ---------------------------------------------------------------------------- */
-Info("Starting HR Garage --> A3OVG migration check.");
+TRACE_1(QFUNC(onGarageLoadedAfter),_this);
+
+INFO("Starting HR Garage --> A3OVG migration check.");
 
 if (!isServer) exitWith {};
 
 // Check if we need to migrate HR Garage data to A3OVG
 private _migrated = missionNamespace getVariable [QGVAR(migrated), false];
 if (_migrated) exitWith {
-    Info("HR Garage data already migrated to A3OVG, skipping.");
+    INFO("HR Garage data already migrated to A3OVG, skipping.");
 };
 
 private _hrData = ["HR_Garage"] call FUNCMAIN(returnSavedStat);
 
 if (isNil "_hrData" || { !(_hrData isEqualType []) } || { _hrData isEqualTo [] }) exitWith {
-    Info("No HR Garage data found in campaign save; marking migration as complete.");
+    INFO("No HR Garage data found in campaign save; marking migration as complete.");
     GVAR(migrated) = true;
 };
 
@@ -43,7 +45,7 @@ _hrData params [
     ["_sources", [[],[],[]], [[]]] // ! not used, handled automagically by A3OVG
 ];
 
-Info_1("Migrating HR Garage save data to A3OVG (%1 categories).",count _categories);
+INFO_1("Migrating HR Garage save data to A3OVG (%1 categories).",count _categories);
 
 // Create vehicle object, apply saved state, then give to A3OVG to store vehicle object in garage
 // Unlike HR_Garage, damage / fuel is not restored automatically when sources present in garage
@@ -131,7 +133,7 @@ _categories apply {
         ];
 
         if (_className isEqualTo "" || { !isClass(configFile >> "CfgVehicles" >> _className) }) then {
-            Error_2("Cannot migrate vehicle %1 (%2): class does not exist, skipping.",_displayName,_className);
+            ERROR_2("Cannot migrate vehicle %1 (%2): class does not exist, skipping.",_displayName,_className);
             _skipped = _skipped + 1;
             continue;
         };
@@ -139,7 +141,7 @@ _categories apply {
         private _tempVehicle = _className createVehicle [0,0,1000];
 
         if (isNull _tempVehicle) then {
-            Error_2("Cannot migrate vehicle %1 (%2): vehicle creation failed, skipping.",_displayName,_className);
+            ERROR_2("Cannot migrate vehicle %1 (%2): vehicle creation failed, skipping.",_displayName,_className);
             _skipped = _skipped + 1;
             continue;
         };
@@ -161,10 +163,10 @@ _categories apply {
         };
 
         if (_vehicle call["write", []]) then {
-            Debug_2("Migrated vehicle %1 (%2) to A3OVG.",_displayName,_className);
+            LOG_2("Migrated vehicle %1 (%2) to A3OVG.",_displayName,_className);
             _migrated = _migrated + 1;
         } else {
-            Error_2("Failed to write migrated vehicle %1 (%2) to A3OVG storage, skipping.",_displayName,_className);
+            ERROR_2("Failed to write migrated vehicle %1 (%2) to A3OVG storage, skipping.",_displayName,_className);
             _skipped = _skipped + 1;
         };
 
@@ -175,6 +177,6 @@ _categories apply {
 // mark garage migration as complete
 GVAR(migrated) = true;
 
-Info_2("HR Garage --> A3OVG migration complete: %1 vehicles migrated, %2 skipped.",_migrated,_skipped);
+INFO_2("HR Garage --> A3OVG migration complete: %1 vehicles migrated, %2 skipped.",_migrated,_skipped);
 
 nil;

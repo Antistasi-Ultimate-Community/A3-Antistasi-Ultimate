@@ -25,9 +25,6 @@ if !assert(params[
     ["_saveData", nil, [createHashMap]]
 ]) exitWith {};
 
-// TODO: create ON_GARAGE_LOAD event, plug into that and then migrate
-// call FUNC(migrateHRGarage);
-
 // Load storage
 [] call a3ovg_fnc_loadGarage;
 
