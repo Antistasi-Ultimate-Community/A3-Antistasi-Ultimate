@@ -21,10 +21,7 @@ private _saveDataPlugins = createHashMap;
 
 // Shouldn't be technically possible, but we validate anyways before making the
 // hashmap read-only...
-if assert(_saveDataPlugins isEqualType createHashMap) then {
-	// make it read-only
-	_saveDataPlugins = compileFinal _saveDataPlugins;
-} else {
+if !assert(_saveDataPlugins isEqualType createHashMap) then {
 	Error_1("Some third-party save event subscriber changed data type of save data to ""%1""",typeName _saveDataPlugins);
 	_saveDataPlugins = createHashMap;
 };
