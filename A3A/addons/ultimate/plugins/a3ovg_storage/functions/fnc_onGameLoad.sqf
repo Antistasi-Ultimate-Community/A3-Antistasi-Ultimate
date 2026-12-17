@@ -26,18 +26,20 @@ if !assert(params[
 ]) exitWith {};
 
 private _storage = [] call a3ovg_core_fnc_getStorage;
-private _ns = _storage call["getStorage", []];
+private _ns = _storage call["getNamespace", []];
 private _key = _storage get "_nsKey";
 private _data = _saveData get QSUBADDON;
 
 if (isNil "_data") then {
     TRACE_2(QFUNC(onGameLoad),_key,_ns);
-    _ns deleteAt _key;
+    _ns setVariable[_key, createHashMap];
     INFO("Initialized A3OVG garage data due to missing campaign save data.");
 } else {
     TRACE_3(QFUNC(onGameLoad),_key,_ns,_data);
-    _ns set[_key, _data];
+    _ns setVariable[_key, _data];
     INFO("Loaded A3OVG garage data from campaign save.");
 };
+
+[] call a3ovg_fnc_loadGarage;
 
 nil;

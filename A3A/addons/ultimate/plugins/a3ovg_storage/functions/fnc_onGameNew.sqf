@@ -1,12 +1,11 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_ultimate_a3ovg_fnc_onGameLoad
+Function: A3A_ultimate_a3ovg_storage_fnc_onGameNew
 
 Description:
-    CBA_EVENT_SERVER_GAME_LOAD event handler
+    Handles the event when a new game is created on the server.
 
 Parameters:
-    0: _saveData - save data for plugins <HASHMAP>
 
 Optional:
 
@@ -14,18 +13,16 @@ Returns:
     Nothing
 
 Environment:
-    Server, Scheduled
+    Server, Unscheduled
 
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(onGameLoad),_this);
+TRACE_1(QFUNC(onGameNew),_this);
 
-if !assert(params[
-    ["_saveData", nil, [createHashMap]]
-]) exitWith {};
+INFO("Handling new game creation event");
 
-// Load storage
+// New game, nothing to load but that one also initializes the garage TOC
 [] call a3ovg_fnc_loadGarage;
 
 nil;

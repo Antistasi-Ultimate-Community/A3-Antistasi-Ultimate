@@ -30,6 +30,8 @@ private _storage = [] call a3ovg_core_fnc_getStorage;
 // Save a deep copy of the garage data so later changes don't affect the saved campaign data until the next save
 private _garageData = +(_storage call["getStorage", []]);
 
+TRACE_1(QFUNC(onGameSave),_garageData);
+
 _saveData set[QSUBADDON, _garageData];
 
 INFO("Saved A3OVG garage data to campaign save.");

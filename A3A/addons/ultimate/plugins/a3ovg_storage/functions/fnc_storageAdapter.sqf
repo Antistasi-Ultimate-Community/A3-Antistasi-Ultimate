@@ -30,10 +30,9 @@ createHashMapFromArray [
     ["#flags", ["sealed", "unscheduled"]],
 
     // Properties
-    ["_namespace", nil],
+    ["_namespace", localNamespace],
 
     // Methods
     METHOD_DEFINE(getNamespace),
-    METHOD_DEFINE(initialize),
     METHOD_DEFINE(saveNamespace)
 ];
