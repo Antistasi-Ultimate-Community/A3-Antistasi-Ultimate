@@ -24,7 +24,7 @@ TRACE_1(QFUNC(storageAdapter),_this);
 
 createHashMapFromArray [
     ["#type", [QSUBADDON]],
-    ["#base", "A3OVG_storage"],
+    ["#base", "a3ovg_storage"],
     ["#flags", ["sealed", "unscheduled"]],
 
     // Properties
