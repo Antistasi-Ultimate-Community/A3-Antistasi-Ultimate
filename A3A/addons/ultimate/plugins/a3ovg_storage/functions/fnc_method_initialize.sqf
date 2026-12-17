@@ -24,22 +24,6 @@ METHOD_PREAMBLE(initialize);
 
 call SUPER(initialize);
 
-if (!isServer) exitWith {};
-
-private _data = createHashMap;
-
-private _pluginsData = ["saveDataPlugins"] call FUNCMAIN(returnSavedStat);
-if (!isNil "_pluginsData" && { _pluginsData isEqualType createHashMap }) then {
-    private _savedData = _pluginsData get QSUBADDON;
-    if (isNil "_savedData") exitWith {};
-    if !(_savedData isEqualType createHashMap) exitWith {
-        Error("A3OVG save data is invalid; initializing empty garage.");
-    };
-    _data = +_savedData;
-};
-
-Info("A3OVG campaign storage initialized.");
-
-_self set ["_data", _data];
+_self set["_namespace", createHashMap];
 
 nil;
