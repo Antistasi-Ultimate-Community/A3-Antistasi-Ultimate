@@ -26,7 +26,7 @@ if !assert(params[
 ]) exitWith {};
 
 private _storage = [] call a3ovg_core_fnc_getStorage;
-private _ns = _storage call["getNamespace", []];
+private _ns = _storage call["getStorage", []];
 private _key = _storage get "_nsKey";
 private _data = _saveData get QSUBADDON;
 

@@ -24,6 +24,6 @@ METHOD_PREAMBLE(initialize);
 
 call SUPER(initialize);
 
-_self set["_namespace", createHashMap];
+_self set["_namespace", localNamespace];
 
 nil;
