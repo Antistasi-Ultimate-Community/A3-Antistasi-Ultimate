@@ -3,7 +3,6 @@
 if (!isServer) exitWith {};
 if (ABZ_loaded) exitWith {};
 ABZ_loaded = true;
-if !(missionNamespace getVariable ["ABZ_persistence", true]) exitWith {};
 
 private _key = call ABZ_fnc_saveKey;
 // a campaign COPIED in Antistasi's setup (start type "copy") continues the

@@ -12,7 +12,7 @@ params [["_player", objNull, [objNull]], ["_id", -1, [0]], ["_wantDest", -1, [0]
 if (isNull _player) exitWith {};
 private _fnc_say = { params ["_m"]; ["ABZ_notify", [_m], _player] call CBA_fnc_targetEvent };
 
-if !(missionNamespace getVariable ["ABZ_runsEnabled", true]) exitWith { [localize "STR_A3U_Bazaar_Runs_Disabled"] call _fnc_say };
+if !(missionNamespace getVariable [QGVAR(runsEnabled), true]) exitWith { [localize "STR_A3U_Bazaar_Runs_Disabled"] call _fnc_say };
 private _e = [_id] call ABZ_fnc_vendorEntry;
 private _why = [_player, _e] call ABZ_fnc_serverCanTrade;
 if (_why != "") exitWith { [_why] call _fnc_say };

@@ -5,9 +5,9 @@
 #include "..\script_component.hpp"
 if (!isServer) exitWith {};
 
-private _source = missionNamespace getVariable ["ABZ_stockSource", 0];
+private _source = missionNamespace getVariable [QGVAR(stockSource), 1];
 private _classes = [];
-if (_source == 0 && {call ABZ_fnc_isAntistasi}) then {
+if (_source == 1 && {call ABZ_fnc_isAntistasi}) then {
 	_classes = call ABZ_fnc_poolFromFactions;
 	if (count _classes < 20) then {
 		Warning_1("Faction gear scan found only %1 classes - falling back to a full config scan",count _classes);

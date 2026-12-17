@@ -16,7 +16,7 @@ while { true } do {
 	private _humans = allPlayers - (entities "HeadlessClient_F");
 
 	isNil {
-		private _want = round (missionNamespace getVariable ["ABZ_vendorCount", 3]);
+		private _want = round (missionNamespace getVariable [QGVAR(vendorCount), 3]);
 		if (count ABZ_vendors < _want) then {
 			private _e = [ABZ_nextId] call ABZ_fnc_vendorCreate;
 			if (_e isNotEqualTo []) then {

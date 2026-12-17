@@ -2,6 +2,7 @@
 // ammo, gear and clothing drawn by rarity, with a magazine that fits most
 // weapons, plus a few sealed bulk crates (one arsenal unlock each).
 // Slot layout: [class, price, tier, qtyLeft, isBulk, kind]
+#include "..\script_component.hpp"
 params [["_entry", [], [[]]]];
 if (ABZ_pool isEqualTo []) exitWith { [] };
 // "Rarity gate by war tier" (v1.1.0): the strongest stock waits for the war
@@ -16,8 +17,8 @@ private _fSingle = 0.65 + 1.0 * _tf;	// 0.65 .. 1.65  (1.1 at baseline -> rounds
 private _fBulk = 0.4 + 1.6 * _tf;	// 0.4 .. 2.0
 private _fQty = 0.75 + 0.75 * _tf;	// 0.75 .. 1.5
 if (_tf isEqualTo 0.45) then { _fSingle = 1; _fBulk = 1; _fQty = 1 };
-private _slots = round ((missionNamespace getVariable ["ABZ_slotCount", 12]) * _fSingle);
-private _bulkSlots = round ((missionNamespace getVariable ["ABZ_bulkSlots", 2]) * _fBulk);
+private _slots = round ((missionNamespace getVariable [QGVAR(slotCount), 12]) * _fSingle);
+private _bulkSlots = round ((missionNamespace getVariable [QGVAR(bulkSlots), 2]) * _fBulk);
 private _bulkUnlocked = missionNamespace getVariable ["ABZ_bulkUnlockedToo", false];
 
 // one price rule for everything the Bazaar sells (fn_unitPrice)
@@ -115,7 +116,7 @@ for "_i" from 1 to _bulkSlots do {
 // [class, price, tier, 1, false, "vehicle", category, source side var]
 private _vehPool = missionNamespace getVariable ["ABZ_vehPool", []];
 private _fVeh = [0.5 + _tf, 1] select (_tf isEqualTo 0.45);	// tier 1: half, tier 10: 1.5x
-private _vehSlots = round ((missionNamespace getVariable ["ABZ_vehSlots", 2]) * _fVeh);
+private _vehSlots = round ((missionNamespace getVariable [QGVAR(vehSlots), 2]) * _fVeh);
 if (_vehSlots > 0 && {_vehPool isNotEqualTo []}) then {
 	private _coastal = ([_entry param [2, [0, 0, 0]], ABZ_boatRange] call ABZ_fnc_waterNear) isNotEqualTo [];
 	private _byCat = createHashMap;

@@ -28,13 +28,12 @@
 
 #include "..\script_component.hpp"
 if (!isServer) exitWith {};
-if (EGVAR(ultimate,disableBazaar)) exitWith {};
+if (GVAR(disableBazaar)) exitWith {};
 
 private _fnc_load = {
     // SERVER: restores traders and sealed crates from the profile save.
     if (ABZ_loaded) exitWith {};
     ABZ_loaded = true;
-    if !(missionNamespace getVariable ["ABZ_persistence", true]) exitWith {};
 
     A3A_saveTarget params ["_serverID", "_campaignID", ""];
     private _namespace = [profileNamespace, missionProfileNamespace] select (_serverID isEqualTo false);

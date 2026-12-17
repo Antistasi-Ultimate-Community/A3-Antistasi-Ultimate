@@ -14,8 +14,8 @@ while { true } do {
 	sleep 20;
 	isNil { ABZ_crates = ABZ_crates select { !isNull _x } };	// atomic: a crate bought meanwhile is never dropped
 	isNil { call ABZ_fnc_runCheck };
-	private _on = missionNamespace getVariable ["ABZ_seizure", true];
-	private _ticks = 1 max ceil ((missionNamespace getVariable ["ABZ_seizureSeconds", 60]) / 20);
+	private _on = missionNamespace getVariable [QGVAR(seizure), true];
+	private _ticks = 1 max ceil ((missionNamespace getVariable [QGVAR(seizureSeconds), 60]) / 20);
 
 	{
 		private _c = _x;

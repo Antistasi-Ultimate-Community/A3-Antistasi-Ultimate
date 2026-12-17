@@ -18,12 +18,12 @@ if (time > _restockAt) exitWith { [_id] call ABZ_fnc_vendorRestock };
 // this rotation's smuggling contract (needs other stalls to exist, so it is
 // rolled here rather than with the stock; once per restock)
 [_e] call ABZ_fnc_entryPad;
-if ((_e select 14) != (_e select 8) && {!(_e select 15)} && {missionNamespace getVariable ["ABZ_runsEnabled", true]}) then {	// one contract per rotation: never after one was taken
+if ((_e select 14) != (_e select 8) && {!(_e select 15)} && {missionNamespace getVariable [QGVAR(runsEnabled), true]}) then {	// one contract per rotation: never after one was taken
 	_e set [13, [_e] call ABZ_fnc_runOffer];
 	// while the stalls are still being set up, keep looking (cheap when there's
 	// no partner yet) - fixing it early would pin every contract on whoever
 	// happened to open second
-	if ((_e select 13) isNotEqualTo [] || {count ABZ_vendors >= round (missionNamespace getVariable ["ABZ_vendorCount", 3])}) then {
+	if ((_e select 13) isNotEqualTo [] || {count ABZ_vendors >= round (missionNamespace getVariable [QGVAR(vendorCount), 3])}) then {
 		_e set [14, _e select 8];
 	};
 };

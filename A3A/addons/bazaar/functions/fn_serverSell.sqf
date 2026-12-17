@@ -96,7 +96,7 @@ private _msgs = [];
 // first pick; a bought item can't normally be a job item anyway.
 private _bbN = 0;
 private _bbPay = 0;
-if ((missionNamespace getVariable ["ABZ_buyBackSeconds", 60]) > 0) then {
+if ((missionNamespace getVariable [QGVAR(buyBackSeconds), 60]) > 0) then {
 	private _uid = getPlayerUID _player;
 	private _fac = call ABZ_fnc_factionPays;
 	// +3s grace: the menu's clock runs a little behind the server's (latency)

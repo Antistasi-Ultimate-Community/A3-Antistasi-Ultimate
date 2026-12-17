@@ -1,5 +1,6 @@
 // Client: preview / info / money / quantity choices for the selected row.
 #include "..\dialogues\ids.inc"
+#include "..\script_component.hpp"
 private _d = findDisplay ABZ_IDD_SHOP;
 if (isNull _d) exitWith {};
 private _shop = uiNamespace getVariable ["ABZ_shop", []];
@@ -37,7 +38,7 @@ if (_shop isEqualTo [] || {_row < 0} || {_row >= count _map}) exitWith {
 			}
 		};
 		case "run": {
-			if !(missionNamespace getVariable ["ABZ_runsEnabled", true]) then { localize "STR_A3U_Bazaar_Shop_SmugglingRunsOff" } else {
+			if !(missionNamespace getVariable [QGVAR(runsEnabled), true]) then { localize "STR_A3U_Bazaar_Shop_SmugglingRunsOff" } else {
 				localize "STR_A3U_Bazaar_Shop_SmugglingRuns"
 			}
 		};
