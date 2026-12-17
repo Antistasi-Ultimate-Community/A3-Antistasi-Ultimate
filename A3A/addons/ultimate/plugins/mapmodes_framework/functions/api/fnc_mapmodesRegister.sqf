@@ -41,7 +41,7 @@
 if (!hasInterface || {
 	_this isNotEqualTo []
 }) exitWith {
-	[]
+	false
 };
 
 call FUNC(registerMode);
