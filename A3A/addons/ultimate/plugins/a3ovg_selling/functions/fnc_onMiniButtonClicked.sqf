@@ -37,27 +37,33 @@ if !assert(!isNull _control) exitWith {};
 
     if !([_message, "$STR_A3OVG_Main_Title", _dialog] call FUNCMAIN(confirmYesNo)) exitWith {};
 
-    private _result = ["canSellVehicle", [_vehicle]] call a3ovg_core_fnc_runCallback;
+    private _result = ["canSellVehicle", [_vehicle, player]] call a3ovg_core_fnc_runCallback;
     if !(isNil "_result") exitWith {
         [A3OVG_EVENT_UI_PUSHSTATUS, [_result, true]] call FUNCMAIN(triggerLocalEvent);
     };
 
     // Lock UI controls (false), tree too (true), don't queue (false)
-    [A3OVG_EVENT_UI_UPDATE_UI, [false, true, false]] call FUNCMAIN(triggerLocalEvent);
+    [A3OVG_EVENT_UI_DIALOG_FORCE_UI_UPDATE, [false, true, false]] call FUNCMAIN(triggerLocalEvent);
 
     private _responseUUID = [] call CBA_fnc_createUUID;
-    [_vehicle, _responseUUID] remoteExecCall[QFUNC(sellVehicle), 2];
+    [_vehicle, player, _responseUUID] remoteExecCall[QFUNC(sellVehicle), 2];
 
     [
         LLSTRING(SellingInProgressWait_Text),
         { !isNil { missionNamespace getVariable _responseUUID } },
         {
-            // Unlock UI controls
-            [A3OVG_EVENT_UI_UPDATE_UI, [true]] call FUNCMAIN(triggerLocalEvent);
+            private _success = missionNamespace getVariable _responseUUID;
+            missionNamespace setVariable[_responseUUID, nil];
+
+            // Unlock controls in case of failed sale. Unnecessary, or even
+            // undesired for successful sales; those trigger change events that
+            // handle other UI updates (such as updating the tree).
+            if !(_success) then {
+                // Unlock UI controls
+                [A3OVG_EVENT_UI_DIALOG_FORCE_UI_UPDATE, [true]] call FUNCMAIN(triggerLocalEvent);
+            };
         }
     ] call a3ovg_ui_fnc_dialogWaitUntilTrue;
-
-    missionNamespace setVariable[_responseUUID, nil];
 };
 
 nil;
