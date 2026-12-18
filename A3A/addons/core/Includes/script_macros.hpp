@@ -12,6 +12,10 @@
     #define FUNCTION_NAME_INSERT fn
 #endif // FUNCTION_NAME_INSERT
 
+#define SET_PUBLIC_VAR(var,value) \
+    var = value; \
+    publicVariable QUOTE(var); \
+
 /* -------------------------------------------
 Sub-component support
 
@@ -73,6 +77,10 @@ Author:
     #undef LLSTRING
     #define LLSTRING(var1) (localize LSTRING(var1))
 #endif // SUBCOMPONENT
+
+// Access to functions of subcomponents
+#define ESFUNC(component1,subcomponent1,func1) TRIPLES(PREFIX,DOUBLES(component1,subcomponent1),DOUBLES(fnc,func1))
+#define QESFUNC(component1,subcomponent1,func1) QUOTE(ESFUNC(component1,subcomponent1,func1))
 
 #undef PATHTO_FNC
 #define PATHTO_FNC(func) class func { \

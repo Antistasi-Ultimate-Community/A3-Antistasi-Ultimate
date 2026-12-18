@@ -1,3 +1,5 @@
+#include "..\script_component.hpp"
+
 if(!isNil "supportCooldown" && {supportCooldown}) exitWith {
     [
 		localize "STR_notifiers_fail_type",
@@ -115,7 +117,7 @@ if (supportType isEqualTo "PARADROP") then {
     private _readyPlayers = _attendants select {
         _x distance2D (getMarkerPos "Synd_HQ") < 50 
         && isNull objectParent _x && {[_x] call A3A_fnc_canFight} 
-        && !(!(isNil "HR_GRG_placing") && {HR_GRG_placing})
+        && !([] call EFUNC(core,garageIsPlacing))
     };
     if (isNil "_readyPlayers" || {_readyPlayers isEqualTo []}) exitWith {
         _exit = true;
