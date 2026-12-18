@@ -10,7 +10,7 @@ class A3OVG_Config: A3OVG_Config_Base {
         canSellVehicle[] = {
             CONDITION(!([(_this select 0) call[QQUOTE(getUUID)]] call a3ovg_core_fnc_isMutexLocked),ErrorVehicleInUse),
             CONDITION(!((_this select 0) call[QQUOTE(isLocked)]),ErrorVehicleLocked),
-            CONDITION((_this select 1) isNotEqualTo theBoss,ErrorNotTheBoss)
+            CONDITION((_this select 1) isEqualTo theBoss,ErrorNotTheBoss)
         };
     };
 };
