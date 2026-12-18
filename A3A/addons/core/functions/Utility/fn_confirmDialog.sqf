@@ -50,9 +50,9 @@ if !assert(params[
 #define OPTIONAL_LOCALIZE(var1,var2,allowStructuredText) private var2 = switch true do { \
     case((var1) isEqualType ""): { \
         if ((var1) find "$STR_" isEqualTo 0) then { \
-            var1; \
-        } else { \
             localize(var1); \
+        } else { \
+            var1; \
         }; \
     }; \
     case((allowStructuredText) && !((var1) isEqualType [])): { \
@@ -60,7 +60,7 @@ if !assert(params[
     }; \
     default { \
         private _format = +(var1); \
-        if (_format select 0 find "$STR_" isNotEqualTo 0) then { \
+        if (_format select 0 find "$STR_" isEqualTo 0) then { \
             _format set[0, localize(_format select 0)]; \
         }; \
         format _format; \
