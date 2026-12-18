@@ -42,7 +42,7 @@ if !assert(!isNull _control) exitWith {};
         [A3OVG_EVENT_UI_PUSHSTATUS, [_result, true]] call FUNCMAIN(triggerLocalEvent);
     };
 
-    // Lock UI controls (false), tree too (true), don't queue (false)
+    // Unlock UI controls (false), tree too (true), don't queue (false)
     [A3OVG_EVENT_UI_DIALOG_FORCE_UI_UPDATE, [false, true, false]] call FUNCMAIN(triggerLocalEvent);
 
     private _responseUUID = [] call CBA_fnc_createUUID;

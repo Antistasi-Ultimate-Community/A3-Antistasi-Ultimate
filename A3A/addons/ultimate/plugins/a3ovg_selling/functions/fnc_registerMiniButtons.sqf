@@ -16,8 +16,6 @@ Parameters:
 
 Optional:
 
-Example:
-
 Returns:
     Nothing
 
