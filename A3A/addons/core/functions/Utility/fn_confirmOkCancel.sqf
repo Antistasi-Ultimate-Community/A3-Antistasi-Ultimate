@@ -33,6 +33,6 @@ if !assert(params[
     ["_title", nil, ["", []]]
 ]) exitWith { false };
 
-private _display = param[2, nil, [displayNull]];
+private _display = param[2, displayNull, [displayNull]];
 
 [_prompt, _title, _display, localize "str_disp_ok", localize "str_disp_cancel"] call FUNCMAIN(confirmDialog);
