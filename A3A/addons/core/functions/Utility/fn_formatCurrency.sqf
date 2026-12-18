@@ -37,7 +37,7 @@ if !assert(params[
 
 // No such key, but available for config now...
 private _symbolGoesBefore = A3A_faction_civ getOrDefault["currencySymbolIsPrefix", false];
-private _currencySymbol = A3A_faction_civ getOrDefault["currencySymbol", "$"];
+private _currencySymbol = A3A_faction_civ getOrDefault["currencySymbol", "€"];
 private _formatted = [round _amount, 0, 0, true] call CBA_fnc_formatNumber;
 
 private _args = [["%1 %2", "%2 %1"] select _symbolGoesBefore];
