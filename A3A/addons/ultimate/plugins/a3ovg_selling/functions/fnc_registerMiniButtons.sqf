@@ -34,7 +34,7 @@ if !assert(params[
 ]) exitWith {};
 
 _miniButtons pushBack[
-    -1, 50,
+    IDC_RSCGARAGEDIALOG_BTN_MINI_SELL, 50,
     QPATHTOF(icons\icon-sell.paa),
     LLSTRING(GarageDialog_BtnMiniSell_Label),
     LINKFUNC(onMiniButtonClicked)

@@ -28,6 +28,8 @@ if !assert(params[
 ]) exitWith {};
 if !assert(!isNull _dialog) exitWith {};
 
-// Update the UI elements based on the locked state
+private _controls = _dialog getVariable QUOTE(a3ovg_ui_controls);
+
+_controls get "sellingButton" ctrlEnable !_isLocked;
 
 nil;
