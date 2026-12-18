@@ -33,11 +33,31 @@ if !assert(!isNull _control) exitWith {};
     if !assert(!isNil "_vehicle") exitWith {};
 
     private _price = [_vehicle call["getClassName", []]] call FUNCMAIN(getVehicleSellPrice);
-    private _message = [CSTRING(GarageDialog_SellConfirmation_Text), [_price] call FUNCMAIN(formatCurrency)];
+    private _message = [CSTRING(SellConfirmation_Text), [_price] call FUNCMAIN(formatCurrency)];
 
-    if !([_message, localize "STR_A3OVG_Main_Title"] call FUNCMAIN(confirmYesNo)) exitWith {};
+    if !([_message, "$STR_A3OVG_Main_Title", _dialog] call FUNCMAIN(confirmYesNo)) exitWith {};
 
-    // Now sell
+    private _result = ["canSellVehicle", [_vehicle]] call a3ovg_core_fnc_runCallback;
+    if !(isNil "_result") exitWith {
+        [A3OVG_EVENT_UI_PUSHSTATUS, [_result, true]] call FUNCMAIN(triggerLocalEvent);
+    };
+
+    // Lock UI controls (false), tree too (true), don't queue (false)
+    [A3OVG_EVENT_UI_UPDATE_UI, [false, true, false]] call FUNCMAIN(triggerLocalEvent);
+
+    private _responseUUID = [] call CBA_fnc_createUUID;
+    [_vehicle, _responseUUID] remoteExecCall[QFUNC(sellVehicle), 2];
+
+    [
+        LLSTRING(SellingInProgressWait_Text),
+        { !isNil { missionNamespace getVariable _responseUUID } },
+        {
+            // Unlock UI controls
+            [A3OVG_EVENT_UI_UPDATE_UI, [true]] call FUNCMAIN(triggerLocalEvent);
+        }
+    ] call a3ovg_ui_fnc_dialogWaitUntilTrue;
+
+    missionNamespace setVariable[_responseUUID, nil];
 };
 
 nil;
