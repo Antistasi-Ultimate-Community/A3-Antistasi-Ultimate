@@ -6,7 +6,7 @@ Description:
     Show Ok/Cancel confirmation dialog box
 
 Parameters:
-    0: _prompt - Confirmation message <ARRAY,STRING> (see A3A_fnc_confirmDialog)
+    0: _prompt - Confirmation message <ARRAY,STRING,STRUCTUREDTEXT> (see A3A_fnc_confirmDialog)
     1: _title - Dialog title <ARRAY,STRING> (see A3A_fnc_confirmDialog)
 
 Optional:
@@ -29,7 +29,7 @@ Author:
 TRACE_1(QFUNCMAIN(confirmOkCancel),_this);
 
 if !assert(params[
-    ["_prompt", nil, ["", []]],
+    ["_prompt", nil, ["", parseText "", []]],
     ["_title", nil, ["", []]]
 ]) exitWith { false };
 
