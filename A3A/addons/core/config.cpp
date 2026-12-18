@@ -148,7 +148,20 @@ class CfgPatches {
             "A3AP_SelfReviveKit"
         };
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3A_events"};
+        requiredAddons[] = {
+            "cba_main",
+            "A3_Characters_F",
+            "A3_Data_F",
+            "A3_Structures_F_Civ_InfoBoards",
+            "A3_Structures_F_EPA_Items_Tools",
+            "A3_Structures_F_Items_Tools",
+            "A3_Structures_F_Mil_Helipads",
+            "A3_Supplies_F_Exp_Ammoboxes",
+            "A3_Ui_F",
+            "A3_Weapons_F",
+            "A3_Weapons_F_Ammoboxes",
+            "A3A_events"
+        };
         skipWhenAnyAddonPresent[] = {"a3uebet_main"};
         author = AUTHOR;
         authors[] = { AUTHORS };
