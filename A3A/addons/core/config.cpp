@@ -159,8 +159,7 @@ class CfgPatches {
             "A3_Supplies_F_Exp_Ammoboxes",
             "A3_Ui_F",
             "A3_Weapons_F",
-            "A3_Weapons_F_Ammoboxes",
-            "A3A_events"
+            "A3_Weapons_F_Ammoboxes"
         };
         skipWhenAnyAddonPresent[] = {"a3uebet_main"};
         author = AUTHOR;
