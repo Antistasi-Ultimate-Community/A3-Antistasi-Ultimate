@@ -172,35 +172,20 @@ class CfgPatches {
 
 #include "CfgDebriefing.hpp"
 #include "CfgEventHandlers.hpp"
+#include "CfgFunctions.hpp"
 #include "CfgSounds.hpp" 
 // Base AI unit definitions
 #include "CfgVehicles.hpp"
 #include "CfgMarkers.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgWorlds.hpp"
+
 class A3A {
     #include "IntelMessages.hpp"
     #include "Templates.hpp"
     #include "UtilityItems.hpp"
     #include "Params.hpp"
-
-#if __A3_DEBUG__
-    #include "CfgFunctions.hpp"
-#endif
 };
-#if __A3_DEBUG__
-    class CfgFunctions {
-        class A3A {
-            class debug {
-                file = QPATHTOFOLDER(functions\debug);
-                class prepFunctions { preInit = 1; };
-                class runPostInitFuncs { postInit = 1; };
-            };
-        };
-    };
-#else
-    #include "CfgFunctions.hpp"
-#endif
 
 // Load external member list if present
 #pragma hemtt flag pe23_ignore_has_include
