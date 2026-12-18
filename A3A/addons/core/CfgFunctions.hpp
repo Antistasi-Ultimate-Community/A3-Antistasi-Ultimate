@@ -330,9 +330,14 @@ class CfgFunctions
             file = QPATHTOFOLDER(functions\debug);
             class deleteEmptyGroupsOnSide {};
             class installSchrodingersBuildingFix {};
-            class prepFunctions {};
             class spawnDebuggingLoop {};
-        };
+            #ifndef __A3_DEBUG__
+            class prepFunctions {};
+            #else
+            class prepFunctions { preInit = 1; };
+            class runPostInitFuncs { postInit = 1; };
+            #endif // __A3_DEBUG__
+       };
 
         class Dialogs {
             file = QPATHTOFOLDER(functions\Dialogs);

@@ -8,7 +8,7 @@ PixelShaderID="Super";
 VertexShaderID="Super";
 class Stage1
 {
-	texture="x\A3A\addons\ultimate\patches\data\textures\scr_nohq.paa";
+	texture="x\A3A\addons\ultimate\patches\tfar\data\textures\scr_nohq.paa";
 	uvSource="tex";
 	class uvTransform
 	{
@@ -44,7 +44,7 @@ class Stage3
 };
 class Stage4
 {
-    texture = "x\A3A\addons\ultimate\patches\data\textures\scr_as.paa";
+    texture = "x\A3A\addons\ultimate\patches\tfar\data\textures\scr_as.paa";
     uvSource = "tex";
     class uvTransform
     {
@@ -56,7 +56,7 @@ class Stage4
 };
 class Stage5
 {
-	texture="x\A3A\addons\ultimate\patches\data\textures\scr_smdi.paa";
+	texture="x\A3A\addons\ultimate\patches\tfar\data\textures\scr_smdi.paa";
 	uvSource="tex";
 	class uvTransform
 	{
