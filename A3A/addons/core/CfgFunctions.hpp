@@ -848,6 +848,9 @@ class CfgFunctions
             class attachLightFromConfig {};
             class basicBackpack {};
             class classNameToModel {};
+            class confirmDialog {};
+            class confirmOkCancel {};
+            class confirmYesNo {};
             class countAttachedObjects {};
             class createDataObject {};
             class createNamespace {};
