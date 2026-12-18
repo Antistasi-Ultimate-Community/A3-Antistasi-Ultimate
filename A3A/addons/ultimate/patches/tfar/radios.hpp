@@ -5018,7 +5018,7 @@ class TFAR_SCR536: ItemRadio
     scope = 2;
     scopeCurator = 2;
     model = QPATHTOFOLDER(patches\scr536);
-    picture = QPATHTOFOLDER(patches\data\scr536_ca.paa);
+    picture = QPATHTOFOLDER(patches\tfar\data\scr536_ca.paa);
     tf_prototype = 1;
     tf_range = 1000;
     tf_dialog = "scr536_radio_dialog";
