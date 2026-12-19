@@ -62,6 +62,7 @@ class DOUBLES(ADDON,Cargo)
     #include "Cargo\ACE.hpp"
     #include "Cargo\Aegis.hpp"
     #include "Cargo\BWA3.hpp"
+    #include "Cargo\Cargo.hpp"
     #include "Cargo\CUP.hpp"
     #include "Cargo\CSLA.hpp"
     #include "Cargo\GM.hpp"
