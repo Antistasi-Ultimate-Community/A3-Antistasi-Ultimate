@@ -99,5 +99,5 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
         [[(position player), 50] call A3A_fnc_enemyNearCheck, localize "STR_dialogs_RP_enemies_near_placement_fail"];
     };
 
-    ["Land_TentSolar_01_folded_olive_F", _fnc_placed, _fnc_check, [_cost], nil, nil, nil, _extraMessage] call HR_GRG_fnc_confirmPlacement;
+    ["Land_TentSolar_01_folded_olive_F", _fnc_placed, _fnc_check, [_cost], nil, nil, nil, _extraMessage] call EFUNC(core,garageConfirmPlacement);
 };

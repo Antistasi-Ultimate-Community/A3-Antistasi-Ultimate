@@ -330,9 +330,14 @@ class CfgFunctions
             file = QPATHTOFOLDER(functions\debug);
             class deleteEmptyGroupsOnSide {};
             class installSchrodingersBuildingFix {};
-            class prepFunctions {};
             class spawnDebuggingLoop {};
-        };
+            #ifndef __A3_DEBUG__
+            class prepFunctions {};
+            #else
+            class prepFunctions { preInit = 1; };
+            class runPostInitFuncs { postInit = 1; };
+            #endif // __A3_DEBUG__
+       };
 
         class Dialogs {
             file = QPATHTOFOLDER(functions\Dialogs);
@@ -666,10 +671,10 @@ class CfgFunctions
         };
 
         class ShortID {
-        file = QPATHTOFOLDER(functions\Utility\ShortID);
-        class shortID_create {};
-        class shortID_format {};
-        class shortID_init {};
+            file = QPATHTOFOLDER(functions\Utility\ShortID);
+            class shortID_create {};
+            class shortID_format {};
+            class shortID_init {};
         };
 
         class Supports {
@@ -843,6 +848,9 @@ class CfgFunctions
             class attachLightFromConfig {};
             class basicBackpack {};
             class classNameToModel {};
+            class confirmDialog {};
+            class confirmOkCancel {};
+            class confirmYesNo {};
             class countAttachedObjects {};
             class createDataObject {};
             class createNamespace {};
@@ -850,6 +858,7 @@ class CfgFunctions
             class deleteNamespace {};
             class findAiSpawnPosition {};
             class findSpawnHelperPosition {};
+            class formatCurrency {};
             class getAdmin {};
             class isDayTime {};
             class isEmplacementMarker {};

@@ -10,7 +10,6 @@ class CfgPatches
 		requiredVersion = REQUIRED_VERSION;
 		requiredAddons[] = {
 			"A3A_core",
-			"A3_UI_F",
 			"A3_Data_F_Enoch_Loadorder",
 			"A3_Map_Data",
 			"A3_Map_Stratis",
@@ -18,8 +17,7 @@ class CfgPatches
 			"A3_Map_VR",
 			"A3_Data_F_Exp",
 			"A3_Map_Malden",
-			"A3_Sounds_F_Enoch",
-			"CBA_Main"
+			"A3_Sounds_F_Enoch"
 		};
 		author = AUTHOR;
 		authors[] = { AUTHORS };

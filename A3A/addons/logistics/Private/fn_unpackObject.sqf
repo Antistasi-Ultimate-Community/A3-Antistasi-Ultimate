@@ -34,4 +34,4 @@ private _fnc_placed = {
 };
 
 _object hideObject true;
-[_itemClassName, _fnc_placed, {[false]}, [_object]] call HR_GRG_fnc_confirmPlacement;
+[_itemClassName, _fnc_placed, nil, [_object]] call EFUNC(core,garageConfirmPlacement);

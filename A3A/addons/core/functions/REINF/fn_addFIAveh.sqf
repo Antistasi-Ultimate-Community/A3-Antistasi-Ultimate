@@ -5,7 +5,7 @@ params [
 ];
 
 if (_typeVehX isEqualTo "") exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_empty_generic"] call A3A_fnc_customHint;};
-if (!(isNil "HR_GRG_placing") && {HR_GRG_placing}) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_already_placing_generic"] call A3A_fnc_customHint;};
+if ([] call FUNC(garageIsPlacing)) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_already_placing_generic"] call A3A_fnc_customHint;};
 if (player != player getVariable ["owner",player]) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_aicontrol_generic"] call A3A_fnc_customHint;};
 if ([getPosATL player] call A3A_fnc_enemyNearCheck) exitWith {[localize "STR_A3A_addFiaVeh_header", localize "STR_A3AP_error_enemynear_generic"] call A3A_fnc_customHint;};
 
@@ -47,7 +47,7 @@ private _fnc_placed = {
 	player reveal _vehicle;
 	petros directSay "SentGenBaseUnlockVehicle";
 
-	if (!HR_GRG_hasFuelSource) then { 
+	if !([] call FUNC(garageHasFuelSource)) then { 
 		_vehicle setFuel random [0.10, 0.25, 0.35];
 	}; 
 
@@ -58,4 +58,4 @@ private _fnc_placed = {
 	};
 };
 
-[_typeVehX, _fnc_placed, {false}, [_cost], nil, nil, nil, _extraMessage] call HR_GRG_fnc_confirmPlacement;
+[_typeVehX, _fnc_placed, nil, [_cost], nil, nil, nil, _extraMessage] call FUNC(garageConfirmPlacement);

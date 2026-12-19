@@ -1,4 +1,4 @@
-#pragma hemtt ignore_variables ["_thisScript"]
+#include "..\defines.inc"
 private _vehicle = cursorTarget;
 
 if(isNil "_vehicle" || {isNull _vehicle}) exitWith {};
@@ -29,7 +29,7 @@ if((getMass _vehicle) > 10000) then {
     if (_nearVehicles isEqualTo []) then {
         _escape = true;
     } else {
-        if (_nearVehicles findIf {[_x] call HR_GRG_fnc_isRepairSource} != -1) then {
+        if (_nearVehicles findIf {[_x] call EFUNC(core,garageVehicleIsRepairSource)} != -1) then {
             _hasRepairConditions = true;
         };
     };
@@ -54,7 +54,6 @@ if (([_vx,_vy] findIf {_x > 80 || _x < -80}) != -1) then {
         _unflippableVehicle setPosATL [(getPosATL _unflippableVehicle) select 0, (getPosATL _unflippableVehicle) select 1, 0];
         sleep 1;
         _unflippableVehicle allowDamage true;
-        terminate _thisScript;
 	};
 };
 
