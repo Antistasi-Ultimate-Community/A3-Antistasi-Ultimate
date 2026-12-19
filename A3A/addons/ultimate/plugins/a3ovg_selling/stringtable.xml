@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3A_Ultimate">
+    <Package name="A3A_Ultimate_A3OVG_Selling">
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_ErrorNotTheBoss">
+            <English>You are not the commander and cannot sell this vehicle.</English>
+            <German>Du bist nicht der Kommandeur und kannst dieses Fahrzeug nicht verkaufen.</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_ErrorVehicleInUse">
+            <English>This vehicle is currently in use and cannot be sold.</English>
+            <German>Dieses Fahrzeug wird derzeit verwendet und kann nicht verkauft werden.</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_ErrorVehicleLocked">
+            <English>This vehicle is locked and cannot be sold.</English>
+            <German>Dieses Fahrzeug ist gesperrt und kann nicht verkauft werden.</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_GarageDialog_BtnMiniSell_Label">
+            <English>Sell</English>
+            <German>Verkaufen</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_GarageDialog_BtnMiniSell_Tooltip">
+            <English>Sell this vehicle for %1</English>
+            <German>Dieses Fahrzeug für %1 verkaufen</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_SellConfirmation_Text">
+            <English>Are you sure you want to sell this vehicle for %1?</English>
+            <German>Möchten Sie dieses Fahrzeug wirklich für %1 verkaufen?</German>
+        </Key>
+        <Key ID="STR_A3A_Ultimate_A3OVG_Selling_SellingInProgressWait_Text">
+            <English>Selling in progress, please wait...</English>
+            <German>Verkauf läuft, bitte warten...</German>
+        </Key>
+    </Package>
+</Project>

@@ -23,7 +23,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-Debug_2("%1: %2",QFUNC(onServerInitDone),_this);
+TRACE_1(QFUNC(onServerInitDone),_this);
 
 if !assert(params[
     ["_serverID", nil, ["", false]],
