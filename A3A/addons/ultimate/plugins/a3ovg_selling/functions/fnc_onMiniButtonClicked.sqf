@@ -42,6 +42,26 @@ if !assert(!isNull _control) exitWith {};
         [A3OVG_EVENT_UI_PUSHSTATUS, [_result, true]] call FUNCMAIN(triggerLocalEvent);
     };
 
+    // Remember tree category selection to restore after UI refresh
+    private _controls = _dialog getVariable QUOTE(a3ovg_ui_controls);
+    private _treeView = _controls get "treeView";
+    private _selection = tvCurSel _treeView;
+
+    GVAR(dataLoadedEventId) = [A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE, {
+        [A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE, GVAR(dataLoadedEventId)] call CBA_fnc_removeEventHandler;
+        GVAR(dataLoadedEventId) = nil;
+
+        TRACE_1(QFUNC(onMiniButtonClicked),_thisArgs);
+        _thisArgs params["_treeView", "_selection"];
+
+        // Only reselect if selected tree leaf is a vehicle
+        if (count _selection isEqualTo 2) then {
+            _selection deleteAt[-1];
+            _treeView tvSetCurSel _selection;
+            _treeView tvExpand _selection;
+        };
+    }, [_treeView, _selection]] call CBA_fnc_addEventHandlerArgs;
+
     // Unlock UI controls (false), tree too (true), don't queue (false)
     [A3OVG_EVENT_UI_DIALOG_FORCE_UI_UPDATE, [false, true, false]] call FUNCMAIN(triggerLocalEvent);
 
@@ -61,6 +81,9 @@ if !assert(!isNull _control) exitWith {};
             if !(_success) then {
                 // Unlock UI controls
                 [A3OVG_EVENT_UI_DIALOG_FORCE_UI_UPDATE, [true]] call FUNCMAIN(triggerLocalEvent);
+                // Delete event from above; no data loaded
+                [A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE, GVAR(dataLoadedEventId)] call CBA_fnc_removeEventHandler;
+                GVAR(dataLoadedEventId) = nil;
             };
         }
     ] call a3ovg_ui_fnc_dialogWaitUntilTrue;
