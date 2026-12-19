@@ -1,0 +1,36 @@
+#include "..\script_component.hpp"
+/* ----------------------------------------------------------------------------
+Function: A3A_ultimate_a3ovg_cargo_loading_fnc_onDialogLoad
+
+Description:
+    Set up cargo loading controls
+
+Parameters:
+    0: _dialog - Garage dialog <DISPLAY>
+
+Optional:
+
+Returns:
+    Nothing
+
+Environment:
+    Client, Unscheduled
+
+Author:
+    UnseenKill/gor3Splatter
+---------------------------------------------------------------------------- */
+TRACE_1(QFUNC(onDialogLoad),_this);
+
+if !assert(params[
+    ["_dialog", nil, [displayNull]]
+]) exitWith {};
+if !assert(!isNull _dialog) exitWith {};
+
+[A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE, LINKFUNC(onDialogDataLoaded)] call a3ovg_fnc_subscribeToUiEvent;
+
+private _controls = _dialog getVariable QUOTE(a3ovg_ui_controls);
+
+_controls set["cargoLoadingGroup", _dialog displayCtrl IDC_RSCGARAGEDIALOG_GROUP_CARGO_LOADING];
+_controls set["cargoLoadingList", _dialog displayCtrl IDC_RSCGARAGEDIALOG_LIST_CARGO_LOADING];
+
+nil;
