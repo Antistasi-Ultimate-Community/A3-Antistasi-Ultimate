@@ -99,6 +99,14 @@ if (!isNil "ace_interact_menu_fnc_createAction") then {
     }];
 }] call CBA_fnc_addEventHandler;
 
+[CBA_EVENT_CLIENT_PLAYER_RESPAWNED, {
+    // handle player respawn logic here
+}] call CBA_fnc_addEventHandler;
+
+[CBA_EVENT_CLIENT_PLAYER_REVIVED, {
+    // handle player revived logic here
+}] call CBA_fnc_addEventHandler;
+
 // every machine: build the Arms Dealer lookup (fn_dealerReach) in the
 // background, so the first sell menu doesn't stall on it
 [{ call ABZ_fnc_dealerReach }, 20] call CBA_fnc_waitAndExecute;
