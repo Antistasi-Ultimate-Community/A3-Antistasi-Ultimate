@@ -31,10 +31,6 @@ colorRivals = "ColorBrown";
 respawnTeamPlayer = "respawn_guerrila";
 posHQ = getMarkerPos respawnTeamPlayer;
 
-// Town Data
-
-private _cityData = ([false] call A3A_fnc_getCityData);
-A3A_townData = createHashMapFromArray (_cityData#1);
 
 ////////////////////////////////////////
 //     DECLARING PATCOM VARIABLES    ///

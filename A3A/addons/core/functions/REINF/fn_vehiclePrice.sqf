@@ -8,7 +8,7 @@ private _costs = server getVariable _typeX;
 private _defaultPrice = 1000;
 
 _costs = if (isNil "_costs") then {
-	Error_1("Invalid vehicle price :%1.",_typeX);
+	Warning_1("No vehicle price configured for %1.",_typeX);
 
 	0
 } else {
