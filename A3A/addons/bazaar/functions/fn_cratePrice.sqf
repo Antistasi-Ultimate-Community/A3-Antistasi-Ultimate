@@ -10,9 +10,9 @@
 params [["_class", "", [""]]];
 private _unit = [_class] call ABZ_fnc_unitPrice;
 private _bulkMult = if (call ABZ_fnc_unlocksEnabled) then {
-	missionNamespace getVariable [QGVAR(bulkMultiplier), 15] / 10
+	(missionNamespace getVariable [QGVAR(bulkMultiplier), 15]) / 10
 } else {
-	missionNamespace getVariable [QGVAR(bulkDiscount), 6] / 10
+	(missionNamespace getVariable [QGVAR(bulkDiscount), 6]) / 10
 };
 private _bulkSize = call ABZ_fnc_bulkSize;
 private _p = 5 * round ((_unit * _bulkSize * _bulkMult) / 5);
