@@ -462,6 +462,12 @@
             <Key ID="STR_A3U_Bazaar_Params_JobsRunsParams">
                 <Original>BAZAAR JOBS &amp; RUNS</Original>
             </Key>
+            <Key ID="STR_A3U_Bazaar_Params_MoneyParams">
+                <Original>BAZAAR MONEY</Original>
+            </Key>
+            <Key ID="STR_A3U_Bazaar_Params_StockParams">
+                <Original>BAZAAR STOCK</Original>
+            </Key>
             <Key ID="STR_A3U_Bazaar_Params_bulkDiscount">
                 <Original>Bulk crate price (when a crate is NOT an unlock)</Original>
             </Key>
@@ -539,9 +545,6 @@
             <Key ID="STR_A3U_Bazaar_Params_markerMode_desc">
                 <Original>How much the map gives away. 'Town only' drops a marker on the town; 'Exact position' marks the stall itself; 'None' means you rely on Bazaar Rumours (Shift+K) and your own eyes.</Original>
             </Key>
-            <Key ID="STR_A3U_Bazaar_Params_MoneyParams">
-                <Original>BAZAAR MONEY</Original>
-            </Key>
             <Key ID="STR_A3U_Bazaar_Params_priceMultiplier">
                 <Original>Price multiplier</Original>
             </Key>
@@ -610,9 +613,6 @@
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_slotCount_desc">
                 <Original>How many different single items a trader offers per restock. Each slot has a limited quantity.</Original>
-            </Key>
-            <Key ID="STR_A3U_Bazaar_Params_StockParams">
-                <Original>BAZAAR STOCK</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_stockSource">
                 <Original>Stock source</Original>
