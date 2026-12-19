@@ -97,6 +97,9 @@ for "_i" from 0 to (_slots - 1) do {
 	};
 };
 
+// skip bulk unlock crates and vehicles when we're stocking a loot crate
+if (_entry isEqualTo []) exitWith { _stock };
+
 // bulk crates: a random handful of candidates (keeps the unlock check cheap
 // on huge catalogs), skipping anything the arsenal already has unlimited
 private _bulkCands = ABZ_pool select { (_x select 2) <= (_gate select 1) && {!((_x select 0) in _used)} };

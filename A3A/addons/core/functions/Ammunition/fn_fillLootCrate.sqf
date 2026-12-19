@@ -62,12 +62,11 @@ private _stock = [[], _crateQtyScalar] call ABZ_fnc_rollStock;
 		"", // price
 		"", // rarity tier
 		["_qty", 0, [0]],
-		["_isBulk", false, [false]], // bulk unlock crate
+		"", // is bulk unlock crate (removed)
 		["_kind", "", [""]]
 	];
 	
 	if (_class isEqualTo "" || {_qty <= 0} || {_kind isEqualTo ""} || {_kind isEqualTo "vehicle"}) then { continue };
-	if (_isBulk && {minWeaps > 0}) then { _qty = minWeaps };
 
 	[_crate, _class, _qty] call ABZ_fnc_addCargo;
 } forEach _stock;
