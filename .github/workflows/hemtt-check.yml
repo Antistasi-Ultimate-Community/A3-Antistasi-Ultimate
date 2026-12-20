@@ -16,6 +16,7 @@ jobs:
       github.event.pull_request.draft == false &&
       contains(github.event.pull_request.labels.*.name, 'infrastructure') == false &&
       contains(github.event.pull_request.labels.*.name, 'documentation') == false &&
+      contains(github.event.pull_request.labels.*.name, 'skip-checks') == false &&
       contains(github.event.pull_request.labels.*.name, 'not-now') == false
     runs-on: windows-latest
     timeout-minutes: 20 # Should we lower the timeout? HEMTT *should* only take a couple minutes at most to check, but idk how long the CI setup takes
@@ -58,7 +59,7 @@ jobs:
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1
         with:
-          version: 'v1.23.1'
+          version: 'v1.24.0'
           annotate: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
