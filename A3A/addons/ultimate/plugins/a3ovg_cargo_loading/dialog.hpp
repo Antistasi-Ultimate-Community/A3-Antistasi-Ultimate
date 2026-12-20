@@ -27,7 +27,7 @@ class a3ovg_ui_customize_TabControl: RscControlsGroup {
             h = QUOTE(6.5 * UI_LINE_HEIGHT);
 
             class Controls {
-                class ColorFrame: a3ovg_ui_customize_RscFrame {
+                class CargoListFrame: a3ovg_ui_customize_RscFrame {
                     text = CSTRING(Group_Label);
 
                     w = QUOTE(8 * UI_GRID_W);

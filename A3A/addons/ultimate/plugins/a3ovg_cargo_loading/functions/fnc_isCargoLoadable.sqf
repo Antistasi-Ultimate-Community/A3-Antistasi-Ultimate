@@ -3,9 +3,9 @@
 Function: A3A_ultimate_a3ovg_cargo_loading_fnc_isCargoLoadable
 
 Description:
-    Determine is vehicle class name could be cargo loaded
+    Determine if vehicle class name can be cargo loaded
 
-    Internal "can cargo load" method from logistics addons is called later to
+    Internal "can cargo load" method from logistics addon is called later to
     validate the result; this function is for filtering the cargo loadables
     list in the UI, only.
 
@@ -24,7 +24,7 @@ Example:
     (end example)
 
 Returns:
-    <BOOL> - whether the vehicle class name can be cargo loaded
+    <BOOL> - whether the vehicle class can be cargo loaded
 
 Environment:
     Client/Server, Unscheduled
