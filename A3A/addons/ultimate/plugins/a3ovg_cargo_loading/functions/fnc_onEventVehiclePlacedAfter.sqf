@@ -42,12 +42,12 @@ _cargoLoaded apply {
     private _vehicle = [_uuid] call a3ovg_vehicle_fnc_load;
     private _cargo = (_vehicle call["getClassName", []]) createVehicle[0,0,0];
     
-    _vehicle call["restore", [_cargo]];
-    _vehicle call["delete", []];
-
     private _canLoad = [_object, _cargo] call EFUNC(logistics,canLoad);
 
     if assert(_canLoad isEqualType []) then {
+        _vehicle call["restore", [_cargo]];
+        _vehicle call["delete", []];
+
         (_canLoad + [true]) call EFUNC(logistics,load);
     };
 };
