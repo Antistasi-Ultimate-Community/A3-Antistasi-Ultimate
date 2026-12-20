@@ -65,6 +65,8 @@ if !assert(!isNull _dialog) exitWith {};
             };
         };
     };
+
+    _cargoLoadingList ctrlEnable true;
 };
 
 nil;

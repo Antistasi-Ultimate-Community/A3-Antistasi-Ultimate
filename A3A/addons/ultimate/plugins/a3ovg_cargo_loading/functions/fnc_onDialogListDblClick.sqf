@@ -44,6 +44,8 @@ if !(_enabled) exitWith {
     _control lnbSetCurSelRow -1;
 };
 
+_control ctrlEnable false;
+
 if (_uuid in _cargoLoaded) then {
     LOG_3("Control %1; unloading UUID %2 (index %3)",_control,_uuid,_selectedIndex);
     [A3OVG_EVENT_UI_CARGO_LOADING_UUID_UNLOAD, [_dialog, _control, _uuid]] call FUNCMAIN(triggerLocalEvent);
