@@ -55,6 +55,7 @@ if !assert(!(_uuid in _cargoLoaded)) exitWith {};
 
     private _vehicle = _vehicles get _uuid;
     private _object = (_vehicle call["getClassName", []]) createVehicleLocal[0,0,0];
+    _object setVariable[QGVAR(uuid), _uuid];
 
     _vehicle call["restore", [_object]];
 
