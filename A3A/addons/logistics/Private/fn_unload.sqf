@@ -6,6 +6,8 @@
     Arguments:
     0. <Object> Vehicle to unload cargo from
     1. <Bool>   optional: unload cargo instantly (Default: False)
+    2. <Code>   optional: select function to find what to unload <CODE> or when
+                given as <ARRAY> -> [<CODE>, <ARRAY>]
 
     Return Value:
     <Nil>
@@ -19,12 +21,29 @@
 */
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
-params ["_vehicle", ["_instant", false, [true]]];
+params ["_vehicle", ["_instant", false, [true]], ["_select", nil, [{}, []]]];
 
 private _loaded = _vehicle getVariable ["Cargo", []];
 private _lastLoaded = count _loaded isEqualTo 1;
+private _cargoIndex = if (isNil "_select") then {
+    0;
+} else {
+    if (_select isEqualType {}) then {
+        _select = [_select];
+    };
 
-(_loaded#0) params ["_cargo", "_node"];
+    _select params[["_callback", nil, [{}]],["_params", nil]];
+
+    if !assert(!isNil "_callback") then {
+        -1;
+    } else {
+        _loaded findIf { [_x, RETNIL(_params)] call _callback };
+    };
+};
+
+if (_cargoIndex < 0) exitWith {};
+
+(_loaded select _cargoIndex) params ["_cargo", "_node"];
 
 if !(
     ((gunner _cargo) isEqualTo _cargo)
@@ -51,7 +70,7 @@ private _objStringCargo = str _cargo splitString ":" joinString "";
 private _objStringVehicle = str _vehicle splitString ":" joinString "";
 
 //update list of nodes on vehicle
-_updateList = {
+private _updateList = {
     params ["_vehicle", "_node"];
     private _list = _vehicle getVariable [QGVAR(Nodes),[]];
     private _index = _list find _node;
@@ -104,7 +123,9 @@ if (_isLootcrate) then {
 _vehicle animateDoor ["Door_rear", 1];
 //detach cargo
 private _keepUnloading = false;
-if (_cargo isNotEqualTo objNull) then {//cargo not deleted
+if (isNull _cargo) then {//cargo deleted
+    _keepUnloading = true;
+} else {
     //check if its a weapon
     private _cargoConfig = [_cargo] call A3A_Logistics_fnc_getCargoConfig;
     private _weapon = 1 == getNumber (_cargoConfig/"isWeapon");
@@ -141,7 +162,8 @@ if (_cargo isNotEqualTo objNull) then {//cargo not deleted
     [_cargo] call A3A_Logistics_fnc_toggleAceActions;
     [_vehicle, _cargo, true, _instant] call A3A_Logistics_fnc_addOrRemoveObjectMass;
     _cargo lockDriver false;
-} else {_keepUnloading = true};
+};
+
 if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 
 //unlock seats & turrets
@@ -153,7 +175,7 @@ if (_isLootcrate) then {
 };
 
 //update list
-_loaded deleteAt 0;
+_loaded deleteAt _cargoIndex;
 _vehicle setVariable ["Cargo", _loaded, true];
 [_vehicle] call A3A_Logistics_fnc_refreshVehicleLoad; //refresh list in case theres more on the list but no actuall cargo loaded
 
