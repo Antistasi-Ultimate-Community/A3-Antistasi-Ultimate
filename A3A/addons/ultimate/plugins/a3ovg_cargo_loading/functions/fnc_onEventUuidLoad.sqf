@@ -37,8 +37,6 @@ private _cargoLoadables = _dialog getVariable QGVAR(cargoLoadables);
 if !assert(_uuid in _cargoLoadables) exitWith {};
 if !assert(!(_uuid in _cargoLoaded)) exitWith {};
 
-private _entry = _cargoLoadables get _uuid;
-
 [[_uuid], {
     TRACE_2(QFUNC(onEventUuidLoad),_thisArgs,_this);
 
@@ -46,7 +44,6 @@ private _entry = _cargoLoadables get _uuid;
 
     if !assert(_thisArgs params[
         ["_uuid", nil, [""]],
-        ["_entry", nil, [createHashMap]],
         ["_cargoLoaded", nil, [[]]]
     ]) exitWith {};
 
@@ -71,6 +68,6 @@ private _entry = _cargoLoadables get _uuid;
 
     _cargoLoaded pushBack _uuid;
     [A3OVG_EVENT_UI_CARGO_LOADING_UPDATE_LIST_ENTRIES] call FUNCMAIN(triggerLocalEvent);
-}, [_uuid, _entry, _cargoLoaded]] spawn a3ovg_fnc_loadVehicles;
+}, [_uuid, _cargoLoaded]] spawn a3ovg_fnc_loadVehicles;
 
 nil;
