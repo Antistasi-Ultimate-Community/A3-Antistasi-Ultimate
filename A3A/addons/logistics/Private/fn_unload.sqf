@@ -22,19 +22,27 @@ FIX_LINE_NUMBERS()
 params ["_vehicle", ["_instant", false, [true]]];
 
 private _loaded = _vehicle getVariable ["Cargo", []];
-private _lastLoaded = false;
-if ((count _loaded) isEqualTo 1) then {_lastLoaded = true};
+private _lastLoaded = count _loaded isEqualTo 1;
+
 (_loaded#0) params ["_cargo", "_node"];
 
 if !(
     ((gunner _cargo) isEqualTo _cargo)
     or ((gunner _cargo) isEqualTo objNull)
 ) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    if (isRemoteExecuted) then {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    } else {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] call A3A_fnc_customHint
+    };
 };
 
 if (_vehicle getVariable ["LoadingCargo", false]) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    if (isRemoteExecuted) then {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    } else {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] call A3A_fnc_customHint
+    };
 };
 _vehicle setVariable ["LoadingCargo",true,true];
 
