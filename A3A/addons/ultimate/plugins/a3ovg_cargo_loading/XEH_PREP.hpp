@@ -6,4 +6,7 @@ PREP(onDialogUpdateCargoLoadingList);
 PREP(onDialogUpdateTOC);
 PREP(onEventUuidLoad);
 PREP(onEventUuidUnload);
+PREP(onEventVehiclePlacedAbort);
+PREP(onEventVehiclePlacedAfter);
+PREP(onEventVehicleSelectedPlacement);
 PREP(onEventVehicleSelectionChanged);
