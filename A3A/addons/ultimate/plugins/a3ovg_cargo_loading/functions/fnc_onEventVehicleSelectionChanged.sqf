@@ -34,6 +34,12 @@ private _cargoLoadingGroup = _controls get "cargoLoadingGroup";
 private _cargoLoadingList = _controls get "cargoLoadingList";
 private _tocEntries = _cargoLoadingGroup getVariable[QGVAR(statics), []];
 
+// This list of UUIDs carries what we're cargo loading
+_dialog setVariable[QGVAR(cargoLoading), []];
+
+// Cargo loadable TOC entries cache
+_dialog setVariable[QGVAR(cargoLoadables), nil];
+
 // pre-hide
 _cargoLoadingGroup ctrlShow false;
 
@@ -56,14 +62,22 @@ LOG_2("We have %1 loadables and vehicle ""%2"" has cargo loading config",count _
 _cargoLoadingGroup ctrlShow true;
 lnbClear _cargoLoadingList;
 
+private _cache = createHashMap;
+
 _tocEntries apply {
     private _entry = _x;
     private _index = _cargoLoadingList lnbAddRow[_entry get "displayName"];
 
+    _cache set[_entry get "uuid", _entry];
+
     _cargoLoadingList lnbSetData[[_index, 0], _entry get "uuid"];
-    _cargoLoadingList lnbSetPicture[[_index, 0], "\z\a3ovg\addons\ui\icons\checkbox-0.paa"];
+    _cargoLoadingList lnbSetValue[[_index, 0], 1]; // 0=disabled, 1=enabled
 };
 
+_dialog setVariable[QGVAR(cargoLoadables), _cache];
 _cargoLoadingList lnbSort[0];
+
+// Wait for preview vehicle, validate cargo loadables
+[A3OVG_EVENT_UI_CARGO_LOADING_UPDATE_LIST_ENTRIES] call FUNCMAIN(triggerLocalEvent);
 
 nil;

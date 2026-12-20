@@ -48,6 +48,6 @@ private _result = [_event, [_vehicleClassName]] call FUNCMAIN(triggerResultEvent
 // Fall back to considering static weapons as cargo loadable
 _result = !(isNil "_result") || (_vehicleClassName isKindOf "StaticWeapon");
 
-TRACE_1(QFUNC(isCargoLoadable),_result);
+TRACE_2(QFUNC(isCargoLoadable),_vehicleClassName,_result);
 
 _result;

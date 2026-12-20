@@ -39,7 +39,9 @@ private _uuids = keys _toc select {
 LOG_2("%1(): found %2 potentially cargo loadable vehicles",QFUNC(onDialogUpdateTOC),count _uuids);
 
 _cargoLoadingGroup setVariable[QGVAR(statics), _uuids apply {
-    _toc get _x
+    private _entry = +(_toc get _x);
+    _entry set["uuid", _x];
+    _entry;
 }];
 
 nil;
