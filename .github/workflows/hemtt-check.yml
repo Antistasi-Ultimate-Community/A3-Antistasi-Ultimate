@@ -58,7 +58,7 @@ jobs:
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1
         with:
-          version: 'v1.23.1'
+          version: 'v1.24.0'
           annotate: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
