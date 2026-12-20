@@ -2,16 +2,12 @@
 
 class CfgPatches {
     class SUBADDON {
-        name = QUOTE(PREFIX - SUBADDON);
-        units[] = {};
-        weapons[] = {};
-        requiredVersion = REQUIRED_VERSION;
+        addonRootClass = QEGVAR(ultimate,a3ovg);
         requiredAddons[] = {QEGVAR(ultimate,a3ovg)};
         skipWhenMissingDependencies = 1;
-        author = AUTHOR;
-        authors[] = { AUTHORS };
-        authorUrl = "";
-        VERSION_CONFIG;
+
+        units[] = {};
+        weapons[] = {};
     };
 };
 
