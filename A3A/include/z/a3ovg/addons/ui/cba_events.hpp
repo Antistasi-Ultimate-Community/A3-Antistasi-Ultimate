@@ -23,6 +23,18 @@
 #define A3OVG_EVENT_UI_BUTTON_SELECT_CLICKED QUOTE(TRIPLES(a3ovg_ui,event,buttonSelectClicked))
 
 /* -------------------------------------------
+    Event: A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE
+        Triggered after data loading when dialog is ready for interaction.
+
+    Parameters:
+        None
+
+    Sender/Receiver:
+        Client-Client
+------------------------------------------- */
+#define A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE QUOTE(TRIPLES(a3ovg_ui,event,dialogDataLoadingDone))
+
+/* -------------------------------------------
     Event: A3OVG_EVENT_UI_DIALOG_FORCE_UI_UPDATE
         Triggered when the locked state of UI controls needs to be updated.
 
