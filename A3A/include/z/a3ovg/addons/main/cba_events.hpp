@@ -26,8 +26,10 @@
 #define A3OVG_EVENT_VEHICLE_GARAGE_BEFORE QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehicleGarageBefore))
 // Server local event; not put into storage; params: [Vehicle _vehicle, Object _player, Object _vehicleObject]
 #define A3OVG_EVENT_VEHICLE_GARAGE_FAILED QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehicleGarageFailed))
-// Client event; after placment of vehicle aborted; params: [Hashmap _request, String _uuid, Object _player]
-#define A3OVG_EVENT_VEHICLE_PLACED_ABORT QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehiclePlacedAbort))
+// Client event; after placement of vehicle aborted; params: [Hashmap _request, String _uuid, Object _player]
+#define A3OVG_EVENT_VEHICLE_PLACEMENT_ABORT QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehiclePlacedAbort))
+// Client event; after placement of vehicle started; params: [Hashmap _request, Object _object, Object _player]
+#define A3OVG_EVENT_VEHICLE_PLACEMENT_START QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehiclePlacementStart))
 // Global event; after placing vehicle down; params: [Hashmap _request, Object _object, Object _player]
 #define A3OVG_EVENT_VEHICLE_PLACED_AFTER QUOTE(TRIPLES(A3OVG_PREFIX_CONST,event,vehiclePlacedAfter))
 // Global event; after creation, before placing vehicle down; params: [Vehicle _vehicle, Hashmap _request, Object _object, Object _player]
