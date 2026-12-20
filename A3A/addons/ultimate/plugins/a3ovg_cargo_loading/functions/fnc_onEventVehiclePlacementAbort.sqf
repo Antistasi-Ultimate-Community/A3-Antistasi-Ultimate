@@ -1,6 +1,6 @@
 #include "..\script_component.hpp"
 /* ----------------------------------------------------------------------------
-Function: A3A_ultimate_a3ovg_cargo_loading_fnc_onEventVehiclePlacedAbort
+Function: A3A_ultimate_a3ovg_cargo_loading_fnc_onEventVehiclePlacementAbort
 
 Description:
     A3OVG_EVENT_VEHICLE_PLACEMENT_ABORT event handler
@@ -23,7 +23,7 @@ Environment:
 Author:
     UnseenKill/gor3Splatter
 ---------------------------------------------------------------------------- */
-TRACE_1(QFUNC(onEventVehiclePlacedAbort),_this);
+TRACE_1(QFUNC(onEventVehiclePlacementAbort),_this);
 
 if !assert(params[
     ["_request", nil, [createHashMap]],
@@ -33,7 +33,7 @@ if !assert(params[
 
 private _cargoLoaded = _request get QGVAR(cargoLoaded);
 
-TRACE_1(QFUNC(onEventVehiclePlacedAbort),_cargoLoaded);
+TRACE_1(QFUNC(onEventVehiclePlacementAbort),_cargoLoaded);
 
 // Remove "in use" flag for cargo loaded vehicles
 _cargoLoaded apply { [_x, objNull] remoteExecCall["a3ovg_core_fnc_setMutex", 2] };
