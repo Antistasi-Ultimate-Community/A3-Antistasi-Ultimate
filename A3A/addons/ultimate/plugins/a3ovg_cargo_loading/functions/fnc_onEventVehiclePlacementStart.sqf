@@ -47,13 +47,14 @@ if (_cargoLoaded isEqualTo []) exitWith {};
         TRACE_2(QFUNC(onEventVehiclePlacementStart),_x,_y);
 
         private _cargo = (_y call["getClassName", []]) createVehicleLocal[0,0,0];
-        _y call["restore", [_cargo]];
-
         private _canLoad = [_target, _cargo] call EFUNC(logistics,canLoad);
 
         TRACE_3(QFUNC(onEventVehiclePlacementStart),_target,_cargo,_canLoad);
 
-        if assert(_canLoad isEqualType []) then {
+        if !assert(_canLoad isEqualType []) then {
+            deleteVehicle _cargo;
+        } else {
+            _y call["restore", [_cargo]];
             [EFUNC(logistics,load), _canLoad + [true]] call CBA_fnc_execNextFrame;
         };
     };
