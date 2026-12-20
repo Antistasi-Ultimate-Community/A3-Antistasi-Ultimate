@@ -3,7 +3,7 @@
 Function: A3A_ultimate_a3ovg_cargo_loading_fnc_onEventVehiclePlacedAbort
 
 Description:
-    A3OVG_EVENT_VEHICLE_PLACED_ABORT event handler
+    A3OVG_EVENT_VEHICLE_PLACEMENT_ABORT event handler
 
     Reset mutexes from cargo loaded vehicles
 
