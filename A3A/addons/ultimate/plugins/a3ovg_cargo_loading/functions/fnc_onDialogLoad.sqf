@@ -27,6 +27,8 @@ if !assert(params[
 if !assert(!isNull _dialog) exitWith {};
 
 [A3OVG_EVENT_UI_DIALOG_DATA_LOADING_DONE, LINKFUNC(onDialogDataLoaded)] call a3ovg_fnc_subscribeToUiEvent;
+[A3OVG_EVENT_UI_TOCUPDATE, LINKFUNC(onDialogUpdateTOC), [_dialog]] call a3ovg_fnc_subscribeToUiEvent;
+[A3OVG_EVENT_UI_VEHICLE_SELECTION_CHANGED, LINKFUNC(onEventVehicleSelectionChanged), [_dialog]] call a3ovg_fnc_subscribeToUiEvent;
 
 private _controls = _dialog getVariable QUOTE(a3ovg_ui_controls);
 

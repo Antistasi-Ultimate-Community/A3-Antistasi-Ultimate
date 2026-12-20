@@ -40,7 +40,7 @@ class a3ovg_ui_customize_TabControl: RscControlsGroup {
                     x = QUOTE(2 * UI_PADDING_X);
                     y = QUOTE(UI_LINE_HEIGHT);
                     w = QUOTE(6 * UI_GRID_W - 4 * UI_PADDING_X);
-                    h = QUOTE(6 * UI_LINE_HEIGHT);
+                    h = QUOTE(5 * UI_LINE_HEIGHT);
                 };
             };
         };
