@@ -1,0 +1,10 @@
+// dirt mound of the stash: its colour texture is the terrain surface it spawns on (setObjectTexture + surfaceTexture).
+// Fully matt: the plain diffuse shader with no specular, no environment map and no fresnel, so the dirt never shines.
+ambient[] = {1, 1, 1, 1};
+diffuse[] = {1, 1, 1, 1};
+forcedDiffuse[] = {0, 0, 0, 0};
+emmisive[] = {0, 0, 0, 1};
+specular[] = {0, 0, 0, 0};
+specularPower = 1;
+PixelShaderID = "Normal";
+VertexShaderID = "Basic";
