@@ -28,7 +28,8 @@ if !assert(params[
 ]) exitWith {};
 
 private _ownerID = param[1, nil, [""]];
+private _owner = if (isNil "_ownerID") then { objNull } else { [_ownerID] call BIS_fnc_getUnitByUID };
 
-_vehicleClasses apply { [_x, RETNIL(_ownerID)] call FUNC(garageVehicle) };
+[_vehicleClasses, _owner] remoteExecCall[QUOTE(a3ovg_vehicle_fnc_garageServer), 2];
 
 nil;
