@@ -50,7 +50,9 @@ for "_leaf" from 0 to (_control tvCount []) - 1 do {
 
     TRACE_2(QFUNC(updateGarageLimits),_category,_count);
 
-    if (_count > 0) then {
+    if (_count isEqualTo 0) then {
+        _control tvSetText[[_leaf], _categories get _category];
+    } else {
         if !(_category in _categories) then {
             _categories set[_category, _control tvText[_leaf]];
         };
