@@ -358,7 +358,7 @@ switch _typeX do
             true,
             false,
             "",
-            "ABZ_myRunDest >= 0 && {([_this] call ABZ_fnc_nearVendor) == ABZ_myRunDest}",
+            "(ABZ_runsPub findIf {(_x select 0) isEqualTo (getPlayerUID _this) && {(_x select 2) isEqualTo (_target getVariable ['ABZ_vendorId', -1])}}) isNotEqualTo -1",
             4
         ];
     };

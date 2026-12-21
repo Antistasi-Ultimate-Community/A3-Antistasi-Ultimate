@@ -14,7 +14,6 @@ ABZ_crateClass = "Land_PlasticCase_01_large_F";	// sealed bulk crate - Antistasi
 ABZ_nameCache = createHashMap;
 ABZ_boatRange = 450;		// boats only at stalls this close to deep water, moored within it (inside Antistasi's 500m cleanup radius)
 ABZ_vehPool = [];		// server: military vehicles [class, category, source side var] (fn_buildVehPool)
-ABZ_nearTraders = [];		// client: trader units within 50m, refreshed by the keeper loop
 ABZ_shopPending = -1;		// client: > 0 while a Browse request waits for its answer (fn_openShop)
 if (isNil "ABZ_stalls") then { ABZ_stalls = [] };	// server-published [[id, posATL], ...] (fn_publishStalls)
 
@@ -25,8 +24,7 @@ ABZ_runNews = [];		// server: [[time, text], ...] newest last - shown in the rum
 ABZ_receipts = createHashMap;	// server: player UID -> buy-back receipts (fn_serverBuy / fn_serverSell)
 if (isNil "ABZ_runsPub") then { ABZ_runsPub = [] };	// server-published [[uid, runId, destId], ...] (fn_runPublish)
 ABZ_myReceipts = [];		// client: [[traderId, class, qtyLeft, unitPrice, expiresAt (client time)], ...]
-ABZ_myRunDest = -1;		// client: destination trader id of my active run (keeper loop)
-ABZ_unpackHere = 0;		// client: sealed crates within 20m while at HQ (keeper loop)
+ABZ_unpackHere = 0;		// client: sealed crates within 20m while at HQ
 ABZ_wantedMax = 10;		// client: Wanted List pins
 
 // Antistasi Ultimate's Arms Dealer price list (HALs store): lowercase class

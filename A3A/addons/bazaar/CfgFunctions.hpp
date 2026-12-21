@@ -138,7 +138,6 @@ class CfgFunctions
 			class shopSellCargo {};
 
 			// --- client ---
-			class applyPlayerActions {};
 			class openShop {};
 			class shopFill {};
 			class shopFillList {};
