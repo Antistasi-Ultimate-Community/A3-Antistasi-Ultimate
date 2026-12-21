@@ -10,3 +10,5 @@
 #endif
 
 #include "..\plugin.hpp"
+#include "RscDefine.hpp"
+#include "\z\a3ovg\addons\ui\cba_events.hpp"
