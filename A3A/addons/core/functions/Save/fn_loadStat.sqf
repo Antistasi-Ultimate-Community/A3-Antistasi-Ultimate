@@ -396,7 +396,7 @@ switch (_varName) do {
                 };
             };
             if (!isNil "_state") then {
-                [_veh, _state] call HR_GRG_fnc_setState;
+                [_veh, _state] call FUNC(garageVehicleStateUnserialize);
             };
             if (!isNil "_customization") then {
                 ([_veh] + _customization) call BIS_fnc_initVehicle;

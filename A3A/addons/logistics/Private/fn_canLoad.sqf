@@ -5,7 +5,7 @@
 
     Arguments:
         0. <Object> Vehicle you want to load cargo inn
-        1. <Object> Cargo you want to load
+        1. <Object> or <String> Cargo you want to load
 
     Return Value:
         <Int>   Error code
@@ -32,9 +32,9 @@
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-params [ ["_vehicle", objNull, [objNull] ], ["_object", objNull, [objNull] ] ];
+params [ ["_vehicle", objNull, [objNull] ], ["_object", objNull, [objNull, ""] ] ];
 if !(alive _vehicle) exitWith {-1}; //vehicle destroyed
-if !(alive _object) exitWith {-2}; //cargo destroyed
+if (_object isEqualType objNull && { !alive _object }) exitWith {-2}; //cargo destroyed
 
 //check if vehicle can load cargo
 private _vehConfig = [_vehicle] call A3A_Logistics_fnc_getNodeConfig;
@@ -46,10 +46,9 @@ if (isNull _cargoConfig) exitWith {-3};
 private _objNodeType = [_object] call A3A_Logistics_fnc_getCargoNodeType;
 if (_objNodeType isEqualTo -1) exitWith {-3}; //invalid cargo
 
-if !(
-    ((gunner _object) isEqualTo _object)
-    or ((gunner _object) isEqualTo objNull)
-) exitWith {-4}; //gunner in static
+if !((_object isEqualType "") || {
+    (gunner _object isEqualTo _object) || (gunner _object isEqualTo objNull)
+}) exitWith {-4}; //gunner in static
 
 //is weapon? and weapon allowed
 private _weapon = 1 == getNumber (_cargoConfig/"isWeapon");
@@ -65,11 +64,11 @@ private _allowed = if (!_weapon) then {true} else {
 };
 if !(_allowed) exitWith {-5}; //weapon not allowed on vehicle
 
-if ((_object isKindOf "CAManBase") and (
-    ( [_object] call A3A_fnc_canFight )
-    or !( isNull (_object getVariable ["helped",objNull]) )
-    or !( isNull attachedTo _object )
-)) exitWith {-6}; //conscious man
+if ((_object isKindOf "CAManBase") && (_object isEqualType objNull) && {
+    ([_object] call A3A_fnc_canFight)
+    || !isNull(_object getVariable["helped",objNull])
+    || !isNull attachedTo _object
+}) exitWith {-6}; //conscious man
 
 //get vehicle nodes
 private _nodes = _vehicle getVariable [QGVAR(Nodes),nil];

@@ -54,6 +54,10 @@ private _filename = "fn_customHint.sqf";
 if (!hasInterface) exitWith {false;}; // Disabled for server & HC.
 if (isNil {A3A_customHint_InitComplete}) then { [] call A3A_fnc_customHintInit; };
 
+if (_headerText select [0,5] isEqualTo "$STR_") then {
+    _headerText = localize _headerText;
+};
+
 private _structuredText = parseText "";
 if (_bodyText isEqualType parseText "") then {
     _structuredText = _bodyText;
