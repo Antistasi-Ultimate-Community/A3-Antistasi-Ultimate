@@ -8,7 +8,7 @@ class A3OVG_Config: A3OVG_Config_Base {
 
     class Callbacks: Callbacks {
         canVehicleGarage[] += {
-            QUOTE(!([] call FUNC(validateGarageLimit)) || {throw localize QUOTE(LSTRING(OverLimit))};nil)
+            QUOTE(([] call FUNC(validateGarageLimit)) || {throw localize QUOTE(LSTRING(OverLimit))};nil)
         };
     };
 };
