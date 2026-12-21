@@ -25,7 +25,7 @@ private _limitIncrement = [configFile >> "A3OVG_Config" >> "vehicleLimitIncremen
 private _limit = _limitBase + _limitIncrement * tierWar;
 private _garage = [] call a3ovg_fnc_getGarage;
 
-private _count = _garage call["count", [{ true }]];
+private _count = count(_garage call["getVehicleTOC", []]);
 
 TRACE_2(QFUNC(getGarageLimits),_count,_limit);
 
