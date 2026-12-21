@@ -12,7 +12,7 @@ class A3OVG_Config: A3OVG_Config_Base {
         class StaticWeapon: Base {
             scope = 1;
             priority = 50;
-            sortOrder = 50;
+            sortOrder = 25;
             displayName = CSTRING(Category_StaticWeapon_Label);
             icon = "\A3\Static_F\HMG_02\Data\UI\icon_HMG_02_high_ca.paa";
             filter[] = {QUOTE((_this select 0) isKindOf QQUOTE(StaticWeapon))};

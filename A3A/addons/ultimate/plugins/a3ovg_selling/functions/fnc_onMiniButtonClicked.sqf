@@ -37,7 +37,7 @@ if !assert(!isNull _control) exitWith {};
 
     if !([_message, "$STR_A3OVG_Main_Title", _dialog] call FUNCMAIN(confirmYesNo)) exitWith {};
 
-    private _result = ["canSellVehicle", [_vehicle, player]] call a3ovg_core_fnc_runCallback;
+    private _result = ["canSellVehicle", [_vehicle, player]] call a3ovg_fnc_runCallback;
     if !(isNil "_result") exitWith {
         [A3OVG_EVENT_UI_PUSHSTATUS, [_result, true]] call FUNCMAIN(triggerLocalEvent);
     };
