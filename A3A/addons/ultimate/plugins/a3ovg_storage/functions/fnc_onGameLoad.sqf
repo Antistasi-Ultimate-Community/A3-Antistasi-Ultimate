@@ -36,7 +36,7 @@ if (isNil "_data") then {
     INFO("Initialized A3OVG garage data due to missing campaign save data.");
 } else {
     TRACE_3(QFUNC(onGameLoad),_key,_ns,_data);
-    _ns setVariable[_key, _data];
+    _ns setVariable[_key, +_data];
     INFO("Loaded A3OVG garage data from campaign save.");
 };
 
