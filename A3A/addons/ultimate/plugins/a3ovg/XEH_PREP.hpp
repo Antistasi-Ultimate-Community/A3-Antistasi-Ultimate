@@ -1,3 +1,4 @@
+PREP(canVehicleGarage);
 PREP(checkResupply);
 PREP(confirmPlacement);
 PREP(garageVehicle);

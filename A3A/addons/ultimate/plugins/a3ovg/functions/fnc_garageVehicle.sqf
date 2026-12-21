@@ -39,6 +39,16 @@ if (_vehicle isEqualType "") then {
 
 if !assert(!isNull _vehicle) exitWith { ERROR_1("Failed to create vehicle of class ""%1""",_vehicleObjectOrClass) };
 
+private "_denial";
+if (_vehicleObjectOrClass isEqualType objNull && {!isNull _owner}) then {
+    _denial = ["canVehicleGarage", [_vehicle, _owner]] call a3ovg_core_fnc_runCallback;
+};
+if (!isNil "_denial") exitWith {
+    LOG_3("Vehicle garaging of %1 denied for %2: %3",_vehicle,_owner,_denial);
+    private _message = ["$STR_A3OVG_UI_VehicleGarageDenied", _denial] select (_denial isEqualType "");
+    [_message] remoteExecCall ["a3ovg_ui_fnc_showHint", _owner];
+};
+
 [[_vehicle], _owner] call a3ovg_vehicle_fnc_garageServer;
 
 nil;
