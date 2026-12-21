@@ -11,6 +11,8 @@ class A3OVG_Config: A3OVG_Config_Base {
     class Features: Features {
         // Whether each faction has its own separate storage for vehicles
         perFactionStorage = 0;
+        // Don't add "garage vehicle" user actions to any vehicle
+        vehicleUserActionGlobal = 0;
     };
 
     class Storage: Storage {
