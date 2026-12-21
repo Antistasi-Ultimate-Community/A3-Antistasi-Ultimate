@@ -18,6 +18,7 @@ deleteMarker format ["ABZ_vendor_%1", _id];
 { if (!isNull _x) then { _x setVariable ["ABZ_vendorId", -1, true] } } forEach ((ABZ_vendorObjs getOrDefault [_id, [objNull, []]]) select 1);
 if (!isNull _unit) then { _unit setVariable ["ABZ_vendorId", -1, true] };
 call ABZ_fnc_publishStalls;
+[_unit, "remove"] call FUNCMAIN(flagAction);
 
 // smuggling runs headed here: the crate waits until the contact sets up
 // again elsewhere (fn_vendorRelocate moves the run along). The wait doesn't
