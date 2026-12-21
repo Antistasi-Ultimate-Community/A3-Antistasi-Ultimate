@@ -60,7 +60,18 @@ if (!isNil "A3A_FFPun_Jailed" && {(getPlayerUID player) in A3A_FFPun_Jailed}) ex
 private _units = units _groupX;
 
 if (_units findIf {
-	!isNull objectParent _x and ((!isPlayer (driver vehicle _x) && isNull (driver vehicle _x)) or !canMove vehicle _x or vehicle _x isKindOf "Boat")
+	private _vehicle = objectParent _x;
+	private _driver = driver _vehicle;
+
+	(!isNull _vehicle) && {
+		_vehicle isKindOf "Boat" || !canMove _vehicle || {
+			if !(_vehicle isKindOf "StaticWeapon") then[{
+				!isPlayer _driver && isNull _driver
+			}, {
+				isNull objectParent leader _groupX || { objectParent leader _groupX isNotEqualTo attachedTo _vehicle }
+			}]
+		}
+	}
 } != -1) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_no_multiple"] call SCRT_fnc_misc_deniedHint;
 };

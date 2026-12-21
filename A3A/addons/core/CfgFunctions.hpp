@@ -291,6 +291,11 @@ class CfgFunctions
             class createVehicleQRFBehaviour {};
             class createZoneAmmoBox {};
             class createZoneFlag {};
+            class createZoneGarrison {};
+            class createZoneMortars {};
+            class createZoneSamSite {};
+            class createZoneVehicles {};
+            class createZoneVehiclesPool {};
             class crewTypeForVehicle {};
             class FIAinitBases {};
             class findSpawnPosition {};
@@ -511,6 +516,7 @@ class CfgFunctions
 
         class ModsAndDLC {
             file = QPATHTOFOLDER(functions\ModsAndDLC);
+            class addEWJammer {};
             class darkMapFix {};
             class getModOfConfigClass {};
         };

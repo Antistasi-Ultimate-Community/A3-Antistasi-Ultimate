@@ -54,6 +54,7 @@ if(_displayId == A3A_IDD_COMMANDER_MENU) then {
     switch (_tabId) do {
         case (A3A_IDC_COMMANDER_MENU_SUPPORT_TAB): {
             ["ADD"] call SCRT_fnc_ui_manageSupportTabEventHandler;
+            [] call SCRT_fnc_ui_setSupportCostText;
         };
         default {
             ["REMOVE"] call SCRT_fnc_ui_manageSupportTabEventHandler;
@@ -66,6 +67,10 @@ if(_displayId == A3A_IDD_COMMANDER_MENU) then {
             [] spawn SCRT_fnc_ui_clearSupport;
             [] call SCRT_fnc_ui_clearOutpost;
             [] call SCRT_fnc_ui_clearRivals;
+            if (!isNil "forbiddenParadropZones") then {
+                forbiddenParadropZones apply { deleteMarkerLocal _x };
+                forbiddenParadropZones = [];
+            };
         };
     };
 };
