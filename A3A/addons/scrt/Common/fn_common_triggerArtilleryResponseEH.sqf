@@ -22,7 +22,9 @@ if ((_positionX distance (_dataX select 0)) < 300) then {
 if (random 100 < _chance) then {
     {
         if !(side _x in [Occupants, Invaders]) then { continue };
-        [leader _x, [_artillery, 4]] remoteExec ["reveal", leader _x];
+        private _leader = leader _x;
+        if (isNull _leader) then { continue };
+        [_leader, [_artillery, 4]] remoteExec ["reveal", _leader];
     } forEach allGroups;
 
     private _airports = airportsX select {

@@ -32,6 +32,9 @@ _vehicle setVariable ["LoadingCargo",true,true];
 //object string for jip
 private _objStringCargo = str _cargo splitString ":" joinString "";
 private _objStringVehicle = str _vehicle splitString ":" joinString "";
+// HR Garage preview/placement vehicles are createVehicleLocal;
+// if we try to remoteExec commands affecting them to all machines we get 'null object passed as a target to RemoteExec(Call) errors
+private _localOnly = _vehicle in [missionNamespace getVariable ["HR_GRG_previewVeh", objNull], missionNamespace getVariable ["HR_GRG_dispVehicle", objNull]];
 
 //update list of nodes on vehicle
 private _updateList = {
@@ -94,8 +97,13 @@ private _yEnd = _location#1;
 _cargo setVariable ["AttachmentOffset", _location];
 
 //block seats & turrets
-[_cargo, true] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringCargo];
-[_vehicle, true, [_seats, _turrets]] remoteExecCall ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
+if (_localOnly) then {
+    [_cargo, true] call A3A_Logistics_fnc_toggleLock;
+    [_vehicle, true, [_seats, _turrets]] call A3A_Logistics_fnc_toggleLock;
+} else {
+    [_cargo, true] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringCargo];
+    [_vehicle, true, [_seats, _turrets]] remoteExecCall ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
+};
 _cargo engineOn false;
 
 //break undercover
@@ -108,7 +116,11 @@ _vectorUp = if (_cargo isKindOf "CAManBase") then {[0,0,0]} else {[0,0,1]};
 _location set [1, _yStart];
 _cargo hideObjectGlobal true;
 _cargo attachTo [_vehicle,_location];
-[_cargo, [(_offsetAndDir#1),[0,0,1]]] remoteExecCall ["setVectorDirAndUp", owner _cargo]; //need to be done where cargo is local, command broadcast updated vector dir and up
+if (_localOnly) then {
+    _cargo setVectorDirAndUp [(_offsetAndDir#1),[0,0,1]];
+} else {
+    [_cargo, [(_offsetAndDir#1),[0,0,1]]] remoteExecCall ["setVectorDirAndUp", _cargo]; //need to be done where cargo is local, command broadcast updated vector dir and up
+};
 _cargo hideObjectGlobal false;
 
 _vehicle animateDoor ["Door_rear", 1];
@@ -137,6 +149,12 @@ _vehicle setVariable ["Cargo", _loadedCargo, true];
 
 if (_isLootcrate) then {
     [{ _this allowDamage true }, _cargo, 10] call CBA_fnc_waitAndExecute;
+};
+
+if (_localOnly) exitWith {
+    _vehicle animateDoor ["Door_rear", 0];
+    _vehicle setVariable ["LoadingCargo",nil];
+    nil
 };
 
 if (_weapon) then {

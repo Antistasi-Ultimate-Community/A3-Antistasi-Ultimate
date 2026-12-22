@@ -154,7 +154,9 @@ if (_destinationX == boxX) then {
 		[petros,"income",_updated] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 	};
 } else {
-	[petros,"hint",localize "STR_hints_arsenal_transfer_success", localize "STR_hints_arsenal_transfer_header"] remoteExec ["A3A_fnc_commsMP",driver _destinationX];
+	if (!isNull driver _destinationX) then {
+		[petros,"hint",localize "STR_hints_arsenal_transfer_success", localize "STR_hints_arsenal_transfer_header"] remoteExec ["A3A_fnc_commsMP",driver _destinationX];
+	};
 };
 
 if (!isNull _originX) then {
