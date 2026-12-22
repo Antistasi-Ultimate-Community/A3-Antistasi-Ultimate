@@ -42,11 +42,14 @@ switch (supportType) do {
     };
 };
 
+if (!isNil "forbiddenParadropZones") then {
+    forbiddenParadropZones apply { deleteMarkerLocal _x };
+};
+forbiddenParadropZones = [];
+
 if (supportType == "PARADROP") then {
     private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] != teamPlayer};
-    _markersX = _markersX - controlsX;
-
-    forbiddenParadropZones = [];
+    _markersX = (_markersX - controlsX) select {!([_x] call A3U_fnc_isMarkerHidden)};
 
     {
         private _localMarker = createMarkerLocal [format ["%1forbiddenzone", count forbiddenParadropZones], getMarkerPos _x];
@@ -57,10 +60,6 @@ if (supportType == "PARADROP") then {
         _localMarker setMarkerBrushLocal "DiagGrid";
         forbiddenParadropZones pushBack _localMarker;
     } forEach _markersX;
-} else { 
-    if (!isNil "forbiddenParadropZones") then {
-        {deleteMarkerLocal _x} forEach forbiddenParadropZones;
-    };
 };
 
 if (supportType != "LOOTHELI" && {getMarkerColor "LootHeliAreaMarker" != ""}) then {

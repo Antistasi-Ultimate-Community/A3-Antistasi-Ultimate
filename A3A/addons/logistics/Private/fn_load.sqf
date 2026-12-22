@@ -23,9 +23,16 @@
 #include "..\script_component.hpp"
 params ["_cargo", "_vehicle", "_node", "_weapon", ["_instant", false, [true]]];
 
+Trace_1(QFUNC(load),_this);
+
 if (_vehicle getVariable ["LoadingCargo", false]) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_load_alreadyloading"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]; 
-    nil
+    if (isRemoteExecuted) then {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_load_alreadyloading"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner];
+    } else {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_load_alreadyloading"] call A3A_fnc_customHint;
+    };
+
+    nil;
 };
 _vehicle setVariable ["LoadingCargo",true,true];
 

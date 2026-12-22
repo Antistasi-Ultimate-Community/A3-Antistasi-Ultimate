@@ -180,6 +180,10 @@ if (_typeX == "rem") then {
 		30
 	] spawn SCRT_fnc_ui_showMessage;
 } else {
+	if (EGVAR(ultimate,useAdvancedGarrisonManager)) exitWith {
+		[_site] call ESFUNC(ultimate,garrison_manager,openManager);
+	};
+
 	positionXGarr = _site;
 	[localize "STR_garrison_garrison_header", format ["Info%1",[_site] call A3A_fnc_garrisonInfo]] call A3A_fnc_customHint;
 	createDialog "garrisonRecruit";

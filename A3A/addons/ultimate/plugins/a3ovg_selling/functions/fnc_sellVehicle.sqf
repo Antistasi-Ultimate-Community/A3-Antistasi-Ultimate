@@ -34,7 +34,7 @@ if !assert(params[
 if !assert(!isNull _player) exitWith {};
 
 // It's been client-side validated, but we don't trust clients
-private _result = ["canSellVehicle", [_vehicle, _player]] call a3ovg_core_fnc_runCallback;
+private _result = ["canSellVehicle", [_vehicle, _player]] call a3ovg_fnc_runCallback;
 
 if !(isNil "_result") then {
     INFO_3("%1(): attempt to sell vehicle UUID %2 aborted by callback: %3",QFUNC(sellVehicle),_vehicle call["getUUID"],_result);
