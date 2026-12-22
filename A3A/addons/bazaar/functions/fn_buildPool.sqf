@@ -5,17 +5,17 @@
 #include "..\script_component.hpp"
 if (!isServer) exitWith {};
 
-private _source = missionNamespace getVariable [QGVAR(stockSource), 1];
-private _classes = [];
-if (_source == 1 && {call ABZ_fnc_isAntistasi}) then {
-	_classes = call ABZ_fnc_poolFromFactions;
-	if (count _classes < 20) then {
-		Warning_1("Faction gear scan found only %1 classes - falling back to a full config scan",count _classes);
-		_classes = [];
-	};
+private _source = missionNamespace getVariable [QGVAR(stockSource), 2];
+private _classes = switch (_source) do {
+	case 1: { call ABZ_fnc_poolFromFactions };
+	case 2: { call ABZ_fnc_poolFromFactionMods };
+	default { [] };
 };
-private _fromFactions = _classes isNotEqualTo [];
-if (!_fromFactions) then { _classes = call ABZ_fnc_poolFromConfigs };
+if (count _classes < 20) then {
+	Warning_1("Faction gear scan found only %1 classes - falling back to a full config scan",count _classes);
+	_classes = [];
+};
+if (_classes isEqualTo []) then { _classes = call ABZ_fnc_poolFromConfigs };
 
 // Antistasi Ultimate's forbidden list: never fence what the mission bans
 private _forbidden = missionNamespace getVariable ["A3U_forbiddenItems", []];
@@ -59,7 +59,7 @@ private _seen = createHashMap;
 } forEach _classes;
 
 ABZ_pool = _pool;
-ABZ_poolSource = ["configs", "factions"] select _fromFactions;
+ABZ_poolSource = getArray (configFile >> "A3A" >> "Params" >> QGVAR(stockSource) >> "texts") select GVAR(stockSource);
 
 private _counts = [0, 0, 0, 0];
 { _counts set [_x select 2, (_counts select (_x select 2)) + 1] } forEach _pool;

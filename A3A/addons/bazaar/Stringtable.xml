@@ -617,11 +617,14 @@
             <Key ID="STR_A3U_Bazaar_Params_stockSource_Everything">
                 <Original>Everything</Original>
             </Key>
+            <Key ID="STR_A3U_Bazaar_Params_stockSource_FactionMods">
+                <Original>Faction Mods</Original>
+            </Key>
             <Key ID="STR_A3U_Bazaar_Params_stockSource_Factions">
-                <Original>Factions</Original>
+                <Original>Factions Only</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_stockSource_desc">
-                <Original>Choose the source of stock for Bazaar traders. Everything includes equipment from all loaded mods; Factions only includes equipment from the factions in the campaign.</Original>
+                <Original>Choose the source of stock for Bazaar traders. Everything includes equipment from all loaded mods including base game (vanilla) content; Faction Mods includes equipment from all the mods used by the factions in play (e.g. all RHS / 3CB content for 3CB factions); Factions only includes equipment from only the specific factions in the campaign.</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_tierScaling">
                 <Original>Stock grows with war tier</Original>

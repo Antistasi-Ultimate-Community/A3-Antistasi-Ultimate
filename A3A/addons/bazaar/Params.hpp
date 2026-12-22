@@ -94,6 +94,10 @@ class PREFIX {
             texts[] = {"$STR_params_afk_disabled", "60m", "120m", "180m", "240m", "300m"};
             default = 60;
         };
+        class ABZParamsSpacer2 : AllParams
+        {
+            type = "BlackMarket";
+        };
         class ABZStockParams : ABZGeneralParams
         {
             title = "$STR_A3U_Bazaar_Params_StockParams";
@@ -102,9 +106,9 @@ class PREFIX {
         {
             title = "$STR_A3U_Bazaar_Params_stockSource";
             tooltip = "$STR_A3U_Bazaar_Params_stockSource_desc";
-            values[] = {1, 2};
-            texts[] = {"$STR_A3U_Bazaar_Params_stockSource_Factions", "$STR_A3U_Bazaar_Params_stockSource_Everything"};
-            default = 1;
+            values[] = {1, 2, 3};
+            texts[] = {"$STR_A3U_Bazaar_Params_stockSource_Factions", "$STR_A3U_Bazaar_Params_stockSource_FactionMods", "$STR_A3U_Bazaar_Params_stockSource_Everything"};
+            default = 2;
         };
         class GVAR(slotCount) : ABZStockParams
         {
@@ -165,6 +169,10 @@ class PREFIX {
                 class medium : solo {};
                 class large : solo {};
             };
+        };
+        class ABZParamsSpacer3 : AllParams
+        {
+            type = "BlackMarket";
         };
         class ABZJobsRunsParams : ABZGeneralParams
         {
@@ -250,6 +258,10 @@ class PREFIX {
                 class large : solo {};
             };
         };
+        class ABZParamsSpacer4 : AllParams
+        {
+            type = "BlackMarket";
+        };
         class ABZMoneyParams : ABZGeneralParams
         {
             title = "$STR_A3U_Bazaar_Params_MoneyParams";
@@ -301,6 +313,10 @@ class PREFIX {
             values[] = {0, 60, 120, 180, 240, 300};
             texts[] = {"$STR_params_afk_disabled", "1 min", "2 min", "3 min", "4 min", "5 min"};
             default = 60;
+        };
+        class ABZParamsSpacer5 : AllParams
+        {
+            type = "BlackMarket";
         };
         #if __A3_DEBUG__
         class GVAR(vehRequirements) : ABZGeneralParams

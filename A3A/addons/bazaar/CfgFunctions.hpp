@@ -30,6 +30,7 @@ class CfgFunctions
 
 			// --- stock pool (server) ---
 			class buildPool {};
+			class poolFromFactionMods {};
 			class poolFromFactions {};
 			class poolFromConfigs {};
 			class isUnlocked {};
