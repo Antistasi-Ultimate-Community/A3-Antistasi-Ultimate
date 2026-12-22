@@ -81,4 +81,10 @@ _pylonsInfo apply {
     _vehicle setAmmoOnPylon[_id, _ammoCount];
 };
 
+// Restore repair capability
+if ("repair" in _serialized) then {
+    _serialized get "repair" params["_repairCargo"];
+    _vehicle setRepairCargo _repairCargo;
+};
+
 nil;

@@ -66,4 +66,7 @@ _serialized set["magazines", [
     getAllPylonsInfo _vehicle apply { _x select[0, 5] }
 ]];
 
+// Serialize repair capability of the vehicle
+_serialized set["repair", [getRepairCargo _vehicle]];
+
 _serialized;
