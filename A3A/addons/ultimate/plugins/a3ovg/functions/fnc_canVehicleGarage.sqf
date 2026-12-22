@@ -18,10 +18,12 @@ Environment:
 Author:
     Creep'nCrunch / jwoodruff40
 ---------------------------------------------------------------------------- */
-params [
-    ["_vehicle", objNull, [objNull]],
-    ["_player", objNull, [objNull]]
-];
+if !assert(params[
+    ["_vehicle", nil, [objNull]],
+    ["_player", nil, [objNull]]
+]) exitWith {};
+if !assert(!isNull _vehicle) exitWith {};
+if !assert(!isNull _player) exitWith {};
 
 if (!isNil {_vehicle getVariable "A3A_locked"}) then {
     throw (localize "STR_HR_GRG_Feedback_addVehicle_Locked");
