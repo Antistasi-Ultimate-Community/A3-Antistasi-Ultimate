@@ -149,10 +149,17 @@ for "_i" from 0 to 3 do {
     private _index2 = floor random (count _allEnemiesSide2);
     _spottedEnemies2 pushBack (_allEnemiesSide2 # _index2);
     _allEnemiesSide2 deleteAt _index2;
-	(_InfGroups + _Rivalsgroups) apply {
+	_InfGroups apply {
         private _group = _x;
-        if (isNull leader _group) then { continue };
+		if (isNull leader _group) then { continue };
         _spottedEnemies apply {
+			[_group, [_x, 2]] remoteExec ["reveal", leader _group]
+		};
+    };
+	_Rivalsgroups apply {
+        private _group = _x;
+		if (isNull leader _group) then { continue };
+        _spottedEnemies2 apply {
 			[_group, [_x, 2]] remoteExec ["reveal", leader _group]
 		};
     };
