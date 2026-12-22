@@ -2,7 +2,7 @@
 
 class CfgPatches {
     class SUBADDON {
-        addonRootClass = QUOTE(TRIPLES(PREFIX,ultimate,a3ovg));
+        addonRootClass = QEGVAR(ultimate,a3ovg);
         requiredAddons[] = {"A3A_core", "a3ovg_storage_ns"};
         skipWhenMissingDependencies = 1;
 
