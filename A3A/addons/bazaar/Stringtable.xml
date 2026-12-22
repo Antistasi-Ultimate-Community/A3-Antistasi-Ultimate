@@ -453,20 +453,17 @@
             </Key>
         </Container>
         <Container name="Params">
-            <Key ID="STR_A3U_Bazaar_Params_BazaarParams">
-                <Original>BAZAAR PARAMETERS</Original>
-            </Key>
             <Key ID="STR_A3U_Bazaar_Params_GeneralParams">
-                <Original>BAZAAR GENERAL</Original>
+                <Original>BAZAAR GENERAL OPTIONS</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_JobsRunsParams">
-                <Original>BAZAAR JOBS &amp; RUNS</Original>
+                <Original>BAZAAR JOBS &amp; RUNS OPTIONS</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_MoneyParams">
-                <Original>BAZAAR MONEY</Original>
+                <Original>BAZAAR MONEY OPTIONS</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_StockParams">
-                <Original>BAZAAR STOCK</Original>
+                <Original>BAZAAR STOCK OPTIONS</Original>
             </Key>
             <Key ID="STR_A3U_Bazaar_Params_bulkDiscount">
                 <Original>Bulk crate price (when a crate is NOT an unlock)</Original>

@@ -9,15 +9,11 @@ class PREFIX {
             after = "A3U_blackMarketDiscountWeapon";
             type = "BlackMarket";
         };
-        class ABZParams : BMParams
-        {
-            title = "$STR_A3U_Bazaar_Params_BazaarParams";
-            lockInGame = 1;
-            lockOnSave = 0;
-        };
-        class ABZGeneralParams : ABZParams
+        class ABZGeneralParams : BMParams
         {
             title = "$STR_A3U_Bazaar_Params_GeneralParams";
+            lockInGame = 1;
+            lockOnSave = 0;
         };
         class GVAR(disableBazaar) : disableTrader
         {
@@ -98,7 +94,7 @@ class PREFIX {
             texts[] = {"$STR_params_afk_disabled", "60m", "120m", "180m", "240m", "300m"};
             default = 60;
         };
-        class ABZStockParams : ABZParams
+        class ABZStockParams : ABZGeneralParams
         {
             title = "$STR_A3U_Bazaar_Params_StockParams";
         };
@@ -170,7 +166,7 @@ class PREFIX {
                 class large : solo {};
             };
         };
-        class ABZJobsRunsParams : ABZParams
+        class ABZJobsRunsParams : ABZGeneralParams
         {
             title = "$STR_A3U_Bazaar_Params_JobsRunsParams";
         };
@@ -254,7 +250,7 @@ class PREFIX {
                 class large : solo {};
             };
         };
-        class ABZMoneyParams : ABZParams
+        class ABZMoneyParams : ABZGeneralParams
         {
             title = "$STR_A3U_Bazaar_Params_MoneyParams";
         };
@@ -307,7 +303,7 @@ class PREFIX {
             default = 60;
         };
         #if __A3_DEBUG__
-        class GVAR(vehRequirements) : ABZParams
+        class GVAR(vehRequirements) : ABZGeneralParams
         {
             title = "$STR_A3U_Bazaar_Params_vehRequirements";
             tooltip = "$STR_A3U_Bazaar_Params_vehRequirements_desc";
