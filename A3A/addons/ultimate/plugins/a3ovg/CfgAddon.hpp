@@ -4,9 +4,6 @@ class A3OVG_Config: A3OVG_Config_Base {
     scope = 1;
 
     class Callbacks: Callbacks {
-        canVehicleGarage[] += {
-            QUOTE(_this call FUNC(canVehicleGarage))
-        };
         // (Void [String hintTextStructured]) Show UI hint texts to the player
         uiShowHint = QUOTE([localize ARR_2(QQUOTE($STR_A3OVG_Main_Title),_this select 0)] call FUNCMAIN(customHint));
     };
