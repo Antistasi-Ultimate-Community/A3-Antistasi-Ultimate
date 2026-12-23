@@ -27,4 +27,6 @@ DECLARE_PROXY(garageVehicleIsRepairSource,HR_GRG_fnc_isRepairSource);
 DECLARE_PROXY(garageVehicleStateSerialize,HR_GRG_fnc_getState);
 DECLARE_PROXY(garageVehicleStateUnserialize,HR_GRG_fnc_setState);
 
+GVAR(garageProxiesDeclared) = true;
+
 nil;
