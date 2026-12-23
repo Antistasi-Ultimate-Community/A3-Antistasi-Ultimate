@@ -4,6 +4,7 @@
 !.github/workflows/
 .hemttout/
 .idea/
+A3A/addons/a3ovg/
 *.biprivatekey
 *.log
 *.pbo

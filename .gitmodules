@@ -1,0 +1,4 @@
+[submodule "a3-open-vehicle-garage"]
+	path = contrib/a3ovg
+	url = https://github.com/UnseenKill/a3a-open-vehicle-garage.git
+	branch = master

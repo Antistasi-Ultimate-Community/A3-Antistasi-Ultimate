@@ -24,6 +24,11 @@ possible, but deprecated. Using VS Code as an editor is recommended along with t
 * The BI headers must be available in `A3A\include\a3\ui_f\hpp`:
   `definecommoncolors.inc`, `definedikcodes.inc`, and `defineresincldesign.inc`.
   Keep their directory structure intact in local and CI checkouts.
+* Antistasi Ultimate integrates third-party modules. After a fresh checkout,
+  initialize those by running (as administrator):
+  ```powershell
+  pwsh -File .\Tools\init-3rd-party.ps1
+  ```
 
 ### Checking contributions
 
