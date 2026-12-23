@@ -47,7 +47,7 @@ if ([getPosATL _player] call FUNCMAIN(enemyNearCheck)) then {
     
 };
 
-// Remove vehicle crew if present and only AI; otherwise throw an error if a player is inside
+// We can only de-crew and garage crewed vehicles if the crew are rebel AI
 private _crew = crew _vehicle;
 if (_crew isNotEqualTo []) then {
     if (side _vehicle isNotEqualTo teamPlayer) then { // ! This will also deny de-crewing & garaging vehicles where all crew are undercover, since undercover side is CIV
@@ -56,35 +56,17 @@ if (_crew isNotEqualTo []) then {
     if (_crew findIf {isPlayer _x} isNotEqualTo -1) then {
         throw LLSTRING(GarageDenied_PlayerInVehicle);
     };
-    [_player, _vehicle] call FUNCMAIN(moveOutCrew);
 };
 
-// Refund utility items without garaging them
+// Utility items can only be garaged (refunded) if the player is the commander
 private _vehicleType = typeOf _vehicle;
 if (_vehicleType in A3A_utilityItemHM) then {
-    private _flags = (A3A_utilityItemHM get _vehicleType) select 4;
-    private _refund = _vehicle getVariable ['A3A_itemPrice', 0];
-
-    if ("cmmdr" in _flags && _player isNotEqualTo theBoss) then {
+    if (
+        _player isNotEqualTo theBoss &&
+        {"cmmdr" in ((A3A_utilityItemHM get _vehicleType) select 4)}
+    ) then {
         throw LLSTRING(GarageDenied_CommanderOnly);
     };
-
-    private _exceptionString = LLSTRING(GarageUtility_Other);
-    if ("loot" in _flags) then {
-        [_vehicle, boxX, true, _refund] call A3A_fnc_ammunitionTransfer;
-        _exceptionString = LLSTRING(GarageUtility_Loot);
-    };
-    if ("fuel" in _flags) then {
-        _refund = floor (([_vehicle] call A3A_fnc_remainingFuel) * _refund);
-        _exceptionString = LLSTRING(GarageUtility_Fuel);
-    };
-    if ("ammo" in _flags) then {
-        _refund = floor (([_vehicle] call A3A_fnc_remainingAmmo) * _refund);
-        _exceptionString = LLSTRING(GarageUtility_Ammo);
-    };
-    deleteVehicle _vehicle;
-    if (_refund > 0) then { [0, _refund] spawn FUNCMAIN(resourcesFIA); };
-    throw _exceptionString;
 } else {
     if (["LandVehicle", "Ship", "Air"] findIf {_vehicle isKindOf _x} isEqualTo -1) then {
         throw localize "STR_A3OVG_UI_VehicleGarageDeniedNotAVehicle";
