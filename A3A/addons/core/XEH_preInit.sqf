@@ -1,11 +1,9 @@
 #include "script_component.hpp"
 
 #define DECLARE_PROXY(proxyName,functionName) \
-    FUNC(proxyName) = { throw 'Proxy function "proxyName" called too early' }; \
-    [] spawn { \
-        waitUntil { !isNil QUOTE(functionName) }; \
-        FUNC(proxyName) = functionName; \
-    }
+    FUNC(proxyName) = { call functionName }
+
+INFO("Declaring garage proxies...");
 
 DECLARE_PROXY(garageAddOpenAction,HR_GRG_fnc_initGarage);
 
