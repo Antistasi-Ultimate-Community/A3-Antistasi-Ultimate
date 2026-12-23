@@ -42,7 +42,7 @@
         0: lockUI - Whether the UI should be locked <BOOL>
         1: hardLock - (optional) Whether tree control, too, should be locked (default: false) <BOOL>
         2: queueUpdate - (optional) Queue changes, execute after ~5 frames (default: true) <BOOL>
-    
+
     Third parameter defaults to `true` because this event is thrown
     simultaneously by other event handlers. Queueing ensures the UI doesn't
     flicker. If you're sure you're not firing this event from within e.g.
