@@ -4,7 +4,8 @@ class CfgPatches  {
     class ADDON {
         name = COMPONENT_NAME;
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {};
+        requiredAddons[] = {"A3A_feature_a3ovg"};
+        skipWhenMissingDependencies = 1;
 
         units[] = {};
         weapons[] = {};
