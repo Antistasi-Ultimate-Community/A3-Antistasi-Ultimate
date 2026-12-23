@@ -17,7 +17,7 @@ Returns:
     Nothing
 
 Environment:
-    Server, Unscheduled
+    Any, Unscheduled
 
 Author:
     Creep'nCrunch / jwoodruff40
