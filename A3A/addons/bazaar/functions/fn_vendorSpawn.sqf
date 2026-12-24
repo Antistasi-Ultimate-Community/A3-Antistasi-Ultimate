@@ -25,6 +25,16 @@ removeAllItems _u;
 _u setVariable ["ABZ_vendorId", _id, true];
 _u setVariable ["ABZ_vendorName", _vname, true];
 
+// Add actions on vendor unit instead of on each player
+[_u, QEGVAR(bazaar,openShop)] call FUNCMAIN(flagAction);
+[_u, QEGVAR(bazaar,runDest)] call FUNCMAIN(flagAction);
+if (!isNil "ABZ_aceAction") then {
+	if !(_u getVariable ["ABZ_aceAdded", false]) then {
+		_u setVariable ["ABZ_aceAdded", true];
+		[_u, 0, ["ACE_MainActions"], ABZ_aceAction] remoteExec ["ace_interact_menu_fnc_addActionToObject", -2, true];
+	};
+};
+
 // MPKilled fires on every machine wherever the unit is local, so a death is
 // never missed even if ownership moved; only the server acts on it
 _u addMPEventHandler ["MPKilled", {
@@ -40,7 +50,7 @@ _u addEventHandler ["Local", {
 		[_unit] call ABZ_fnc_vendorPrep;
 	} else {
 		if (isServer && {!isNull group _unit}) then {
-			Warning_2("[ABZ] Trader #%1 left the server (owner %2) - taking him back",_unit getVariable [ARR_2("ABZ_vendorId",-1)],owner _unit);
+			Warning_2("Trader #%1 left the server (owner %2) - taking him back",_unit getVariable [ARR_2("ABZ_vendorId",-1)],owner _unit);
 			(group _unit) setGroupOwner 2;
 		};
 	};
@@ -72,4 +82,4 @@ private _fnc_prop = {
 ["Land_Sunshade_F", [0.9, 2.3], 0] call _fnc_prop;
 
 ABZ_vendorObjs set [_id, [_u, _props]];
-Info_3("[ABZ] Trader %1 (#%2) spawned at %3",_vname,_id,_town);
+Info_3("Trader %1 (#%2) spawned at %3",_vname,_id,_town);

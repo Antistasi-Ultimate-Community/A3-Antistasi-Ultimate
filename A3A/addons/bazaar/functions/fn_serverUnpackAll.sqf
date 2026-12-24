@@ -63,5 +63,5 @@ if (_manage) then { [] spawn { sleep 1; call A3A_fnc_arsenalManage } };
 if (missionNamespace getVariable ["ABZ_announce", true]) then {
 	["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_CratesDelivered", name _player, count _labels, ["s", ""] select (count _labels == 1), _labels joinString ", "]]] call CBA_fnc_globalEvent;
 };
-ServerInfo_3("[ABZ] %1 unpacked %2 crate(s) at once: %3",name _player,count _labels,_labels);
+ServerInfo_3("%1 unpacked %2 crate(s) at once: %3",name _player,count _labels,_labels);
 call ABZ_fnc_queueSave;

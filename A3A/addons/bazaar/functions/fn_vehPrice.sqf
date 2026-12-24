@@ -7,6 +7,7 @@
 //   3. a per-category default
 // Then x "Vehicle price" x "Price multiplier", rounded to $50, and never
 // below 1.5x what Antistasi pays back for it at HQ (fn_vehResale).
+#include "..\script_component.hpp"
 params [["_class", "", [""]], ["_cat", "", [""]]];
 
 private _base = 0;
@@ -37,6 +38,6 @@ if (_base <= 0) then {
 	};
 };
 
-private _p = _base * (missionNamespace getVariable ["ABZ_vehMarkup", 1]) * (missionNamespace getVariable ["ABZ_priceMultiplier", 1]);
+private _p = _base * (missionNamespace getVariable [QGVAR(vehMarkup), 1]) * (missionNamespace getVariable [QGVAR(priceMultiplier), 1]) / 100;
 _p = _p max (1.5 * ([_class] call ABZ_fnc_vehResale));
 50 * (ceil (_p / 50))

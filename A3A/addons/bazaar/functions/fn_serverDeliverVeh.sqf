@@ -10,7 +10,7 @@ private _name = [_class] call ABZ_fnc_displayNameOf;
 if (_spot isEqualTo []) exitWith {
 	[[_class], ""] call HR_GRG_fnc_addVehiclesByClass;	// "" = unlocked faction vehicle
 	["ABZ_notify", [format [localize "STR_A3U_Bazaar_Notify_VehDelivered", _name]], _player] call CBA_fnc_targetEvent;
-	ServerInfo_2("[ABZ] %1 bought vehicle %2 -> HQ garage",name _player,_class);
+	ServerInfo_2("%1 bought vehicle %2 -> HQ garage",name _player,_class);
 };
 
 _spot params ["_pos", "_dir"];
@@ -78,4 +78,4 @@ private _brg = _player getDir _veh;
 private _compass = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"] select ((round (_brg / 45)) mod 8);
 ["ABZ_vehMark", [getPosATL _veh, _name], _player] call CBA_fnc_targetEvent;
 ["ABZ_notify", [format [localize "STR_A3U_Bazaar_Notify_VehBought", _name, _dist, _compass]], _player] call CBA_fnc_targetEvent;
-ServerInfo_3("[ABZ] %1 bought vehicle %2 -> parked at %3",name _player,_class,_pos);
+ServerInfo_3("%1 bought vehicle %2 -> parked at %3",name _player,_class,_pos);

@@ -18,12 +18,12 @@ if (time > _restockAt) exitWith { [_id] call ABZ_fnc_vendorRestock };
 // this rotation's smuggling contract (needs other stalls to exist, so it is
 // rolled here rather than with the stock; once per restock)
 [_e] call ABZ_fnc_entryPad;
-if ((_e select 14) != (_e select 8) && {!(_e select 15)} && {missionNamespace getVariable ["ABZ_runsEnabled", true]}) then {	// one contract per rotation: never after one was taken
+if ((_e select 14) != (_e select 8) && {!(_e select 15)} && {missionNamespace getVariable [QGVAR(runsEnabled), true]}) then {	// one contract per rotation: never after one was taken
 	_e set [13, [_e] call ABZ_fnc_runOffer];
 	// while the stalls are still being set up, keep looking (cheap when there's
 	// no partner yet) - fixing it early would pin every contract on whoever
 	// happened to open second
-	if ((_e select 13) isNotEqualTo [] || {count ABZ_vendors >= round (missionNamespace getVariable ["ABZ_vendorCount", 3])}) then {
+	if ((_e select 13) isNotEqualTo [] || {count ABZ_vendors >= round (missionNamespace getVariable [QGVAR(vendorCount), 3])}) then {
 		_e set [14, _e select 8];
 	};
 };
@@ -40,16 +40,16 @@ if (!isNull _u) then {
 	};
 	private _off = _u distance2D _pos;
 	if ((_u getVariable ["ABZ_vendorId", -1]) != _id || {_off > 15}) exitWith {
-		Warning_4("[ABZ] Watchdog: trader #%1 untagged or %2m off his stall (local %3, owner %4) - respawning",_id,round _off,local _u,owner _u);
+		Warning_4("Watchdog: trader #%1 untagged or %2m off his stall (local %3, owner %4) - respawning",_id,round _off,local _u,owner _u);
 		[_id] call ABZ_fnc_vendorDespawn;
 		_u = objNull;
 	};
 	if (!local _u) exitWith {
-		Warning_2("[ABZ] Watchdog: trader #%1 not server-local (owner %2) - taking him back",_id,owner _u);
+		Warning_2("Watchdog: trader #%1 not server-local (owner %2) - taking him back",_id,owner _u);
 		(group _u) setGroupOwner 2;
 	};
 	if (!captive _u) then {
-		Warning_1("[ABZ] Watchdog: trader #%1 lost captive - restored",_id);
+		Warning_1("Watchdog: trader #%1 lost captive - restored",_id);
 		[_u] call ABZ_fnc_vendorPrep;
 	};
 	if (_off > 1.5) then {

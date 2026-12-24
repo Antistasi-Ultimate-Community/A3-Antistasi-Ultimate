@@ -4,8 +4,9 @@
 // crosses, and by war tier, times the "Run payout" setting.
 //   pay and time: fn_runPay
 // [entry] -> [destId, payout, secs allowed, km, enemy share] or []
+#include "..\script_component.hpp"
 params [["_e", [], [[]]]];
-if !(missionNamespace getVariable ["ABZ_runsEnabled", true]) exitWith { [] };
+if !(missionNamespace getVariable [QGVAR(runsEnabled), true]) exitWith { [] };
 if !(call ABZ_fnc_isAntistasi) exitWith { [] };
 if (_e isEqualTo [] || {(_e select 9) != "ok"}) exitWith { [] };
 private _src = _e select 2;
