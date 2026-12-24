@@ -36,12 +36,12 @@ if !assert(params[
 if !assert(!isNull _object) exitWith {};
 if !assert(!isNull _player) exitWith {};
 
-if (crew _object isNotEqualTo []) then {
+if (crew _object isNotEqualTo []) exitWith {
     [_player, _object] call FUNCMAIN(moveOutCrew);
     true;
 };
 
-if (typeOf _object in A3A_utilityItemHM) then {
+if (typeOf _object in A3A_utilityItemHM) exitWith {
     private _flags = (A3A_utilityItemHM get typeOf _object) select 4;
     private _refund = _object getVariable ['A3A_itemPrice', 0];
 
