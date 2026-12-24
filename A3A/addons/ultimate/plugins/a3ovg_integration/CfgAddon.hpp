@@ -8,7 +8,14 @@ class A3OVG_Config: A3OVG_Config_Base {
 
     class Callbacks: Callbacks {
         canVehicleGarage[] += {
-            QUOTE(([] call FUNC(validateGarageLimit)) || {throw localize QUOTE(LSTRING(OverLimit))};nil)
+            QUOTE(call FUNC(canVehicleGarage))
         };
+    };
+
+    class Features : Features {
+        // Enabled so we can decrew AI-crewed vehicles prior to garaging without requiring players to do it manually
+        allowGaragingCrewedVehicles = 1;
+        // Enabled so we can refund utility objects
+        allowGaragingNonVehicleObjects = 1;
     };
 };

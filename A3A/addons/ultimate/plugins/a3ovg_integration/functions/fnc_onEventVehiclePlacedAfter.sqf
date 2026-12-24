@@ -8,6 +8,8 @@ Description:
     Mimic old garage behavior where vehicles are resupplied automatically when
     being ungaraged (placed).
 
+    Crew unmanned vehicles / statics with rebel AI.
+
 Parameters:
     0: _request - Placement request <HASHMAP>
     1: _object - Placed vehicle <OBJECT>
@@ -40,5 +42,10 @@ private _garage = [] call a3ovg_fnc_getGarage;
 [A3OVG_RESUPPLY_AMMO, [_object]] call a3ovg_garage_fnc_resupplyVehicles;
 [A3OVG_RESUPPLY_FUEL, [_object]] call a3ovg_garage_fnc_resupplyVehicles;
 [A3OVG_RESUPPLY_REPAIR, [_object]] call a3ovg_garage_fnc_resupplyVehicles;
+
+if(unitIsUAV _object) then {
+    [teamPlayer, _object] call FUNCMAIN(createVehicleCrew);
+    LOG_2("UAV-type vehicle (%1) placed by %2; vehicle auto-crewed with rebel AI",typeOf _object,name _player);
+};
 
 nil;
