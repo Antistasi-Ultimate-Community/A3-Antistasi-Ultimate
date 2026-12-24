@@ -479,15 +479,6 @@
                 <Chinesesimp>您无法解锁/锁定不属于您的载具。</Chinesesimp>
                 <Turkish>Sahibi olmadığınız araçların kilidini açamaz veya kilitleyemezsiniz.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_CREATE">
             <Key ID="STR_A3A_Create_AIVEHINIT_header">
@@ -506,15 +497,6 @@
                 <Chinesesimp>只有人类飞行员才能驾驶飞行器。</Chinesesimp>
                 <Turkish>Hava araçlarını yalnızca Oyuncular kullanabilir.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_Dialogs">
             <Key ID="STR_A3A_Dialogs_clear_forest_header">
@@ -852,15 +834,6 @@
                 <Chinesesimp>请禁用当前的拆除模式以使用此选项。</Chinesesimp>
                 <Turkish>Bu seçeneği kullanmak için aktif Yıkım modunu devre dışı bırakın.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_Logistics">
             <Key ID="STR_A3A_Logistics_addOrRemoveObjectMass_1">
@@ -1320,15 +1293,6 @@
                 <Chinesesimp>拆除模式现在已启用。</Chinesesimp>
                 <Turkish>Yıkım modu şimdi ETKİNLEŞTİRİLDİ.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_OrgPlayers">
             <Key ID="STR_A3A_OrgPlayers_donateMoney_header">
@@ -1491,15 +1455,6 @@
                 <Chinesesimp>您现在有资格成为 %1 的指挥官。</Chinesesimp>
                 <Turkish>Artık %1 tarafının komutanı olmaya adaysınız.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_UtilityItems">
             <Key ID="STR_A3A_buildingplacer">
@@ -1578,15 +1533,6 @@
                 <Korean>오브젝트 풀기</Korean>
                 <Chinesesimp>解包物体</Chinesesimp>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_ai">
             <Key ID="STR_A3A_ai_artySupport_busy">
@@ -1669,15 +1615,6 @@
                 <Chinesesimp>在地图上选择进行炮击的位置。</Chinesesimp>
                 <Turkish>Topçu saldırısını gerçekleştirmek için harita üzerinde bir konum seçin.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_ammunition">
             <Key ID="STR_A3A_ammunition_transfer_abort_truck_movement">
@@ -1736,15 +1673,6 @@
                 <Chinesesimp>最近的车辆 (%1) 是空的。</Chinesesimp>
                 <Turkish>En yakın araç (%1) boş.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_base">
             <Key ID="STR_A3A_base_airspace_control_warning">
@@ -1755,15 +1683,6 @@
                 <Chinesesimp>不明直升机！&lt;br/&gt;&lt;br/&gt;您正在逼近%1的领空。&lt;br/&gt;&lt;br/&gt; 改变航向，否则我们将采取防御行动！</Chinesesimp>
                 <Turkish>Tanımlanamayan helikopter!&lt;br/&gt;&lt;br/&gt;%1 hava sahasına yaklaşıyorsunuz.&lt;br/&gt;&lt;br/&gt; Rotanızı değiştirin yoksa savunma önlemleri alacağız!</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_goUndercover">
             <Key ID="STR_A3A_goUndercover_error_additive_header">
@@ -2038,15 +1957,6 @@
                 <Chinesesimp>伪装</Chinesesimp>
                 <Turkish>Gizli Kimlik</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_init">
             <Key ID="STR_A3A_cityinfo_aaempl">
@@ -2417,15 +2327,6 @@
                 <Chinesesimp>已作为游客加入本服务器。</Chinesesimp>
                 <Turkish>Hoş Geldin Misafir&lt;br/&gt;&lt;br/&gt;Bu sunucuya misafir olarak katıldınız.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_keyActions">
             <Key ID="STR_A3A_keyActions_artyMenu_desc">
@@ -2548,15 +2449,6 @@
                 <Chinesesimp>切换信息栏</Chinesesimp>
                 <Turkish>Bilgi Çubuğunu Aç/Kapat</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_proxy">
             <Key ID="STR_A3A_proxy_remoteai_desc">
@@ -2575,15 +2467,6 @@
                 <Chinesesimp>遥控AI</Chinesesimp>
                 <Turkish>Uzaktan YZ Kontrolü</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_punishment">
             <Key ID="STR_A3A_punishment_FF_header">
@@ -2738,15 +2621,6 @@
                 <Chinesesimp>看准点！</Chinesesimp>
                 <Turkish>Ateşine dikkat et!</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_reinf">
             <Key ID="STR_A3A_addFiaVeh_header">
@@ -3533,15 +3407,6 @@
                 <Chinesesimp>%1固定武器已部署&lt;br/&gt;</Chinesesimp>
                 <Turkish>%1Sabit silah kuruldu&lt;br/&gt;</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_revive">
             <Key ID="STR_A3A_revive_carry_dead">
@@ -3576,15 +3441,6 @@
                 <Chinesesimp>%1 已经被拖动或运输，您不能携带或拖动它。</Chinesesimp>
                 <Turkish>%1 zaten taşınıyor veya naklediliyor, onu taşıyamazsınız.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="A3A_save">
             <Key ID="STR_A3A_save_persisent_save">
@@ -3635,15 +3491,6 @@
                 <Chinesesimp>开始永久保存...</Chinesesimp>
                 <Turkish>Kalıcı kayıt başlatılıyor...</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
     </Package>
     <Package name="A3-Antistasi-Plus-Mission">
@@ -3776,15 +3623,6 @@
                 <Chinesesimp>还行</Chinesesimp>
                 <Turkish>Tamam</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="black_market">
             <Key ID="STR_trader_black_market_requirements">
@@ -3802,15 +3640,6 @@
                 <Chinesesimp>载具黑市</Chinesesimp>
                 <Turkish>Araç Karaborsası - Daha fazla bilgi için not defterine tıklayın.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="blackmarket">
             <Key ID="STR_A3AP_blackmarket_header">
@@ -3837,15 +3666,6 @@
                 <Chinesesimp>至少需要控制一个海港才能进入黑市</Chinesesimp>
                 <Turkish>İsyancıların karaborsaya erişebilmesi için en az bir limanı kontrol etmesi gerekir.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="buyvehdialog">
             <Key ID="STR_A3AP_buyvehdialog_BuildBoxExtraSmall">
@@ -3960,15 +3780,6 @@
                 <Chinesesimp>装有战备恢复包的盒子</Chinesesimp>
                 <Turkish>Muharebe Hazırlık Yenileme Kiti Kutusu</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="chats">
             <Key ID="STR_chats_mission_request_header">
@@ -4049,15 +3860,6 @@
                 <Chinesesimp>一名玩家在战斗中阵亡！（%1 人力）</Chinesesimp>
                 <Turkish>Bir oyuncu çatışmada öldü! (%1 İK)</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="chats">
             <Key ID="STR_chats_action_revive_already_dead">
@@ -4608,15 +4410,6 @@
                 <Chinesesimp>请帮帮我！ 在敌人到来之前，我们有有限的时间来巩固我们的阵地。 我们必须保持接近并保护人民！</Chinesesimp>
                 <Turkish>Lütfen bana yardım et! Düşman gelmeden önce pozisyonumuzu güçlendirmek için sınırlı zamanımız var. Yakın durmalı ve insanları korumalıyız!</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="common_actions">
             <Key ID="STR_antistasi_actions_ai_load_info">
@@ -5373,15 +5166,6 @@
                 <Chinesesimp>将弹药箱转移到车辆上</Chinesesimp>
                 <Turkish>Mühimmat kutusunu araca aktar</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="common_notifications">
             <Key ID="STR_A3AP_notifications_possess_cooldown">
@@ -5424,15 +5208,6 @@
                 <Chinesesimp>派系钱已分出</Chinesesimp>
                 <Turkish>Grup parası paylaşıldı.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="comms_mp">
             <Key ID="STR_comms_calc_aggr_changed">
@@ -5673,15 +5448,6 @@
                 <Chinesesimp>%1 活动水平降至 %2&lt;br/&gt;</Chinesesimp>
                 <Turkish>%1 faaliyet seviyesi %2 düzeyine düşürüldü&lt;br/&gt;</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="comms_mp">
             <Key ID="STR_comms_mp_flares">
@@ -5700,15 +5466,6 @@
                 <Chinesesimp>&lt;t size='0.6'&gt;我们的迫击炮发射了 &lt;t size='0.6' color='#808080'&gt;烟雾弹&lt;/t&gt; 到你的位置。&lt;/t&gt;</Chinesesimp>
                 <Turkish>&lt;t size='0.6'&gt;Havan birimimiz, konumunuzu gizlemek için birkaç &lt;t size='0.6' color='#808080'&gt;sis mermisi&lt;/t&gt; ateşliyor.&lt;/t&gt;</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="construction_removal">
             <Key ID="STR_antistasi_dialogs_construction_removal_no_trait">
@@ -5743,15 +5500,6 @@
                 <Chinesesimp>拆除建筑物</Chinesesimp>
                 <Turkish>Yapı Kaldırma</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="control_unit">
             <Key ID="STR_control_unit_damage_control_return_ai">
@@ -5858,15 +5606,6 @@
                 <Chinesesimp>将控制权交还给 AI 的时间：%1</Chinesesimp>
                 <Turkish>Kontrolün yapay zekaya geri verilmesine kalan süre: %1</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="credits_generic">
             <Key ID="STR_antistasi_credits_authors">
@@ -5909,15 +5648,6 @@
                 <Chinesesimp>Antistasi Ultimate Team</Chinesesimp>
                 <Turkish>Antistasi Ultimate Ekibi</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="cut_texts">
             <Key ID="STR_cut_RP_FT_success">
@@ -6000,15 +5730,6 @@
                 <Chinesesimp>快速行驶，行驶时间：%1s，请稍候...</Chinesesimp>
                 <Turkish>Hızlı seyahat ediliyor, seyahat süresi: %1sn, lütfen bekleyin...</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="dialog_build_minefield">
             <Key ID="STR_antistasi_rivals_attackable_locations_label">
@@ -6195,15 +5916,6 @@
                 <Chinesesimp>总位置：%1</Chinesesimp>
                 <Turkish>Toplam Konum: %1</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="dialog_generic">
             <Key ID="STR_antistasi_dialogs_generic_button_close_text">
@@ -6214,15 +5926,6 @@
                 <Chinesesimp>关闭</Chinesesimp>
                 <Turkish>Kapat</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="dialog_headquarters">
             <Key ID="STR_antistasi_dialogs_hq_button_custom_loadout_clear">
@@ -6409,15 +6112,6 @@
                 <Chinesesimp>只有解锁的物品才能使用。</Chinesesimp>
                 <Turkish>Sadece kilidi açılmış eşyalar kullanılabilir.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="dialogs">
             <Key ID="STR_dialog_cost_hire">
@@ -6524,15 +6218,6 @@
                 <Chinesesimp>&lt;t size='0.6'&gt;&lt;t size='0.6' color='#008000'&gt;集结点&lt;/t&gt; 已成功建立。&lt;/t&gt;</Chinesesimp>
                 <Turkish>&lt;t size='0.6'&gt;&lt;t size='0.6' color='#008000'&gt;Toplanma noktası&lt;/t&gt; başarıyla kuruldu.&lt;/t&gt;</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="draw3d_text">
             <Key ID="STR_antistasi_actions_draw3d_unconscious_text">
@@ -6543,15 +6228,6 @@
                 <Chinesesimp>失去意识</Chinesesimp>
                 <Turkish>Bilinçsiz</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="end_missions">
             <Key ID="STR_end_mission_BossMiss_desc">
@@ -6863,15 +6539,6 @@
                 <Chinesesimp>国家在我们的控制之下!</Chinesesimp>
                 <Turkish>Ülke bizim kontrolümüz altında!</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="garrison">
             <Key ID="STR_garrison_error_add_to_garrison">
@@ -7074,15 +6741,6 @@
                 <Chinesesimp>选择您所在的区域，将派遣选定的部队作为驻军。</Chinesesimp>
                 <Turkish>Seçili birliklerin garnizon olarak gönderileceği bölgeyi seçin.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="hints">
             <Key ID="STR_hints_AS_traitor_intel">
@@ -7381,15 +7039,6 @@
                 <Chinesesimp>晋升</Chinesesimp>
                 <Turkish>Terfi</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="info_bar">
             <Key ID="STR_info_bar_absent">
@@ -7552,15 +7201,6 @@
                 <Chinesesimp>微不足道</Chinesesimp>
                 <Turkish>Önemsiz</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="intel">
             <Key ID="STR_intel_attack">
@@ -7996,15 +7636,6 @@
                 <Chinesesimp>敌人的最新报告包含军火商的信息，这些军火商已抵达我们这个动荡不安的国家。 我们需要找到他，并在黑市和抵抗运动之间建立联系。</Chinesesimp>
                 <Turkish>Düşmanın son raporu, huzursuz ülkemize gelen bir silah tüccarı hakkında bilgiler içeriyor. Onu bulmalı, karaborsa ile direniş arasında bağlantı kurmalıyız.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="intel_actions">
             <Key ID="STR_cancel_search_action">
@@ -8083,15 +7714,6 @@
                 <Chinesesimp>从军用笔记本电脑获取数据</Chinesesimp>
                 <Turkish>Askeri Dizüstü Bilgisayar Verilerini Al</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="intel_not_found_messages">
             <Key ID="STR_antistasi_intel_not_found_000">
@@ -8481,15 +8103,6 @@
                 <Russian>Да</Russian>
                 <Turkish>Evet</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="localizar">
             <Key ID="STR_localizar_airbase">
@@ -8572,15 +8185,6 @@
                 <Chinesesimp>他们的支援通道</Chinesesimp>
                 <Turkish>destek koridorları</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="loot_actions">
             <Key ID="STR_antistasi_actions_loot_around_text">
@@ -8623,15 +8227,6 @@
                 <Chinesesimp>分散的战利品已成功收集。</Chinesesimp>
                 <Turkish>Etraftaki Ganimetler başarıyla toplandı.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="marker_names">
             <Key ID="STR_airbase">
@@ -8788,15 +8383,6 @@
                 <German>Unterstützungskorridor %1</German>
                 <Korean>%1 지원 회랑</Korean>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="markers">
             <Key ID="STR_marker_RP">
@@ -9302,15 +8888,6 @@
                 <Chinesesimp>补给转运（进入点）</Chinesesimp>
                 <Turkish>İkmal Hattı Giriş Noktası</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="misc_reactions">
             <Key ID="STR_outpost_ai_spotted_1">
@@ -9337,15 +8914,6 @@
                 <Chinesesimp>我已经暴露了！</Chinesesimp>
                 <Turkish>Deşifre oldum!</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="notifiers">
             <Key ID="STR_A3AU_HR_warning_info">
@@ -9964,15 +9532,6 @@
                 <Chinesesimp>钱不够。</Chinesesimp>
                 <Turkish>Yeterli para yok.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="notifiers_types">
             <Key ID="STR_notifiers_fail_type">
@@ -10007,15 +9566,6 @@
                 <Chinesesimp>警告</Chinesesimp>
                 <Turkish>UYARI</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="params">
             <Key ID="STR_A3A_Params_diameterExtendedCaptureArea_title">
@@ -12885,15 +12435,6 @@
                 <Chinesesimp>车辆战利品选项</Chinesesimp>
                 <Turkish>ARAÇ YAĞMA SEÇENEKLERİ</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="player_actions">
             <Key ID="STR_antistasi_actions_talk_with_civ_fail1">
@@ -13751,15 +13292,6 @@
                 <Chinesesimp>搜索情报</Chinesesimp>
                 <Turkish>İstihbarat ara</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="ranks">
             <Key ID="CAPTAIN">
@@ -13818,15 +13350,6 @@
                 <Chinesesimp>中士</Chinesesimp>
                 <Turkish>Çavuş</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="rebel_classes">
             <Key ID="STR_antistasi_dialogs_aa_title">
@@ -13925,15 +13448,6 @@
                 <Chinesesimp>班长</Chinesesimp>
                 <Turkish>Manga Lideri</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="rivals_notifications">
             <Key ID="STR_rivals_activity_demo_car_description">
@@ -14014,15 +13528,6 @@
                 <Chinesesimp>未知传输</Chinesesimp>
                 <Turkish>Bilinmeyen yayın</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="roles">
             <Key ID="STR_role_autorifleman">
@@ -14095,15 +13600,6 @@
                 <Chinesesimp>角色</Chinesesimp>
                 <Turkish>Rol</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="scrt_common">
             <Key ID="STR_cover_before_revive_desc_1">
@@ -14178,15 +13674,6 @@
                 <Chinesesimp>翻转这辆车可能有危险，请三思而后行。</Chinesesimp>
                 <Turkish>Bu aracı düzeltmek tehlikeli olabilir, iki kez düşünün.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="scrt_generic">
             <Key ID="STR_A3AP_error_aicontrol_generic">
@@ -14333,15 +13820,6 @@
                 <Chinesesimp>任务要求</Chinesesimp>
                 <Turkish>Görev Talebi</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="scrt_outpost">
             <Key ID="STR_aaempl_deploy_desc">
@@ -14424,15 +13902,6 @@
                 <Chinesesimp>哨站部署</Chinesesimp>
                 <Turkish>Gözetleme Noktası Kur</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="scrt_paradrop">
             <Key ID="STR_A3AP_paradrop_abort_plane">
@@ -14491,15 +13960,6 @@
                 <Chinesesimp>准备空降的玩家必须活着，而不是在车辆中，并且待在总部。</Chinesesimp>
                 <Turkish>Paraşütle atlatılmak isteyen oyuncuların hayatta olması, bir araçta bulunmaması ve Karargahta (HQ) olması gerekir.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="scrt_rally">
             <Key ID="STR_A3AP_rally_does_not_exists">
@@ -14574,15 +14034,6 @@
                 <Chinesesimp>你不能在失去知觉的情况下前往集结点。</Chinesesimp>
                 <Turkish>Bilinçsiz haldeyken toplanma noktasına gidemezsiniz.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="scrt_stores">
             <Key ID="STR_scrt_stores_buy_item_not_enough">
@@ -14601,15 +14052,6 @@
                 <Chinesesimp>资金不足</Chinesesimp>
                 <Turkish>Yetersiz Bakiye</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="setupFactionsTab">
             <Key ID="STR_A3AP_setupFactionsTab_CUP_ACW_AAF">
@@ -15052,15 +14494,6 @@
                 <Chinesesimp>图拉。\n塞夫拉维沙漠的众多军事化部落之一，几乎与著名的图拉尼海盗一样。</Chinesesimp>
                 <Turkish>Tura.\nSefrawi Çölü'ndeki pek çok askerileşmiş kabileden biri; neredeyse meşhur Turan Akıncıları gibi.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="simple_menu_actions_and_tooltips">
             <Key ID="STR_antistasi_dialogs_build">
@@ -15103,15 +14536,6 @@
                 <Chinesesimp>是否拆除建筑？</Chinesesimp>
                 <Turkish>Yapı kaldırılsın mı?</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="simple_menu_commander_menu">
             <Key ID="STR_antistasi_dialogs_add_rally_point_tooltip">
@@ -16254,15 +15678,6 @@
                 <Chinesesimp>抵抗军菜单</Chinesesimp>
                 <Turkish>Direnişçi Menüsü</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="simple_menu_commander_menu">
             <Key ID="STR_antistasi_dialogs_ai_healing_options_title">
@@ -16401,15 +15816,6 @@
                 <Chinesesimp>小队状况</Chinesesimp>
                 <Turkish>Manga durumları.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="simple_menu_dialogs">
             <Key ID="STR_antistasi_actions_commander_text">
@@ -16780,15 +16186,6 @@
                 <Chinesesimp>锁定/解锁您指向的车辆。</Chinesesimp>
                 <Turkish>Baktığın aracı kilitler veya aracın kilidini açar.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="simple_menu_infantry_recruitment">
             <Key ID="STR_antistasi_dialogs_aa_car_title">
@@ -16943,15 +16340,6 @@
                 <Chinesesimp>障碍物(废弃载具)</Chinesesimp>
                 <Turkish>Araç Engelleri</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="simple_menu_missions">
             <Key ID="STR_antistasi_dialogs_assassination_text">
@@ -17018,15 +16406,6 @@
                 <Chinesesimp>补给任务</Chinesesimp>
                 <Turkish>İkmal Görevleri</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="skip_time_rest">
             <Key ID="STR_params_all_players_near">
@@ -17117,15 +16496,6 @@
                 <Chinesesimp>起床别过少爷生活</Chinesesimp>
                 <Turkish>Gitme vakti.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="system_chats">
             <Key ID="STR_antistasi_schat_disconnect_ff">
@@ -17144,15 +16514,6 @@
                 <Chinesesimp>装货</Chinesesimp>
                 <Turkish>Kargo yükleniyor</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="task_notifiers">
             <Key ID="STR_notifiers_SUP_QRF_setup_arrival">
@@ -18054,15 +17415,6 @@
                 <Chinesesimp>%1 正在攻击 %3 的 %2 驻军</Chinesesimp>
                 <Turkish>%1, %3 konumundaki %2 garnizonuna saldırıyor.</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="tasks">
             <Key ID="STR_A3A_Missions_AS_Ambush_task_desc">
@@ -19077,15 +18429,6 @@
                 <Chinesesimp>攻击 %1</Chinesesimp>
                 <Turkish>%1 Saldırısı</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="undercover">
             <Key ID="STR_info_bar_undercover_break_reason_airspace_violation">
@@ -19256,15 +18599,6 @@
                 <Chinesesimp>伪装：&lt;t color='#43A047'&gt;On&lt;/t&gt;</Chinesesimp>
                 <Turkish>Gizli Kimlik: &lt;t color='#43A047'&gt;Açık&lt;/t&gt;</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
         <Container name="veh_callbacks">
             <Key ID="STR_dialogs_RP_select_pos">
@@ -19347,15 +18681,6 @@
                 <Chinesesimp>&lt;t size='0.6'&gt;选择载具位置。&lt;br/&gt;价格: %1%2&lt;/t&gt;</Chinesesimp>
                 <Turkish>&lt;t size='0.6'&gt;Araç konumunu seçin.&lt;br/&gt;Fiyat: %1%2&lt;/t&gt;</Turkish>
             </Key>
-            <!--
-            <Key ID="STR_params_development_desc">
-                <Original>Developer or debug options; enable with caution as they may alter gameplay significantly.</Original>
-                <Russian>Параметры разработчика или отладки; включайте с осторожностью, так как они могут существенно изменить игровой процесс.</Russian>
-                <Chinesesimp>开发或调试选项；谨慎启用，可能会显著改变游戏玩法。</Chinesesimp>
-                <Korean>개발자 또는 디버그 옵션입니다. 게임플레이에 큰 영향을 줄 수 있으므로 주의해서 사용하세요.</Korean>
-                <French>Options de développeur ou de débogage ; activer avec prudence car elles peuvent modifier fortement le gameplay.</French>
-            </Key>
-            -->
         </Container>
     </Package>
 </Project>
