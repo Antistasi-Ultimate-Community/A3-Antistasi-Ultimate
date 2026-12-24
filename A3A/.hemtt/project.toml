@@ -31,6 +31,9 @@ options.ignore = [
 severity = "Error"
 options.ignore = []
 
+[lints.sqf.this_call]
+enabled = true
+
 [lints.sqf.var_all_caps]
 options.ignore = [
     "PATCOM_*", "SA_TOW_*", "HR_GRG_*", "A3A_IDC_*", "A3A_IDD_*", "SPACER", "SDKSL", "SDKMG", "SDKGL"

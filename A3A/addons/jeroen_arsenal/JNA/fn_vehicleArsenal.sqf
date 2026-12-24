@@ -33,7 +33,7 @@
 
 #define ADDMODICON\
 	{\
-		private _dlcName = _this call GETDLC;\
+		private _dlcName = call GETDLC;\
 		if (_dlcName != "") then {\
 			_ctrlList lbsetpictureright [_lbAdd,(modParams [_dlcName,["logo"]]) param [0,""]];\
 			_modID = MODLIST find _dlcName;\

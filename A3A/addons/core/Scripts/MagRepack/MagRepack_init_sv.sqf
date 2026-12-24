@@ -58,7 +58,7 @@ outlw_MR_listIDCs = [(missionConfigFile >> "MR_Dialog" >> "Controls")] call outl
 
 waitUntil {!(isNull (findDisplay 46))};
 
-(findDisplay 46) displayAddEventHandler ["KeyDown", "_this call outlw_MR_keyDown;"];
+(findDisplay 46) displayAddEventHandler ["KeyDown", "call outlw_MR_keyDown;"];
 
 systemChat (localize "STR_magRepack_init");
 systemChat ([localize "STR_magRepack_keybind","", (call outlw_MR_keyListToString)] joinString "");

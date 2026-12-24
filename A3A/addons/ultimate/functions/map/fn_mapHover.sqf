@@ -142,7 +142,7 @@ if (_attachTooltip) then {
     _mapDisplay setVariable ["A3U_tipClickEH", _clickHandlerId];
 
     private _perFrameHandlerId = [{
-        _this call A3U_fnc_mapTooltip;
+        call A3U_fnc_mapTooltip;
     }, 0.05, [_mapDisplay, _mapControl, 32]] call CBA_fnc_addPerFrameHandler;
     
     _mapDisplay setVariable ["A3U_tipperFrameHandler", _perFrameHandlerId];

@@ -55,5 +55,5 @@ isNil {
     };
 
     // Have box ownership so start the placer
-    _this call A3A_fnc_buildingPlacer;
+    call A3A_fnc_buildingPlacer;
 };

@@ -71,18 +71,18 @@ if (isServer) then {
 	// every handler runs in one uninterrupted step (isNil): a remote client's
 	// event already does, but on a player-hosted server the host's own events
 	// run in the caller's context - and scroll actions are scheduled
-	["ABZ_shopReq", { isNil { _this call ABZ_fnc_serverShopReq } }] call CBA_fnc_addEventHandler;
-	["ABZ_buy", { isNil { _this call ABZ_fnc_serverBuy } }] call CBA_fnc_addEventHandler;
-	["ABZ_sell", { isNil { _this call ABZ_fnc_serverSell } }] call CBA_fnc_addEventHandler;
-	["ABZ_unpack", { isNil { _this call ABZ_fnc_serverUnpack } }] call CBA_fnc_addEventHandler;
-	["ABZ_rumours", { isNil { _this call ABZ_fnc_serverRumours } }] call CBA_fnc_addEventHandler;
-	["ABZ_reset", { isNil { _this call ABZ_fnc_serverReset } }] call CBA_fnc_addEventHandler;
-	["ABZ_crateLoad", { isNil { _this call ABZ_fnc_serverCrateLoad } }] call CBA_fnc_addEventHandler;
-	["ABZ_crateUnload", { isNil { _this call ABZ_fnc_serverCrateUnload } }] call CBA_fnc_addEventHandler;
-	["ABZ_runAccept", { isNil { _this call ABZ_fnc_serverRunAccept } }] call CBA_fnc_addEventHandler;
-	["ABZ_runDeliver", { isNil { _this call ABZ_fnc_serverRunDeliver } }] call CBA_fnc_addEventHandler;
-	["ABZ_unpackAll", { isNil { _this call ABZ_fnc_serverUnpackAll } }] call CBA_fnc_addEventHandler;
-	["ABZ_sellCargo", { isNil { _this call ABZ_fnc_serverSellCargo } }] call CBA_fnc_addEventHandler;
+	["ABZ_shopReq", { isNil { call ABZ_fnc_serverShopReq } }] call CBA_fnc_addEventHandler;
+	["ABZ_buy", { isNil { call ABZ_fnc_serverBuy } }] call CBA_fnc_addEventHandler;
+	["ABZ_sell", { isNil { call ABZ_fnc_serverSell } }] call CBA_fnc_addEventHandler;
+	["ABZ_unpack", { isNil { call ABZ_fnc_serverUnpack } }] call CBA_fnc_addEventHandler;
+	["ABZ_rumours", { isNil { call ABZ_fnc_serverRumours } }] call CBA_fnc_addEventHandler;
+	["ABZ_reset", { isNil { call ABZ_fnc_serverReset } }] call CBA_fnc_addEventHandler;
+	["ABZ_crateLoad", { isNil { call ABZ_fnc_serverCrateLoad } }] call CBA_fnc_addEventHandler;
+	["ABZ_crateUnload", { isNil { call ABZ_fnc_serverCrateUnload } }] call CBA_fnc_addEventHandler;
+	["ABZ_runAccept", { isNil { call ABZ_fnc_serverRunAccept } }] call CBA_fnc_addEventHandler;
+	["ABZ_runDeliver", { isNil { call ABZ_fnc_serverRunDeliver } }] call CBA_fnc_addEventHandler;
+	["ABZ_unpackAll", { isNil { call ABZ_fnc_serverUnpackAll } }] call CBA_fnc_addEventHandler;
+	["ABZ_sellCargo", { isNil { call ABZ_fnc_serverSellCargo } }] call CBA_fnc_addEventHandler;
 };
 
 if (hasInterface) then {
@@ -95,8 +95,8 @@ if (hasInterface) then {
 		[_msg] call ABZ_fnc_notify;
 	}] call CBA_fnc_addEventHandler;
 	["ABZ_chat", { params ["_msg"]; systemChat _msg }] call CBA_fnc_addEventHandler;
-	["ABZ_shopData", { _this call ABZ_fnc_shopFill }] call CBA_fnc_addEventHandler;
-	["ABZ_give", { _this call ABZ_fnc_receiveItems }] call CBA_fnc_addEventHandler;
+	["ABZ_shopData", { call ABZ_fnc_shopFill }] call CBA_fnc_addEventHandler;
+	["ABZ_give", { call ABZ_fnc_receiveItems }] call CBA_fnc_addEventHandler;
 	["ABZ_rumourData", {
 		params [["_text", "", [""]]];
 		// through Antistasi's own notification queue when it's there - a plain
@@ -113,7 +113,7 @@ if (hasInterface) then {
 	}] call CBA_fnc_addEventHandler;
 	// a trader rolled stock / a job, or something landed on a table: check it
 	// against my Wanted List
-	["ABZ_rolled", { _this call ABZ_fnc_wantedCheck }] call CBA_fnc_addEventHandler;
+	["ABZ_rolled", { call ABZ_fnc_wantedCheck }] call CBA_fnc_addEventHandler;
 	// my buy-back receipts (server time converted to my clock)
 	["ABZ_receipts", {
 		params [["_list", [], [[]]]];
