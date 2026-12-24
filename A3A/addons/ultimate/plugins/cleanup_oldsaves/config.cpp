@@ -1,5 +1,3 @@
-// ! Plugin disabled until new save system thoroughly tested
-/*
 #include "script_component.hpp"
 
 class CfgPatches {
@@ -11,5 +9,5 @@ class CfgPatches {
     };
 };
 
-#include "CfgEventHandlers.hpp"
-*/
+// ! Plugin disabled until new save system thoroughly tested
+// #include "CfgEventHandlers.hpp"
