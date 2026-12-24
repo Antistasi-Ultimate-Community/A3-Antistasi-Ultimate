@@ -44,7 +44,7 @@ private _garage = [] call a3ovg_fnc_getGarage;
 [A3OVG_RESUPPLY_REPAIR, [_object]] call a3ovg_garage_fnc_resupplyVehicles;
 
 if(unitIsUAV _object) then {
-    [teamPlayer, _object] call FUNCMAIN(createVehicleCrew);
+    [teamPlayer, _object] remoteExec [QFUNCMAIN(createVehicleCrew), _object];
     LOG_2("UAV-type vehicle (%1) placed by %2; vehicle auto-crewed with rebel AI",typeOf _object,name _player);
 };
 
