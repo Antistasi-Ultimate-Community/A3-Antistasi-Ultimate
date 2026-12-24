@@ -347,15 +347,6 @@ class Params
         texts[] = {};
         default = 0;
     };
-    class magRepack: ScriptParams
-    {
-        title = "$STR_params_magRepack";
-        tooltip = "$STR_params_magRepack_desc";
-        values[] = {0,1};
-        texts[] = {"$STR_antistasi_dialogs_generic_button_no_text","$STR_antistasi_dialogs_generic_button_yes_text"};
-        default = 1;
-        lockInGame = 1;
-    };
     class RRTurretMagazines: ScriptParams
     {
         title = "$STR_params_ReloadRepackTurretMagazines";

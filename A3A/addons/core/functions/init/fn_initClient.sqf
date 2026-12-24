@@ -607,11 +607,6 @@ _layer = ["statisticsX"] call bis_fnc_rscLayer;
 
 [allCurators] remoteExecCall ["A3A_fnc_initZeusLogging",0];
 
-if (magRepack) then {
-	Info("Initializing Mag Repack...");
-	[] execVM QPATHTOFOLDER(Scripts\MagRepack\MagRepack_init_sv.sqf);
-};
-
 [] call SCRT_fnc_misc_updateRichPresence;
 
 // adding player as paradrop attendant by default
