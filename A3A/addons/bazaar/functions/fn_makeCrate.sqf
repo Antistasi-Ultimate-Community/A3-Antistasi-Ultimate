@@ -1,3 +1,4 @@
+#include "..\script_component.hpp"
 // SERVER: puts an empty, sealed Bazaar crate on the ground near a position,
 // ready for Antistasi's logistics (or ACE cargo) to load. The caller tags it
 // (bulk crate: fn_serverDeliverCrate; smuggling run: fn_runSpawnCrate) and
@@ -29,8 +30,7 @@ _c lockInventory true;	// sealed: nothing comes out until it is unpacked (or han
 _c setVariable ["ABZ_heat", 0];
 
 // Antistasi's own logistics can load this crate class into vehicles - hand
-// it the load/unload actions. Without it, ACE cargo if present; the Bazaar's
-// own load action covers everything else (see fn_applyPlayerActions).
+// it the load/unload actions. Without it, ACE cargo if present.
 if (!isNil "A3A_Logistics_fnc_addLoadAction") then {
 	[_c] call A3A_Logistics_fnc_addLoadAction;
 } else {
@@ -39,4 +39,9 @@ if (!isNil "A3A_Logistics_fnc_addLoadAction") then {
 		_c setVariable ["ace_cargo_canLoad", true, true];
 	};
 };
+
+// Add bazaar actions on the crate instead of on each player
+[_c, QEGVAR(bazaar,inspectCrate)] call FUNCMAIN(flagAction);
+[_c, QEGVAR(bazaar,unpackCrate)] call FUNCMAIN(flagAction);
+
 _c

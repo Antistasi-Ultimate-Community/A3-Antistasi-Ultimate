@@ -54,3 +54,5 @@ _timeout spawn {
     sleep _this;
     [false] call A3A_fnc_selfReviveReset;
 };
+
+[CBA_EVENT_CLIENT_PLAYER_REVIVED, [player, player]] call FUNCMAIN(triggerLocalEvent);

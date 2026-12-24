@@ -6,12 +6,13 @@
 //   Dealer pays back for it (unpack, take from the arsenal, sell to the
 //   dealer = free money).
 // [class] -> number
+#include "..\script_component.hpp"
 params [["_class", "", [""]]];
 private _unit = [_class] call ABZ_fnc_unitPrice;
 private _bulkMult = if (call ABZ_fnc_unlocksEnabled) then {
-	missionNamespace getVariable ["ABZ_bulkMultiplier", 1.5]
+	(missionNamespace getVariable [QGVAR(bulkMultiplier), 15]) / 10
 } else {
-	missionNamespace getVariable ["ABZ_bulkDiscount", 0.6]
+	(missionNamespace getVariable [QGVAR(bulkDiscount), 6]) / 10
 };
 private _bulkSize = call ABZ_fnc_bulkSize;
 private _p = 5 * round ((_unit * _bulkSize * _bulkMult) / 5);

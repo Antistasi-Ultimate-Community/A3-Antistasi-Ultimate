@@ -96,7 +96,7 @@ private _msgs = [];
 // first pick; a bought item can't normally be a job item anyway.
 private _bbN = 0;
 private _bbPay = 0;
-if ((missionNamespace getVariable ["ABZ_buyBackSeconds", 60]) > 0) then {
+if ((missionNamespace getVariable [QGVAR(buyBackSeconds), 60]) > 0) then {
 	private _uid = getPlayerUID _player;
 	private _fac = call ABZ_fnc_factionPays;
 	// +3s grace: the menu's clock runs a little behind the server's (latency)
@@ -219,7 +219,7 @@ if (_toTable > 0) then {
 if (_total > 0) then { [_player, _total] call ABZ_fnc_serverPay };
 if (_bbN > 0) then { [_player] call ABZ_fnc_receiptSync };
 ["ABZ_notify", [_msgs joinString "\n"], _player] call CBA_fnc_targetEvent;
-ServerInfo_8("[ABZ] %1 handed %2x %3 (as %4) to trader #%5: $%6 (job %7, part rounds %8)",name _player,_qty,_held,_class,_id,_total,_jobN,_partRounds);
+ServerInfo_8("%1 handed %2x %3 (as %4) to trader #%5: $%6 (job %7, part rounds %8)",name _player,_qty,_held,_class,_id,_total,_jobN,_partRounds);
 
 // the seller's menu gets the updated table and job too
 ["ABZ_shopData", [_e, _player] call ABZ_fnc_shopPayload, _player] call CBA_fnc_targetEvent;

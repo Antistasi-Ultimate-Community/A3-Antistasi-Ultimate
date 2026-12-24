@@ -334,6 +334,76 @@ switch _typeX do
             4
         ];
     };
+    case QEGVAR(bazaar,openShop):
+    {
+        _flag addAction [
+            format ["<t color='#f1c27d'>%1</t>", "Browse the Bazaar"], // TODO: localize
+            { [(_this select 0) getVariable ["ABZ_vendorId", -1]] call ABZ_fnc_openShop },
+            nil,
+            0,
+            true,
+            false,
+            "",
+            "([_this] call ABZ_fnc_nearVendor) >= 0",
+            4
+        ];
+    };
+    case QEGVAR(bazaar,runDest):
+    {
+        _flag addAction [
+            format ["<t color='#ffb060'>%1</t>", "Hand Over the Smuggled Crate"], // TODO: localize
+            { ["ABZ_runDeliver", [_this select 1]] call CBA_fnc_serverEvent },
+            nil,
+            0,
+            true,
+            false,
+            "",
+            "(ABZ_runsPub findIf {(_x select 0) isEqualTo (getPlayerUID _this) && {(_x select 2) isEqualTo (_target getVariable ['ABZ_vendorId', -1])}}) isNotEqualTo -1",
+            4
+        ];
+    };
+    case QEGVAR(bazaar,inspectCrate):
+    {
+        _flag addAction [
+            format ["<t color='#f1c27d'>%1</t>", "Inspect Bazaar Crate"], // TODO: localize
+            { [_this select 0] call ABZ_fnc_crateInfo },
+            nil,
+            0,
+            true,
+            false,
+            "",
+            "((_target getVariable ['ABZ_crate', []]) isNotEqualTo []) || {(_target getVariable ['ABZ_runId', -1]) >= 0}",
+            5
+        ];
+    };
+    case QEGVAR(bazaar,unpackCrate):
+    {
+        _flag addAction [
+            format ["<t color='#f1c27d'>%1</t>", "Unpack Crate Into Arsenal"], // TODO: localize
+            { ["ABZ_unpack", [_this select 0, _this select 1]] call CBA_fnc_serverEvent },
+            nil,
+            0,
+            true,
+            false,
+            "",
+            "((_target getVariable ['ABZ_crate', []]) isNotEqualTo []) && {[_target] call ABZ_fnc_atHQ}",
+            6
+        ];
+    };
+    case QEGVAR(bazaar,unpackEveryCrate):
+    {
+        _flag addAction [
+            format ["<t color='#a0ffa0'>%1</t>", "Unpack Every Bazaar Crate Here"], // TODO: localize
+            { ["ABZ_unpackAll", [_this select 1]] call CBA_fnc_serverEvent },
+            nil,
+            0,
+            true,
+            false,
+            "",
+            "ABZ_unpackHere > 0",
+            4
+        ];
+    };
 };
 
 [CBA_EVENT_CLIENT_OBJECT_ACTION_ADDED, [_flag, _typeX]] call FUNCMAIN(triggerLocalEvent);

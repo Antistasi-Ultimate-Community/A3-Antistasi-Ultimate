@@ -224,6 +224,67 @@
 #define CBA_EVENT_CLIENT_PLAYER_LOAD QUOTE(TRIPLES(PREFIX_CONST,event,clientPlayerLoad))
 
 /* -------------------------------------------
+    Event: CBA_EVENT_CLIENT_PLAYER_RESPAWNED
+        Triggered when the player respawns, after new unit is created and initialized.
+
+    Parameters:
+        0: newUnit - the newly spawned player unit <OBJECT>
+
+    Example:
+        (begin example)
+        [CBA_EVENT_CLIENT_PLAYER_RESPAWNED, {
+            if !assert(params[
+                ["_newUnit", objNull, [objNull]]
+            ]) exitWith {};
+
+            _newUnit addAction ["some action", {}];
+        }] call A3A_fnc_addEventHandler;
+        (end example)
+
+    Broadcast:
+        No
+
+    Sent by:
+        Client?
+    
+    Recipients:
+        Client
+------------------------------------------- */
+#define CBA_EVENT_CLIENT_PLAYER_RESPAWNED QUOTE(TRIPLES(PREFIX_CONST,event,clientPlayerRespawned))
+
+/* -------------------------------------------
+    Event: CBA_EVENT_CLIENT_PLAYER_REVIVED
+        Triggered when the player is revived.
+        Note: If _medic isEqualTo _cured, we can surmise this was a self-revive / withstand - no need for a dedicated param for that
+
+    Parameters:
+        0: medic - the unit that performed the revive <OBJECT>
+        1: cured - the revived player unit <OBJECT>
+
+    Example:
+        (begin example)
+        [CBA_EVENT_CLIENT_PLAYER_REVIVED, {
+            if !assert(params[
+                ["_medic", objNull, [objNull]],
+                ["_cured", objNull, [objNull]]
+            ]) exitWith {};
+
+            _cured setVariable ["some_variable", "some_value"];
+        }] call A3A_fnc_addEventHandler;
+        (end example)
+
+    Broadcast:
+        No
+
+    Sent by:
+        Client?
+    
+    Recipients:
+        Client
+------------------------------------------- */
+#define CBA_EVENT_CLIENT_PLAYER_REVIVED QUOTE(TRIPLES(PREFIX_CONST,event,clientPlayerRevived))
+
+/* -------------------------------------------
     Event: CBA_EVENT_CLIENT_PLAYER_SAVE
         Triggered when the server saves players' personal save data.
 
