@@ -84,7 +84,7 @@ private _fnc_setInterference = {
         };
 
         [{
-            private _coreSignal = _this call acre_sys_signal_fnc_getSignalCore;
+            private _coreSignal = call acre_sys_signal_fnc_getSignalCore;
             _coreSignal params ["_Px", "_maxSignal"];
             private _sendInterference = player getVariable ["tf_sendingDistanceMultiplicator", 1];
 

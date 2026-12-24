@@ -302,9 +302,9 @@ switch _typeX do
     };
 
     #define VEHICLE_STATIC_COND(aiFlagVar1) \
-        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call A3A_fnc_isMember} && {[ARR_2(_target,aiFlagVar1)] call A3A_fnc_canAIMountVehicle})
+        QUOTE((isPlayer _this) && {isNull objectParent _this} && {call A3A_fnc_isMember} && {[ARR_2(_target,aiFlagVar1)] call A3A_fnc_canAIMountVehicle})
     #define MOVE_ASSET_COND \
-        QUOTE((isPlayer _this) && {isNull objectParent _this} && {_this call A3A_fnc_isMember} &&\
+        QUOTE((isPlayer _this) && {isNull objectParent _this} && {call A3A_fnc_isMember} &&\
         {_target getVariable[ARR_2(QQUOTE(ownerSide),teamPlayer)] == teamPlayer} && {locked _target < 2} && {isNull attachedTo _target} &&\
         {crew _target isEqualTo []} && {!(call A3A_fnc_isCarrying)})
     case "static":

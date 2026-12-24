@@ -72,7 +72,7 @@ private _fnc_modItem = {
 };
 
 private _fnc_modItemNoArray = {
-	(_this call _fnc_modItem) select 0;
+	(call _fnc_modItem) select 0;
 };
 
 private _fnc_tfarRadio = {
