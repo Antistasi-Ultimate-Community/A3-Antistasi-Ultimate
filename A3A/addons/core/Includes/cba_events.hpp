@@ -245,7 +245,7 @@
         No
 
     Sent by:
-        Client?
+        Client
     
     Recipients:
         Client
