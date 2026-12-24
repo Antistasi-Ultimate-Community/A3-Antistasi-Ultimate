@@ -117,7 +117,9 @@ _groups append _garrisonGroups;
 _soldiers append _garrisonSoldiers;
 
 if (_patrol) then {
-	[_markerX, _positionX, _sideX, _faction, 5] call SCRT_fnc_location_createPatrols;
+	private _patrolData = [_markerX, _positionX, _sideX, _faction, 5] call SCRT_fnc_location_createPatrols;
+	_patrolData params["","","_patrolSoldiers"];
+	_soldiers append _patrolSoldiers;
 };
 private _countX = 0;
 

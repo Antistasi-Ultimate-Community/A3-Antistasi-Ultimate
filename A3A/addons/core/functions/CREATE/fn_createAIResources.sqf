@@ -113,7 +113,9 @@ _groups append _garrisonGroups;
 _soldiers append _garrisonSoldiers;
 
 if (_patrol) then {
-	[_markerX, _positionX, _sideX, _faction, 4] call SCRT_fnc_location_createPatrols;
+	private _patrolData = [_markerX, _positionX, _sideX, _faction, 4] call SCRT_fnc_location_createPatrols;
+	_patrolData params["","","_patrolSoldiers"];
+	_soldiers append _patrolSoldiers;
 };
 
 ([_markerX] call A3A_fnc_createZoneFlag) params ["_flagX", "_flagSpawn"];

@@ -91,7 +91,9 @@ _groups append _garrisonGroups;
 _soldiers append _garrisonSoldiers;
 
 if (_patrol) then {
-	[_markerX, _positionX, _sideX, _faction] call SCRT_fnc_location_createPatrols;
+	private _patrolData = [_markerX, _positionX, _sideX, _faction] call SCRT_fnc_location_createPatrols;
+	_patrolData params["","","_patrolSoldiers"];
+	_soldiers append _patrolSoldiers;
 };
 
 if (_frontierX and {_markerX in outposts} && {!A3U_disableMortars}) then {
