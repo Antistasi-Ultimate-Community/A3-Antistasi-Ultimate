@@ -85,7 +85,7 @@ if (_callPos isEqualType "") then
     private _mrkIndex = A3A_supportMarkerTypes findIf { _callPos == _x#0 };     // lookup marker name
     _callPos = markerPos _callPos;
     if (_mrkIndex == -1) exitWith {
-        Error_1("Unknown support marker: %1",_target);
+        Error_1("Unknown support marker: %1",_callPos);
         _maxSpendLoc = _maxSpendLoc * 0.15;
     };
     private _mrkType = A3A_supportMarkerTypes select _mrkIndex;

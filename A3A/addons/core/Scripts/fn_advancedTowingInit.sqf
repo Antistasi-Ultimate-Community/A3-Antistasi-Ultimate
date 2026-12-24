@@ -379,8 +379,9 @@ SA_Attach_Tow_Ropes = {
 
 				_vehicle addEventHandler ["RopeBreak", {
 					params ["_vehicle", "_rope", "_cargo"];
+					_vehicle removeEventHandler ["RopeBreak", _thisEventHandler];
+					if (isNull _cargo) exitWith {};
 					[_cargo, false] remoteExec ["lockDriver", _cargo];
-					_cargo removeEventHandler ["RopeBreak", _thisEventHandler];
 				}];
 			} else {
 				_helper = "Land_Can_V2_F" createVehicle position _cargo;

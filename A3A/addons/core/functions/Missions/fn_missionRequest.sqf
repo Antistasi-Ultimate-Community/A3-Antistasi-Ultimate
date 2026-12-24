@@ -3,17 +3,20 @@ FIX_LINE_NUMBERS()
 
 if(!isServer) exitWith { Error("Server-only function miscalled") };
 
-params ["_type", ["_requester", clientOwner], ["_silent", false]];
+params [
+    ["_type", "", [""]],
+    ["_requester", clientOwner, [0]],
+    ["_silent", false, [false]]
+];
 
 waitUntil {isNil "A3A_missionRequestInProgress"};
 A3A_missionRequestInProgress = true;
 
-if(isNil "_type" || {!(isNil "_type") && (_type isEqualTo "RAN")}) then {
-	private _types = ["CON","DES","LOG","SUPP","RES","CONVOY"];
-	_type = selectRandom (_types - A3A_activeTasks);
-	_silent = (_type isNotEqualTo "RAN");
-}; // tfw you add a "random mission" button just to realize it already checks for isNil anyway
-if (isNil "_type" or leader group petros != petros) exitWith { A3A_missionRequestInProgress = nil };
+if (_type in ["", "RAN"]) then {
+    if (_type isEqualTo "") then { _silent = true }; // automatic mission request from resource check
+    _type = selectRandom (["CON","DES","LOG","SUPP","RES","CONVOY"] - A3A_activeTasks);
+};
+if (isNil "_type" || {leader group petros != petros}) exitWith { A3A_missionRequestInProgress = nil };
 if (_type in A3A_activeTasks) exitWith {
 	if (!_silent) then {[petros, "globalChat", localize "STR_chats_mission_request_already_type"] remoteExec ["A3A_fnc_commsMP",_requester]};
 	A3A_missionRequestInProgress = nil;

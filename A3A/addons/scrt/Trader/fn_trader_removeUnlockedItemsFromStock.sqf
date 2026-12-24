@@ -35,14 +35,15 @@ private _vests = (jna_dataList select IDC_RSCDISPLAYARSENAL_TAB_VEST) select {_x
     private _stockIndex = _stocks find _item;
 
     if (_stockIndex != -1) then {
-        _stocks deleteAt _stockIndex; //item
-        _stocks deleteAt (_stockIndex + 1); //quantity
+        _stocks deleteRange [_stockIndex, 2]; //item, quantity
     };
 } forEach _weapons + _explosives + _magazines + _backpacks + _items + _optics + _nv + _helmets + _vests;
 
 //saving all changes
 _trader setVariable ["HALs_store_trader_stocks", _stocks, true];
 private _players = allPlayers select {(_x getVariable ["HALs_store_trader_current", objNull]) isEqualTo _trader} apply {owner _x};
-[] remoteExecCall ["HALs_store_fnc_update", _players, false];
+if (_players isNotEqualTo []) then {
+    [] remoteExecCall ["HALs_store_fnc_update", _players, false];
+};
 
 Info("Stock clearance pass finished.");
