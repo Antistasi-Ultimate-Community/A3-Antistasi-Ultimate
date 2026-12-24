@@ -34,16 +34,15 @@ if ((random 100) < _oversizeChance) then {
         };
 
         private _position = nil;
-        if (!isNil "_road") then {
+        if (_road isNotEqualTo []) then {
             private _roadcon = roadsConnectedTo (_road select 0);
             private _dirveh = if(_roadcon isNotEqualTo []) then {[_road select 0, _roadcon select 0] call BIS_fnc_DirTo} else {random 360};
             _position = getPos (_road select 0);
+            _return = [_position, _dirveh, _selectedVehicle, _side] call A3A_fnc_spawnVehicle;
         } else {
             _position = [_markerPosition, 10, _size, 5, 0, 0.7, 0, [], [_markerPosition, _markerPosition]] call BIS_fnc_findSafePos;
+            _return = [_position, 0, _selectedVehicle, _side] call A3A_fnc_spawnVehicle;
         };
-
-        private _vehicleData = [_position, 0, _selectedVehicle, _side] call A3A_fnc_spawnVehicle;
-        _return = _vehicleData;
 
         Info_2("Oversized vehicle position: %1, classname: %2",str _position,_selectedVehicle);
     } else {

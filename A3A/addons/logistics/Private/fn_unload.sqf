@@ -43,6 +43,9 @@ _vehicle setVariable ["LoadingCargo",true,true];
 //object string for jip
 private _objStringCargo = str _cargo splitString ":" joinString "";
 private _objStringVehicle = str _vehicle splitString ":" joinString "";
+// HR Garage preview/placement vehicles are createVehicleLocal;
+// if we try to remoteExec commands affecting them to all machines we get 'null object passed as a target to RemoteExec(Call) errors
+private _localOnly = _vehicle in [missionNamespace getVariable ["HR_GRG_previewVeh", objNull], missionNamespace getVariable ["HR_GRG_dispVehicle", objNull]];
 
 //update list of nodes on vehicle
 _updateList = {
@@ -104,7 +107,11 @@ if (_cargo isNotEqualTo objNull) then {//cargo not deleted
     private _weapon = 1 == getNumber (_cargoConfig/"isWeapon");
 
     if (_weapon) then {
-        [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] remoteExecCall ["A3A_Logistics_fnc_removeWeaponAction",0];
+        if (_localOnly) then {
+            [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] call A3A_Logistics_fnc_removeWeaponAction;
+        } else {
+            [_vehicle, _cargo, "A3A_Logistics_weaponAction_" + _objStringCargo] remoteExecCall ["A3A_Logistics_fnc_removeWeaponAction",0];
+        };
         player setCaptive false; //break undercover for unloading weapon
     };
     _cargo setVariable ["AttachmentOffset", nil, true];
@@ -139,8 +146,13 @@ if (_cargo isNotEqualTo objNull) then {//cargo not deleted
 if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 
 //unlock seats & turrets
-[_cargo, false] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringCargo];
-[_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
+if (_localOnly) then {
+    [_cargo, false] call A3A_Logistics_fnc_toggleLock;
+    [_vehicle, false, [_seats, _turrets]] call A3A_Logistics_fnc_toggleLock;
+} else {
+    [_cargo, false] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringCargo];
+    [_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
+};
 
 if (_isLootcrate) then {
     _nil = [_cargo] spawn {

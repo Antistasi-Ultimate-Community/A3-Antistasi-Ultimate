@@ -207,7 +207,7 @@ for "_i" from 1 to _numCiv do {
         private _groupX = createGroup _groupSide;
         private _spawnPosition = [_positionX, 10, 150, 3, 0, -1, 0] call A3A_fnc_getSafePos;
 
-        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _posHouse, [], 0, "NONE"] call A3A_fnc_createUnit;
+        private _civUnit = [_groupX, FactionGet(civ,"unitMan"), _spawnPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
 
         _civUnit setPosATL _spawnPosition;
         _civilianGroups pushBack _groupX;
