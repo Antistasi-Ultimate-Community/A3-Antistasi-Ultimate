@@ -10,6 +10,9 @@ class A3OVG_Config: A3OVG_Config_Base {
         canVehicleGarage[] += {
             QUOTE(call FUNC(canVehicleGarage))
         };
+        canVehicleUngarage[] += {
+            QUOTE(call FUNC(canVehicleUngarage))
+        };
     };
 
     class Features : Features {
