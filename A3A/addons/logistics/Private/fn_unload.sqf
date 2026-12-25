@@ -6,6 +6,8 @@
     Arguments:
     0. <Object> Vehicle to unload cargo from
     1. <Bool>   optional: unload cargo instantly (Default: False)
+    2. <Code>   optional: select function to find what to unload <CODE> or when
+                given as <ARRAY> -> [<CODE>, <ARRAY>]
 
     Return Value:
     <Nil>
@@ -19,24 +21,47 @@
 */
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
-params ["_vehicle", ["_instant", false, [true]]];
-private _fileName = "fn_logistics_unload";
+params ["_vehicle", ["_instant", false, [true]], ["_select", nil, [{}, []]]];
 
 private _loaded = _vehicle getVariable ["Cargo", []];
-private _lastLoaded = false;
-if ((count _loaded) isEqualTo 1) then {_lastLoaded = true};
-(_loaded#0) params ["_cargo", "_node"];
+private _lastLoaded = count _loaded isEqualTo 1;
+private _cargoIndex = if (isNil "_select") then {
+    0;
+} else {
+    if (_select isEqualType {}) then {
+        _select = [_select];
+    };
+
+    _select params[["_callback", nil, [{}]],["_params", nil]];
+
+    if !assert(!isNil "_callback") then {
+        -1;
+    } else {
+        _loaded findIf { [_x, RETNIL(_params)] call _callback };
+    };
+};
+
+if (_cargoIndex < 0) exitWith {};
+
+(_loaded select _cargoIndex) params ["_cargo", "_node"];
 
 if !(
     ((gunner _cargo) isEqualTo _cargo)
     or ((gunner _cargo) isEqualTo objNull)
 ) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    if (isRemoteExecuted) then {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    } else {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_nostatic"] call A3A_fnc_customHint
+    };
 };
 
 if (_vehicle getVariable ["LoadingCargo", false]) exitWith {
-    [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    if (isRemoteExecuted) then {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner]
+    } else {
+        [localize "STR_A3A_Logistics_header", localize "STR_A3A_Logistics_unload_already"] call A3A_fnc_customHint
+    };
 };
 _vehicle setVariable ["LoadingCargo",true,true];
 
@@ -45,7 +70,7 @@ private _objStringCargo = str _cargo splitString ":" joinString "";
 private _objStringVehicle = str _vehicle splitString ":" joinString "";
 
 //update list of nodes on vehicle
-_updateList = {
+private _updateList = {
     params ["_vehicle", "_node"];
     private _list = _vehicle getVariable [QGVAR(Nodes),[]];
     private _index = _list find _node;
@@ -98,7 +123,9 @@ if (_isLootcrate) then {
 _vehicle animateDoor ["Door_rear", 1];
 //detach cargo
 private _keepUnloading = false;
-if (_cargo isNotEqualTo objNull) then {//cargo not deleted
+if (isNull _cargo) then {//cargo deleted
+    _keepUnloading = true;
+} else {
     //check if its a weapon
     private _cargoConfig = [_cargo] call A3A_Logistics_fnc_getCargoConfig;
     private _weapon = 1 == getNumber (_cargoConfig/"isWeapon");
@@ -135,7 +162,8 @@ if (_cargo isNotEqualTo objNull) then {//cargo not deleted
     [_cargo] call A3A_Logistics_fnc_toggleAceActions;
     [_vehicle, _cargo, true, _instant] call A3A_Logistics_fnc_addOrRemoveObjectMass;
     _cargo lockDriver false;
-} else {_keepUnloading = true};
+};
+
 if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 
 //unlock seats & turrets
@@ -143,19 +171,11 @@ if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 [_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
 
 if (_isLootcrate) then {
-    _nil = [_cargo] spawn {
-        params["_cargo"];
-        if (!isNil "_cargo" && {alive _cargo}) then {
-            private _timeOut = time + 10;
-            waitUntil {_timeOut < time};
-            _cargo allowDamage true;
-        };
-        terminate _thisScript;
-    };
+    [{ alive _this && { _this allowDamage true } }, _cargo, 10] call CBA_fnc_waitAndExecute;
 };
 
 //update list
-_loaded deleteAt 0;
+_loaded deleteAt _cargoIndex;
 _vehicle setVariable ["Cargo", _loaded, true];
 [_vehicle] call A3A_Logistics_fnc_refreshVehicleLoad; //refresh list in case theres more on the list but no actuall cargo loaded
 

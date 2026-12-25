@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3A_Ultimate">
+    <Package name="A3A_Ultimate_A3OVG_Integration">
+        <Container name="GarageDenied">
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_BadLocation">
+                <English>Cannot garage vehicle outside of a rebel zone.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_CommanderOnly">
+                <English>Only the commander can garage this.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_EnemiesEngaging">
+                <English>Cannot garage vehicle while enemies are engaging you.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_HostileVehicle">
+                <English>Cannot garage a hostile vehicle.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_Locked">
+                <English>Cannot garage a locked vehicle.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_OverLimit">
+                <English>You have reached the garage vehicle limit.</English>
+                <German>Du hast das Fahrzeuglimit der Garage erreicht.</German>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_PlayerInVehicle">
+                <English>Cannot garage vehicle while a player is inside.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageDenied_Towing">
+                <English>Cannot garage vehicle while towing. Put your tow rope away first.</English>
+            </Key>
+        </Container>
+        <Container name="GarageUtility">
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageUtility_Ammo">
+                <English>Cannot garage vehicle while rearming.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageUtility_Fuel">
+                <English>Cannot garage vehicle while refueling.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageUtility_Loot">
+                <English>Loot crate refunded; contents transferred to arsenal.</English>
+            </Key>
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_GarageUtility_Other">
+                <English>Item refunded.</English>
+            </Key>
+        </Container>
+        <Container name="UngarageDenied">
+            <Key ID="STR_A3A_Ultimate_A3OVG_Integration_UngarageDenied_AirVehicle">
+                <English>Cannot un-garage air vehicle outside of an airbase or near a helipad.</English>
+            </Key>
+        </Container>
+    </Package>
+</Project>

@@ -7,8 +7,8 @@ if (isServer) then {
 
 	// Tell third party mods we're loading the game. Do this very early in case
 	// they attempt to overwrite stuff we're loading later below.
-	["saveDataPlugins"] call A3A_fnc_getStatVariable;
-	private _saveDataPlugins = RETNIL(saveDataPlugins);
+	[QGVAR(saveDataPlugins)] call A3A_fnc_getStatVariable;
+	private _saveDataPlugins = RETNIL(GVAR(saveDataPlugins));
 
 	if (isNil "_saveDataPlugins") then {
 		_saveDataPlugins = createHashMap;
@@ -24,7 +24,7 @@ if (isServer) then {
 		_saveDataPlugins = createHashMap;
 	};
 
-	[CBA_EVENT_SERVER_GAME_LOAD, [_saveDataPlugins]] call FUNCMAIN(triggerLocalEvent);
+	GVAR(saveDataPlugins) = _saveDataPlugins;
 
 	// Set all main markers to occupant control by default, overridden by mrkSDK & mrkCSAT
 	{
@@ -93,7 +93,8 @@ if (isServer) then {
 		"version",
 		"watchpostsFIA",
 		"weather",
-		"wurzelGarrison"
+		"wurzelGarrison",
+		QEGVAR(DOUBLES(ultimate,a3ovg),migrated)
 	];
 
 	{ publicVariable _x } forEach [

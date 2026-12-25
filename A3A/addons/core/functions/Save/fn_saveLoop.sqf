@@ -269,7 +269,10 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
 
 ["resourcesFIA", _resourcesBackground] call A3A_fnc_setStatVariable;
 ["hr", _hrBackground] call A3A_fnc_setStatVariable;
+
 ["HR_Garage", [] call HR_GRG_fnc_getSaveData] call A3A_fnc_setStatVariable;
+
+[QEGVAR(DOUBLES(ultimate,a3ovg),migrated), EGVAR(DOUBLES(ultimate,a3ovg),migrated), false] call A3A_fnc_setStatVariable;
 
 _arrayEst = [];
 
@@ -312,7 +315,7 @@ _arrayEst = _arrayEst apply {
 
 	if !(_x isKindOf "Building") then {
 		_properties append[
-			[_x] call HR_GRG_fnc_getState,
+			[_x] call FUNC(garageVehicleStateSerialize),
 			[_x] call BIS_fnc_getVehicleCustomization,
 			_x in staticsToFlip
 		];
@@ -582,7 +585,7 @@ _fuelAmountleftArray = [];
 ["petrosPosition", (getPosATL petros)] call A3A_fnc_setStatVariable;
 
 // Save third-party plugin data
-["saveDataPlugins", _saveDataPlugins] call A3A_fnc_setStatVariable;
+[QGVAR(saveDataPlugins), _saveDataPlugins] call A3A_fnc_setStatVariable;
 
 // Save world name for use in import / export functionality
 ["map", _worldName] call A3A_fnc_setStatVariable;
@@ -590,10 +593,10 @@ _fuelAmountleftArray = [];
 // Store the entire save data hashmap as a single hashmap in the selected namespace
 _namespace setVariable [format ["A3A_saveData_%1", _campaignID], A3A_saveDataHM];
 
-if (_saveToNewNamespace) then { saveMissionProfileNamespace } else { saveProfileNamespace };
-
 // Trigger local (server) event informing listeners that we're done saving the game, allowing them to perform actions with the finalized data
 [CBA_EVENT_SERVER_GAME_SAVED, [_saveToNewNamespace, _serverID, _campaignID, _worldName, RETNIL(_oldCampaignID)]] call FUNCMAIN(triggerLocalEvent);
+
+if (_saveToNewNamespace) then { saveMissionProfileNamespace } else { saveProfileNamespace };
 
 savingServer = false;
 _saveHintText = [

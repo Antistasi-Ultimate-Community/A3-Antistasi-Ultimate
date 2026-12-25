@@ -39,7 +39,7 @@ private _fnc_load = {
     A3A_saveTarget params ["_serverID", "_campaignID", ""];
     private _namespace = [profileNamespace, missionProfileNamespace] select (_serverID isEqualTo false);
     private _campaignSaveData = _namespace getVariable [format ["A3A_saveData_%1", _campaignID], createHashMap];
-    private _bazaarData = (_campaignSaveData getOrDefault ["saveDataPlugins", createHashMap]) getOrDefault ["A3A_bazaar", createHashMap];
+    private _bazaarData = (_campaignSaveData getOrDefault [QEGVAR(core,saveDataPlugins), createHashMap]) getOrDefault ["A3A_bazaar", createHashMap];
 
     private _v = _bazaarData getOrDefault ["ABZ_vendors", []];
     private _n = 0;

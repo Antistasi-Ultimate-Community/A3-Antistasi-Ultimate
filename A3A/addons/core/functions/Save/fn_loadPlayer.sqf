@@ -29,10 +29,6 @@ if (!isNil "_saveRank" && { _saveRank isEqualType "" }) then {_rank = _saveRank}
 private _money = _playerHM get "moneyX";
 if (isNil "_money" || {!(_money isEqualType 0)}) then {_money = initialPlayerMoney};
 
-private _garage = _playerHM get "personalGarage";
-if (isNil "_garage" || {!(_garage isEqualType [])}) then {_garage = []};
-[_garage, _playerId] call HR_GRG_fnc_addVehiclesByClass;
-
 _unit setVariable ["score", _score, true];
 _unit setUnitRank _rank;
 _unit setVariable ["rankX", _rank, true];
@@ -47,4 +43,6 @@ if (isNil { _playerHM get "pluginsData" }) then {
 [] remoteExec ["A3A_fnc_statistics", _unit];
 _unit setVariable ["canSave", true, true];
 
-Info_5("Player %1: Score %2, rank %3, money %4, garage count %5",_playerId,_score,_rank,_money,count _garage);
+Info_4("Player %1: score %2; rank %3; money %4",_playerId,_score,_rank,_money);
+
+nil;
