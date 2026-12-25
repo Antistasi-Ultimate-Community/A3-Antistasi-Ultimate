@@ -52,18 +52,6 @@ _vehicle setVariable [QGVAR(lockpickAction),
             private _progressDuration = _duration;
             private _zones = call A3U_fnc_lockpickZones;
             private _closestZone = sidesX getVariable [([_zones, _caller] call BIS_fnc_nearestPosition), sideUnknown];
-            private _toolkits = items _caller arrayIntersect allToolkits;
-            private _toolkitHint = "";
-
-            //speed-up conditions
-            if ([_unit] call A3U_fnc_lockpickGetPlayerItem isNotEqualTo "") then {
-                _progressDuration = _duration / 3;
-                _toolkitHint = " " + localize "STR_A3AU_action_lockpick_using_lockpick";
-            } else {
-                if (_toolkits isNotEqualTo []) then {
-                    _progressDuration = _duration / 2;
-                    _toolkitHint = " " + format [localize "STR_A3AU_action_lockpick_using_toolkit", getText (configFile >> "CfgWeapons" >> (_toolkits select 0) >> "displayName")];
-                };
             private _toolkitHint = "";
 
             //speed-up conditions
