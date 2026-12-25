@@ -64,6 +64,18 @@ _vehicle setVariable [QGVAR(lockpickAction),
                     _progressDuration = _duration / 2;
                     _toolkitHint = " " + format [localize "STR_A3AU_action_lockpick_using_toolkit", getText (configFile >> "CfgWeapons" >> (_toolkits select 0) >> "displayName")];
                 };
+            private _toolkitHint = "";
+
+            //speed-up conditions
+            if ([_caller] call A3U_fnc_lockpickGetPlayerItem isNotEqualTo "") then {
+                _progressDuration = _duration / 3;
+                _toolkitHint = " " + localize "STR_A3AU_action_lockpick_using_lockpick";
+            } else {
+                private _toolkits = items _caller arrayIntersect allToolkits;
+                if (_toolkits isNotEqualTo []) then {
+                    _progressDuration = _duration / 2;
+                    _toolkitHint = " " + format [localize "STR_A3AU_action_lockpick_using_toolkit", getText (configFile >> "CfgWeapons" >> (_toolkits select 0) >> "displayName")];
+                };
             };
 
             if (_closestZone isEqualTo teamPlayer) then {
