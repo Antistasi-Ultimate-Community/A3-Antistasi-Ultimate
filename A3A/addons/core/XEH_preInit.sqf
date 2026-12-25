@@ -15,9 +15,9 @@ DECLARE_PROXY(garageAddVehicles,HR_GRG_fnc_addVehiclesByClass);
 
 DECLARE_PROXY(garageConfirmPlacement,HR_GRG_fnc_confirmPlacement);
 
-DECLARE_PROXY(garageHasAmmoSource,HR_GRG_hasAmmoSource);
-DECLARE_PROXY(garageHasFuelSource,HR_GRG_hasFuelSource);
-DECLARE_PROXY(garageHasRepairSource,HR_GRG_hasRepairSource);
+FUNC(garageHasAmmoSource) = { HR_GRG_hasAmmoSource };
+FUNC(garageHasFuelSource) = { HR_GRG_hasFuelSource };
+FUNC(garageHasRepairSource) = { HR_GRG_hasRepairSource };
 
 FUNC(garageIsPlacing) = { !(isNil "HR_GRG_placing") && {HR_GRG_placing} };
 
