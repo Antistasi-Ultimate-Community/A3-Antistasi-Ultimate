@@ -53,7 +53,6 @@ private _layer = "credits1" call bis_fnc_rscLayer;
 		private _display = uiNamespace getVariable ["BIS_dynamicText",displayNull];
 		private _ctrlText = _display displayCtrl 9999;
 		_ctrlText ctrlSetStructuredText parseText _text;
-		private _offsetX = 0.1;
 		private _offsetY = 0.3;
 
 		private _width = safeZoneW;

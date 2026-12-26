@@ -1,4 +1,4 @@
-/*  
+/*
 	script by [STELS]BendeR https://steamcommunity.com/sharedfiles/filedetails/?id=2214415193&searchtext=spectrum+device
 	Adopted and modified by wersal
 	//v1.3
@@ -55,7 +55,7 @@ fnc_sa_calc_terrain_fade ={
 		_l = 0.1;
 		_r = 1.0;
 		_m = 0.5;
-		_middle = [((_pos_obj select 0) + (_pos_player select 0)) / 2.0, ((_pos_obj select 1) + (_pos_player select 1)) / 2.0, ((_pos_obj select 2) + (_pos_player select 2)) / 2.0];	
+		_middle = [((_pos_obj select 0) + (_pos_player select 0)) / 2.0, ((_pos_obj select 1) + (_pos_player select 1)) / 2.0, ((_pos_obj select 2) + (_pos_player select 2)) / 2.0];
 		private _base = _middle select 2;
 
 		while {(_r - _l) > 0.1} do {
@@ -89,7 +89,7 @@ fnc_sa_calc_signal_str ={
 				_terrain_k=[_sa_obj_pos_asl,_pos_player] call fnc_sa_calc_terrain_fade;
 				private _direction_k=(sa_tan_limit-_tan)/sa_tan_limit;
 				_distance=(player distance _sa_obj_pos_agl)/1000;
-				
+
 				if(isNil{_signal select 2}) then {
 					_initial_signal_str=sa_base_signal_str;
 				}
@@ -106,30 +106,30 @@ fnc_sa_calc_signal_str ={
 [] spawn {
 	if(isDedicated || !hasInterface) exitWith {};
 	waitUntil { player == player };
-	
+
 	missionNamespace setVariable ["#EM_FMin", sa_freq_min];
 	missionNamespace setVariable ["#EM_FMax", sa_freq_max];
-	
+
 	missionNamespace setVariable ["#EM_SMin", sa_sens_min];
 	missionNamespace setVariable ["#EM_SMax", sa_sens_max];
-	
+
 	missionNamespace setVariable ["#EM_SelMin", sa_freq_min];
 	missionNamespace setVariable ["#EM_SelMax", (sa_freq_min+sa_freq_window)];
-	
+
 	missionNamespace setVariable ["#EM_Transmit", false];
-	
+
 	private _sa_eh_mouse_down=-1;
 	private _sa_eh_mouse_up=-1;
 	private _sa_eh_key=-1;
-	
+
 	private ["_visible_signals","_sa_antenna_k","_sa_signal_str","_sel_max","_sel_min"];
-	
+
 	while{true} do {
 		uiSleep(sa_time_k);
-		
+
 		_visible_signals=[];
 		sa_visible_freq=[];
-		
+
 		if ((currentWeapon player) in ["hgun_esd_01_F","hgun_esd_01_antenna_01_F","hgun_esd_01_antenna_02_F","hgun_esd_01_antenna_03_F"]) then {
 			switch ((handgunItems player) select 0) do {
 				case "muzzle_antenna_01_f": {_sa_antenna_k=0.2;sa_tan_limit=1.2;};
@@ -137,8 +137,8 @@ fnc_sa_calc_signal_str ={
 				case "muzzle_antenna_03_f": {_sa_antenna_k=0.6;sa_tan_limit=0.4;};
 				default {_sa_antenna_k=0.05;sa_tan_limit=0.4;}
 			};
-			
-			{				
+
+			{
 				_sa_signal_str=[_x,_sa_antenna_k] call fnc_sa_calc_signal_str;
 				if(_sa_signal_str>sa_sens_min) then{
 					sa_visible_freq pushBack [_x,_sa_signal_str];
@@ -146,8 +146,8 @@ fnc_sa_calc_signal_str ={
 					_visible_signals pushBack _sa_signal_str;
 				};
 			} forEach sa_objects_frequency;
-			
-#ifndef SA_DISABLE_UAV_TERMINAL_DETECT		
+
+#ifndef SA_DISABLE_UAV_TERMINAL_DETECT
 			{
 				_sa_signal_str=[_x,_sa_antenna_k] call fnc_sa_calc_signal_str;
 				if(_sa_signal_str>sa_sens_min) then{
@@ -160,7 +160,7 @@ fnc_sa_calc_signal_str ={
 			} forEach sa_uav_terminals_frequency;
 #endif
 
-#ifndef SA_DISABLE_UAV_TERMINAL_DETECT	
+#ifndef SA_DISABLE_UAV_TERMINAL_DETECT
 		{
 				_sa_signal_str=[_x,_sa_antenna_k] call fnc_sa_calc_signal_str;
 				if(_sa_signal_str>sa_sens_min) then{
@@ -172,9 +172,9 @@ fnc_sa_calc_signal_str ={
 				};
 			} forEach sa_spike_signals_frequency;
 #endif
-			
+
 		 missionNamespace setVariable ["#EM_Values",_visible_signals];
-		 
+
 		 //Event handler
 			if (_sa_eh_mouse_down==-1) then {
 				_sa_eh_mouse_down=findDisplay 46 displayAddEventHandler ["MouseButtonDown",
@@ -266,7 +266,7 @@ addMissionEventHandler ["PlayerConnected",
 {
 	params ["_id", "_uid", "_name", "_jip", "_owner", "_idstr"];
 	if(_owner>2) then {
-		[sa_objects_frequency,sa_uav_terminals_frequency,sa_spike_signals_frequency,{sa_objects_frequency=_this select 0;sa_uav_terminals_frequency=_this select 1;sa_spike_signals_frequency=_this select 2;}] remoteExec ["bis_fnc_call", _owner]; 
+		[sa_objects_frequency,sa_uav_terminals_frequency,sa_spike_signals_frequency,{sa_objects_frequency=_this select 0;sa_uav_terminals_frequency=_this select 1;sa_spike_signals_frequency=_this select 2;}] remoteExec ["bis_fnc_call", _owner];
 	};
 }];
 
@@ -276,39 +276,17 @@ addMissionEventHandler ["PlayerConnected",
 	private _empty_freq=[];
 	private _bpla_frequency=[];
 	private _generated_sa_beacons=[];
-	
+
 	private _sa_objects_frequency_ons=[];
 	private _sa_uav_terminals_frequenc_ons=[];
 	private _sa_spike_signals_frequency_ons=[];
-	
+
 	private _frequency=0;
-	private _signal_str=0;
 	private _controllers=[];
-	/* {
-		_frequency=_x select 1;
-		if (_frequency==-1) then {
-			_frequency=round(random (sa_freq_min*10))/10+sa_freq_min;
-			while{_frequency in _used_freq} do {
-				_frequency=round(random (sa_freq_min*10))/10+sa_freq_min;
-			}; 
-		};
-		_used_freq pushBackUnique _frequency;
-		
-		if(isNil{_x select 2}) then {
-			_generated_sa_beacons pushBackUnique [(_x select 0),_frequency];	
-		}
-		else{
-			_signal_str=_x select 2;
-			if(_signal_str==-1) then {
-				_signal_str=[sa_min_random_str,sa_max_random_str] call BIS_fnc_randomInt;
-			};
-			_generated_sa_beacons pushBackUnique [(_x select 0),_frequency,_signal_str];
-		};
-	} forEach sa_beacons; */
-	
+
 	while{true} do {
 #ifndef	SA_DISABLE_UAV_DETECT
-		{	
+		{
 			if (!(_x in _bpla))then{
 				_bpla pushBackUnique _x;
 				_frequency=round(random (sa_freq_min*10))/10+sa_freq_min;
@@ -319,18 +297,18 @@ addMissionEventHandler ["PlayerConnected",
 				_bpla_frequency pushBackUnique [_x,_frequency];
 			};
 		} forEach allUnitsUAV;
-		
+
 		_empty_freq=[];
 		{
 			_empty_freq pushBackUnique (_x select 1);
 		} forEach (_bpla_frequency select {!((_x select 0) in allUnitsUAV)});
-		_bpla_frequency=_bpla_frequency select {(_x select 0) in allUnitsUAV};		
+		_bpla_frequency=_bpla_frequency select {(_x select 0) in allUnitsUAV};
 #endif
 		sa_objects_frequency=_generated_sa_beacons+_bpla_frequency;
-		
+
 		_bpla=_bpla select {_x in allUnitsUAV};
-		
-#ifndef SA_DISABLE_UAV_TERMINAL_DETECT		
+
+#ifndef SA_DISABLE_UAV_TERMINAL_DETECT
 		sa_uav_terminals_frequency=[];
 		{
 			_controllers=UAVControl  (_x select 0);
@@ -349,7 +327,7 @@ addMissionEventHandler ["PlayerConnected",
 		sa_spike_signals_frequency=sa_spike_signals_buffer;
 		sa_spike_signals_buffer=[];
 #endif
-		
+
 		if(_sa_objects_frequency_ons isNotEqualTo sa_objects_frequency) then{
 			publicVariable "sa_objects_frequency";
 			_sa_objects_frequency_ons=sa_objects_frequency;
@@ -362,8 +340,8 @@ addMissionEventHandler ["PlayerConnected",
 			publicVariable "sa_spike_signals_frequency";
 			_sa_spike_signals_frequency_ons=sa_spike_signals_frequency;
 		};
-		
-		uiSleep(10);	
+
+		uiSleep(10);
 	};
 };
 

@@ -14,13 +14,6 @@ params ["_position", "_lifeTime"];
 
 if (!hasInterface) exitWith {};
 
-private _shape = selectRandom [
-    "\A3\data_f\ParticleEffects\Shard\shard.p3d", 
-    "\A3\data_f\ParticleEffects\Shard\shard2.p3d", 
-    "\A3\data_f\ParticleEffects\Shard\shard3.p3d", 
-    "\A3\data_f\ParticleEffects\Shard\shard4.p3d"
-];
-
 private _fakeObject = "Land_HelipadEmpty_F" createVehicleLocal _position;
 
 private _effectEmitter = "#particlesource" createVehicleLocal position _fakeObject;

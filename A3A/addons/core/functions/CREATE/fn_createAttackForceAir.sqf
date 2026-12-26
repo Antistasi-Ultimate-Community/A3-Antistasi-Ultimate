@@ -87,7 +87,6 @@ for "_i" from 1 to _vehCount do {
             _vehicles pushBack (_vehData#0);
             _crewGroups pushBack (_vehData#1);
             if !(isNull (_vehData#2)) then { _cargoGroups pushBack (_vehData#2) };
-            private _landPosBlacklist = (_vehData#3);
 
             private _vehCost = A3A_vehicleResourceCosts getOrDefault [_vehType, 0];
             private _crewCost = 10 * (count units (_vehData#1) + count units (_vehData#2));

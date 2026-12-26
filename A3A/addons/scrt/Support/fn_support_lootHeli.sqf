@@ -140,11 +140,10 @@ _lootCrate attachTo [_para, [0, 0, -1.2]];
 	detach _obj;
 	
 	//mark landing with smoke
-	private _smokeShell = (selectRandom _smokeShellVariants) createVehicle (position _obj);
+	selectRandom _smokeShellVariants createVehicle position _obj;
 
 	if(sunOrMoon < 1) then {
-		private _chemlightVariants = ["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"];
-		private _chemLight = (selectRandom _chemlightVariants) createVehicle (position _obj);
+		selectRandom["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"] createVehicle position _obj;
 	};
 	
 	if (!isNull _para) then {deleteVehicle _para};

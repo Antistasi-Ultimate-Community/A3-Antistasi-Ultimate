@@ -272,8 +272,6 @@ private _ammoSpawns = [];
   _ammoSpawns pushBack [_pos, 0];
 } forEach _ammoMarker;
 
-_spawns = [_vehicleSpawns, _heliSpawns, _planeSpawns, _mortarSpawns, _samSpawns, _flagSpawns, _ammoSpawns]; // ? What is this supposed to do or be used for?
-
 //Debug_2("%1 set to %2", _marker, [_vehicleSpawns, _heliSpawns, _planeSpawns, _mortarSpawns]);
 
 //Create the spawn places and initial used-slot arrays

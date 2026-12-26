@@ -1,7 +1,6 @@
 //params ["_helicopter", "_helipad"];
 
 private _pos = (getPosASL pad);
-private _dir = getDir pad;
 private _dirVector = vectorDir pad;
 private _dirVector2D = +_dirVector;
 _dirVector2D set [2, 0];

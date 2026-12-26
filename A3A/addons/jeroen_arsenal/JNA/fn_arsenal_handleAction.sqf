@@ -50,7 +50,6 @@ missionNamespace setVariable ["jna_magazines_init",  [
 //Save attachments in containers, because BIS arsenal removes them
 private _attachmentsContainers = [[],[],[]];
 {
-	private _container = _x;
 	private _weaponAtt = weaponsItemsCargo _x;
 	private _attachments = [];
 
