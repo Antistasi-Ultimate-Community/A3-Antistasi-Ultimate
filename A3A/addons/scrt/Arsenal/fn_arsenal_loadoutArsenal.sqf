@@ -297,7 +297,7 @@ switch _mode do {
 			{
 				{
 					private _mag = _x;
-					if ({_x == _mag} count _magazines == 0) then {
+					if (_magazines findIf {_x == _mag} == -1) then {
 						private ["_cfgMag"];
 						_magazines pushBack _mag;
 						_cfgMag = configFile >> "cfgmagazines" >> _mag;
@@ -1868,7 +1868,7 @@ switch _mode do {
 					default {""};
 				};
 				private _compatibleItems = compatibleItems _weapon;
-				if not (({_x == _item} count _compatibleItems > 0) || _item isEqualTo "")exitWith{
+				if !(_item isEqualTo "" && {_compatibleItems findIf {_x == _item} != -1}) exitWith {
 					_ctrlList lbSetColor [_lbAdd, [1,1,1,0.25]];
 				};
 				_xCfg call ADDMODICON;
@@ -1930,12 +1930,14 @@ switch _mode do {
 		if (_amount <= _min && {_amount != -1 && {!([player] call A3A_fnc_isMember)}}) then{_grayout = true};
 
 		//grayout attachments
-		private _isIncompatible = if (_index in [
+		private _isIncompatible = if !(_index in [
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD
 		]) then {
+			false;
+		} else {
 			private _weapon = switch true do {
 				case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON))): {primaryWeapon player};
 				case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON))): {secondaryWeapon player};
@@ -1944,9 +1946,7 @@ switch _mode do {
 			};
 			private _compatibleItems = compatibleItems _weapon;
 
-			!({_x == _item} count _compatibleItems > 0 || _item isEqualTo "")
-		} else {
-			false
+			!(_item isEqualTo "" && {_compatibleItems findIf {_x == _item} != -1});
 		};
 
 		private _color = switch (true) do {
@@ -2521,7 +2521,7 @@ switch _mode do {
 
 				//prevent selecting grey items, needs to be this complicated because bis_fnc_compatibleItems returns some crap resolts like optic_aco instead of Optic_Aco
 				private _compatibleItems = compatibleItems _weapon;
-				if not (({_x == _item} count _compatibleItems > 0) || _item isEqualTo "")exitWith{
+				if !(_item isEqualTo "" && {_compatibleItems findIf {_x == _item} != -1}) exitWith {
 					['TabSelectRight',[_display,_index]] call SCRT_fnc_arsenal_loadoutArsenal;
 				};
 
