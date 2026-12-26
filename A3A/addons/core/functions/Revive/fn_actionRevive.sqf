@@ -1,4 +1,3 @@
-#pragma hemtt ignore_variables ["_thisScript"]
 params ["_cured", "_medic"];
 
 private _player = isPlayer _medic;
@@ -106,12 +105,7 @@ waitUntil {
 private _props = _cured getVariable ["A3A_medProps", []];
 
 if (_props isNotEqualTo []) then {
-    _nil = [_props] spawn {
-        params ["_props"];
-        sleep random [30,45,60];
-        {deleteVehicle _x} forEach _props;
-        terminate _thisScript;
-    };
+    [{ deleteVehicle _this }, _props, random[30, 45, 60]] call CBA_fnc_waitAndExecute;
 };
 _cured setVariable ["A3A_medProps", nil];
 

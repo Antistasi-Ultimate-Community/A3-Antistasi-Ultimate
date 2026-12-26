@@ -35,7 +35,7 @@ sa_str_message_jamm_no_target=if (isLocalized "STR_SA_Jamm_NoTarget") then { loc
 sa_str_message_nofunction=if (isLocalized "STR_SA_NoFunction") then { localize "STR_SA_NoFunction" } else {"&lt;t align='left' valign='middle' size='1'&gt; This antenna not functional yet &lt;/t&gt;"};
 
 waitUntil { !isNull findDisplay 46 };
-_sa_display_ctrl=uiNamespace getVariable "sa_display_ctrl";
+private _sa_display_ctrl=uiNamespace getVariable "sa_display_ctrl";
 if(isNil {_sa_display_ctrl}) then{
 	uiNamespace setVariable ['sa_display_ctrl',controlNull];
 	_sa_display_ctrl=uiNamespace getVariable "sa_display_ctrl";
@@ -82,7 +82,7 @@ sa_scan_friendly_foe={
 				[_unit] remoteExec ["fnc_sa_local_add_to_jamm_list",[0,-2] select isDedicated];
 				if (_unit isKindOf "Air") then {
 					private _safeLandPos = [_unit,1,250,2,0,4,0] call BIS_fnc_findSafePos;
-					_wp = (group _unit) addWaypoint [_safeLandPos, 1];
+					private _wp = (group _unit) addWaypoint [_safeLandPos, 1];
 					_wp setWaypointBehaviour "SAFE";
 					//_wp setWaypointType "GETOUT";
 					_wp setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this)"]; /////NEEDS TO BE TESTED
@@ -205,8 +205,8 @@ sa_1st_antenna_swap={
 	private ["_friendly_uavs","_enemy_uavs","_other_signals,_weak_signals"];
 	_friendly_uavs=0;
 	_enemy_uavs=0;
-	_other_signals=0;
-	_weak_signals=0;
+	private _other_signals=0;
+	private _weak_signals=0;
 	{
 		[player,_x select 0 select 1] remoteExec ["fnc_sa_add_spike_signal",2];//no JIP for now
 		if((_x select 1)>sa_ident_str) then {
@@ -240,7 +240,7 @@ sa_1st_antenna_swap={
 			_chance=((_x select 1)-sa_sens_min)/(sa_sens_max-sa_sens_min);
 			_txt=_txt+format ["%1%2 ",round(_chance*100),"%"];
 			if(_chance>=(random 1)) then {
-				_friendlyGroup = createGroup independent;
+				private _friendlyGroup = createGroup independent;
 				_unit=_x select 0 select 0;
 				[_unit] remoteExec ["fnc_sa_local_add_to_jamm_list",[0,-2] select isDedicated];
 				{
@@ -271,8 +271,8 @@ sa_1st_antenna_swap={
 		if ((currentWeapon player) in ["hgun_esd_01_F","hgun_esd_01_antenna_01_F","hgun_esd_01_antenna_02_F","hgun_esd_01_antenna_03_F"]) then {
 			sa_sel_freq=[];
 			if (sa_scan_in_progress) then {
-				_sel_min=missionNamespace getVariable "#EM_SelMin";
-				_sel_max=missionNamespace getVariable "#EM_SelMax";
+				private _sel_min=missionNamespace getVariable "#EM_SelMin";
+				private _sel_max=missionNamespace getVariable "#EM_SelMax";
 				sa_sel_freq=sa_visible_freq select {(((_x select 0) select 1)>=_sel_min)&&(((_x select 0) select 1)<=_sel_max)};
 				if(sa_sel_freq isNotEqualTo []) then {
 					sa_scan_progress=sa_scan_progress+(sa_scan_temp*sa_scan_time_k);
@@ -292,7 +292,7 @@ sa_1st_antenna_swap={
 };
 
 //Scan complete routine
-_g=[] spawn {
+[] spawn {
 
 	private ["_unit","_jam_pos","_uav_list_disable"];
 	private _scan_complete=false;

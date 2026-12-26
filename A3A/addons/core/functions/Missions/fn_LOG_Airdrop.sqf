@@ -103,7 +103,7 @@ private _groupX = [_squad1Position, _sideX, _typeGroup] call A3A_fnc_spawnGroup;
 } forEach units _groupX;
 deleteGroup _groupX;
 
-_infGroup1 = [_squad1Position, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _infGroup1 = [_squad1Position, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
 {
     [_x] call A3A_fnc_NATOinit;
 } forEach units _infGroup1;
@@ -122,13 +122,13 @@ if(_difficultX) then {
         [_positionX, _positionX]
     ] call BIS_fnc_findSafePos;
 
-    _infGroup2 = [_squad2Position, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+    private _infGroup2 = [_squad2Position, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
     {
         [_x] call A3A_fnc_NATOinit;
     } forEach units _infGroup2;
     _groups pushBack _infGroup2;
 
-    _infGroup2Wp = _infGroup2 addWaypoint [_positionX, 1];
+    private _infGroup2Wp = _infGroup2 addWaypoint [_positionX, 1];
     _infGroup2Wp setWaypointType "MOVE";
     _infGroup2Wp setWaypointBehaviour "AWARE";
     _infGroup2Wp setWaypointSpeed "FULL";
@@ -142,7 +142,7 @@ _escortWP setWaypointBehaviour "AWARE";
 _escortWP setWaypointSpeed "FULL";
 Info_2("Placed Group: %1 in Lite Vehicle and set waypoint %2",_typeGroup,_positionX);
 
-_infGroup1Wp = _infGroup1 addWaypoint [_positionX, 1];
+private _infGroup1Wp = _infGroup1 addWaypoint [_positionX, 1];
 _infGroup1Wp setWaypointType "MOVE";
 _infGroup1Wp setWaypointBehaviour "AWARE";
 _infGroup1Wp setWaypointSpeed "FULL";
@@ -176,8 +176,8 @@ if(_smokes isNotEqualTo []) then {
     private _height = random [500, 1000, 1300];
     private _direction = [_initialPlanePosition, _positionX] call BIS_fnc_DirTo;
 
-    _planeType = selectRandom (FactionGet(reb,"vehiclesPlane"));
-    _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, teamPlayer] call A3A_fnc_spawnVehicle;
+    private _planeType = selectRandom (FactionGet(reb,"vehiclesPlane"));
+    private _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, teamPlayer] call A3A_fnc_spawnVehicle;
     _planeVeh = _planeData select 0;
     _planeVeh setPosATL [getPosATL _planeVeh select 0, getPosATL _planeVeh select 1, _height];
     _planeVeh disableAI "TARGET";
@@ -187,7 +187,7 @@ if(_smokes isNotEqualTo []) then {
     private _minAltASL = ATLToASL [_positionX select 0, _positionX select 1, 0];
     _planeVeh flyInHeightASL [(_minAltASL select 2) +100, (_minAltASL select 2) +100, (_minAltASL select 2) +100];
 
-    _planeGroup = _planeData select 2;
+    private _planeGroup = _planeData select 2;
     _groups pushBack _planeGroup;
 
     driver _planeVeh setCaptive true;
@@ -200,7 +200,7 @@ if(_smokes isNotEqualTo []) then {
         _dropPosition = position _smoke;
     };
 
-    _wp1 = group _planeVeh addWaypoint [_dropPosition, 0];
+    private _wp1 = group _planeVeh addWaypoint [_dropPosition, 0];
     _wp1 setWaypointType "MOVE";
     _wp1 setWaypointSpeed "LIMITED";
     _wp1 setWaypointBehaviour "CARELESS";
@@ -267,7 +267,7 @@ if(alive _planeVeh) then {
     sleep 5;
     [driver _planeVeh,"sideChat",localize "STR_chats_airdrop_pilot_drop_cargo_end"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
     private _finalPosition = [_positionX, 3000, random 360] call BIS_fnc_relPos;
-    _wp2 = group _planeVeh addWaypoint [_finalPosition, 1];
+    private _wp2 = group _planeVeh addWaypoint [_finalPosition, 1];
     _wp2 setWaypointSpeed "FULL";
     _wp2 setWaypointType "MOVE";
     _wp2 setWaypointStatements ["true","deleteVehicle this"];

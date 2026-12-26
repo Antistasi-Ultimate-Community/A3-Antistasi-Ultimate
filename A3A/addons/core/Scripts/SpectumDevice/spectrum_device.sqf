@@ -56,7 +56,7 @@ fnc_sa_calc_terrain_fade ={
 		_r = 1.0;
 		_m = 0.5;
 		_middle = [((_pos_obj select 0) + (_pos_player select 0)) / 2.0, ((_pos_obj select 1) + (_pos_player select 1)) / 2.0, ((_pos_obj select 2) + (_pos_player select 2)) / 2.0];	
-		_base = _middle select 2;
+		private _base = _middle select 2;
 
 		while {(_r - _l) > 0.1} do {
 			_middle set[2, _base + (_m*100)];
@@ -76,8 +76,8 @@ fnc_sa_calc_terrain_fade ={
 fnc_sa_calc_signal_str ={
 	params ["_signal","_antenna_k"];
 	private ["_tan","_dif","_sa_obj_pos","_distance","_initial_signal_str","_signal_strength","_pos_player","_terrain_k"];
-	_sa_obj_pos_asl=getPosASL (_signal select 0);
-	_sa_obj_pos_agl=position (_signal select 0);
+	private _sa_obj_pos_asl=getPosASL (_signal select 0);
+	private _sa_obj_pos_agl=position (_signal select 0);
 	_dif=worldToScreen _sa_obj_pos_agl;
 	_pos_player=eyePos player;
 	_signal_strength=sa_sens_min;
@@ -87,7 +87,7 @@ fnc_sa_calc_signal_str ={
 		if(abs(_tan)<=sa_tan_limit) then {
 			if (!underwater (_signal select 0)) then {
 				_terrain_k=[_sa_obj_pos_asl,_pos_player] call fnc_sa_calc_terrain_fade;
-				_direction_k=(sa_tan_limit-_tan)/sa_tan_limit;
+				private _direction_k=(sa_tan_limit-_tan)/sa_tan_limit;
 				_distance=(player distance _sa_obj_pos_agl)/1000;
 				
 				if(isNil{_signal select 2}) then {
@@ -206,8 +206,8 @@ fnc_sa_calc_signal_str ={
 						}
 						else
 						{
-							_sel_min=missionNamespace getVariable "#EM_SelMin";
-							_sel_max=missionNamespace getVariable "#EM_SelMax";
+							private _sel_min=missionNamespace getVariable "#EM_SelMin";
+							private _sel_max=missionNamespace getVariable "#EM_SelMax";
 							_sel_max=_sel_max+sa_freq_sel_step;
 							_sel_min=_sel_min+sa_freq_sel_step;
 							if (_sel_max>sa_freq_max) then{
@@ -228,8 +228,8 @@ fnc_sa_calc_signal_str ={
 						}
 						else
 						{
-							_sel_min=missionNamespace getVariable "#EM_SelMin";
-							_sel_max=missionNamespace getVariable "#EM_SelMax";
+							private _sel_min=missionNamespace getVariable "#EM_SelMin";
+							private _sel_max=missionNamespace getVariable "#EM_SelMax";
 							_sel_max=_sel_max-sa_freq_sel_step;
 							_sel_min=_sel_min-sa_freq_sel_step;
 							if (_sel_min<sa_freq_min) then{
@@ -270,7 +270,7 @@ addMissionEventHandler ["PlayerConnected",
 	};
 }];
 
-_g=[] spawn {
+[] spawn {
 	private _bpla=[];
 	private _used_freq=[];
 	private _empty_freq=[];

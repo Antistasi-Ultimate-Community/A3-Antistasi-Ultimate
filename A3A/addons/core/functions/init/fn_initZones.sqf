@@ -137,7 +137,7 @@ if (!_hardCodedAntennas) then {
         _x addEventHandler [
             "Killed",
             {
-                _antenna = _this select 0;
+                private _antenna = _this select 0;
                 _antenna removeAllEventHandlers "Killed";
 
                 citiesX apply {
@@ -146,7 +146,7 @@ if (!_hardCodedAntennas) then {
                     };
                 };
 
-                _mrk = [mrkAntennas, _antenna] call BIS_fnc_nearestPosition;
+                private _mrk = [mrkAntennas, _antenna] call BIS_fnc_nearestPosition;
                 antennas = antennas - [_antenna];
                 antennasDead pushBack _antenna;
                 _mrk setMarkerType "A3AU_radiotower_dead_mrk";
@@ -188,7 +188,7 @@ if (_posAntennas isNotEqualTo []) then {
 				_antenna addEventHandler [
 					"Killed",
 					{
-						_antenna = _this select 0;
+						params["_antenna"];
 						_antenna removeAllEventHandlers "Killed";
 
 						citiesX apply {
@@ -197,7 +197,7 @@ if (_posAntennas isNotEqualTo []) then {
 							};
 						};
 
-						_mrk = [mrkAntennas, _antenna] call BIS_fnc_nearestPosition;
+						private _mrk = [mrkAntennas, _antenna] call BIS_fnc_nearestPosition;
                         antennas = antennas - [_antenna];
                         antennasDead pushBack  _antenna;
                         _mrk setMarkerType "A3AU_radiotower_dead_mrk";
@@ -217,7 +217,7 @@ if (debug) then {
 };
 if (_posBank isNotEqualTo []) then {
 	for "_i" from 0 to (count _posBank - 1) do {
-		_bankProv = nearestObjects [_posBank select _i, _banktypes, 30];
+		private _bankProv = nearestObjects [_posBank select _i, _banktypes, 30];
 
 		if (_bankProv isNotEqualTo []) then {
 			private _banco = _bankProv select 0;
@@ -246,9 +246,9 @@ if( _fuelStationTypes isEqualTo [] ) then {_fuelStationTypes = ["Land_FuelStatio
 A3A_fuelStationTypes = _fuelStationTypes;
 A3A_fuelStations = nearestObjects [[worldSize/2, worldSize/2], _fuelStationTypes, worldSize];
 A3A_fuelStations apply {
-	_mrkFormatted = format ["Ant%1", mapGridPosition _x];
+	private _mrkFormatted = format ["Ant%1", mapGridPosition _x];
 	if !(_mrkFormatted in allMapMarkers) then {
-		_mrkFinalFuel = createMarker [_mrkFormatted, position _x];
+		private _mrkFinalFuel = createMarker [_mrkFormatted, position _x];
 		_mrkFinalFuel setMarkerShapeLocal "ICON";
 		_mrkFinalFuel setMarkerTypeLocal "loc_Fuelstation";
 		_mrkFinalFuel setMarkerColorLocal "ColorWhite";
