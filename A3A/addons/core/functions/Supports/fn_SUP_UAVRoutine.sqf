@@ -78,7 +78,7 @@ while {time < _timeout && canMove _uav} do
     private _allEnemies = (units teamPlayer + units _enemySide) inAreaArray [_suppCenter, 500, 500];
     private _spottedEnemies = [];
     for "_i" from 0 to 3 do {
-        if (count _allEnemies == 0) exitWith {};
+        if (_allEnemies isEqualTo []) exitWith {};
         private _index = floor random (count _allEnemies);
         _spottedEnemies pushBack (_allEnemies # _index);
         _allEnemies deleteAt _index;

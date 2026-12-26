@@ -245,7 +245,11 @@ _resourcesBackground = server getVariable "resourcesFIA";
 						if ((_veh isKindOf "StaticWeapon") or (driver _veh == _friendX)) then {
 							if (group _friendX in (hcAllGroups theBoss)) then {
 								_resourcesBackground = _resourcesBackground + ([_typeVehX] call A3A_fnc_vehiclePrice);
-								if (count attachedObjects _veh != 0) then {{_resourcesBackground = _resourcesBackground + ([typeOf _x] call A3A_fnc_vehiclePrice)} forEach attachedObjects _veh};
+								if (attachedObjects _veh isNotEqualTo []) then {
+									attachedObjects _veh apply {
+										_resourcesBackground = _resourcesBackground + ([typeOf _x] call A3A_fnc_vehiclePrice);
+									};
+								};
 							};
 						};
 					};

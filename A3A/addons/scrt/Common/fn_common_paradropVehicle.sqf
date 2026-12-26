@@ -164,7 +164,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
             (time - _startTime > 30) 
             || ((position _apc) select 2) < 2 
             || {isNull _parachute
-            || {(count (lineIntersectsWith [getPosASL _apc, (getPosASL _apc) vectorAdd [0, 0, -0.5], _apc, _parachute])) > 0 }}
+            || {lineIntersectsWith[getPosASL _apc, getPosASL _apc vectorAdd[0,0,-0.5], _apc, _parachute] isNotEqualTo [] }}
         };
 
         _parachute disableCollisionWith _apc;

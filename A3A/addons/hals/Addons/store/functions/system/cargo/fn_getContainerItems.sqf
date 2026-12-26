@@ -39,7 +39,7 @@ if (_weapons isNotEqualTo []) then {
 };
 
 private _items = getItemCargo _container;
-if (count _items > 0) then {
+if (_items isNotEqualTo []) then {
     {
         private _amt  = (_items select 1) select _forEachIndex;
 

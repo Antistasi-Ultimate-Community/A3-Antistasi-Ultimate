@@ -120,7 +120,7 @@ while {_iterations < 30} do {
     if(_crashPosition distance _respawnTeamPlayerMarkerPos < 2000 && _crashPosition distance _respawnTeamPlayerMarkerPos > 4000) exitWith {};
     _iterations = _iterations + 1; 
 };
-if (count _crashPosition == 0) then {_crashPosition = _posCrashOrigin};
+if (_crashPosition isEqualTo []) then {_crashPosition = _posCrashOrigin};
 
 Debug_1("Crashsite position has been found after %1 iterations.",str _iterations);
 Info_1("Crashsite position: %1",str _crashPosition);

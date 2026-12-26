@@ -81,7 +81,7 @@ fnc_sa_calc_signal_str ={
 	_dif=worldToScreen _sa_obj_pos_agl;
 	_pos_player=eyePos player;
 	_signal_strength=sa_sens_min;
-	if (count _dif != 0)then {
+	if (_dif isNotEqualTo [])then {
 		_dif=_dif apply {_x-0.5};
 		_tan=sqrt(((_dif select 0)^2)+((_dif select 1)^2));
 		if(abs(_tan)<=sa_tan_limit) then {

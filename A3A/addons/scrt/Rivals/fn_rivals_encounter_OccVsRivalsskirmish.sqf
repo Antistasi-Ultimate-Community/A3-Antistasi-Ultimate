@@ -141,11 +141,11 @@ private _allEnemiesSide2 = (units _side) inAreaArray [_skirmishposition, 500, 50
 private _spottedEnemies = [];
 private _spottedEnemies2 = [];
 for "_i" from 0 to 3 do {
-    if (count _allEnemiesSide1 == 0) exitWith {};
+    if (_allEnemiesSide1 isEqualTo []) exitWith {};
     private _index = floor random (count _allEnemiesSide1);
     _spottedEnemies pushBack (_allEnemiesSide1 # _index);
     _allEnemiesSide1 deleteAt _index;
-	if (count _allEnemiesSide2 == 0) exitWith {};
+	if (_allEnemiesSide2 isEqualTo []) exitWith {};
     private _index2 = floor random (count _allEnemiesSide2);
     _spottedEnemies2 pushBack (_allEnemiesSide2 # _index2);
     _allEnemiesSide2 deleteAt _index2;

@@ -38,7 +38,7 @@ if (_this select 0 == "mount") exitWith {
 
 		if !(isNull _veh) then {
 			private _transporte = true;
-			if (count allTurrets [_veh, false] > 0) then {_transporte = false};
+			if (allTurrets [_veh,false] isNotEqualTo []) then {_transporte = false};
 			if (_transporte) then {
 				if (leader _groupX in _veh) then {
 					_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
@@ -110,7 +110,7 @@ if !(isNull _veh) then
 	else
 		{
 		if (!canMove _veh) then {_textX = format ["%1DISABLED<br/>",_textX]};
-		if (count allTurrets [_veh, false] > 0) then
+		if (allTurrets [_veh,false] isNotEqualTo []) then
 			{
 			if (!canFire _veh) then {_textX = format [localize "STR_A3A_reinf_vehStat_current_gun_disabled",_textX]};
 			if (someAmmo _veh) then {_textX = format [localize "STR_A3A_reinf_vehStat_ammo",_textX]};

@@ -31,7 +31,7 @@ if (!isNil "_owner") then
 	{unassignVehicle _x; _x leaveVehicle _veh} forEach units _owner;
 	};
 
-if (count allTurrets [_veh, false] > 0) then
+if (allTurrets [_veh,false] isNotEqualTo []) then
 			{
 			_veh allowCrewInImmobile true;
 			};
