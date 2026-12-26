@@ -102,7 +102,7 @@ class FSM
                          "if !(isNull _vehicle) then { _vehicle setVariable[""fsmresult"", -1] };" \n
                          "" \n
                          "private _crewGroup = _splitCrew call A3A_fnc_joinMultipleGroups;" \n
-                         "if (isNull _crewGroup) exitwith {};" \n
+                         "if (isNull _crewGroup) exitWith {};" \n
                          "" \n
                          "{ unassignVehicle _x } forEach (crew _vehicle);" \n
                          "if !(isNull _cargoGroup) then {" \n
@@ -142,7 +142,7 @@ class FSM
                          "} forEach (_splitCrew # 0);" \n
                          "" \n
                          "// to make sure that vehicles don't get stuck forever and never despawn" \n
-                         "private _timeout = time + (_vehicle distance2d _nextPos);"/*%FSM</STATEINIT""">*/;
+                         "private _timeout = time + (_vehicle distance2D _nextPos);"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
@@ -240,8 +240,8 @@ class FSM
                          "" \n
                          "	// add units to garrison immediately, otherwise it'll keep sending them" \n
                          "	private _garrison = [typeOf _vehicle, [], []];" \n
-                         "	{ (_garrison # 1) pushBack (_x getVariable ""unitType"") } foreach units _crewGroup;" \n
-                         "	{ (_garrison # 2) pushBack (_x getVariable ""unitType"") } foreach units _cargoGroup;" \n
+                         "	{ (_garrison # 1) pushBack (_x getVariable ""unitType"") } forEach units _crewGroup;" \n
+                         "	{ (_garrison # 2) pushBack (_x getVariable ""unitType"") } forEach units _cargoGroup;" \n
                          "	[_markers # 1, [_garrison]] call A3A_fnc_addGarrison;" \n
                          "" \n
                          "	// synchronize despawning with the target marker" \n

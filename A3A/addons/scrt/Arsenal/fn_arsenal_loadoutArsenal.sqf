@@ -223,9 +223,9 @@ switch _mode do {
 		_data = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
 
 		_configArray = (
-			("isclass _x" configClasses (configFile >> "cfgweapons")) +
-			("isclass _x" configClasses (configFile >> "cfgvehicles")) +
-			("isclass _x" configClasses (configFile >> "cfgglasses"))
+			("isClass _x" configClasses (configFile >> "cfgweapons")) +
+			("isClass _x" configClasses (configFile >> "cfgvehicles")) +
+			("isClass _x" configClasses (configFile >> "cfgglasses"))
 		);
 
 		{
@@ -264,8 +264,8 @@ switch _mode do {
 						_items = _data select IDC_RSCDISPLAYARSENAL_TAB_FACE;
 						_items pushBack [_x,_index];
 					};
-				} forEach ("isclass _x" configClasses _x);
-			} forEach ("isclass _x" configClasses (configFile >> "cfgfaces"));
+				} forEach ("isClass _x" configClasses _x);
+			} forEach ("isClass _x" configClasses (configFile >> "cfgfaces"));
 
 			//--- Voices
 			{
@@ -275,7 +275,7 @@ switch _mode do {
 					_items = _data select IDC_RSCDISPLAYARSENAL_TAB_VOICE;
 					_items pushBack (configName _x);
 				};
-			} forEach ("isclass _x" configClasses (configFile >> "cfgvoice"));
+			} forEach ("isClass _x" configClasses (configFile >> "cfgvoice"));
 
 			//--- Insignia
 			{
@@ -285,7 +285,7 @@ switch _mode do {
 					_items = _data select IDC_RSCDISPLAYARSENAL_TAB_INSIGNIA;
 					_items pushBack (configName _x);
 				};
-			} forEach ("isclass _x" configClasses (configFile >> "cfgunitinsignia"));
+			} forEach ("isClass _x" configClasses (configFile >> "cfgunitinsignia"));
 		};
 
 		//--- Magazines - Put and Throw
@@ -309,7 +309,7 @@ switch _mode do {
 						};
 					};
 				} forEach getArray (_x >> "magazines");
-			} forEach ("isclass _x" configClasses (configFile >> "cfgweapons" >> _weapon));
+			} forEach ("isClass _x" configClasses (configFile >> "cfgweapons" >> _weapon));
 		} forEach [
 			["throw",IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW],
 			["put",IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT]
@@ -321,7 +321,7 @@ switch _mode do {
 				private _items = _data select IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL;
 				_items pushBack configName _x;
 			};
-		} forEach ("isclass _x" configClasses (configFile >> "cfgmagazines"));
+		} forEach ("isClass _x" configClasses (configFile >> "cfgmagazines"));
 
 		missionNamespace setVariable ["bis_fnc_arsenal_data",_data];
 	};
