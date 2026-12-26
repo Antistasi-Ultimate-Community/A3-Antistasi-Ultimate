@@ -102,9 +102,8 @@ waitUntil {time > _timeOut};
 deleteMarker _areaMarker;
 deleteMarker "LootHeliAreaGlobalMarker";
 
-{
-    [petros, "support", format [localize "STR_comms_mp_loot_heli", A3A_faction_reb get "name"]] remoteExec ["A3A_fnc_commsMP", _x];
-} forEach ([250, _positionDestination] call SCRT_fnc_common_getNearPlayers);
+private _targets = [250, _positionDestination] call SCRT_fnc_common_getNearPlayers;
+[petros, "support", format[localize "STR_comms_mp_loot_heli", A3A_faction_reb get "name"]] remoteExec["A3A_fnc_commsMP", _targets];
 
 private _para = createVehicle ["B_parachute_02_F", [0,0,0], [], 0, "NONE"];
 _para setDir getDir _lootCrate;

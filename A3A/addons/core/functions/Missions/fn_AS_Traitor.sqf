@@ -162,7 +162,8 @@ waitUntil  {
 if (!alive _traitor || {traitorIntel}) then {
 	[_taskId, "AS", "SUCCEEDED", true] call A3A_fnc_taskSetState;
 	if(traitorIntel && (alive _traitor)) then {
-		{[petros,"hint", localize "STR_hints_AS_traitor_intel"] remoteExec ["A3A_fnc_commsMP",_x]} forEach ([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits);
+		private _targets = [500, 0, _traitor, teamPlayer] call A3A_fnc_distanceUnits;
+		[petros, "hint", localize "STR_hints_AS_traitor_intel"] remoteExec["A3A_fnc_commsMP", _targets];
 
 		moveOut _traitor;
 		_traitor join grpNull;

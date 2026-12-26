@@ -12,18 +12,14 @@ private _time = serverTime;
 
 if (_overridePosition isEqualTo [] && {[getPosATL _vehicle, _radius] call A3A_fnc_enemyNearCheck}) exitWith {
     if (hasInterface) then {
-        {
-            [localize "STR_antistasi_actions_looter_enemies_nearby"] remoteExecCall ["systemChat", _x];
-        } forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+        [localize "STR_antistasi_actions_looter_enemies_nearby"] remoteExecCall["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
         playSound "A3AP_UiFailure";
 	};
 };
 
 if ((_time - (_vehicle getVariable ["lastLooted", -10])) < 10) exitWith {
 	if (hasInterface) then {
-        {
-            [localize "STR_antistasi_actions_looter_cooldown_text"] remoteExecCall ["systemChat", _x];
-        } forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+        [localize "STR_antistasi_actions_looter_cooldown_text"] remoteExecCall["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
         playSound "A3AP_UiFailure";
 	};
 };
@@ -37,9 +33,7 @@ private _supplies = (_position nearSupplies _radius) select {
 };
 
 if(_supplies isEqualTo []) exitWith {
-    {
-        localize "STR_antistasi_actions_no_loot_text" remoteExec ["systemChat", _x];
-    } forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+    [localize "STR_antistasi_actions_no_loot_text"] remoteExec["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
 };
 
 private _moneyEarned = 0;
@@ -200,6 +194,6 @@ if (_moneyEarned > 0) then {
 private _volume = [_radius, 500] select (_overridePosition isNotEqualTo []);
 playSound3D ["x\A3A\addons\core\Sounds\Misc\LootSuccess.ogg", _vehicle, false, getPosASL _vehicle, 3, 1, _volume];
 
-{
-    localize "STR_antistasi_actions_successful_loot_text" remoteExec ["systemChat", _x];
-} forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+localize "STR_antistasi_actions_successful_loot_text" remoteExec["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
+
+nil;

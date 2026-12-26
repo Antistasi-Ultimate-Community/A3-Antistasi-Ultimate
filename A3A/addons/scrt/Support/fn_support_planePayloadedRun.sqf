@@ -83,9 +83,8 @@ sleep 50;
 
 
 if (canMove _plane && {alive _plane}) then {
-	{
-    	[petros, "support", _text] remoteExec ["A3A_fnc_commsMP", _x];
-	} forEach ([1000, _positionDestination] call SCRT_fnc_common_getNearPlayers);
+	private _targets = [1000, _positionDestination] call SCRT_fnc_common_getNearPlayers;
+	[petros, "support", _text] remoteExec["A3A_fnc_commsMP", _targets];
 };
 
 

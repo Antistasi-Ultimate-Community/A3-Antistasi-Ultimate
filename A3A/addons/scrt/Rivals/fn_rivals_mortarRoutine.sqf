@@ -104,15 +104,14 @@ if (count _targetList > 0) then {
 	private _target = _targetList select 0;
 	private _targetParams = _target select 0;
 	private _targetPos = _targetParams select 0;
-	{ 
-		[
-			"RivalsActivityDetected", 
-			[
-				format [localize "STR_rivals_activity_header",  A3A_faction_riv get "name"], 
-				format [localize "STR_rivals_activity_roving_mortar_description", A3A_faction_riv get "name"]
-			]
-		] remoteExec ["BIS_fnc_showNotification", _x];
-	} forEach ((call BIS_fnc_listPlayers) select {side _x in [teamPlayer, civilian] && {(position _x) distance _targetPos < 100}});
+    private _targets = (call BIS_fnc_listPlayers) select {side _x in [teamPlayer, civilian] && {(position _x) distance _targetPos < 100}};
+    [
+        "RivalsActivityDetected", 
+        [
+            format[localize "STR_rivals_activity_header", A3A_faction_riv get "name"], 
+            format[localize "STR_rivals_activity_roving_mortar_description", A3A_faction_riv get "name"]
+        ]
+    ] remoteExec["BIS_fnc_showNotification", _targets];
 };
 
 _mortar setVariable ["CurrentlyFiring", false, true];
