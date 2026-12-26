@@ -1,3 +1,4 @@
+#pragma hemtt ignore_variables ["_thisScript"]
 params ["_veh", ["_checkNonRebel", false]];
 
 if (_veh getVariable ["ownerSide", teamPlayer] == teamPlayer) exitWith {};			// don't use this for rebel vehicles

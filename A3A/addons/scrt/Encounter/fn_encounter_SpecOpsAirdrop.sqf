@@ -1,3 +1,4 @@
+#pragma hemtt ignore_variables ["_planeVeh"]
 #include "Constants.inc"
 #include "..\defines.inc"
 FIX_LINE_NUMBERS()
