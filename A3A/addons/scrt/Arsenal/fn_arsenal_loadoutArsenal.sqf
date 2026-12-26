@@ -3191,19 +3191,6 @@ switch _mode do {
 				_return = true;
 			};
 
-			// //--- Enter
-			// case (_key in [DIK_RETURN,DIK_NUMPADENTER]): {
-			// 	_ctrlTemplate = _display displayctrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
-			// 	if (ctrlfade _ctrlTemplate == 0) then {
-			// 		if (BIS_fnc_arsenal_type == 0) then {
-			// 			["buttonTemplateOK",[_display]] spawn SCRT_fnc_arsenal_loadoutArsenal;
-			// 		} else {
-			// 			["buttonTemplateOK",[_display]] spawn SCRT_fnc_arsenal_loadoutArsenal;
-			// 		};
-			// 		_return = true;
-			// 	};
-			// };
-
 			//--- Prevent opening the commanding menu
 			case (_key == DIK_1);
 			case (_key == DIK_2);

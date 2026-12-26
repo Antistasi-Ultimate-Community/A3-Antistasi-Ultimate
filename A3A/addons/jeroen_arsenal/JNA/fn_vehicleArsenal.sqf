@@ -740,7 +740,7 @@ switch _mode do {
 			case (_key in [DIK_RETURN,DIK_NUMPADENTER]): {
 				_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
 				if (ctrlFade _ctrlTemplate == 0) then {
-					if (BIS_fnc_arsenal_type == 0) then {
+					if (0 == BIS_fnc_arsenal_type) then {
 						//["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;
 					} else {
 						//["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;

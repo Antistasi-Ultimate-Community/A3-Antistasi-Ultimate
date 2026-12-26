@@ -92,7 +92,7 @@ if (_bombType isEqualTo "CHEMICAL") then {
             private _bomb = _ammo createVehicle _bombPos;
             _bomb setDir (getDir _plane);
             _bomb setVelocity [0,0,-50];
-            _bomb setShotParents [_plane, driver _plane];           // server exec, really?
+            _bomb setShotParents [_plane, driver _plane];
             if (_bombType == "NAPALM" && !_hasVn) then
             {
                 // Pass the position in because it might detonate pre-spawn
