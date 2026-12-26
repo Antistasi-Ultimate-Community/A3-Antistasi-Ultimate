@@ -461,7 +461,7 @@ waitUntil {
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
-{deleteVehicle _x} forEach _others;
+deleteVehicle _others;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

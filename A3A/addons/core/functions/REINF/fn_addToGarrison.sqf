@@ -161,7 +161,7 @@ if (spawner getVariable _nearX != 2) then {
 };
 
 if (!_noDeletion) then {
-    {deleteVehicle _x} forEach (_unitsX select {alive _x});
+    deleteVehicle(_unitsX select {alive _x});
     deleteGroup _groupX;
 } else {
     {

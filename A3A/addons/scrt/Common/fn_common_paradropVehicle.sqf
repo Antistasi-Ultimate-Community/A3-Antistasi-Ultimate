@@ -263,4 +263,4 @@ if ([_plane, _groupPilot, _targetPosition] call A3A_fnc_checkAndSpawnAttack) exi
 private _wp2 = _groupPilot addWaypoint [_originPosition, -1];
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointSpeed "FULL";
-_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
+_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); deleteVehicle thisList"];

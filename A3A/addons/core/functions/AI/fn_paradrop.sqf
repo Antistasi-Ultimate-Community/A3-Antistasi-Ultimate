@@ -184,7 +184,7 @@ if !(_isReinforcement) then {
 private _wp2 = _groupPilot addWaypoint [_originPosition, 0];
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointSpeed "FULL";
-_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
+_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle vehicle this; deleteVehicle thisList"];
 
 // Waiting here because Arma likes to randomly delete paratrooper waypoints on landing
 waitUntil { sleep 1; isTouchingGround leader _groupJumper };

@@ -887,9 +887,7 @@ switch(true) do
 
 sleep 20;
 
-{
-    deleteVehicle _x;
-} forEach _effectsAndProps;
+deleteVehicle _effectsAndProps;
 
 [_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
 [_taskId2, "LOG", 1200] spawn A3A_fnc_taskDelete;

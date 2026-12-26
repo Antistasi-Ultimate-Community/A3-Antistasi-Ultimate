@@ -250,8 +250,8 @@ class FSM
                          "		params[""_vehicle"", ""_crew"", ""_cargo"", ""_marker"", ""_side""];" \n
                          "		waitUntil {sleep 5; (spawner getVariable _marker == 2)};" \n
                          "		if (_vehicle getVariable ""ownerSide"" == _side) then { deleteVehicle _vehicle };" \n
-                         "		{ deleteVehicle _x } forEach units _cargo;" \n
-                         "		{ deleteVehicle _x } forEach units _crew;" \n
+                         "		deleteVehicle units _cargo;" \n
+                         "		deleteVehicle units _crew;" \n
                          "		deleteGroup _cargo;" \n
                          "		deleteGroup _crew;" \n
                          "	};" \n

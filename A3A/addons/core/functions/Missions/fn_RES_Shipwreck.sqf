@@ -250,7 +250,7 @@ private _truckVeh = _truckData select 0;
 sleep 0.5;
 [_truckVeh, _sideX] call A3A_fnc_AIVEHinit;
 private _truckCrew = _truckData select 1;
-{deleteVehicle _x} forEach _truckCrew;
+deleteVehicle _truckCrew;
 private _truckGroup = _truckData select 2;
 deleteGroup _truckGroup;
 
@@ -433,9 +433,7 @@ deleteGroup _grpPOW;
 
 [_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
 
-{
-    deleteVehicle _x;
-} forEach _effects + _props;
+deleteVehicle(_effects + _props);
 
 deleteMarker _shoreMarker;
 deleteMarker "ShoreMarker";

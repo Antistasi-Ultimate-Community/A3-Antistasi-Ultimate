@@ -72,7 +72,7 @@ if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0
 	sleep 30;
 	if ((alive _truckX) and ({alive _x} count units _groupX > 0)) then
 		{
-		{deleteVehicle _x} forEach units _groupX;
+		deleteVehicle units _groupX;
 		deleteGroup _groupX;
 		deleteVehicle _truckX;
 		for "_i" from 1 to _quantity do {
@@ -90,7 +90,7 @@ if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0
 		sleep 15;
 		theBoss hcRemoveGroup _groupX;
 		[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
-		{deleteVehicle _x} forEach units _groupX;
+		deleteVehicle units _groupX;
 		deleteGroup _groupX;
 		deleteVehicle _truckX;
 		deleteMarker _mrk;
@@ -102,7 +102,7 @@ else
 	sleep 15;
 	theBoss hcRemoveGroup _groupX;
 	[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
-	{deleteVehicle _x} forEach units _groupX;
+	deleteVehicle units _groupX;
 	deleteGroup _groupX;
 	deleteVehicle _truckX;
 	deleteMarker _mrk;

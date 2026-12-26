@@ -215,7 +215,7 @@ if ([_helicopter, _crewGroup, _posDestination] call A3A_fnc_checkAndSpawnAttack)
 // Heli RTB
 private _vehWP1 = _crewGroup addWaypoint [_originPos, 0];
 _vehWP1 setWaypointType "MOVE";
-_vehWP1 setWaypointStatements ["true", "if (local this and alive this) then { deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList }"];
+_vehWP1 setWaypointStatements ["true", "if (local this and alive this) then { deleteVehicle vehicle this; deleteVehicle thisList }"];
 
 _vehWP1 setWaypointBehaviour "CARELESS";
 

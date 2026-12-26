@@ -161,9 +161,7 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 		sleep 0.08;
 	};
 	deleteVehicle _lootCrate;
-	{
-		_heliVehicle deleteVehicleCrew _x;
-	} forEach crew _heliVehicle;
+	deleteVehicleCrew _heliVehicle;
 	deleteVehicle _heliVehicle;
 	if (_HeliClass canSlingLoad _lootcrateType) then {
 		if (_lootcrateType == "B_Slingload_01_Cargo_F" || _lootcrateType == "B_Slingload_01_Ammo_F") then {

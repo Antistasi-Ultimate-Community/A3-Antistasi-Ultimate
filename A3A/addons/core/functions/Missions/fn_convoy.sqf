@@ -661,7 +661,7 @@ if (_objectiveIsCargo) then {
 
 // Cleanup
 
-{ deleteVehicle _x } forEach _POWs;
+deleteVehicle _POWs;
 
 [_taskId, "CONVOY", 600, true] spawn A3A_fnc_taskDelete;
 

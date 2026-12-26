@@ -265,7 +265,7 @@ if (_vehR distance _heli < 50) then {
         _heli setDamage 0.2;
         _heli setFuel 0.4;
         private _emitterArray = _smoke getVariable "effects"; //get rid of smoke effects spawned by smoke obj & smoke obj
-        {deleteVehicle _x} forEach _emitterArray;
+        deleteVehicle _emitterArray;
         deleteVehicle _smoke;
         deleteVehicle _crater;
 
@@ -384,7 +384,7 @@ Info("Downed Heli mission completed");
 //get rid of smoke effects spawned by smoke obj & smoke obj, if still there
 if (!isNull _smoke) then {
     private _emitterArray = _smoke getVariable "effects";
-    {deleteVehicle _x} forEach _emitterArray;
+    deleteVehicle _emitterArray;
     deleteVehicle _smoke;
 };
 

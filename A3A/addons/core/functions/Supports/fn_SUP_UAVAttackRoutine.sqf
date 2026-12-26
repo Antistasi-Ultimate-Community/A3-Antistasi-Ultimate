@@ -184,6 +184,6 @@ if (canMove _uav) then
     private _timeout = time + (_uav distance2D _spawnPos) / 20;
     waitUntil { sleep 2; (currentWaypoint _groupVeh != 0) or (time > _timeout) };
     if (time > _timeout) exitWith {};
-    { deleteVehicle _x } forEach (units _groupVeh);
+    deleteVehicle(units _groupVeh);
     deleteVehicle _uav;
 };

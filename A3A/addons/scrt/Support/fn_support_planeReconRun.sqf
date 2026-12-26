@@ -63,5 +63,5 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove _plane) then { sleep A3A_GCThreshold };
 deleteVehicle _plane;
-{deleteVehicle _x} forEach _planeCrew;
+deleteVehicle _planeCrew;
 deleteGroup _groupPlane;

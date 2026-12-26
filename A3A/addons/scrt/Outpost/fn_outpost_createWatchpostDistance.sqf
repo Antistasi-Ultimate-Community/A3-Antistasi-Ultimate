@@ -48,14 +48,9 @@ if ({alive _x} count units _groupX == 0) then {
 
 waitUntil {sleep 1; (spawner getVariable _markerX == 2) or (!(_markerX in watchpostsFIA))};
 
-{ 
-    deleteVehicle _x 
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteGroup _groupX;
-
-{
-	deleteVehicle _x;
-} forEach _props;
+deleteVehicle _props;
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelWatchpost", false]] call FUNCMAIN(triggerLocalEvent);
 

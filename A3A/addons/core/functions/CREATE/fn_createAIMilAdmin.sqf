@@ -281,7 +281,7 @@ switch (true) do {
 
 waitUntil {sleep 1; (spawner getVariable _marker == 2)};
 
-{deleteVehicle _x} forEach (_soldiers select {alive _x});
+deleteVehicle(_soldiers select {alive _x});
 {deleteGroup _x} forEach _groups;
 
 {
@@ -305,7 +305,7 @@ if (count (units _grpPOW) != count _POWs) then {
 	garrison setVariable [_marker + "_powCD", time + 3600, true];
 };
 
-// {deleteVehicle _x} forEach _POWs;
+// deleteVehicle _POWs;
 // deleteGroup _grpPOW;
 if (!isNil "_grpPOW") then {
 	[_grpPOW] spawn A3A_fnc_groupDespawner;

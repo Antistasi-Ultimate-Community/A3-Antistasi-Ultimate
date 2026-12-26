@@ -340,9 +340,7 @@ sleep 30;
 
 [_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
 
-{
-    deleteVehicle _x;
-} forEach _boxes;
+deleteVehicle _boxes;
 
 {
     [_x] spawn A3A_fnc_vehDespawner

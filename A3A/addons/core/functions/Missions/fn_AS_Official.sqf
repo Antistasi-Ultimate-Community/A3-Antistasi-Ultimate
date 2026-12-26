@@ -92,7 +92,7 @@ if (!alive _official) then {
 
 sleep 30;
 
-{deleteVehicle _x} forEach units _grp;
+deleteVehicle units _grp;
 deleteGroup _grp;
 
 [_taskId, "AS", 1200] spawn A3A_fnc_taskDelete;

@@ -97,8 +97,6 @@ estabNetworkId = nil;
 _commanderNetworkId publicVariableClient "estabNetworkId";
 
 theBoss hcRemoveGroup _groupX;
-{
-    deleteVehicle _x
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteVehicle _truckX;
 deleteGroup _groupX;

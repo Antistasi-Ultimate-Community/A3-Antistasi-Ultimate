@@ -83,10 +83,7 @@ deleteVehicle _barricade;
 if (!isNull _veh) then { 
     deleteVehicle _veh;
 };
-
-{ 
-    deleteVehicle _x 
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteGroup _groupX;
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelRoadblock", false]] call FUNCMAIN(triggerLocalEvent);

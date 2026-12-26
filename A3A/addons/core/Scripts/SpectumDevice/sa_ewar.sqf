@@ -1,11 +1,11 @@
-/*  
+/*
 	script by [STELS]BendeR https://steamcommunity.com/sharedfiles/filedetails/?id=2214415193&searchtext=spectrum+device
 	Adopted and modified by wersal
 	BASIC SCRIPT REQUIRED
 	Spectrum Device friendly-foe scan & uav jamming
 	1.1c ui fix
 	v1.1
-	-uavs from ins list automaticaly switch to autonomous mode when jammed 
+	-uavs from ins list automaticaly switch to autonomous mode when jammed
 */
 
 sa_scan_time_k=0.1;//scan cycle time parametrs
@@ -14,7 +14,7 @@ sa_ident_str=-100;//Minimum signal str for friendly-foe recognition
 sa_jamm_time=5;//Jamm time
 sa_ins_list= ["B_UAV_03_dynamicLoadout_F","B_UAV_05_F","B_UAV_02_dynamicLoadout_F","O_UAV_02_dynamicLoadout_F","O_T_UAV_04_CAS_F","I_UAV_02_dynamicLoadout_F"];//UAVs classes with inertial navigation (dont lose waypoints after jamm&start operate acording waypoint program)
 //
-// Faction(west) get "uavsAttack" + Faction(west) get "uavsPortable" + Faction(east) get "uavsAttack" + Faction(east) get "uavsPortable" + ("UAV" call _fnc_extractMarketClasses) 
+// Faction(west) get "uavsAttack" + Faction(west) get "uavsPortable" + Faction(east) get "uavsAttack" + Faction(east) get "uavsPortable" + ("UAV" call _fnc_extractMarketClasses)
 //or "vehiclesUAVs"
 //OR ALL VEHICLES AND JUST CHECK WHICH HAS UAV CONTROLS
 sa_scan_progress=0;
@@ -80,7 +80,9 @@ sa_scan_friendly_foe={
 			if(_chance>=(random 1)) then {
 				_unit=_x select 0 select 0;
 				[_unit] remoteExec ["fnc_sa_local_add_to_jamm_list",[0,-2] select isDedicated];
-				if (_unit isKindOf "Air") then {
+				if !(_unit isKindOf "Air") then {
+					deleteVehicleCrew _unit;
+				} else {
 					private _safeLandPos = [_unit,1,250,2,0,4,0] call BIS_fnc_findSafePos;
 					private _wp = (group _unit) addWaypoint [_safeLandPos, 1];
 					_wp setWaypointBehaviour "SAFE";
@@ -88,18 +90,12 @@ sa_scan_friendly_foe={
 					_wp setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this)"]; /////NEEDS TO BE TESTED
 					private _time = time;
 					waitUntil {sleep 0.1; (getPos _unit) select 2 <1.3/*  || time - _time <= 30 */};
-					{
-						_unit deleteVehicleCrew _x;
-					} forEach crew _unit;
-				} else {
-					{
-						_unit deleteVehicleCrew _x;
-					} forEach crew _unit;
+					deleteVehicleCrew _unit;
 				};
 			};
 		};
 	} forEach sa_sel_freq;
-	
+
 	if(_chance>0) then {
 		_sa_display_ctrl ctrlSetStructuredText parseText format [ sa_str_message_jamm,_txt];
 	}
@@ -117,7 +113,7 @@ sa_scan_friendly_foe={
 	{
 		[player,_x select 0 select 1] remoteExec ["fnc_sa_add_spike_signal",2];//no JIP for now
 		if((_x select 1)>sa_ident_str) then {
-			
+
 			if(([_x] call sa_is_signal_uav)>0) then {
 				if(side (_x select 0 select 0)==side player) then {
 					_friendly_uavs=_friendly_uavs+1;
@@ -133,13 +129,13 @@ sa_scan_friendly_foe={
 		else {
 			_weak_signals=_weak_signals+1;
 		};
-		
+
 	} forEach sa_sel_freq;
-	
+
 	_sa_display_ctrl ctrlSetStructuredText parseText format [ sa_str_message_scan, _friendly_uavs,_enemy_uavs,_other_signals,_weak_signals];
 	_sa_display_ctrl ctrlSetPosition [safeZoneX+safeZoneW-0.55, safeZoneY+0.15, 0.35, 0.13];
 	_sa_display_ctrl ctrlCommit 0;
-			
+
 	_sa_display_ctrl ctrlShow true; */
 };
 
@@ -162,20 +158,17 @@ sa_jamm={
 				_unit=_x select 0 select 0;
 				[_unit] remoteExec ["fnc_sa_local_add_to_jamm_list",[0,-2] select isDedicated];
 				//if!(typeof _unit in sa_ins_list) then { ///change it or simply delete it
-					
-					{
-						_unit deleteVehicleCrew _x;
-					} forEach crew _unit;
-					
+					deleteVehicleCrew _unit;
+
 					_unit setHit ["motor",1,true, objNull, objNull, true]
 					//object setHit [part, damage, useEffects, killer, instigator, breakRotor]
 					///damage turret instead of deleting gunner (for UGV(or leave it as is))
 					//_unit deleteVehicleCrew gunner _unit;
-					/* group _unit spawn 
+					/* group _unit spawn
 					{
 						[_this, (currentWaypoint _this)] setWaypointPosition [getPosASL ((units _this) select 0), -1];
 						sleep 0.1;
-						for "_i" from count waypoints _this - 1 to 0 step -1 do 
+						for "_i" from count waypoints _this - 1 to 0 step -1 do
 						{
 							deleteWaypoint [_this, _i];
 						};
@@ -188,7 +181,7 @@ sa_jamm={
 			};
 		};
 	} forEach sa_sel_freq;
-	
+
 	if(_chance>0) then {
 		_sa_display_ctrl ctrlSetStructuredText parseText format [ sa_str_message_jamm,_txt];
 	}
@@ -210,7 +203,7 @@ sa_1st_antenna_swap={
 	{
 		[player,_x select 0 select 1] remoteExec ["fnc_sa_add_spike_signal",2];//no JIP for now
 		if((_x select 1)>sa_ident_str) then {
-			
+
 			if(([_x] call sa_is_signal_uav)>0) then {
 				if(side (_x select 0 select 0)==side player) then {
 					_friendly_uavs=_friendly_uavs+1;
@@ -226,9 +219,9 @@ sa_1st_antenna_swap={
 		else {
 			_weak_signals=_weak_signals+1;
 		};
-		
+
 	} forEach sa_sel_freq;
-	
+
 	_sa_display_ctrl ctrlSetStructuredText parseText format [ sa_str_message_scan, _friendly_uavs,_enemy_uavs,_other_signals,_weak_signals];
 	_sa_display_ctrl ctrlSetPosition [safeZoneX+safeZoneW-0.55, safeZoneY+0.15, 0.35, 0.13];
 	_sa_display_ctrl ctrlCommit 0;
@@ -249,7 +242,7 @@ sa_1st_antenna_swap={
 			};
 		};
 	} forEach sa_sel_freq;
-	
+
 	if(_chance>0) then {
 		_sa_display_ctrl ctrlSetStructuredText parseText format [ sa_str_message_jamm,_txt];
 	}
@@ -260,14 +253,14 @@ sa_1st_antenna_swap={
 	_sa_display_ctrl ctrlCommit 0;
 	_sa_display_ctrl ctrlShow true;
 };
-	
+
 //Scan progress bar
 [] spawn {
-	
+
 	waitUntil { player == player };
 	while{true} do {
 		uiSleep(sa_scan_time_k);
-			
+
 		if ((currentWeapon player) in ["hgun_esd_01_F","hgun_esd_01_antenna_01_F","hgun_esd_01_antenna_02_F","hgun_esd_01_antenna_03_F"]) then {
 			sa_sel_freq=[];
 			if (sa_scan_in_progress) then {
@@ -302,7 +295,7 @@ sa_1st_antenna_swap={
 	waitUntil { player == player };
 	while{true} do {
 		uiSleep(1);
-		
+
 		if(sa_scan_progress>0.9) then {
 			_scan_complete=true;
 		}
@@ -314,7 +307,7 @@ sa_1st_antenna_swap={
 
 		if(_scan_complete&&!_scan_complete_ons) then {
 			missionNamespace setVariable ["#EM_Transmit", _scan_complete];
-			
+
 			switch ((handgunItems player) select 0) do {
 				case "muzzle_antenna_01_f": {[] call sa_1st_antenna_swap;sa_scan_progress=0;_scan_complete=false};
 				case "muzzle_antenna_02_f": {[] call sa_scan_friendly_foe;};
@@ -323,7 +316,7 @@ sa_1st_antenna_swap={
 			};
 		};
 		_scan_complete_ons=_scan_complete;
-		
+
 		if ((sa_local_jamm_buffer) isNotEqualTo []) then{
 			{
 				_unit=_x;
@@ -338,7 +331,7 @@ sa_1st_antenna_swap={
 			} forEach sa_local_jamm_buffer;
 			sa_local_jamm_buffer=[];
 		};
-	
+
 		if ((sa_local_jamm_list) isNotEqualTo []) then{
 			sa_local_jamm_list apply {_x set [1,(_x select 1)-1];};
 			sa_local_jamm_list=sa_local_jamm_list select {(_x select 1)>=0};
@@ -361,14 +354,14 @@ sa_1st_antenna_swap={
 							player connectTerminalToUAV objNull;
 						};
 						player disableUAVConnectability [_unit,false];
-						
+
 					} forEach sa_local_jamm_list;
-					
+
 					{
 						player enableUAVConnectability [_x,false];
 					} forEach (allUnitsUAV select {!(_x in _uav_list_disable)});
 				};
 			};
-		};	
+		};
 	};
 };

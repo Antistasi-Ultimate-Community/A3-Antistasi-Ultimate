@@ -89,7 +89,7 @@ else
 		_landWP setWaypointStatements ["true", "if !(local this) exitWith {}; (vehicle this) land 'GET OUT'"];
 		_landWP setWaypointBehaviour "CARELESS";
 		private _returnWP = _crewGroup addWaypoint [_posOrigin, 50];
-		_returnWP setWaypointStatements ["true", "if (!local this or !alive this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
+		_returnWP setWaypointStatements ["true", "if (!local this or !alive this) exitWith {}; deleteVehicle (vehicle this); deleteVehicle thisList"];
 
 		private _getoutWP = _cargoGroup addWaypoint [_landpos, 0];
 		//_getoutWP setWaypointType "GETOUT";

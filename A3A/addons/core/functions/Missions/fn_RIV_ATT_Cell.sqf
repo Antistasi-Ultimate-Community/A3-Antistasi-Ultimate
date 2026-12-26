@@ -609,8 +609,8 @@ switch(true) do {
 
 sleep 60;
 
-{deleteVehicle _x} forEach _effects;
-{deleteVehicle _x} forEach _props;
+deleteVehicle _effects;
+deleteVehicle _props;
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 

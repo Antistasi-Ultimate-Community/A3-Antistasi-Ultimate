@@ -84,14 +84,9 @@ if (!isNull _veh) then {
     deleteVehicle _veh;
 };
 
-{ 
-    deleteVehicle _x 
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteGroup _groupX;
-
-{
-	deleteVehicle _x;
-} forEach _props;
+deleteVehicle _props;
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelAaEmpl", false]] call FUNCMAIN(triggerLocalEvent);
 

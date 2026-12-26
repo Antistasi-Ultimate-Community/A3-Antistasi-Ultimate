@@ -183,7 +183,7 @@ for "_i" from 0 to (count _groups) - 1 do {
 waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 
 { if (alive _x) then { deleteVehicle _x }; } forEach _soldiers;
-{ deleteVehicle _x } forEach _civs;
+deleteVehicle _civs;
 { deleteGroup _x } forEach _groups;
 
 deleteGroup _groupStatics;

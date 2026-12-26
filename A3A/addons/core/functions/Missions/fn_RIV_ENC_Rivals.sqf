@@ -446,7 +446,7 @@ sleep 10;
 
 sleep 30;
 
-{deleteVehicle _x} forEach _effects;
+deleteVehicle _effects;
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 

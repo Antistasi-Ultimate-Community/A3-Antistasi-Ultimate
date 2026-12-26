@@ -51,7 +51,7 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove paradropPlane) then { sleep A3A_GCThreshold };
 deleteVehicle paradropPlane;
-{deleteVehicle _x} forEach _planeCrew;
+deleteVehicle _planeCrew;
 deleteGroup _groupPlane;
 
 paradropPlane = nil;

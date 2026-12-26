@@ -171,5 +171,5 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove _heli) then { sleep A3A_GCThreshold };
 deleteVehicle _heli;
-{deleteVehicle _x} forEach _heliCrew;
+deleteVehicle _heliCrew;
 deleteGroup _groupHeli;

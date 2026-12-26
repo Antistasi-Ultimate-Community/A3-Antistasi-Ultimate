@@ -58,9 +58,7 @@ waitUntil {
 	(_aliveZombies <= 0) || {time >= _timeoutExit}
 };
 
-{
-	deleteVehicle _x;
-} forEach _sources;
+deleteVehicle _sources;
 
 {
 	if (_x getVariable ["A3U_isZombie", false]) then {

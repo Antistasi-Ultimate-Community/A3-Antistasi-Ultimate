@@ -343,7 +343,7 @@ waitUntil {sleep 1;(spawner getVariable _markerX == 2)};
 
 
 { if (alive _x) then { deleteVehicle _x } } forEach (_soldiers + _pilots);
-{ deleteVehicle _x } forEach _dogs;
+deleteVehicle _dogs;
 
 { deleteGroup _x } forEach _groups;
 

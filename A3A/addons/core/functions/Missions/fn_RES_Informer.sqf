@@ -443,9 +443,7 @@ if (!isNil "_informerMarker") then {
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 
-{
-    deleteVehicle _x;
-} forEach (_effects + _props + [_informer]);
+deleteVehicle(_effects + _props + [_informer]);
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 

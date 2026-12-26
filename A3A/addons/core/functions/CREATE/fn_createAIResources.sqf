@@ -167,8 +167,8 @@ _spawnsUsed call A3A_fnc_freeSpawnPositions;
 deleteMarker _mrk;
 
 { if (alive _x) then { deleteVehicle _x } } forEach _soldiers;
-{ deleteVehicle _x } forEach _civs;
-{ deleteVehicle _x } forEach _dogs;
+deleteVehicle _civs;
+deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
 
 {

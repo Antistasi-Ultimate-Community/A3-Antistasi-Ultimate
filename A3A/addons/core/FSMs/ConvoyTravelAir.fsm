@@ -294,7 +294,7 @@ class FSM
                          "_crewGroup deleteGroupWhenEmpty true;" \n
                          "private _wp3 = _crewGroup addWaypoint [_originPos vectorAdd [0,0,50], 100];" \n
                          "_wp3 setWaypointType ""MOVE"";" \n
-                         "_wp3 setWaypointStatements [""true"", ""if !(local this) exitWith {}; [3, """"heli return completed"""", """"ConvoyTravelAir""""] call A3A_fnc_log; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList""];" \n
+                         "_wp3 setWaypointStatements [""true"", ""if !(local this) exitWith {}; [3, """"heli return completed"""", """"ConvoyTravelAir""""] call A3A_fnc_log; deleteVehicle vehicle this; deleteVehicle thisList""];" \n
                          "_wp3 setWaypointBehaviour ""SAFE"";" \n
                          "" \n
                          "//_wp3 setWaypointCompletionRadius 200;			// bugged, often causes waypoint non-termination" \n
@@ -315,7 +315,7 @@ class FSM
                          "		params[""_cargo"", ""_marker""];" \n
                          "		[3, ""Entering garrison reinf despawn loop"", ""ConvoyTravelAir""] call A3A_fnc_log;" \n
                          "		waitUntil {sleep 5; (spawner getVariable _marker == 2)};" \n
-                         "		{ deleteVehicle _x } forEach units _cargo;" \n
+                         "		deleteVehicle units _cargo;" \n
                          "		deleteGroup _cargo;" \n
                          "	};" \n
                          "}" \n
