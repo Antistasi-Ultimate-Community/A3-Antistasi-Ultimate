@@ -22,7 +22,7 @@ FIX_LINE_NUMBERS()
 
 switch (_varName) do {
     case 'version': {
-        _s = _varValue splitString ".";
+        private _s = _varValue splitString ".";
         if (count _s < 2) exitWith {
             Error_1("Bad version string: %1",_varValue);
         };
@@ -130,7 +130,7 @@ switch (_varName) do {
         skillFIA = _varValue; 
         publicVariable "skillFIA";
         {
-            _costs = server getVariable _x;
+            private _costs = server getVariable _x;
             for "_i" from 1 to _varValue do {
                 _costs = round (_costs + (_costs * (_i/840)));
             };
@@ -229,9 +229,9 @@ switch (_varName) do {
     case 'antennas': {
         antennasDead = [];
         for "_i" from 0 to (count _varvalue - 1) do {
-            _posAnt = _varvalue select _i;
-            _mrk = [mrkAntennas, _posAnt] call BIS_fnc_nearestPosition;
-            _antenna = [antennas,_mrk] call BIS_fnc_nearestPosition;
+            private _posAnt = _varvalue select _i;
+            private _mrk = [mrkAntennas, _posAnt] call BIS_fnc_nearestPosition;
+            private _antenna = [antennas,_mrk] call BIS_fnc_nearestPosition;
             {if (([antennas,_x] call BIS_fnc_nearestPosition) == _antenna) then {[_x,false] spawn A3A_fnc_blackout}} forEach citiesX;
             antennas = antennas - [_antenna];
             antennasDead pushBack _antenna;
@@ -255,12 +255,12 @@ switch (_varName) do {
     case 'prestigeOPFOR': {
         if (count citiesX != count _varValue) exitWith {};          // it'll be the same in the next one
         for "_i" from 0 to (count citiesX) - 1 do {
-            _city = citiesX select _i;
-            _dataX = A3A_townData get _city;
-            _numCiv = _dataX select 0;
-            _numVeh = _dataX select 1;
-            _prestigeOPFOR = _varvalue select _i;
-            _prestigeBLUFOR = _dataX select 3;
+            private _city = citiesX select _i;
+            private _dataX = A3A_townData get _city;
+            private _numCiv = _dataX select 0;
+            private _numVeh = _dataX select 1;
+            private _prestigeOPFOR = _varvalue select _i;
+            private _prestigeBLUFOR = _dataX select 3;
             _dataX = [_numCiv,_numVeh,_prestigeOPFOR,_prestigeBLUFOR];
             A3A_townData set [_city, _dataX];
         };
@@ -276,12 +276,12 @@ switch (_varName) do {
             } forEach citiesX;
         };
         for "_i" from 0 to (count citiesX) - 1 do {
-            _city = citiesX select _i;
-            _dataX = A3A_townData get _city;
-            _numCiv = _dataX select 0;
-            _numVeh = _dataX select 1;
-            _prestigeOPFOR = _dataX select 2;
-            _prestigeBLUFOR = _varvalue select _i;
+            private _city = citiesX select _i;
+            private _dataX = A3A_townData get _city;
+            private _numCiv = _dataX select 0;
+            private _numVeh = _dataX select 1;
+            private _prestigeOPFOR = _dataX select 2;
+            private _prestigeBLUFOR = _varvalue select _i;
             _dataX = [_numCiv,_numVeh,_prestigeOPFOR,_prestigeBLUFOR];
             A3A_townData set [_city, _dataX];
         };
@@ -306,7 +306,7 @@ switch (_varName) do {
     };
 
     case 'posHQ': {
-        _posHQ = if (count _varValue >3) then {_varValue select 0} else {_varValue};
+        private _posHQ = if (count _varValue >3) then {_varValue select 0} else {_varValue};
         {
             if (getMarkerPos _x distance _posHQ < 1000) then {
                 sidesX setVariable [_x,teamPlayer,true];
@@ -498,8 +498,8 @@ switch (_varName) do {
     case 'destroyedMilAdmins': {
         A3A_destroyedMilAdministrations = [];
         for "_i" from 0 to (count _varvalue - 1) do {
-            _posAdmin = _varvalue select _i;
-            _mrk = [milAdministrationsX, _posAdmin] call BIS_fnc_nearestPosition;
+            private _posAdmin = _varvalue select _i;
+            private _mrk = [milAdministrationsX, _posAdmin] call BIS_fnc_nearestPosition;
             private _milAdministration = [A3A_milAdministrations, _mrk] call BIS_fnc_nearestPosition;
             [_milAdministration, "LOADSTAT"] call SCRT_fnc_location_removeMilAdmin;
         };
@@ -542,25 +542,21 @@ switch (_varName) do {
     };
 
     case 'constructionsX': {
-        for "_i" from 0 to (count _varvalue) - 1 do {
-            _typeVehX = _varvalue select _i select 0;
-            _posVeh = _varvalue select _i select 1;
-            _xVectorUp = _varvalue select _i select 2;
-            _xVectorDir = _varvalue select _i select 3;
+        {
+            _x params["_typeVehX", "_posVeh", "_xVectorUp", "_xVectorDir"];
             private _veh = createVehicle [_typeVehX,[0,0,1000],[],0,"CAN_COLLIDE"];
             _veh setPosWorld _posVeh;
             _veh setVectorDirAndUp [_xVectorDir,_xVectorUp];
             constructionsToSave pushBack _veh;
-        };
+        } forEach _varvalue;
         publicVariable "constructionsToSave";
     };
 
     case 'watchpostsFIA': {
         if (count (_varValue select 0) == 2) then {
             {
-                _positionX = _x select 0;
-                _garrison = _x select 1;
-                _mrk = createMarker [format ["FIAWatchpost%1", random 1000], _positionX];
+                _x params ["_positionX", "_garrison"];
+                private _mrk = createMarker [format ["FIAWatchpost%1", random 1000], _positionX];
                 _mrk setMarkerShapeLocal "ICON";
                 _mrk setMarkerTypeLocal "A3AU_watchpost_mrk";
                 _mrk setMarkerColorLocal colorTeamPlayer;
@@ -577,9 +573,8 @@ switch (_varName) do {
     case 'roadblocksFIA': {
         if (count (_varValue select 0) == 2) then {
             {
-                _positionX = _x select 0;
-                _garrison = _x select 1;
-                _mrk = createMarker [format ["FIARoadblock%1", random 1000], _positionX];
+                _x params ["_positionX", "_garrison"];
+                private _mrk = createMarker [format ["FIARoadblock%1", random 1000], _positionX];
                 _mrk setMarkerShapeLocal "ICON";
                 _mrk setMarkerTypeLocal "A3AU_roadblock_mrk";
                 _mrk setMarkerColorLocal colorTeamPlayer;
@@ -596,10 +591,8 @@ switch (_varName) do {
     case 'aapostsFIA': {
         if (count (_varValue select 0) >= 2) then {
             {
-                _positionX = _x select 0;
-                _garrison = _x select 1;
-                _staticPositions = _x select 2;
-                _mrk = createMarker [format ["FIAAApost%1", random 1000], _positionX];
+                _x params ["_positionX", "_garrison", "_staticPositions"];
+                private _mrk = createMarker [format ["FIAAApost%1", random 1000], _positionX];
                 _mrk setMarkerShapeLocal "ICON";
                 _mrk setMarkerTypeLocal "A3AU_antiair_mrk";
                 _mrk setMarkerColorLocal colorTeamPlayer;
@@ -617,10 +610,8 @@ switch (_varName) do {
     case 'atpostsFIA': {
         if (count (_varValue select 0) >= 2) then {
             {
-                _positionX = _x select 0;
-                _garrison = _x select 1;
-                _staticPositions = _x select 2;
-                _mrk = createMarker [format ["FIAATpost%1", random 1000], _positionX];
+                _x params ["_positionX", "_garrison", "_staticPositions"];
+                private _mrk = createMarker [format ["FIAATpost%1", random 1000], _positionX];
                 _mrk setMarkerShapeLocal "ICON";
                 _mrk setMarkerTypeLocal "A3AU_antitank_mrk";
                 _mrk setMarkerColorLocal colorTeamPlayer;
@@ -638,10 +629,8 @@ switch (_varName) do {
     case 'hmgpostsFIA': {
         if (count (_varValue select 0) >= 2) then {
             {
-                _positionX = _x select 0;
-                _garrison = _x select 1;
-                _staticPositions = _x select 2;
-                _mrk = createMarker [format ["FIAHmgpost%1", random 1000], _positionX];
+                _x params ["_positionX", "_garrison", "_staticPositions"];
+                private _mrk = createMarker [format ["FIAHmgpost%1", random 1000], _positionX];
                 _mrk setMarkerShapeLocal "ICON";
                 _mrk setMarkerTypeLocal "A3AU_hmg_mrk";
                 _mrk setMarkerColorLocal colorTeamPlayer;

@@ -154,17 +154,17 @@ switch _mode do {
 
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "getMass":{
-		_massTotal = 0;
+		private _massTotal = 0;
 
 		private _objectSelected = uiNamespace getVariable "jn_object_selected";
 		
-		_loadout = (_objectSelected call jn_fnc_arsenal_cargoToArray);
+		private _loadout = (_objectSelected call jn_fnc_arsenal_cargoToArray);
 		{
-			_index = _forEachIndex;
+			private _index = _forEachIndex;
 			{
-				_item = _x select 0;
-				_amount = _x select 1;
-				_mass = ["getMassItem",[_item,_amount,_index]] call jn_fnc_vehicleArsenal;
+				private _item = _x select 0;
+				private _amount = _x select 1;
+				private _mass = ["getMassItem",[_item,_amount,_index]] call jn_fnc_vehicleArsenal;
 				_massTotal = _massTotal + _mass;
 			} forEach _x;
 		}forEach _loadout;
@@ -175,8 +175,8 @@ switch _mode do {
 	case "getMassItem":{
 		_params params ["_item","_amount","_index"];
 
-		_magCount = 1;
-		_cfg = switch _index do {
+		private _magCount = 1;
+		private _cfg = switch _index do {
 			case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK:	{configFile >> "cfgvehicles" 	>> _item >> "mass"};
 			case IDC_RSCDISPLAYARSENAL_TAB_GOGGLES:		{configFile >> "cfgglasses" 	>> _item >> "mass"};
 			case IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG;
@@ -192,7 +192,7 @@ switch _mode do {
 
 		_amount = ceil (_amount/_magCount);
 
-		_mass = (getNumber _cfg) * _amount;
+		private _mass = (getNumber _cfg) * _amount;
 		_mass;//return
 	};
 
@@ -202,31 +202,31 @@ switch _mode do {
 
 		//move CARGOMAGALL to left so we can use it there
 		{
-			_index = _x;
-			_ctrlRight = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _index);
+			private _index = _x;
+			private _ctrlRight = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _index);
 			_ctrlRight ctrlEnable true;
 			_ctrlRight ctrlSetFade 0;
 			_ctrlRight ctrlCommit 0;//FADE_DELAY;
-			_ctrlLeft = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _forEachIndex);
-			_height = ctrlPosition _ctrlLeft select 1;
-			_pos = ctrlPosition _ctrlRight;
+			private _ctrlLeft = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _forEachIndex);
+			private _height = ctrlPosition _ctrlLeft select 1;
+			private _pos = ctrlPosition _ctrlRight;
 			_pos set [1, _height];
 			_ctrlRight ctrlSetPosition _pos;
 			_ctrlRight ctrlCommit 0;
 
 		} forEach [IDCS_RIGHT];
-		_ctrlLeft = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
-		_ctrlRight = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL);
-		_pos = ctrlPosition _ctrlLeft;
+		private _ctrlLeft = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
+		private _ctrlRight = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL);
+		private _pos = ctrlPosition _ctrlLeft;
 		_pos set [1, ctrlPosition _ctrlRight select 1];
 		_ctrlRight ctrlSetPosition _pos;
 		_ctrlRight ctrlCommit 0;
 
 		//hide icons on player
 		{
-			_tab = _x;
+			private _tab = _x;
 			{
-				_ctrl = _display displayCtrl (_tab + _x);
+				private _ctrl = _display displayCtrl (_tab + _x);
 				_ctrl ctrlShow false;
 				_ctrl ctrlEnable false;
 				_ctrl ctrlRemoveAllEventHandlers "ButtonClick";
@@ -239,13 +239,13 @@ switch _mode do {
 		} forEach IDCS;
 
 		//loadbar middle
-		_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
 
 		//right background set
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG);
-		_ctrFrameRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_FRAMERIGHT;
-		_ctrBackgroundRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_BACKGROUNDRIGHT;
-		_ctrlListPos = ctrlPosition _ctrlList;
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG);
+		private _ctrFrameRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_FRAMERIGHT;
+		private _ctrBackgroundRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_BACKGROUNDRIGHT;
+		private _ctrlListPos = ctrlPosition _ctrlList;
 		_ctrlListPos set [3,(_ctrlListPos select 3)];
 		{
 			_x ctrlSetPosition _ctrlListPos;
@@ -266,49 +266,49 @@ switch _mode do {
 		_display displayAddEventHandler ["KeyUp",{['KeyUp',_this] call jn_fnc_arsenal;}];
 
 		//--- UI event handlers
-		_ctrlButtonRandom = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONRANDOM;
+		private _ctrlButtonRandom = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONRANDOM;
 		_ctrlButtonRandom ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonRandom ctrlAddEventHandler ["ButtonClick",{["Unload",[ctrlParent (_this select 0)]] call jn_fnc_vehicleArsenal;}];
 		_ctrlButtonRandom ctrlSetText localize "STR_JNA_ACT_MOVE_FROM_VEHICLE_TO_ARSENAL_BUTTON";
 		_ctrlButtonRandom ctrlSetTooltip localize "STR_JNA_ACT_MOVE_FROM_VEHICLE_TO_ARSENAL";
 
-		_ctrlButtonExport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONEXPORT;
+		private _ctrlButtonExport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONEXPORT;
 		_ctrlButtonExport ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonExport ctrlSetText "";
 
-		_ctrlButtonImport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONIMPORT;
+		private _ctrlButtonImport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONIMPORT;
 		_ctrlButtonImport ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonImport ctrlSetText "";
 
-		_ctrlArrowLeft = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWLEFT;
+		private _ctrlArrowLeft = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWLEFT;
 		_ctrlArrowLeft ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlArrowLeft ctrlAddEventHandler ["ButtonClick",{["buttonCargo",[ctrlParent (_this select 0),-1]] call jn_fnc_vehicleArsenal;}];
 
-		_ctrlArrowRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWRIGHT;
+		private _ctrlArrowRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWRIGHT;
 		_ctrlArrowRight ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlArrowRight ctrlAddEventHandler ["ButtonClick",{["buttonCargo",[ctrlParent (_this select 0),+1]] call jn_fnc_vehicleArsenal;}];
 
-		_ctrlButtonLoad = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONLOAD;
+		private _ctrlButtonLoad = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONLOAD;
 		_ctrlButtonLoad ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonLoad ctrlSetTextColor [1,0,0,1];
 		//_ctrlButtonLoad ctrladdeventhandler ["buttonclick",{["buttonLoad",[ctrlparent (_this select 0)]] call jn_fnc_vehicleArsenal;}];
 
-		_ctrlButtonSave = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONSAVE;
+		private _ctrlButtonSave = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONSAVE;
 		_ctrlButtonSave ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonSave ctrlSetTextColor [1,0,0,1];
 		//_ctrlButtonSave ctrladdeventhandler ["buttonclick",{["buttonSave",[ctrlparent (_this select 0)]] call jn_fnc_vehicleArsenal;}];
 
 		//disable annoying deselecting of tabs when you misclick
-		_ctrlMouseArea = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEAREA;
+		private _ctrlMouseArea = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEAREA;
 		_ctrlMouseArea ctrlRemoveEventHandler ["MouseButtonClick",0];
 
-		_ctrlButtonInterface = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONINTERFACE;
+		private _ctrlButtonInterface = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONINTERFACE;
 		_ctrlButtonInterface ctrlRemoveAllEventHandlers "ButtonClick";
 
 		{
-			_idc = _x;
+			private _idc = _x;
 
-			_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _idc);
+			private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _idc);
 			_ctrlList ctrlRemoveAllEventHandlers "LBSelChanged";
 			_ctrlList ctrlAddEventHandler ["MouseButtonUp",	{uiNamespace setVariable ['jna_userInput',true];}];
 			_ctrlList ctrlAddEventHandler ["LBSelChanged",	format ["
@@ -319,7 +319,7 @@ switch _mode do {
 			",_idc]];
 
 
-			_ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			_ctrlTab ctrlRemoveAllEventHandlers "ButtonClick";
 			_ctrlTab ctrlAddEventHandler ["ButtonClick",format ["['TabSelect',[ctrlparent (_this select 0),%1],true] call jn_fnc_vehicleArsenal;",_idc]];
 
@@ -335,16 +335,16 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "TabSelect": {
 		_params params ["_display","_index"];
-		_ctrlList = ctrlnull;
+		private _ctrlList = ctrlnull;
 		jnca_tab_selected = _index;
 		
 		private _objectSelected = uiNamespace getVariable "jn_object_selected";
 
-		_isSelectedLeft = _index in [IDCS_LEFT];
-		_listSelected = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select _isSelectedLeft;
+		private _isSelectedLeft = _index in [IDCS_LEFT];
+		private _listSelected = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select _isSelectedLeft;
 
 		//add items to list that are in the vehicle
-		_inventory = if(_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG) then {
+		private _inventory = if(_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG) then {
 
 			// Find compatible magazines for all primary weapons in vehicle
 			// Use toLower because modsets are bugged, eg. rhs_45Rnd_545x39_AK vs rhs_45Rnd_545X39_AK
@@ -369,10 +369,10 @@ switch _mode do {
 
 			//loop all magazines and find usable
 			//First, search mags in Arsenal
-			_magazines = [];
+			private _magazines = [];
 			{
-				_itemAvailable = _x select 0;
-				_amountAvailable = _x select 1;
+				private _itemAvailable = _x select 0;
+				private _amountAvailable = _x select 1;
 
 				if(_itemAvailable in _usableMagazines)then{
 					_magazines pushBack [_itemAvailable, _amountAvailable];
@@ -381,7 +381,7 @@ switch _mode do {
 			
 			//Then add mags in the car, but say we have none available - we'll add available number later
 			{
-				_itemAvailable = _x select 0;
+				private _itemAvailable = _x select 0;
 
 				if(_itemAvailable in _usableMagazines)then{
 					//Use addToArray to avoid duplicating the type if they're already in the arsenal
@@ -401,18 +401,18 @@ switch _mode do {
 
 		//add items to list that are in the vehicle
 		if(_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG)then{
-			_items = jnva_loadout select IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL;
+			private _items = jnva_loadout select IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL;
 
-			_itemsUnique = [];
+			private _itemsUnique = [];
 			{
 				_itemsUnique pushBackUnique (_x select 0);
 			}forEach _items;
 
-			_itemsUnique2 = [];
+			private _itemsUnique2 = [];
 			{
-				_weapons = jnva_loadout select _x;
+				private _weapons = jnva_loadout select _x;
 				{
-					_weapon = _x select 0;
+					private _weapon = _x select 0;
 					{
 
 						if(_x in _itemsUnique)then{
@@ -429,24 +429,24 @@ switch _mode do {
 			
 			private _magazineItemsInTab = [];
 			{
-				_item = _x;
-				_amount = [_items, _item] call jn_fnc_arsenal_itemCount;
+				private _item = _x;
+				private _amount = [_items, _item] call jn_fnc_arsenal_itemCount;
 				_magazineItemsInTab	= [_magazineItemsInTab, [_item,_amount]] call jn_fnc_arsenal_addToArray;
 			} forEach _itemsUnique2;
 			jnva_loadout set [_index,_magazineItemsInTab];
 
 		}else{
 			{
-				_item = _x select 0;
+				private _item = _x select 0;
 				["UpdateItemAdd",[_index,_item,0]] call jn_fnc_arsenal;
 			} forEach (jnva_loadout select _index);
 		};
 
 		{
-			_idc = _x;
-			_active = _idc == _listSelected;
+			private _idc = _x;
+			private _active = _idc == _listSelected;
 			{
-				_ctrl = _display displayCtrl (_x + _idc);
+				private _ctrl = _display displayCtrl (_x + _idc);
 				_ctrl ctrlEnable _active;
 				_ctrl ctrlSetFade ([1,0] select _active);
 				_ctrl ctrlCommit FADE_DELAY;
@@ -455,25 +455,25 @@ switch _mode do {
 
 		//show correct list
 		{
-			_idc = _x;
-			_active = _idc == _index;
-			_isLeft = _idc in [IDCS_LEFT];
-			_list = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select _isLeft;
+			private _idc = _x;
+			private _active = _idc == _index;
+			private _isLeft = _idc in [IDCS_LEFT];
+			private _list = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select _isLeft;
 
-			_ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			_ctrlTab ctrlEnable !_active;
 
 			_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _list);
 
 			if (_active) then {
-				_ctrlLineTab = _display displayCtrl ([IDC_RSCDISPLAYARSENAL_LINETABRIGHT,IDC_RSCDISPLAYARSENAL_LINETABLEFT] select _isLeft);
+				private _ctrlLineTab = _display displayCtrl ([IDC_RSCDISPLAYARSENAL_LINETABRIGHT,IDC_RSCDISPLAYARSENAL_LINETABLEFT] select _isLeft);
 
 				_ctrlLineTab ctrlSetFade 0;
-				_ctrlTabPos = ctrlPosition _ctrlTab;
+				private _ctrlTabPos = ctrlPosition _ctrlTab;
 
 				if(_isLeft)then{
-					_ctrlLineTabPosX = (_ctrlTabPos select 0) + (_ctrlTabPos select 2) - 0.01;
-					_ctrlLineTabPosY = (_ctrlTabPos select 1);
+					private _ctrlLineTabPosX = (_ctrlTabPos select 0) + (_ctrlTabPos select 2) - 0.01;
+					private _ctrlLineTabPosY = (_ctrlTabPos select 1);
 					_ctrlLineTab ctrlSetPosition [
 						safeZoneX,//_ctrlLineTabPosX,
 						_ctrlLineTabPosY,
@@ -481,8 +481,8 @@ switch _mode do {
 						ctrlPosition _ctrlTab select 3
 					];
 				}else{
-					_ctrlLineTabPosX = (ctrlPosition _ctrlList select 0) + (ctrlPosition _ctrlList select 2);
-					_ctrlLineTabPosY = (_ctrlTabPos select 1);
+					private _ctrlLineTabPosX = (ctrlPosition _ctrlList select 0) + (ctrlPosition _ctrlList select 2);
+					private _ctrlLineTabPosY = (_ctrlTabPos select 1);
 					_ctrlLineTab ctrlSetPosition [
 						_ctrlLineTabPosX,
 						_ctrlLineTabPosY,
@@ -494,15 +494,15 @@ switch _mode do {
 				ctrlSetFocus _ctrlList;
 
 				//set right item counters
-				_items = jnva_loadout select _idc;
+				private _items = jnva_loadout select _idc;
 				for "_l" from 0 to ((lnbSize _ctrlList select 0) - 1) do {
-					_dataStr = _ctrlList lnbData [_l,0];
-					_data = call compile _dataStr;
-					_item = _data select 0;
-					_amount = 0;
+					private _dataStr = _ctrlList lnbData [_l,0];
+					private _data = call compile _dataStr;
+					private _item = _data select 0;
+					private _amount = 0;
 					{
-						_itemX = _x select 0;
-						_amountX = _x select 1;
+						private _itemX = _x select 0;
+						private _amountX = _x select 1;
 						if(_itemX == _item)then{
 							_amount = _amount + _amountX;
 						}
@@ -522,7 +522,7 @@ switch _mode do {
 
 		//Show or hide background
 		{
-			_ctrl = _display displayCtrl _x;
+			private _ctrl = _display displayCtrl _x;
 			_ctrl ctrlSetFade (parseNumber !(_index in [IDCS_LEFT]));
 			_ctrl ctrlCommit FADE_DELAY;
 		} forEach [
@@ -532,7 +532,7 @@ switch _mode do {
 		];
 
 		{
-			_ctrl = _display displayCtrl _x;
+			private _ctrl = _display displayCtrl _x;
 			_ctrl ctrlSetFade (parseNumber !(_index in [IDCS_RIGHT]));
 			_ctrl ctrlCommit FADE_DELAY;
 		} forEach [
@@ -546,41 +546,41 @@ switch _mode do {
 	// This function isn't used here. Colouring is done by updateItemGui in fn_arsenal
 	case "SelectItemRight": {
 		_params params ["_display","_ctrlList","_index"];
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
-		_type = (ctrlType _ctrlList == 102);
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _type = (ctrlType _ctrlList == 102);
 
 		private _objectSelected = uiNamespace getVariable "jn_object_selected";
 
-		_maximumLoad = maxLoad _objectSelected;
+		private _maximumLoad = maxLoad _objectSelected;
 
-		_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
-		_load = _maximumLoad * (1 - progressPosition _ctrlLoadCargo);
+		private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _load = _maximumLoad * (1 - progressPosition _ctrlLoadCargo);
 
 
 		//-- Disable too heavy items
-		_rows = lnbSize _ctrlList select 0;
-		_columns = lnbSize _ctrlList select 1;
-		_colorWarning = ["IGUI","WARNING_RGB"] call bis_fnc_displayColorGet;
+		private _rows = lnbSize _ctrlList select 0;
+		private _columns = lnbSize _ctrlList select 1;
+		private _colorWarning = ["IGUI","WARNING_RGB"] call bis_fnc_displayColorGet;
 		_columns = count lnbGetColumnsPosition _ctrlList;
 
 		for "_r" from 0 to (_rows - 1) do {
-			_dataStr = _ctrlList lnbData [_r,0];
-			_data = call compile _dataStr;
-			_item = _data select 0;
-			_amount = _data select 1;
-			_grayout = false;
+			private _dataStr = _ctrlList lnbData [_r,0];
+			private _data = call compile _dataStr;
+			private _item = _data select 0;
+			private _amount = _data select 1;
+			private _grayout = false;
 
-			_min = [_index, _item] call _minItemsMember;
+			private _min = [_index, _item] call _minItemsMember;
 			if ((_amount <= _min) AND (_amount != -1) AND (_amount !=0) AND !(player call A3A_fnc_isMember)) then{_grayout = true};
 
-			_isIncompatible = _ctrlList lnbValue [_r,1];
-			_mass = _ctrlList lbValue (_r * _columns);
-			_alpha = [1.0,0.25] select (_mass > parseNumber (str _load));
-			_color = [[1,1,1,_alpha],[1,0.5,0,_alpha]] select _isIncompatible;
+			private _isIncompatible = _ctrlList lnbValue [_r,1];
+			private _mass = _ctrlList lbValue (_r * _columns);
+			private _alpha = [1.0,0.25] select (_mass > parseNumber (str _load));
+			private _color = [[1,1,1,_alpha],[1,0.5,0,_alpha]] select _isIncompatible;
 			if(_grayout)then{_color = [1,1,0,0.60];};
 			_ctrlList lnbSetColor [[_r,1],_color];
 			_ctrlList lnbSetColor [[_r,2],_color];
-			_text = _ctrlList lnbText [_r,1];
+			private _text = _ctrlList lnbText [_r,1];
 			_ctrlList lbSetTooltip [_r * _columns,[_text,_text + "\n(Not compatible with currently equipped weapons)"] select _isIncompatible];
 		};
 	};
@@ -588,13 +588,13 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "CreateList":{
 		_params params ["_display","_index","_inventory","_indexList"];		
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _indexList);
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _indexList);
 
 		lnbClear _ctrlList;
 
 		{
-			_item = _x select 0;
-			_amount = _x select 1;
+			private _item = _x select 0;
+			private _amount = _x select 1;
 			["CreateItem",[_display,_ctrlList,_index,_item,_amount]] call jn_fnc_arsenal;
 		} forEach _inventory;
 
@@ -604,7 +604,7 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "SelectItem":{
 		_params params ["_display","_ctrlList"];
-		_index = jnca_tab_selected;
+		private _index = jnca_tab_selected;
 
 		["updateItemInfo",[ _display,_ctrlList,_index]] call jn_fnc_arsenal;
 	};
@@ -615,30 +615,30 @@ switch _mode do {
 
 		private _objectSelected = uiNamespace getVariable "jn_object_selected";
 
-		_index = jnca_tab_selected;
+		private _index = jnca_tab_selected;
 
 		if(_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG)then{_index = IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL};
 
-		_indexList = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select (_index in [IDCS_LEFT]);
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _indexList);
-		_lbcursel = lbCurSel _ctrlList;
+		private _indexList = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select (_index in [IDCS_LEFT]);
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _indexList);
+		private _lbcursel = lbCurSel _ctrlList;
 
 
-		_dataStr = _ctrlList lnbData [_lbcursel,0];
-		_data = call compile _dataStr;
-		_item = _data select 0;
-		_amount = _data select 1;
+		private _dataStr = _ctrlList lnbData [_lbcursel,0];
+		private _data = call compile _dataStr;
+		private _item = _data select 0;
+		private _amount = _data select 1;
 
-		_load = 0;
-		_items = [];
+		private _load = 0;
+		private _items = [];
 
-		_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
 		//save old weight
-		_max = maxLoad _objectSelected;
+		private _max = maxLoad _objectSelected;
 
-		_amountOld = parseNumber (_ctrlList lnbText [_lbcursel,2]);
+		private _amountOld = parseNumber (_ctrlList lnbText [_lbcursel,2]);
 		//remove or add
-		_count = 1;
+		private _count = 1;
 
 		private _shift = uiNamespace getVariable ["arsenalShift", false];
 		private _ctrl = uiNamespace getVariable ["arsenalCtrl", false];
@@ -662,7 +662,7 @@ switch _mode do {
 			if (_add > 0) then {//add
 
 				//non-member limits
-				_min = [_index, _item] call _minItemsMember;
+				private _min = [_index, _item] call _minItemsMember;
 				if((_amount <= _min) AND (_amount != -1) AND !(player call A3A_fnc_isMember)) exitWith{
 					['showMessage',[_display,(localize "STR_JNA_ACT_ONLY_MEMBERS")]] call jn_fnc_arsenal;
 				};
@@ -677,7 +677,7 @@ switch _mode do {
 				};
 
 				if(_count > 0)then{
-					_mass = jnva_loadout_mass + (["getMassItem",[_item,_count,_index]] call jn_fnc_vehicleArsenal);
+					private _mass = jnva_loadout_mass + (["getMassItem",[_item,_count,_index]] call jn_fnc_vehicleArsenal);
 					if(_mass <= _max)then{
 						_ctrlList lnbSetText [[_lbcursel,2],str (_amountOld + _count)];
 
@@ -701,7 +701,7 @@ switch _mode do {
 					_ctrlList lnbSetText [[_lbcursel,2],str (_amountOld - _count)];
 
 					jnva_loadout set [_index,[jnva_loadout select _index,[_item,_count]] call jn_fnc_arsenal_removeFromArray];
-					_mass = ["getMassItem",[_item,_count,_index]] call jn_fnc_vehicleArsenal;
+					private _mass = ["getMassItem",[_item,_count,_index]] call jn_fnc_vehicleArsenal;
 					jnva_loadout_mass = jnva_loadout_mass - _mass;
 					//[_index, _item, _count] remoteExecCall ["jn_fnc_arsenal_addItem"];
 					[_index, _item, _count] call jn_fnc_arsenal_addItem; //Sparker: why execute it on all clients?
@@ -716,10 +716,10 @@ switch _mode do {
 	/////////////////////////////////////////////////////////////////////////////////////////// event
 	case "KeyDown": {
 		_params params ["_display","_key","_shift","_ctrl","_alt"];		
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
-		_return = false;
-		_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
-		_inTemplate = ctrlFade _ctrlTemplate == 0;
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _return = false;
+		private _ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
+		private _inTemplate = ctrlFade _ctrlTemplate == 0;
 
 		switch true do {
 			case (_key == DIK_ESCAPE): {
@@ -728,7 +728,7 @@ switch _mode do {
 					_ctrlTemplate ctrlCommit 0;
 					_ctrlTemplate ctrlEnable false;
 
-					_ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
+					private _ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
 					_ctrlMouseBlock ctrlEnable false;
 				} else {
 					if (true) then {["buttonClose",[_display]] spawn jn_fnc_arsenal;} else {_display closeDisplay 2;};
@@ -849,7 +849,7 @@ switch _mode do {
 
        	jnva_loadout = (_objectSelected call jn_fnc_arsenal_cargoToArray);
 
-       	_list = missionNamespace getVariable ["jnca_tab_selected",-1];
+       	private _list = missionNamespace getVariable ["jnca_tab_selected",-1];
        	if(_list != -1)then{
        		["TabSelect",[_display, _list]] call jn_fnc_vehicleArsenal;
        	};
@@ -863,10 +863,10 @@ switch _mode do {
 		jnca_tab_selected = nil;
 		//weapons
 		{
-			_list = jnva_loadout select _x;
+			private _list = jnva_loadout select _x;
 			{
-				_item = _x select 0;
-				_amount = _x select 1;
+				private _item = _x select 0;
+				private _amount = _x select 1;
 				_objectSelected addWeaponCargoGlobal [_item,_amount];
 			} forEach _list;
 		} forEach [
@@ -877,10 +877,10 @@ switch _mode do {
 
 		//items
 		{
-			_list = jnva_loadout select _x;
+			private _list = jnva_loadout select _x;
 			{
-				_item = _x select 0;
-				_amount = _x select 1;
+				private _item = _x select 0;
+				private _amount = _x select 1;
 				_objectSelected addItemCargoGlobal [_item,_amount];
 			} forEach _list;
 		} forEach [
@@ -904,11 +904,11 @@ switch _mode do {
 
 		//magazines
 		{
-			_list = jnva_loadout select _x;
+			private _list = jnva_loadout select _x;
 			{
-				_item = _x select 0;
-				_amount = _x select 1;
-				_count = getNumber (configFile >> "CfgMagazines" >> _item >> "count");
+				private _item = _x select 0;
+				private _amount = _x select 1;
+				private _count = getNumber (configFile >> "CfgMagazines" >> _item >> "count");
 
 				while{_amount>0}do{
 					_objectSelected addMagazineAmmoCargo [_item,1,_amount];
@@ -923,10 +923,10 @@ switch _mode do {
 
 		//backpack
 		{
-			_list = jnva_loadout select _x;
+			private _list = jnva_loadout select _x;
 			{
-				_item = _x select 0;
-				_amount = _x select 1;
+				private _item = _x select 0;
+				private _amount = _x select 1;
 				_objectSelected addBackpackCargoGlobal [_item,_amount];
 			} forEach _list;
 		} forEach [

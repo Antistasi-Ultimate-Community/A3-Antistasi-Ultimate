@@ -49,9 +49,9 @@ private _taskId = "RES" + str A3A_taskCount;
 [[teamPlayer,civilian],_taskId,[_text,_header,_nameDest],_posTsk,false,0,true,"run",true] call BIS_fnc_taskCreate;
 [_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
-_groupPOW = createGroup teamPlayer;
+private _groupPOW = createGroup teamPlayer;
 for "_i" from 1 to (((count _posHouse) - 1) min 6) do {
-	_unit = [_groupPOW, FactionGet(reb,"unitUnarmed"), _posHouse select _i, [], 0, "NONE"] call A3A_fnc_createUnit;
+	private _unit = [_groupPOW, FactionGet(reb,"unitUnarmed"), _posHouse select _i, [], 0, "NONE"] call A3A_fnc_createUnit;
 	[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
 	_unit allowDamage false;
 	_unit disableAI "MOVE";
@@ -88,23 +88,23 @@ if (_sideX == Invaders) then {
 		};
 	};
 } else {
-	_posVeh = [];
-	_dirVeh = 0;
-	_roads = [];
-	_radius = 20;
+	private _posVeh = [];
+	private _dirVeh = 0;
+	private _roads = [];
+	private _radius = 20;
 	while {_roads isEqualTo []} do
 		{
 		_roads = (getPos _houseX) nearRoads _radius;
 		_radius = _radius + 10;
 	};
-	_road = _roads select 0;
-	_posroad = getPos _road;
-	_roadcon = roadsConnectedTo _road; if (_roadCon isEqualTo []) then {
+	private _road = _roads select 0;
+	private _posroad = getPos _road;
+	private _roadcon = roadsConnectedTo _road; if (_roadCon isEqualTo []) then {
         Error_1("Road has no connection :%1.",position _road);
 		};
 	if (_roadCon isNotEqualTo []) then
 		{
-		_posrel = getPos (_roadcon select 0);
+		private _posrel = getPos (_roadcon select 0);
 		_dirveh = [_posroad,_posrel] call BIS_fnc_DirTo;
 	}
 	else
@@ -117,7 +117,7 @@ if (_sideX == Invaders) then {
 	_veh setDir _dirVeh;
 	sleep 15;
 	_veh allowDamage true;
-	_nul = [_veh, Occupants] call A3A_fnc_AIVEHinit;
+	[_veh, Occupants] call A3A_fnc_AIVEHinit;
 	if ((random 100 < aggressionOccupants) or (_difficultX)) then
 	{
 		_groupX = [getPos _houseX,Occupants, selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)] call A3A_fnc_spawnGroup;
@@ -130,7 +130,7 @@ if (_sideX == Invaders) then {
 	};
 	if (random 10 < 2.5) then
 	{
-		_dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
+		private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
 		[_dog] spawn A3A_fnc_guardDog;
 	};
 
@@ -151,9 +151,9 @@ if (_sideX == Occupants) then {
 		private _hrMultiplier = overallHRGain / 100;
 		private _invertedMultiplier = 2 - _hrMultiplier; 
 
-		_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
-		_hr = ceil(_countX * _invertedMultiplier);
-		_resourcesFIA = 100 * _countX;
+		private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
+		private _hr = ceil(_countX * _invertedMultiplier);
+		private _resourcesFIA = 100 * _countX;
 		[_hr,_resourcesFIA*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
 		{
@@ -179,9 +179,9 @@ if (_sideX == Occupants) then {
 		[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	} else {
 		[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
-		_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
-		_hr = _countX;
-		_resourcesFIA = 100 * _countX;
+		private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
+		private _hr = _countX;
+		private _resourcesFIA = 100 * _countX;
 		[_hr,_resourcesFIA*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 		{
 			[_countX*_bonus, _x] call A3A_fnc_addScorePlayer;
@@ -197,11 +197,11 @@ if (_sideX == Occupants) then {
 };
 
 sleep 60;
-_items = [];
-_ammunition = [];
-_weaponsX = [];
+private _items = [];
+private _ammunition = [];
+private _weaponsX = [];
 {
-	_unit = _x;
+	private _unit = _x;
 	if (_unit distance getMarkerPos respawnTeamPlayer < 150) then
 	{
 		{if (not(([_x] call BIS_fnc_baseWeapon) in unlockedWeapons)) then {_weaponsX pushBack ([_x] call BIS_fnc_baseWeapon)}} forEach weapons _unit;

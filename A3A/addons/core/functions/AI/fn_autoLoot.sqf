@@ -3,23 +3,23 @@ params ["_unit", "_truckX"];
 if ((isPlayer _unit) or (player != leader group player)) exitWith {};
 if !([_unit] call A3A_fnc_canFight) exitWith {};
 if (_unit getVariable ["helping",false]) exitWith {_unit groupChat localize "STR_chats_autoloot_rearm_heal_in_progress"};
-_rearming = _unit getVariable "rearming";
+private _rearming = _unit getVariable "rearming";
 if (_rearming) exitWith {_unit groupChat localize "STR_chats_autoloot_rearm_in_progress"; _unit setVariable ["rearming",false]};
 if (_unit == gunner _truckX) exitWith {_unit groupChat localize "STR_chats_autoloot_rearm_gun_manning"};
 if (!canMove _truckX) exitWith {_unit groupChat localize "STR_chats_autoloot_load_vehicle"};
 
-_objectsX = [];
-_hasBox = false;
-_weaponX = "";
-_weaponsX = [];
-_bigTimeOut = time + 120;
+private _objectsX = [];
+private _hasBox = false;
+private _weaponX = "";
+private _weaponsX = [];
+private _bigTimeOut = time + 120;
 _objectsX = nearestObjects [_unit, ["WeaponHolderSimulated", "GroundWeaponHolder", "WeaponHolder"], 50];
 if (_objectsX isEqualTo []) exitWith {_unit groupChat localize "STR_chats_autoloot_no_bodies"};
 
-_target = objNull;
-_distanceX = 51;
+private _target = objNull;
+private _distanceX = 51;
 {
-_objectX = _x;
+private _objectX = _x;
 if (_unit distance _objectX < _distanceX) then
 	{
 	if ((weaponCargo _objectX isNotEqualTo []) and !(_objectX getVariable ["busy",false])) then
@@ -27,8 +27,8 @@ if (_unit distance _objectX < _distanceX) then
 		_weaponsX = weaponCargo _objectX;
 		for "_i" from 0 to (count _weaponsX - 1) do
 			{
-			_potential = _weaponsX select _i;
-			_basePossible = [_potential] call BIS_fnc_baseWeapon;
+			private _potential = _weaponsX select _i;
+			private _basePossible = [_potential] call BIS_fnc_baseWeapon;
 			if ((_basePossible in allRifles) or (_basePossible in allSniperRifles) or (_basePossible in allMachineGuns) or (_potential in allMissileLaunchers) or (_potential in allRocketLaunchers)) then
 				{
 				_target = _objectX;
@@ -45,7 +45,7 @@ _target setVariable ["busy",true];
 _unit setVariable ["rearming",true];
 _unit groupChat localize "STR_chats_autoloot_start_looting";
 
-_originalLoadout = getUnitLoadout _unit;
+private _originalLoadout = getUnitLoadout _unit;
 
 removeBackpackGlobal _unit;
 removeVest _unit;
@@ -57,14 +57,14 @@ removeHeadgear _unit;
 _unit action ["GetOut",_truckX];
 [_unit] orderGetIn false;
 
-_continuar = true;
+private _continuar = true;
 
 while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "rearming") and (alive _truckX) and (_bigTimeout > time)} do
 	{
 	if (isNull _target) exitWith {_continuar = false};
 	_target setVariable ["busy",true];
 	_unit doMove (getPosATL _target);
-	_timeOut = time + 60;
+	private _timeOut = time + 60;
 	waitUntil {sleep 1; (!alive _unit) or (isNull _target) or (_unit distance _target < 3) or (_timeOut < time) or (unitReady _unit)};
 	if (_unit distance _target < 3) then
 		{
@@ -72,15 +72,15 @@ while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "re
 		sleep 3;
 		};
 	_target setVariable ["busy",false];
-	_tempPrimary = primaryWeapon _unit;
+	private _tempPrimary = primaryWeapon _unit;
 	if (_tempPrimary != "") then
 		{
-		_magazines = getArray (configFile / "CfgWeapons" / _tempPrimary / "magazines");
-		_victims = allDead select {(_x distance _unit < 51) and (!(_x getVariable ["busy",false]))};
+		private _magazines = getArray (configFile / "CfgWeapons" / _tempPrimary / "magazines");
+		private _victims = allDead select {(_x distance _unit < 51) and (!(_x getVariable ["busy",false]))};
 		_hasBox = false;
 		_distanceX = 51;
 		{
-		_victim = _x;
+		private _victim = _x;
 		if (({_x in _magazines} count (magazines _victim) > 0) and (_unit distance _victim < _distanceX)) then
 			{
 			_target = _victim;
@@ -146,7 +146,7 @@ while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "re
 	_target = objNull;
 	_distanceX = 51;
 	{
-	_objectX = _x;
+	private _objectX = _x;
 	if (_unit distance _objectX < _distanceX) then
 		{
 		if ((weaponCargo _objectX isNotEqualTo []) and !(_objectX getVariable ["busy",false])) then
@@ -154,8 +154,8 @@ while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "re
 			_weaponsX = weaponCargo _objectX;
 			for "_i" from 0 to (count _weaponsX - 1) do
 				{
-				_potential = _weaponsX select _i;
-				_basePossible = [_potential] call BIS_fnc_baseWeapon;
+				private _potential = _weaponsX select _i;
+				private _basePossible = [_potential] call BIS_fnc_baseWeapon;
 				if ((not(_basePossible in unlockedWeapons)) and ((_basePossible in allRifles) or (_basePossible in allSniperRifles) or (_basePossible in allMachineGuns) or (_potential in allMissileLaunchers) or (_potential in allRocketLaunchers))) then
 					{
 					_target = _objectX;

@@ -21,9 +21,9 @@ private _credits = [
 private _layer = "credits1" call bis_fnc_rscLayer;
 
 {
-	_title = _x param [0,""];
-	_names = _x select 1;
-	_icon = _x param [2,""];
+	private _title = _x param [0,""];
+	private _names = _x select 1;
+	private _icon = _x param [2,""];
 
 	private _formatting = "";
 	if (_title isEqualType []) then {
@@ -31,7 +31,7 @@ private _layer = "credits1" call bis_fnc_rscLayer;
 		_title = _title#0;
 	};
 
-	_text = format [[_formatting, "<t size=1.5 font='PuristaBold'>%1</t>"] select (_formatting isEqualTo ""), toUpper _title] + "<br />";
+	private _text = format [[_formatting, "<t size=1.5 font='PuristaBold'>%1</t>"] select (_formatting isEqualTo ""), toUpper _title] + "<br />";
 	_text = [
 		_text,
 		(_icon + "<br />" + _text)
@@ -43,22 +43,22 @@ private _layer = "credits1" call bis_fnc_rscLayer;
 	} forEach _names;
 
 	_text = format ["<t size='1' shadow='2'>%1</t>",_text];
-	_index = _foreachindex % 2;
+	private _index = _foreachindex % 2;
 	[_layer,_text,_index, DURATION] spawn {
 		disableSerialization;
 		params ["_layer", "_text", "_index", "_duration"];
-		_fadeTime = 0.5;
-		_time = time + _duration - _fadeTime;
+		private _fadeTime = 0.5;
+		private _time = time + _duration - _fadeTime;
 		_layer cutRsc ["RscDynamicText","plain"];
-		_display = uiNamespace getVariable ["BIS_dynamicText",displayNull];
-		_ctrlText = _display displayCtrl 9999;
+		private _display = uiNamespace getVariable ["BIS_dynamicText",displayNull];
+		private _ctrlText = _display displayCtrl 9999;
 		_ctrlText ctrlSetStructuredText parseText _text;
-		_offsetX = 0.1;
-		_offsetY = 0.3;
+		private _offsetX = 0.1;
+		private _offsetY = 0.3;
 
-		_width = safeZoneW;
-		_height = ctrlTextHeight _ctrlText;
-		_pos = [safeZoneX, safeZoneY + _offsetY,_width,_height];
+		private _width = safeZoneW;
+		private _height = ctrlTextHeight _ctrlText;
+		private _pos = [safeZoneX, safeZoneY + _offsetY,_width,_height];
 
 		_ctrlText ctrlSetPosition _pos;
 		_ctrlText ctrlSetFade 1;
@@ -69,6 +69,6 @@ private _layer = "credits1" call bis_fnc_rscLayer;
 		_ctrlText ctrlSetFade 1;
 		_ctrlText ctrlCommit _fadeTime;
 	};
-	_time = time + DELAY;
+	private _time = time + DELAY;
 	waitUntil {time > _time};
 } forEach _credits;
