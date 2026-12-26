@@ -341,7 +341,7 @@ sa_1st_antenna_swap={
 					{
 						player disableUAVConnectability [_x,false];
 					} forEach (allUnitsUAV);
-					if(count(getConnectedUAV player)>0) then {
+					if !(isNull getConnectedUAV player) then {
 						player connectTerminalToUAV objNull;
 					};
 				}

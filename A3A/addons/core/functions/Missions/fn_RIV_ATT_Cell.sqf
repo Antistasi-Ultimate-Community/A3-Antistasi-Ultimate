@@ -8,7 +8,7 @@ if (!isServer and hasInterface) exitWith {};
 
 private _fnc_createLight = {
     params [["_position", []]];
-    if (_position isEqualTo []) exitWith {};
+    if (_position isEqualTo []) exitWith { objNull };
 
     private _light = createVehicle ["#lightpoint", _position, [], 0 , "CAN_COLLIDE"];
     [_light, 8.4] remoteExecCall ["setLightBrightness", 0, _light];
@@ -96,7 +96,7 @@ if (_damagedBuildings isNotEqualTo []) then {
             private _fire = createVehicle ["test_EmptyObjectForFireBig", _damagedBuildingPos, [], 0 , "CAN_COLLIDE"];
             _fire setPosASL _realRoofHeightAsl;
 
-            private _light = [(position _fire)] call _fnc_createLight;
+            private _light = [position _fire] call _fnc_createLight;
             _effects append [_light, _fire];
         };
         _damagedBuilding animate ["door_1A_move",1];
@@ -309,7 +309,7 @@ for "_i" from 0 to _wreckCount do {
     } else {
         private _fire = createVehicle ["test_EmptyObjectForFireBig", _position, [], 0 , "CAN_COLLIDE"];
 
-        private _light = [(position _fire)] call _fnc_createLight;
+        private _light = [position _fire] call _fnc_createLight;
         _effects append [_light, _fire];
     };
 };

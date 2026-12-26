@@ -146,7 +146,7 @@ private _fnc_pickRandomFromAProbablyNotInB = {
 //Pick a weapon for the crate. Pick carefully, unless in CHAOS MODE, in which case, we just pick totally at random.
 private _fnc_pickWeapon = {
 	private _category = selectRandomWeighted _weaponLootWeighting;
-	if (isNil "_category") exitWith {};
+	if (isNil "_category") exitWith { nil };
 
 	Verbose_1("Selected Weapon Category: %1",_category);
 	//Category is in format [allX, unlockedX];
