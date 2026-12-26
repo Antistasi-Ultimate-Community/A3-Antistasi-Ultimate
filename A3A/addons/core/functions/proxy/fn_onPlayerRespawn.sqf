@@ -134,7 +134,7 @@ if (side group _newUnit == teamPlayer) then
 	{
 		params["_player"];
 		if (captive _player) then {
-			if ({if (((side _x == Occupants) or (side _x == Invaders)) and (_x distance _player < 300)) exitWith {1}} count allUnits > 0) then
+			if (allUnits findIf { (_x distance player < 300) && (side _x in[Invader, Occupants]) } != -1) then
 			{
 				[_player,false] remoteExec ["setCaptive",0,_player];
 				_player setCaptive false;

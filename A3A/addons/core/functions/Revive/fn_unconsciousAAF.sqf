@@ -7,8 +7,7 @@ private _playerNear = false;
 private _group = group _unit;
 private _side = side _unit;
 
-// This is... quite weird
-if ({if ((isPlayer _x) and {_x distance _unit < distanceSPWN2}) exitWith {1}} count allUnits != 0) then
+if (allPlayers findIf { _x distance _unit < distanceSPWN2 } != -1) then
 {
 	_playerNear = true;
 	[_unit,"heal"] remoteExec ["A3A_fnc_flagaction",0,_unit];
