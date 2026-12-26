@@ -34,7 +34,7 @@ if !assert(!isNull _config) exitWith {};
 configProperties[_config, QUOTE(isText(_x) && { configName _x regexMatch '^on(?:[A-Z][A-Za-z]+)+$/' })] apply {
     private _handler = getText _x;
     private _match = configName _x regexFind["^on(\w*?)(Event)?$/", 0];
-    if !assert(_match isNotEqualTo []) exitWith {};
+    if !assert(_match isNotEqualTo []) then { continue };
 
     _match select 0 params["", "_event", "_trigger"];
     _event = _event select 0;

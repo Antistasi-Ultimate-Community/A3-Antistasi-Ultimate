@@ -12,7 +12,7 @@ private _faction = Faction(_sideX);
 ServerInfo_1("Spawning Control Point %1",_markerX);
 
 if ((_sideX == teamPlayer) or (_sideX == sideUnknown)) exitWith {};
-if ({if ((sidesX getVariable [_x,sideUnknown] != _sideX) and (_positionX inArea _x)) exitWith {1}} count markersX >1) exitWith {};
+if (markersX findIf { (sidesX getVariable[_x, sideUnknown] != _sideX) && {_positionX inArea _x} } != -1) exitWith {};
 _vehiclesX = [];
 _soldiers = [];
 private _dogs = [];
