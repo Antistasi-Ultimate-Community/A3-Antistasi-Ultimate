@@ -13,7 +13,7 @@ private _vehiclesX = [];
 private _groups = [];
 private _soldiers = [];
 private _props = [];
-private _dogs = []; //dogs are used in fn_location_createPatrols, removing this variable will break spawn
+private _dogs = [];
 private _spawnsUsed = [];
 
 private _positionX = getMarkerPos (_markerX);
@@ -117,7 +117,10 @@ _groups append _garrisonGroups;
 _soldiers append _garrisonSoldiers;
 
 if (_patrol) then {
-	[_markerX, _positionX, _sideX, _faction, 5] call SCRT_fnc_location_createPatrols;
+	([_markerX, _positionX, _sideX, _faction, 5] call SCRT_fnc_location_createPatrols) params ["_patrolDogs", "_patrolGroups", "_patrolSoldiers"];
+	_dogs append _patrolDogs;
+	_groups append _patrolGroups;
+	_soldiers append _patrolSoldiers;
 };
 private _countX = 0;
 
