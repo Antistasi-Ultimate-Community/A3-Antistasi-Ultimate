@@ -1449,8 +1449,6 @@ switch _mode do {
 				private _radioName = getText(configFile >> "CfgWeapons" >> _return1 >> "tf_parent");
 				if(_radioName isNotEqualTo "")then{_return1 = _radioName};
 
-				_return1;
-
 				//ACRE FIX
 				_radioName = getText(configFile >> "CfgVehicles" >> _return1 >> "acre_baseClass");
 				if(_radioName isNotEqualTo "")then{_return1 = _radioName};
