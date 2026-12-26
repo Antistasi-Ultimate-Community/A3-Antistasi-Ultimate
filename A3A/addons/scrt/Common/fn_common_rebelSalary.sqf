@@ -18,7 +18,6 @@ Example:
 */
 #include "..\defines.inc"
 FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 
 params ["_resAdd"];
 
@@ -57,8 +56,6 @@ private _totalSalary = _resAdd / 4;
 		
 		[petros, "income", _paycheckText] remoteExec ["A3A_fnc_commsMP", _x];
 	} forEach _rebels;
-
-	terminate _thisScript;
 };
 
 _resAdd = _resAdd - _totalSalary;

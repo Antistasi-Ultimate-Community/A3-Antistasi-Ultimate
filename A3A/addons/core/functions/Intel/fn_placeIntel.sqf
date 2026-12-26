@@ -10,7 +10,6 @@ params["_marker", "_isLarge"];
 */
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 
 private _intelSize = ["medium", "large"] select (_isLarge);
 ServerDebug_2("Spawning %2 intel on marker %1",_marker,_intelSize);
@@ -191,5 +190,4 @@ private _ehId = _building addEventHandler ["Killed", {
 	};
 
 	_building removeEventHandler ["Killed", _ehId];
-	terminate _thisScript;
 };

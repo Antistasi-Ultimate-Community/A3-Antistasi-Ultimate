@@ -19,7 +19,6 @@
 */
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 params ["_vehicle", ["_instant", false, [true]]];
 private _fileName = "fn_logistics_unload";
 
@@ -143,15 +142,7 @@ if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 [_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
 
 if (_isLootcrate) then {
-    [_cargo] spawn {
-        params["_cargo"];
-        if (!isNil "_cargo" && {alive _cargo}) then {
-            private _timeOut = time + 10;
-            waitUntil {_timeOut < time};
-            _cargo allowDamage true;
-        };
-        terminate _thisScript;
-    };
+    [{ _this allowDamage true }, _cargo, 10] call CBA_fnc_waitAndExecute;
 };
 
 //update list
