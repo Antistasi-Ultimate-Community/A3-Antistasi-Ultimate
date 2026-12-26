@@ -190,10 +190,10 @@ if (_typeX == "rem") then {
 	sleep 1;
 	disableSerialization;
 
-	_display = findDisplay 100;
+	private _display = findDisplay 100;
 
 	if (str (_display) != "no display") then {
-		_ChildControl = _display displayCtrl 104;
+		private _ChildControl = _display displayCtrl 104;
 		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitRifle"), A3A_faction_civ get "currencySymbol"];
 		_ChildControl = _display displayCtrl 105;
 		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitMG"), A3A_faction_civ get "currencySymbol"];

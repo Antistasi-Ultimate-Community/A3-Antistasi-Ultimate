@@ -107,7 +107,7 @@ for "_i" from 0 to (random [1,2,3]) do {
 };
 
 for "_i" from 0 to (random [10,12,14]) do {
-    _firePosition2 = [
+    private _firePosition2 = [
         _roadPosition, 
         1,
         60,

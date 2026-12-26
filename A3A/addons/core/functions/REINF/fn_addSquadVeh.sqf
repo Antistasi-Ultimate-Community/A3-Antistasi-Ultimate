@@ -8,7 +8,7 @@ if ((groupId _groupX == "Watch") or (groupId _groupX == "MineF")) exitWith {[loc
 
 _veh = cursorTarget;
 
-_typeX = typeOf _veh;
+private _typeX = typeOf _veh;
 
 if ((!alive _veh) or (!canMove _veh)) exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_destroyed_veh"] call A3A_fnc_customHint;};
 if ({(alive _x) and (_x in _veh)} count allUnits > 0) exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_no_empty_veh"] call A3A_fnc_customHint;};
@@ -25,7 +25,7 @@ if ({alive _x} count units _groupX > _maxCargo) exitWith {[localize "STR_A3A_rei
 [localize "STR_A3A_reinf_addSquadVeh_header", format [localize "STR_A3A_reinf_addSquadVeh_success", groupId _groupX]] call A3A_fnc_customHint;
 playSound "A3AP_UiSuccess";
 
-_owner = _veh getVariable "owner";
+private _owner = _veh getVariable "owner";
 if (!isNil "_owner") then
 	{
 	{unassignVehicle _x; _x leaveVehicle _veh} forEach units _owner;

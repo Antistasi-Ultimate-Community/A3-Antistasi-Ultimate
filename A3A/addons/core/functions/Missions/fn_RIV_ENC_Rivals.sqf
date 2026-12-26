@@ -280,7 +280,7 @@ sleep 2.5;
 
 sleep 8;
 
-_nul = [] spawn {
+[] spawn {
 	sleep 60;
 	[
 		format [(localize "STR_rivals_intel_first_task"), ([] call SCRT_fnc_misc_getWorldName), A3A_faction_riv get "name", A3A_faction_riv get "nameLeader"], true

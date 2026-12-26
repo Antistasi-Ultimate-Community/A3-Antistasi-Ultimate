@@ -61,7 +61,7 @@ switch (true) do {
 	};
 	case (_units findIf {[_x] call A3A_fnc_canFight && {_x distance _position < 35}} != -1): {
 		if (isPlayer leader _groupX) then {
-			_owner = (leader _groupX) getVariable ["owner",leader _groupX];
+			private _owner = (leader _groupX) getVariable ["owner",leader _groupX];
 			(leader _groupX) remoteExec ["removeAllActions",leader _groupX];
 			_owner remoteExec ["selectPlayer",leader _groupX];
 			// (leader _groupX) setVariable ["owner",_owner,true];
@@ -77,11 +77,11 @@ switch (true) do {
 		markersX pushBack _marker;
 		publicVariable "markersX";
 		spawner setVariable [_marker,2,true];
-		_nul = [0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
 		_marker setMarkerTypeLocal "A3AU_roadblock_mrk";
 		_marker setMarkerColorLocal colorTeamPlayer;
 		_marker setMarkerText "";
-		_garrison = [_riflemanType] + _squadType;
+		private _garrison = [_riflemanType] + _squadType;
 		garrison setVariable [_marker,_garrison,true];
 		[_taskId, "outpostTask", "SUCCEEDED"] call A3A_fnc_taskSetState;
 		[CBA_EVENT_SERVER_CREATE_REBEL_CONTROL, [_marker, "roadblock"]] call FUNCMAIN(triggerLocalEvent);

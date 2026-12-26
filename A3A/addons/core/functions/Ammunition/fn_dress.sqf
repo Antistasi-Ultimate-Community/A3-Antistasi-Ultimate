@@ -5,7 +5,7 @@ params ["_unit"];
 
 private _loadoutOverride = param [1];
 
-_loadout = switch (side group _unit) do {
+private _loadout = switch (side group _unit) do {
 	case teamPlayer: {
 		if (toLowerANSI worldName isEqualTo "enoch") then {
 			[[],[],[],[selectRandom (FactionGet(civ,"uniforms") + FactionGet(reb,"uniforms")), []],[],[],"H_Hat_Tinfoil_F","",[],

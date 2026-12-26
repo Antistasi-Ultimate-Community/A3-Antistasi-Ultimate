@@ -97,7 +97,7 @@ if (_medicX != _unit) then
     _medicX stop false;
     _medicX forceSpeed -1;				// Not sure what this is cleaning up exactly, but whatever
     _medicX doMove getPosATL _unit;
-    _timeOut = time + 60;
+    private _timeOut = time + 60;
     waitUntil { sleep 1; !([_medicX, _unit] call _fnc_canHelp) or (unitReady _medicX) or (_medicX distance _unit <= 2) or (time > _timeOut) };
 
     // Couldn't get close enough or abandoned for some reason
@@ -115,7 +115,7 @@ if (_medicX != _unit) then
     if ((_unit getVariable ["incapacitated",false]) and (!isNull _enemy)) then
     {
         // Drag if there's better cover nearby
-        _coverX = [_unit,_enemy] call A3A_fnc_coverage;
+        private _coverX = [_unit,_enemy] call A3A_fnc_coverage;
         if (count _coverX == 3) then {
             Debug_1("Medic %1 dragging target",_medicX);
             [_medicX, _unit, _coverX] call A3A_fnc_AIdrag;

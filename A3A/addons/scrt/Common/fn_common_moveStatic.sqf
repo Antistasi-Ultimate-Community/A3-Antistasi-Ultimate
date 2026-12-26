@@ -118,8 +118,8 @@ if (_playerX distance2D _positionX < _size) then {
         staticsToSave pushBack _thingX;
         publicVariable "staticsToSave";
     };
-    _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
-    _pos = position _thingX;
+    private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
+    private _pos = position _thingX;
     if (_markersX findIf {_pos inArea _x} != -1) then {
         [(localize "STR_antistasi_actions_move_assets_static_deployed_header"), (localize "STR_antistasi_actions_move_assets_static_deployed_hint")] call A3A_fnc_customHint;
     };

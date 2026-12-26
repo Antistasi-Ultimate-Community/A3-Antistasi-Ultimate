@@ -102,7 +102,7 @@ if (side _injurer == teamPlayer) then
 			else
 			{
 				// already unconscious, check whether we're pushed into death
-				_overall = (_unit getVariable ["overallDamage",0]) + (_damage - 1);
+				private _overall = (_unit getVariable ["overallDamage",0]) + (_damage - 1);
 				if (_overall > 0.5) then
 				{
 					_unit removeAllEventHandlers "HandleDamage";

@@ -406,7 +406,7 @@ private _fnc_applyResults =
     [_sideX, _aggroMod, _aggroTime] remoteExec ["A3A_fnc_addAggression", 2];
 
     if !(_success1) then {
-        _killZones = killZones getVariable [_mrkOrigin,[]];
+        private _killZones = killZones getVariable [_mrkOrigin,[]];
         _killZones append [_mrkDest,_mrkDest];
         killZones setVariable [_mrkOrigin,_killZones,true];
     };
@@ -545,7 +545,7 @@ if (_convoyType isEqualTo "Reinforcements") then
         if (_countX <= 8) then {_taskState1 = "FAILED"};
         if (sidesX getVariable [_mrkDest,sideUnknown] == _sideX) then
         {
-            _typesX = [];
+            private _typesX = [];
             {_typesX pushBack (_x getVariable "unitType")} forEach (_reinforcementsX select {alive _x});
             [_typesX,_sideX,_mrkDest,0] remoteExec ["A3A_fnc_garrisonUpdate",2];
         };

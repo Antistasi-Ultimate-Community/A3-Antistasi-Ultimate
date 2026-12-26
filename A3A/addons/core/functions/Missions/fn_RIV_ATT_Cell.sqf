@@ -440,7 +440,7 @@ if (_emptyPos isNotEqualTo []) then {
 
 private _direction = random 360;
 //fake loot container for findEmptyPosition as it can't work with dynamic objects
-_lootContainer = ["Land_PaperBox_closed_F", (AGLToASL _lootContainerPosition)] call BIS_fnc_createSimpleObject;
+private _lootContainer = ["Land_PaperBox_closed_F", (AGLToASL _lootContainerPosition)] call BIS_fnc_createSimpleObject;
 private _lootContainerPosition = position _lootContainer;
 
 private _propsCount = round (random [1,2,4]);

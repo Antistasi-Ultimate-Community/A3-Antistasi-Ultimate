@@ -44,7 +44,7 @@ if (_potentials isNotEqualTo []) then {
 } else {
 	_countX = round random 7;
 	for "_i" from 0 to _countX do {
-		_postmp = [_positionX, 5, random 360] call BIS_Fnc_relPos;
+		private _postmp = [_positionX, 5, random 360] call BIS_Fnc_relPos;
 		_posHouse pushBack _postmp;
 	};
 };
@@ -113,8 +113,8 @@ if ({alive _x} count _POWs == 0) then {
 	private _invertedMultiplier = 2 - _hrMultiplier; 
 
 	_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
-	_hr = ceil((2 * _countX) * _invertedMultiplier);
-	_resourcesFIA = 100 * _countX*_bonus;
+	private _hr = ceil((2 * _countX) * _invertedMultiplier);
+	private _resourcesFIA = 100 * _countX*_bonus;
 	[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];

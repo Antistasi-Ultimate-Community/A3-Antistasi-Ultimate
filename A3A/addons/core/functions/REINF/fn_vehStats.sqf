@@ -32,12 +32,12 @@ if (_this select 0 == "mount") exitWith {
 		_groupX = _x;
 		_veh = objNull;
 		{
-			_owner = _x getVariable "owner";
+			private _owner = _x getVariable "owner";
 			if (!isNil "_owner") then {if (_owner == _groupX) exitWith {_veh = _x}};
 		} forEach vehicles;
 
 		if !(isNull _veh) then {
-			_transporte = true;
+			private _transporte = true;
 			if (count allTurrets [_veh, false] > 0) then {_transporte = false};
 			if (_transporte) then {
 				if (leader _groupX in _veh) then {
@@ -91,7 +91,7 @@ else
 
 _veh = objNull;
 {
-_owner = _x getVariable "owner";
+private _owner = _x getVariable "owner";
 if (!isNil "_owner") then {if (_owner == _groupX) exitWith {_veh = _x}};
 } forEach vehicles;
 if (isNull _veh) then

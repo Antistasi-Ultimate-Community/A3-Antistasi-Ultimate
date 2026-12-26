@@ -7,7 +7,7 @@ _markerX = _this select 0;
 
 _base = _this select 1;
 
-_sideX = sidesX getVariable [_base,sideUnknown];
+private _sideX = sidesX getVariable [_base,sideUnknown];
 private _faction = Faction(_sideX);
 
 if (spawner getVariable _base != 2) exitWith {false};
@@ -27,13 +27,13 @@ while {_attempts < 37} do
     _pos = [_posbase, _distanceX, _ang] call BIS_Fnc_relPos;
     if (!surfaceIsWater _pos) then
         {
-        _nearX = [markersX,_pos] call BIS_fnc_nearestPosition;
+        private _nearX = [markersX,_pos] call BIS_fnc_nearestPosition;
         if (spawner getVariable _nearX == 2) then
             {
-            _size = [_nearX] call A3A_fnc_sizeMarker;
+            private _size = [_nearX] call A3A_fnc_sizeMarker;
             if ((_pos distance (getMarkerPos _nearX)) > (_size + 100)) then
                 {
-                _road = [_pos,101] call BIS_fnc_nearestRoad;
+                private _road = [_pos,101] call BIS_fnc_nearestRoad;
                 if (isNull _road) then
                     {
                     if ({_x distance _pos < 200} count allMines == 0) then

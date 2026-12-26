@@ -7,7 +7,7 @@ private _nameOcc = FactionGet(occ,"name");
 private _nameInv = FactionGet(inv,"name");
 private _nameReb = FactionGet(reb,"name");
 if (side player isEqualTo teamPlayer) then {
-	_index =player createDiarySubject ["Tutorial", localize "STR_antistasi_journal_entry_header_tutorial_name"];
+	private _index =player createDiarySubject ["Tutorial", localize "STR_antistasi_journal_entry_header_tutorial_name"];
 	player createDiaryRecord ["Tutorial",[format [localize "STR_antistasi_journal_entry_header_tutorial_7"],format [localize "STR_antistasi_journal_entry_text_tutorial_7"]]];
 	player createDiaryRecord ["Tutorial",[format [localize "STR_antistasi_journal_entry_header_tutorial_6"],format [localize "STR_antistasi_journal_entry_text_tutorial_6"]]];
 	player createDiaryRecord ["Tutorial",[format [localize "STR_antistasi_journal_entry_header_tutorial_5"],format [localize "STR_antistasi_journal_entry_text_tutorial_5"]]];
@@ -129,7 +129,7 @@ player createDiaryRecord ["Diary",[format [localize "STR_antistasi_journal_entry
 player createDiaryRecord ["Diary",[format [localize "STR_antistasi_journal_entry_header_Default_1"],format [localize "STR_antistasi_journal_entry_text_Default_1",(call SCRT_fnc_misc_getMissionTitle)]]];
 
 // Always include the Credits. It's important!
-_index =player createDiarySubject ["Credits", localize "STR_antistasi_journal_entry_header_Credits_name"];
+private _index =player createDiarySubject ["Credits", localize "STR_antistasi_journal_entry_header_Credits_name"];
 player createDiaryRecord ["Credits",[format [localize "STR_antistasi_journal_entry_header_Credits_3"],format [localize "STR_antistasi_journal_entry_text_Credits_3"]]];
 player createDiaryRecord ["Credits",[format [localize "STR_antistasi_journal_entry_header_Credits_2"],format [localize "STR_antistasi_journal_entry_text_Credits_2"]]];
 player createDiaryRecord ["Credits",[format [localize "STR_antistasi_journal_entry_header_Credits_1"],format [localize "STR_antistasi_journal_entry_text_Credits_1"]]];

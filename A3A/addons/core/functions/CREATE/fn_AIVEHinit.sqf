@@ -154,7 +154,7 @@ if (_side == civilian) then {
 	_veh addEventHandler ["HandleDamage", {
 		private _veh = _this select 0;
 		if (side(_this select 3) == teamPlayer) then {
-			_driverX = driver _veh;
+			private _driverX = driver _veh;
 			if (side group _driverX == civilian) then {_driverX leaveVehicle _veh};
 			_veh removeEventHandler ["HandleDamage", _thisEventHandler];
 		};

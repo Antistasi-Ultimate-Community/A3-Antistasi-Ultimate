@@ -5,7 +5,7 @@ if (count _pos == 0) then {_pos = _this select 0};
 
 private _countX = 300;
 while {_countX > 0} do {
-	if !([_pos] call A3A_fnc_isBuildingPosition) then {_exit = true};
+	if !([_pos] call A3A_fnc_isBuildingPosition) then { continue };
 	_pos = _pos getPos [31,random 360];
 	_countX = _countX - 1;
 };

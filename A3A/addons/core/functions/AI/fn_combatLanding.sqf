@@ -118,7 +118,7 @@ while {_interval < 0.9999} do
     if(_angleDiff < -_angleStep) then {_angleDiff = -_angleStep;};
 
     //Calculating the height and back value needed
-    _backFactor = -tan (_angleDiff);
+    private _backFactor = -tan (_angleDiff);
     _vectorUp = _vectorUp vectorAdd (_vectorDir vectorMultiply _backFactor);
 
     _heightDiff = (sin (_angleIs + _angleDiff)) - (_vectorDir select 2);
@@ -148,7 +148,7 @@ while {_interval < 0.9999} do
     _velocityVector = (vectorNormalized _velocityVector) vectorMultiply (_initialSpeed * (1 - _interval));
 
     if(!canMove _helicopter || !alive _driver) exitWith {};
-    _dam = damage _helicopter;
+    private _dam = damage _helicopter;
     if ((getPos _helicopter select 2) < 0.25 ) exitWith{_helicopter setDamage 0; sleep 1; _helicopter setDamage _dam;};
 };
 sleep 0.1;

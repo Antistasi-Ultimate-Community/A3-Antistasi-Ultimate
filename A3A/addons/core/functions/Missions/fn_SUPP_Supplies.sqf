@@ -38,7 +38,7 @@ _truckX allowDamage false;
 [_truckX] call A3A_Logistics_fnc_addLoadAction;
 _truckX addAction ["Delivery infos",
 	{
-		_text = format [localize "STR_A3A_Missions_SUPP_Supplies_tip",(_this select 0) getVariable "destinationX"];
+		private _text = format [localize "STR_A3A_Missions_SUPP_Supplies_tip",(_this select 0) getVariable "destinationX"];
 		[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", _text] remoteExecCall ["A3A_fnc_customHint",_this select 2];
 	},
 	nil,
@@ -97,7 +97,7 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 		_groupX2WP setWaypointSpeed "FULL";
 	};
 
-	{_friendX = _x;
+	{private _friendX = _x;
 		if (captive _friendX) then {
 			[_friendX,false] remoteExec ["setCaptive",0,_friendX];
 			_friendX setCaptive false;

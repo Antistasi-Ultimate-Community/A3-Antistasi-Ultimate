@@ -129,7 +129,7 @@ private _engineEhId = _vehicleToCharge addEventHandler
 
     private _chargePos = getPosWorld _charge;
     deleteVehicle _charge;
-    _chargeScripted = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
+    private _chargeScripted = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
     _chargeScripted setPosWorld _chargePos;
     _chargeScripted setDamage 1;
     

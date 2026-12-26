@@ -7,7 +7,7 @@ private _occupiedX = _groupX getVariable ["occupiedX",[]];
 private _exit = false;
 
 {
-_bld = _x;
+private _bld = _x;
 {
 if !(_x in _occupiedX) then
 	{
@@ -22,7 +22,7 @@ if (_buildingPos isEqualTo []) exitWith {};
 if (count _unitsX > count _buildingPos) then {_buildingPos resize (count _unitsX)};
 _groupX setVariable ["occupiedX",_occupiedX];
 {
-_pos = _buildingPos select _forEachIndex;
+private _pos = _buildingPos select _forEachIndex;
 if (isNil "_pos") exitWith {};
 _x setVariable ["maneuvering",true];
 _x disableAI "TARGET";
@@ -35,7 +35,7 @@ _x doMove _pos;
 [_x,_pos] spawn
 	{
 	params ["_unit", "_pos"];
-	_timeOut = time + 60;
+	private _timeOut = time + 60;
 	waitUntil {sleep 1; (_unit distance _pos < 1.5) or !(alive _unit) or (time > _timeOut) or !(_unit getVariable ["maneuvering",false])};
 	_unit enableAI "TARGET";
 	_unit enableAI "AUTOTARGET";

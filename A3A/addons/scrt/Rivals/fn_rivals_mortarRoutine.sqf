@@ -53,7 +53,7 @@ _mortar setVariable ["Callsign", _supportName, true];
 Info_1("Number of rounds: %1",str _numberOfRounds);
 
 //A function to repeatedly fire onto a target without loops by using an EH
-_fn_executeMortarFire =
+private _fn_executeMortarFire =
 {
     params ["_mortar"];
 

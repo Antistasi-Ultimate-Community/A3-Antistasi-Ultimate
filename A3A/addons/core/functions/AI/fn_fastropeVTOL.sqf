@@ -72,7 +72,7 @@ while {_interval < 0.7777} do
     if(_angleDiff < -_angleStep) then {_angleDiff = -_angleStep;};
 
     //Calculating the height and back value needed
-    _backFactor = -tan (_angleDiff);
+    private _backFactor = -tan (_angleDiff);
     _vectorUp = _vectorUp vectorAdd (_vectorDir vectorMultiply _backFactor);
 
     _heightDiff = (sin (_angleIs + _angleDiff)) - (_vectorDir select 2);

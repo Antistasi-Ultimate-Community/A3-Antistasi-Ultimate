@@ -23,7 +23,7 @@ private _shape = selectRandom [
 
 private _fakeObject = "Land_HelipadEmpty_F" createVehicleLocal _position;
 
-_effectEmitter = "#particlesource" createVehicleLocal position _fakeObject;
+private _effectEmitter = "#particlesource" createVehicleLocal position _fakeObject;
 _effectEmitter setParticleClass "ObjectDestructionShardsBurning"; 
 _effectEmitter setParticleCircle [0, [0, 0, 0]];
 _effectEmitter setParticleParams [ 

@@ -170,7 +170,7 @@ _groups pushBack _groupVehR;
 _vehicles pushBack _vehR;
 
 //moving to crash site
-_reapirTruckWP = _groupVehR addWaypoint [_posCrash, 0];
+private _reapirTruckWP = _groupVehR addWaypoint [_posCrash, 0];
 _reapirTruckWP setWaypointType "MOVE";
 _reapirTruckWP setWaypointBehaviour "SAFE";
 Debug_3("Transport Vehicle: %1, Crew: %2, Waypoint: %3",_typeVeh,_vehCrewR,_posCrash);
@@ -181,7 +181,7 @@ Debug_3("Waiting until %1 is destroyed or %2 has reached %1, or mission expires 
 ///////////////////////////
 
 //creating local for spawning heli crew/cuard
-_mrkCrash = createMarkerLocal [format ["%1patrolarea", floor random 100], _posCrash];
+private _mrkCrash = createMarkerLocal [format ["%1patrolarea", floor random 100], _posCrash];
 _mrkCrash setMarkerShapeLocal "RECTANGLE";
 _mrkCrash setMarkerSizeLocal [20,20];
 _mrkCrash setMarkerTypeLocal "hd_warning";
@@ -218,7 +218,7 @@ if !(_typeVehH in (_faction get "vehiclesHelisLight")) then {
 
 //spawning pilots
 _typeGroup = [_faction get "unitPilot", _faction get "unitPilot"];
-_pilots = [_posCrash,_sideX,_typeGroup] call A3A_fnc_spawnGroup;
+private _pilots = [_posCrash,_sideX,_typeGroup] call A3A_fnc_spawnGroup;
 {[_x,""] call A3A_fnc_NATOinit} forEach units _pilots;
 _groups pushBack _pilots;
 [_heli, _sideX] call A3A_fnc_AIVEHinit;

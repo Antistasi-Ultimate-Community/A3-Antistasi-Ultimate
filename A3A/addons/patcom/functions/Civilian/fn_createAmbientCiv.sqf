@@ -179,7 +179,7 @@ for "_i" from 1 to _numCiv do {
 
         // Actions to do during the evening hours of spawn.
         if (_dayState == "EVENING" || {_dayState == "NIGHT"}) then {
-            _light = [_building] call A3A_fnc_createRoomLight;
+            private _light = [_building] call A3A_fnc_createRoomLight;
             _lightSources pushBack _light;
         };
 
@@ -189,7 +189,7 @@ for "_i" from 1 to _numCiv do {
                 private _soundSource = [_building] call A3A_fnc_createMusicSource;
                 _soundSources pushBack _soundSource;
             };
-            _light = [_building] call A3A_fnc_createRoomLight;
+            private _light = [_building] call A3A_fnc_createRoomLight;
             _lightSources pushBack _light;
         };
 

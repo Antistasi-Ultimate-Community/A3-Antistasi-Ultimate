@@ -13,7 +13,7 @@ private _typeTruck = FactionGet(reb,"vehiclesTruck") # 0;
 private _costs = 2*(server getVariable _typeExp) + ([_typeTruck] call A3A_fnc_vehiclePrice);
 [-2,(-1*_costs)] remoteExec ["A3A_fnc_resourcesFIA",2];
 
-_index = _mine call jn_fnc_arsenal_itemType;
+private _index = _mine call jn_fnc_arsenal_itemType;
 [_index,_mine,_quantity] call jn_fnc_arsenal_removeItem;
 
 private _mrk = createMarker [format ["Minefield%1", random 1000], _positionTel];
@@ -54,7 +54,7 @@ if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0
 	{
 	if (isPlayer leader _groupX) then
 		{
-		_owner = (leader _groupX) getVariable ["owner",leader _groupX];
+		private _owner = (leader _groupX) getVariable ["owner",leader _groupX];
 		(leader _groupX) remoteExec ["removeAllActions",leader _groupX];
 		_owner remoteExec ["selectPlayer",leader _groupX];
 		// (leader _groupX) setVariable ["owner",_owner,true];

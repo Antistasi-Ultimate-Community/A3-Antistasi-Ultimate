@@ -13,7 +13,7 @@ _engineerX doMove (getPos _building);
 
 while {true} do {
 	if !([_engineerX] call A3A_fnc_canFight) exitWith {};
-	_arrayObjs = lineIntersectsObjs [(eyePos _engineerX),(_engineerX modelToWorld [0,3,0]),objNull,_engineerX,false,32];
+	private _arrayObjs = lineIntersectsObjs [(eyePos _engineerX),(_engineerX modelToWorld [0,3,0]),objNull,_engineerX,false,32];
 	if (_building in _arrayObjs) exitWith {};
 	if (_engineerX distance _building < 3) exitWith {};
 	sleep 1;

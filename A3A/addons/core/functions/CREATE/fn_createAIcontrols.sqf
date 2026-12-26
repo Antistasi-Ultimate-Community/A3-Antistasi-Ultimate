@@ -17,7 +17,7 @@ _vehiclesX = [];
 _soldiers = [];
 private _dogs = [];
 private _groups = [];
-_pilots = [];
+private _pilots = [];
 _conquered = false;
 _groupX = grpNull;
 private _useVehicle = false;
@@ -259,7 +259,7 @@ if (_leave) exitWith {};
 
 { _x setVariable ["originalPos", getPos _x] } forEach _vehiclesX;
 
-_spawnStatus = 0;
+private _spawnStatus = 0;
 while {(spawner getVariable _markerX != 2) and ({[_x,_markerX] call A3A_fnc_canConquer} count _soldiers > 0)} do
 {
     if ((spawner getVariable _markerX == 1) and (_spawnStatus != spawner getVariable _markerX)) then
@@ -315,7 +315,7 @@ if (spawner getVariable _markerX != 2) then
     {
         if (_winner == Invaders) then
         {
-            _nul = [-5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [-5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
             sidesX setVariable [_markerX,Invaders,true];
         }
         else
@@ -329,12 +329,12 @@ if (spawner getVariable _markerX != 2) then
         if (_winner == Occupants) then
         {
             sidesX setVariable [_markerX,Occupants,true];
-            _nul = [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
         }
         else
         {
             sidesX setVariable [_markerX,teamPlayer,true];
-            _nul = [0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
         };
     };
 };
@@ -358,7 +358,7 @@ waitUntil {sleep 1;(spawner getVariable _markerX == 2)};
 
 if (_conquered) then
 {
-    _indexX = controlsX find _markerX;
+    private _indexX = controlsX find _markerX;
     if (_indexX > defaultControlIndex) then
     {
         _timeLimit = 120;//120

@@ -23,7 +23,7 @@ if(_vehicle in OccAndInv("vehiclesTanks")) exitWith {[_faction get "groupTierAT"
 //If AA-tank, select AA team
 if(_vehicle in OccAndInv("vehiclesAA")) exitWith {[_faction get "groupTierAA"] call SCRT_fnc_unit_getTiered};
 
-_result = "";
+private _result = "";
 //If no vehicle return preference
 if(_vehicle == "") then
 {
@@ -32,7 +32,7 @@ if(_vehicle == "") then
 else
 {
   //Check vehicle seats
-  _vehicleSeats = ([_vehicle, true] call BIS_fnc_crewCount) - ([_vehicle, false] call BIS_fnc_crewCount);
+  private _vehicleSeats = ([_vehicle, true] call BIS_fnc_crewCount) - ([_vehicle, false] call BIS_fnc_crewCount);
   if(_vehicleSeats >= 8) then
   {
     _result = _preference;

@@ -2,7 +2,7 @@
 FIX_LINE_NUMBERS()
 #define OccAndInv(VEH) (FactionGet(occ,VEH) + FactionGet(inv,VEH))
 
-_veh = cursorTarget;
+private _veh = cursorTarget;
 
 if (isNull _veh) exitWith {[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_not_looking_at_veh"] call SCRT_fnc_misc_deniedHint;};
 if (!alive _veh) exitWith {[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_destroyed"] call SCRT_fnc_misc_deniedHint;};
@@ -46,7 +46,7 @@ if (!(_veh isKindOf "Air")) exitWith {
 	[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_air_only"] call SCRT_fnc_misc_deniedHint;
 };
 
-_typeX = typeOf _veh;
+private _typeX = typeOf _veh;
 
 if (isClass (configFile >> "CfgVehicles" >> _typeX >> "assembleInfo")) then {
 	if ((getArray (configFile >> "CfgVehicles" >> _typeX >> "assembleInfo" >> "dissasembleTo")) isNotEqualTo []) then {

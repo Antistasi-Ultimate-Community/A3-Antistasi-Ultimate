@@ -41,12 +41,12 @@ _cityConfigs apply {
 		_numCiv = (count (nearestObjects [_pos, ["house"], _size]));
 	};
 
-	_roads = nearestTerrainObjects [_pos, ["MAIN ROAD", "ROAD", "TRACK"], _size, true, true];
+	private _roads = nearestTerrainObjects [_pos, ["MAIN ROAD", "ROAD", "TRACK"], _size, true, true];
 	if (_roads isNotEqualTo []) then {
 		// Move marker position to the nearest road, if any
 		_pos = _roads select 0;
 	};
-	_numVeh = (count _roads) min (_numCiv / 3);
+	private _numVeh = (count _roads) min (_numCiv / 3);
 
 	// Aim here is to give a bit of natural variance to the initial support values, e.g each city will have varying gov/reb support
 	private _supportGov = round (random [90, 95, 100]);

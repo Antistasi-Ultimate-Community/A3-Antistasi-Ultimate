@@ -143,7 +143,7 @@ if (_powCd == 0) then {
 		private _buildingPosIndex = selectRandom _powPositions;
 		private _buildingPosition = _buildingPositions select _buildingPosIndex;
 
-		_unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
 		_unit allowDamage false;
 		[_unit,true] remoteExec ["setCaptive",0,_unit];
 		_unit setCaptive true;

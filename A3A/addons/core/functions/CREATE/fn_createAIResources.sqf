@@ -26,7 +26,7 @@ private _faction = Faction(_sideX);
 private _isFIA = random 10 > (tierWar + difficultyCoef) and {!(_frontierX)};
 
 if (_frontierX) then {
-	_roads = _positionX nearRoads _size;
+	private _roads = _positionX nearRoads _size;
 	if (_roads isNotEqualTo []) then
 	{
 		private _dist = 0;

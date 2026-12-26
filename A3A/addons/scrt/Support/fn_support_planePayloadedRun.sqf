@@ -70,12 +70,12 @@ switch (supportType) do {
 	};
 };
 
-_wp2 = group _plane addWaypoint [_positionDestination, 1];
+private _wp2 = group _plane addWaypoint [_positionDestination, 1];
 if (!_isHelicopter) then { _wp2 setWaypointSpeed "LIMITED" };
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true", "isSupportMarkerPlacingLocked=false;publicVariable 'isSupportMarkerPlacingLocked';"];
 
-_wp3 = group _plane addWaypoint [_finPosition, 2];
+private _wp3 = group _plane addWaypoint [_finPosition, 2];
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointSpeed "FULL";
 

@@ -45,7 +45,7 @@ private _objStringCargo = str _cargo splitString ":" joinString "";
 private _objStringVehicle = str _vehicle splitString ":" joinString "";
 
 //update list of nodes on vehicle
-_updateList = {
+private _updateList = {
     params ["_vehicle", "_node"];
     private _list = _vehicle getVariable [QGVAR(Nodes),[]];
     private _index = _list find _node;
@@ -143,7 +143,7 @@ if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 [_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
 
 if (_isLootcrate) then {
-    _nil = [_cargo] spawn {
+    [_cargo] spawn {
         params["_cargo"];
         if (!isNil "_cargo" && {alive _cargo}) then {
             private _timeOut = time + 10;

@@ -44,7 +44,7 @@ if (_riflemanType in _garrison) then {
     [_veh, teamPlayer] call A3A_fnc_AIVEHinit;
 };
 
-_groupX = [_positionX, teamPlayer, _garrison,true,false] call A3A_fnc_spawnGroup;
+private _groupX = [_positionX, teamPlayer, _garrison,true,false] call A3A_fnc_spawnGroup;
 private _groupXUnits = units _groupX;
 
 {
@@ -71,7 +71,7 @@ if ({alive _x} count units _groupX == 0) then {
 	roadblocksFIA = roadblocksFIA - [_markerX]; publicVariable "roadblocksFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	_nul = [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_roadblock_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };

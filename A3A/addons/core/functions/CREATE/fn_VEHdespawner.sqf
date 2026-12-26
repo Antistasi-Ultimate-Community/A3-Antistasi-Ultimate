@@ -1,5 +1,3 @@
-#pragma hemtt ignore_variables ["_thisScript"]
-_filename = "fn_VEHdespawner";
 params ["_veh", ["_checkNonRebel", false]];
 
 if (_veh getVariable ["ownerSide", teamPlayer] == teamPlayer) exitWith {};			// don't use this for rebel vehicles

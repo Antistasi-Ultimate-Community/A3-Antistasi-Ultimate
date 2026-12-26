@@ -186,7 +186,7 @@ Info("Setting things in motion...");
 
 if (dateToNumber date < _dateLimitNum) then {
 	for "_i" from 0 to round (random [3,5,6]) do {
-		_firePosition = [
+		private _firePosition = [
 			_startingRoadPosition, 
 			1,
 			20,

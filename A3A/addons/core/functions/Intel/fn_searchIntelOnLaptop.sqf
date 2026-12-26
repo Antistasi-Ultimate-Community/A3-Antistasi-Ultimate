@@ -230,7 +230,7 @@ while {_pointSum <= _neededPoints} do
     }
     else
     {
-        _UAVHacker = (_playerList findIf {_x getUnitTrait "UAVHacker"} != -1);
+        private _UAVHacker = (_playerList findIf {_x getUnitTrait "UAVHacker"} != -1);
         if(_UAVHacker) then
         {
             _pointSum = _pointSum + ((_pointsPerSecond * 2) * _timeDiff);

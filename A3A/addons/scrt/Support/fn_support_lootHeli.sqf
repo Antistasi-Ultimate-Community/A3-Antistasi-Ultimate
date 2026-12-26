@@ -54,7 +54,7 @@ _wp1 setWaypointType "MOVE";
 _wp1 setWaypointSpeed "NORMAL";
 _wp1 setWaypointBehaviour "CARELESS";
 
-_wp2 = group _heli addWaypoint [_intermediatePosition, 1];
+private _wp2 = group _heli addWaypoint [_intermediatePosition, 1];
 _wp2 setWaypointSpeed "LIMITED";
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true", "(vehicle this) flyInHeight 40;"];
@@ -72,7 +72,7 @@ if (!alive _heli || !(canMove _heli) || {!([(driver _heli)] call A3A_fnc_canFigh
 	};
 };
 
-_wp3 = group _heli addWaypoint [_positionDestination, 2];
+private _wp3 = group _heli addWaypoint [_positionDestination, 2];
 _wp3 setWaypointSpeed "NORMAL";
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointStatements ["true", "isSupportMarkerPlacingLocked=false;publicVariable 'isSupportMarkerPlacingLocked'"];
@@ -140,17 +140,17 @@ _lootCrate attachTo [_para, [0, 0, -1.2]];
 	detach _obj;
 	
 	//mark landing with smoke
-	_smokeShell = (selectRandom _smokeShellVariants) createVehicle (position _obj);
+	private _smokeShell = (selectRandom _smokeShellVariants) createVehicle (position _obj);
 
 	if(sunOrMoon < 1) then {
 		private _chemlightVariants = ["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"];
-		_chemLight = (selectRandom _chemlightVariants) createVehicle (position _obj);
+		private _chemLight = (selectRandom _chemlightVariants) createVehicle (position _obj);
 	};
 	
 	if (!isNull _para) then {deleteVehicle _para};
 };
 
-_wp4 = group _heli addWaypoint [_finPosition, 4];
+private _wp4 = group _heli addWaypoint [_finPosition, 4];
 _wp4 setWaypointType "MOVE";
 _wp4 setWaypointSpeed "FULL";
 _wp4 setWaypointStatements ["true", "(vehicle this) flyInHeight 100;"];

@@ -47,7 +47,7 @@ private _relativePositions = [];
     };
 } forEach _relativePositions;
 
-_wp3 = group _plane addWaypoint [_finPosition, 3];
+private _wp3 = group _plane addWaypoint [_finPosition, 3];
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointSpeed "FULL";
 

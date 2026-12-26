@@ -78,22 +78,22 @@ if (_isLand) then {
 }
 else
 {
-	_landPos = if (_vehicleType isKindOf "Helicopter") then {[_posDest, 0, 300, 10, 0, 0.20, 0,[],[[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos} else {[0,0,0]};
+	private _landPos = if (_vehicleType isKindOf "Helicopter") then {[_posDest, 0, 300, 10, 0, 0.20, 0,[],[[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos} else {[0,0,0]};
 	Debug_1("Landpos air = %1",_landPos);
 	if (_landPos isNotEqualTo [0,0,0]) then
 	{
 		_landPos set [2, 0];
 		_landpad = createVehicle ["Land_HelipadEmpty_F", _landpos, [], 0, "NONE"];
-		_landWP = _crewGroup addWaypoint [_landpos, 0];
+		private _landWP = _crewGroup addWaypoint [_landpos, 0];
 		_landWP setWaypointType "TR UNLOAD";
 		_landWP setWaypointStatements ["true", "if !(local this) exitWith {}; (vehicle this) land 'GET OUT'"];
 		_landWP setWaypointBehaviour "CARELESS";
-		_returnWP = _crewGroup addWaypoint [_posOrigin, 50];
+		private _returnWP = _crewGroup addWaypoint [_posOrigin, 50];
 		_returnWP setWaypointStatements ["true", "if (!local this or !alive this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
 
-		_getoutWP = _cargoGroup addWaypoint [_landpos, 0];
+		private _getoutWP = _cargoGroup addWaypoint [_landpos, 0];
 		//_getoutWP setWaypointType "GETOUT";
-		_reinfWP = _cargoGroup addWaypoint [_posDest, 0];
+		private _reinfWP = _cargoGroup addWaypoint [_posDest, 0];
 		_reinfWP setWaypointBehaviour "AWARE";
 		_landWP synchronizeWaypoint [_getoutWP];
 	}

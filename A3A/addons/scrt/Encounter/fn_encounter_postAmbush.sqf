@@ -117,7 +117,7 @@ _crashedVehicle setFuel 0;
 _vehicles pushBack _crashedVehicle;
 
 for "_i" from 0 to (random [3,5,6]) do {
-    _firePosition = [
+    private _firePosition = [
         _roadPosition, 
         2,
         25,
