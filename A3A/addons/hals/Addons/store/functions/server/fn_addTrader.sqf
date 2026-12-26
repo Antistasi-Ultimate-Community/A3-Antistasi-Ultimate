@@ -64,7 +64,7 @@ try {
 		private _configCategory = configFile >> "cfgHALsAddons" >> "cfgHALsStore" >> "categories" >> _category;
 		private _items = "true" configClasses (_configCategory) apply {configName _x};
 
-		private _duplicateClass = {_classes find _x > -1} count _items > 0;
+		private _duplicateClass = _items findIf {_classes find _x > -1} != -1;
 		private _duplicateItem = (count (_items arrayIntersect _items) isNotEqualTo count _items);
 		// if (_duplicateClass || _duplicateItem) then {
 			// throw [format ["Duplicate items [category: %1, type: %2]", toUpper _x, toUpper (_traderType select 0)], __LINE__];

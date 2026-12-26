@@ -68,7 +68,7 @@ if (!_isHQ && _nearAirfields isEqualTo []) exitWith {
     [localize "STR_A3A_Base_sellVehicle_header", localize "STR_A3A_Base_sellVehicle_err0.1"] remoteExecCall ["SCRT_fnc_misc_deniedHint",_player];
 };
 
-if ({isPlayer _x} count crew _veh > 0) exitWith {
+if (crew _veh findIf {isPlayer _x} != -1) exitWith {
     [localize "STR_A3A_Base_sellVehicle_header", localize "STR_A3A_Base_sellVehicle_err1"] remoteExecCall ["SCRT_fnc_misc_deniedHint",_player];
 };
 

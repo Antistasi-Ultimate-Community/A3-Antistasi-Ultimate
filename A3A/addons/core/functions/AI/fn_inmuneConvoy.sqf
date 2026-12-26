@@ -54,7 +54,7 @@ while {alive _veh} do
 					// Stop running this shit once we reached the destination
 					_stuckHacks = false;
 				};
-				if ({_x distance _newPos < 500} count (allPlayers - (entities "HeadlessClient_F")) == 0) then
+				if ((allPlayers - (entities "HeadlessClient_F")) findIf {_x distance _newPos < 500} == -1) then
 					{
 					private _bridges = nearestObjects [_newPos, ["Land_Bridge_01_PathLod_F","Land_Bridge_Asphalt_PathLod_F","Land_Bridge_Concrete_PathLod_F","Land_Bridge_HighWay_PathLod_F","Land_BridgeSea_01_pillar_F","Land_BridgeWooden_01_pillar_F"], 50];
 					if (_bridges isNotEqualTo []) then

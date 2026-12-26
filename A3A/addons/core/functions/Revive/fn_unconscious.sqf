@@ -85,7 +85,7 @@ if (isPlayer _unit) then {
 	} forEach units group _unit;
 }
 else {
-	if ({isPlayer _x} count units  group _unit > 0) then {_inPlayerGroup = true};
+	if (units group _unit findIf {isPlayer _x} != -1) then {_inPlayerGroup = true};
 	_unit stop true;
 	if (_inPlayerGroup) then {
 		[_unit,"heal1"] remoteExec ["A3A_fnc_flagaction",0,_unit];

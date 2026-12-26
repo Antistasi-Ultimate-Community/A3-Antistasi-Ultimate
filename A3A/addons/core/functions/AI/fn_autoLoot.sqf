@@ -81,7 +81,7 @@ while {_continuar and ([_unit] call A3A_fnc_canFight) and (_unit getVariable "re
 		_distanceX = 51;
 		{
 		private _victim = _x;
-		if (({_x in _magazines} count (magazines _victim) > 0) and (_unit distance _victim < _distanceX)) then
+		if (((magazines _victim) findIf {_x in _magazines} != -1) and (_unit distance _victim < _distanceX)) then
 			{
 			_target = _victim;
 			_hasBox = true;

@@ -342,7 +342,7 @@ private _timeOut = time + 1200;
 waitUntil { 
     sleep 5; 
     time > _timeOut || 
-    { {alive _x} count _vehicles == 0 || 
+    { _vehicles findIf {alive _x} == -1 || 
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D (getPos _crater) < 1400} == -1}
 }};
 

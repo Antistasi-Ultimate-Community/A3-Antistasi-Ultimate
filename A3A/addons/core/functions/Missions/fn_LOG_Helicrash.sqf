@@ -341,7 +341,7 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
     private _cargoTimeout = time + (random [40,60,80]);
     waitUntil{sleep 1; time > _cargoTimeout };
 
-    if(({alive _x} count units _cargoVehicleGroup) > 0) then {
+    if(units _cargoVehicleGroup findIf { alive _x } != -1) then {
         Info("Putting pilot in bodybag.");
         private _bodyBag = createVehicle  ["Land_Bodybag_01_black_F", position _pilot, [], 0, "CAN_COLLIDE"];
         _effectsAndProps pushBack _bodyBag;
@@ -353,7 +353,7 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
     _cargoTimeout = time + (random [40,60,80]);
     waitUntil{sleep 1; time > _cargoTimeout };
 
-    if(({alive _x} count units _cargoVehicleGroup) > 3 && {alive _cargoVehicle}) then {
+    if (alive _cargoVehicle && {{alive _x} count units _cargoVehicleGroup > 3}) then {
         Info("Putting ammobox inside truck");
 
         private _return = [_cargoVehicle, _box] call A3A_Logistics_fnc_canLoad;

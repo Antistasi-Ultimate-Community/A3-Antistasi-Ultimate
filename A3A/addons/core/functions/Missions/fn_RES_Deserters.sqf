@@ -171,9 +171,9 @@ if (count _soldersPatrol <= (count (_soldersPatrol))/2) then { ///doesn't work ,
 };//sending QRF if things didn't go well for patrol group	
 	
 //};
-waitUntil {sleep 1; {alive _x} count _Deserters == 0 or {{(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _Deserters > 0}};
+waitUntil {sleep 1; _Deserters findIf {alive _x} == -1 or {{(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _Deserters > 0}};
 private _bonus = [1, 2] select (_difficultX);
-if ({alive _x} count _Deserters == 0) then {
+if (_Deserters findIf {alive _x} == -1) then {
 	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
 	{[_x,false] remoteExec ["setCaptive",0,_x]; _x setCaptive false} forEach _Deserters;
 	[-5*_bonus,theBoss] call A3A_fnc_addScorePlayer;

@@ -23,7 +23,7 @@ if (typeOf _veh in _rebAircraftTypes) exitWith {
 	[localize "STR_A3A_reinf_airstrike_header", format [localize "STR_A3A_reinf_airstrike_reb_planes",FactionGet(reb,"name")]] call SCRT_fnc_misc_deniedHint;
 };
 
-if ({isPlayer _x} count crew _veh > 0) exitWith {
+if (crew _veh findIf {isPlayer _x} != -1) exitWith {
 	[localize "STR_A3A_reinf_airstrike_header", localize "STR_A3A_reinf_airstrike_veh_empty"] call SCRT_fnc_misc_deniedHint;
 };
 

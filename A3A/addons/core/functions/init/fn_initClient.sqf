@@ -260,7 +260,7 @@ player addEventHandler ["InventoryOpened", {
 player addEventHandler ["HandleHeal", {
     params["_player"];
     if (captive _player) then {
-        if ({((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout player > 1.4)} count allUnits > 0) then {
+        if (allUnits findIf {((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout player > 1.4)} != -1) then {
             [_player,false] remoteExec ["setCaptive",0,_player];
             _player setCaptive false;
         }
@@ -317,7 +317,7 @@ player addEventHandler ["GetInMan", {
     if !([player] call A3A_fnc_isMember) then {
         if (!isNil {_veh getVariable "A3A_locked"}) then {
             private _owner = _veh getVariable "ownerX";
-            if ({getPlayerUID _x == _owner} count (units group player) == 0) then {
+            if ((units group player) findIf {getPlayerUID _x == _owner} == -1) then {
                 [localize "STR_A3A_initClient_GetInMan_header", localize "STR_A3A_initClient_GetInMan_desc"] call A3A_fnc_customHint;
                 moveOut _unit;
                 _exit = true;

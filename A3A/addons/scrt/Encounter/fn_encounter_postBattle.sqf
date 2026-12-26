@@ -56,8 +56,8 @@ while {true} do {
     if (_road isNotEqualTo [] && {_road findIf {
         private _roadPos = position _x;
         (_roadPos distance2D _originPosition > 500) &&
-        ({_roadPos distance2D _x < 700} count _cityPositions == 0) &&
-        ({_roadPos distance2D _x < 700} count _militaryPositions == 0)
+        (_cityPositions findIf {_roadPos distance2D _x < 700} == -1) &&
+        (_militaryPositions findIf {_roadPos distance2D _x < 700} == -1)
     } != -1}) exitWith {};
     
     _radiusX = _radiusX + 5;

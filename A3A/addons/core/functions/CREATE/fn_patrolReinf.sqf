@@ -126,7 +126,7 @@ private _timeout = if (_isLand) then {
 waitUntil {
 	sleep 10;
 	private _leader = leader _cargoGroup;
-	{ alive _x } count (units _cargoGroup) == 0 || time > _timeout
+	(units _cargoGroup) findIf { alive _x } == -1 || time > _timeout
 	|| { isNull objectParent _leader && { _leader distance _posDest < 200 } }
 };
 

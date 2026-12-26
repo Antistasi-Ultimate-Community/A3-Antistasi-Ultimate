@@ -143,7 +143,7 @@ if (_sideX == Invaders) then {
 private _bonus = [1, 2] select (_difficultX);
 
 if (_sideX == Occupants) then {
-	waitUntil {sleep 1; ({alive _x} count _POWs == 0) or ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) or (dateToNumber date > _dateLimitNum)};
+	waitUntil {sleep 1; (_POWs findIf {alive _x} == -1) or ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) or (dateToNumber date > _dateLimitNum)};
 	if ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) then {
 		sleep 5;
 		[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
@@ -172,8 +172,8 @@ if (_sideX == Occupants) then {
 		[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	};
 } else {
-	waitUntil {sleep 1; ({alive _x} count _POWs == 0) or ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0)};
-	if ({alive _x} count _POWs == 0) then {
+	waitUntil {sleep 1; (_POWs findIf {alive _x} == -1) or ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0)};
+	if (_POWs findIf {alive _x} == -1) then {
 		[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
 		[-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
 		[5*_bonus,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];

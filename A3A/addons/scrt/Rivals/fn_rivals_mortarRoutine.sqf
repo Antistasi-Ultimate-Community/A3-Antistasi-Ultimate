@@ -173,9 +173,8 @@ while {_timeAlive > 0} do
     //Mortar somehow destroyed
     if
     (
-        !(alive _mortar) ||
-        {({alive _x} count (units _crewGroup)) == 0 ||
-        {_mortar getVariable ["Stolen", false]}}
+        !alive _mortar || _mortar getVariable ["Stolen", false] ||
+        { units _crewGroup findIf { alive _x } == -1 }
     ) exitWith
     {
         ["TaskSucceeded", ["", format [localize "STR_notifiers_roving_mortar_crew_killed", A3A_faction_riv get "name"]]] remoteExec ["BIS_fnc_showNotification", teamPlayer];
@@ -202,7 +201,7 @@ _crewGroup setBehaviour "SAFE";
 
 _mortar setVariable ['isFireMissionEnded', true];
 
-if({alive _x} count (units _crewGroup) != 0) then
+if((units _crewGroup) findIf {alive _x} != -1) then
 {
     //Crew left, activating despawner
     [_crewGroup] spawn A3A_fnc_groupDespawner;

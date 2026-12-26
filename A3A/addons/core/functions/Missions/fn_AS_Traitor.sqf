@@ -136,10 +136,10 @@ waitUntil {
 	traitorIntel ||
 	{dateToNumber date > _dateLimitNum or
 	{not alive _traitor or
-	{{_traitor knowsAbout _x > 1.4} count ([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) > 0
+	{([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) findIf {_traitor knowsAbout _x > 1.4} != -1
 }}}};
 
-if ({_traitor knowsAbout _x > 1.4} count ([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) > 0) then {
+if (([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) findIf {_traitor knowsAbout _x > 1.4} != -1) then {
 	{_x enableAI "MOVE"} forEach units _groupTraitor;
 	_traitor assignAsDriver _veh;
 	[_traitor] orderGetIn true;

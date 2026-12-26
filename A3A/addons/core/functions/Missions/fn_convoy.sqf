@@ -497,17 +497,17 @@ if (_convoyType isEqualTo "Armor") then
 
 if (_convoyType isEqualTo "Prisoners") then
 {
-    waitUntil {sleep 1; (time > _timeout) or (_vehObj distance _posDest < _arrivalDist) or (side group driver _vehObj != _sideX) or ({alive _x} count _POWs == 0)};
-    if ((_vehObj distance _posDest < _arrivalDist) or ({alive _x} count _POWs == 0) or (time > _timeout)) then
+    waitUntil {sleep 1; (time > _timeout) or (_vehObj distance _posDest < _arrivalDist) or (side group driver _vehObj != _sideX) or (_POWs findIf {alive _x} == -1)};
+    if ((_vehObj distance _posDest < _arrivalDist) or (_POWs findIf {alive _x} == -1) or (time > _timeout)) then
     {
         [false, true, -200, -10, 0, 0, "prisoner"] call _fnc_applyResults;
     };
     if (side group driver _vehObj != _sideX) then
     {
         {_x enableAI "MOVE"; [_x] orderGetIn false} forEach _POWs;
-        waitUntil {sleep 2; ({alive _x} count _POWs == 0) or ({(alive _x) and (_x distance _posHQ < 50)} count _POWs > 0) or (time > _timeout)};
+        waitUntil {sleep 2; (_POWs findIf {alive _x} == -1) or (_POWs findIf {(alive _x) and (_x distance _posHQ < 50)} != -1) or (time > _timeout)};
 
-        if (({alive _x} count _POWs == 0) or (time > _timeout)) then
+        if ((_POWs findIf {alive _x} == -1) or (time > _timeout)) then
         {
             [false, false, 0, -10, 20, 120, "prisoner"] call _fnc_applyResults;
         }

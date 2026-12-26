@@ -45,7 +45,7 @@ waitUntil {
 	sleep 1;
 	(!isNil "cancelEstabTask" && {cancelEstabTask}) || 
 	{_units findIf {[_x] call A3A_fnc_canFight} == -1 || 
-	{{alive _x && {_x distance _position < 35}} count units _groupX > 0 ||
+	{units _groupX findIf {alive _x && {_x distance _position < 35}} != -1 ||
 	{(dateToNumber date > _dateLimitNum)}}}
 };
 

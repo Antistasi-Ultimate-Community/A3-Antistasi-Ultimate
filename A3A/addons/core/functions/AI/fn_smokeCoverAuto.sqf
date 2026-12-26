@@ -11,7 +11,7 @@ if (time < _smoked) exitWith {};
 
 _veh setVariable ["smoked",time + 120];
 
-if ({"SmokeLauncher" in (_veh weaponsTurret _x)} count (allTurrets _veh) > 0) then {
+if ((allTurrets _veh) findIf {"SmokeLauncher" in (_veh weaponsTurret _x)} != -1) then {
 	[_veh,"SmokeLauncher"] call BIS_fnc_fire;
 } else {
 	private ["_pos","_smokeX"];

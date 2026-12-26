@@ -97,7 +97,7 @@ if ({_x in _primaryMagazines} count (magazines _unit) < _targetMagazines) then {
 	if (_nearbyContainers isNotEqualTo []) then {
 		{
 			_potentialContainer = _x;
-			if (({_x in _primaryMagazines} count magazineCargo _potentialContainer) > 0) then {
+			if (magazineCargo _potentialContainer findIf {_x in _primaryMagazines} != -1) then {
 				if (_unit distance _potentialContainer < _maxDistance) then {
 					_selectedContainer = _potentialContainer;
 					_foundItem = true;
@@ -108,7 +108,7 @@ if ({_x in _primaryMagazines} count (magazines _unit) < _targetMagazines) then {
 	_deadBodies = allDead select {(_x distance _unit < _maxDistance) && (!(_x getVariable ["busy",false]))};
 	{
 		_selectedBody = _x;
-		if (({_x in _primaryMagazines} count (magazines _selectedBody) > 0) && (_unit distance _selectedBody < _maxDistance)) then {
+		if (((magazines _selectedBody) findIf {_x in _primaryMagazines} != -1) && (_unit distance _selectedBody < _maxDistance)) then {
 			_selectedContainer = _selectedBody;
 			_foundItem = true;
 		};
@@ -187,7 +187,7 @@ if (_secondaryWeapon != "") then {
 		if (_nearbyContainers isNotEqualTo []) then {
 			{
 				_potentialContainer = _x;
-				if ({_x in _primaryMagazines} count magazineCargo _potentialContainer > 0) then {
+				if (magazineCargo _potentialContainer findIf {_x in _primaryMagazines} != -1) then {
 					if (_unit distance _potentialContainer < _maxDistance) then {
 						_selectedContainer = _potentialContainer;
 						_foundItem = true;
@@ -198,7 +198,7 @@ if (_secondaryWeapon != "") then {
 		_deadBodies = allDead select {(_x distance _unit < _maxDistance) && (!(_x getVariable ["busy",false]))};
 		{
 			_selectedBody = _x;
-			if (({_x in _primaryMagazines} count (magazines _selectedBody) > 0) && (_unit distance _selectedBody < _maxDistance)) then {
+			if (((magazines _selectedBody) findIf {_x in _primaryMagazines} != -1) && (_unit distance _selectedBody < _maxDistance)) then {
 				_selectedContainer = _selectedBody;
 				_foundItem = true;
 			};

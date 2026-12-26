@@ -36,7 +36,7 @@ while {_attempts < 37} do
                 private _road = [_pos,101] call BIS_fnc_nearestRoad;
                 if (isNull _road) then
                     {
-                    if ({_x distance _pos < 200} count allMines == 0) then
+                    if (allMines findIf {_x distance _pos < 200} == -1) then
                         {
                         _failure = false;
                         };

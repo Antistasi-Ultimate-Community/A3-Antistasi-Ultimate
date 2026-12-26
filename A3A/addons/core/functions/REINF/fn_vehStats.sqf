@@ -79,13 +79,13 @@ if ({_x call A3A_fnc_typeOfSoldier == "ATMan"} count _unitsX > 0) then {_textX =
 if ({_x call A3A_fnc_typeOfSoldier == "AAMan"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_at",_textX]};
 if (!(isNull(_groupX getVariable ["mortarsX",objNull])) or ({_x call A3A_fnc_typeOfSoldier == "StaticMortar"} count _unitsX > 0)) then
 	{
-	if ({vehicle _x isKindOf "StaticWeapon"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_mortar",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_mortar",_textX]};
+	if (_unitsX findIf {vehicle _x isKindOf "StaticWeapon"} != -1) then {_textX = format [localize "STR_A3A_reinf_vehStat_mortar",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_mortar",_textX]};
 	}
 else
 	{
 	if ({_x call A3A_fnc_typeOfSoldier == "StaticGunner"} count _unitsX > 0) then
 		{
-		if ({vehicle _x isKindOf "StaticWeapon"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_static",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_static",_textX]};
+		if (_unitsX findIf {vehicle _x isKindOf "StaticWeapon"} != -1) then {_textX = format [localize "STR_A3A_reinf_vehStat_static",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_static",_textX]};
 		};
 	};
 

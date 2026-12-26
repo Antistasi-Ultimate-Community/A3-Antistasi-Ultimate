@@ -48,9 +48,9 @@ leader _groupX setBehaviour "SAFE";
 theBoss hcSetGroup [_groupX];
 _truckX allowCrewInImmobile true;
 
-waitUntil {sleep 1; (!alive _truckX) or ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0))};
+waitUntil {sleep 1; (!alive _truckX) or ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} != -1))};
 
-if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0)) then
+if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} != -1)) then
 	{
 	if (isPlayer leader _groupX) then
 		{
@@ -70,7 +70,7 @@ if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0
 	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionTel, true] call A3A_fnc_patrolLoop;
 	
 	sleep 30;
-	if ((alive _truckX) and ({alive _x} count units _groupX > 0)) then
+	if ((alive _truckX) and (units _groupX findIf {alive _x} != -1)) then
 		{
 		deleteVehicle units _groupX;
 		deleteGroup _groupX;

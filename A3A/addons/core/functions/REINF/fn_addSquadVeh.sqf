@@ -11,7 +11,7 @@ _veh = cursorTarget;
 private _typeX = typeOf _veh;
 
 if ((!alive _veh) or (!canMove _veh)) exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_destroyed_veh"] call A3A_fnc_customHint;};
-if ({(alive _x) and (_x in _veh)} count allUnits > 0) exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_no_empty_veh"] call A3A_fnc_customHint;};
+if (allUnits findIf {(alive _x) and (_x in _veh)} != -1) exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_no_empty_veh"] call A3A_fnc_customHint;};
 if (_veh isKindOf "StaticWeapon") exitWith {[localize "STR_A3A_reinf_addSquadVeh_header", localize "STR_A3A_reinf_addSquadVeh_no_static"] call A3A_fnc_customHint;};
 
 _esStatic = false;

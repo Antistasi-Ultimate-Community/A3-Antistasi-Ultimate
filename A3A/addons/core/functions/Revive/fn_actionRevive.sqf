@@ -1,7 +1,7 @@
 params ["_cured", "_medic"];
 
 private _player = isPlayer _medic;
-private _inPlayerGroup = if !(_player) then {{isPlayer _x} count (units group _medic) > 0} else {false};
+private _inPlayerGroup = if !(_player) then {(units group _medic) findIf {isPlayer _x} != -1} else {false};
 private _isMedic = [_medic] call A3A_fnc_isMedic;
 
 if (captive _medic) then { _medic setCaptive false };         // medic is will be local

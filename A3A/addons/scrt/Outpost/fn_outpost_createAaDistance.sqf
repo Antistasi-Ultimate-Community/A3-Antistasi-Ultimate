@@ -66,10 +66,10 @@ _groupX setCombatMode "YELLOW";
 waitUntil {
 	sleep 1; 
 	((spawner getVariable _markerX == 2)) or 
-	({alive _x} count units _groupX == 0) or (!(_markerX in aapostsFIA))
+	(units _groupX findIf {alive _x} == -1) or (!(_markerX in aapostsFIA))
 };
 
-if ({alive _x} count units _groupX == 0) then {
+if (units _groupX findIf {alive _x} == -1) then {
 	aapostsFIA = aapostsFIA - [_markerX]; publicVariable "aapostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];

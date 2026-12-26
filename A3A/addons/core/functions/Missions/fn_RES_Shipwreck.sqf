@@ -323,7 +323,7 @@ if(random 100 < 50) then {
 
 waitUntil {
     sleep 1; 
-    ({alive _x} count _POWs == 0) or 
+    (_POWs findIf {alive _x} == -1) or 
     ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) or 
     (dateToNumber date > _dateLimitNum)
 };
@@ -350,13 +350,13 @@ if (dateToNumber date > _dateLimitNum) then {
 
 waitUntil {
     sleep 1; 
-    ({alive _x} count _POWs == 0) or 
+    (_POWs findIf {alive _x} == -1) or 
     ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0)
 };
 
 private _bonus = [1, 2] select (_difficultX);
 
-if ({alive _x} count _POWs == 0) then {
+if (_POWs findIf {alive _x} == -1) then {
 	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
 	{
         [_x,false] remoteExec ["setCaptive",0,_x]; 
