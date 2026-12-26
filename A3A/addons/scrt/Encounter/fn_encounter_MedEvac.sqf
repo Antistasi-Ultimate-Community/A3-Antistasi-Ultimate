@@ -183,7 +183,7 @@ _groups pushBack _groupMedevac;
 _MedicalVehicle setDir _dirvehMedical; // Random direction for the medical vehicle
 
 private _wp = _groupMedevac addWaypoint [_roadPosition, 20];
-_wp setWaypointCombatMode "SAFE";
+_wp setWaypointCombatMode "WHITE";
 if (_MedicalVehicle isKindOf "Air") then {
 	_wp setWaypointType "GETOUT";
 };
@@ -236,7 +236,7 @@ _wp setWaypointType "GETIN";
 
 sleep 20;
 private _wp = _groupMedevac addWaypoint [(getMarkerPos _marker), 40];
-_wp setWaypointCombatMode "SAFE";
+_wp setWaypointCombatMode "WHITE";
 _wp setWaypointType "GETOUT";
 
 waitUntil { 
