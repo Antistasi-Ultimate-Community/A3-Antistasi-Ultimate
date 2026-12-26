@@ -126,12 +126,12 @@ class FSM
                          """FSM start"" call _log;" \n
                          "" \n
                          "try {" \n
-                         "    [""A3A_core_fnc_isValidAdmin"", {" \n
+                         "    [""A3A_core_func_isValidAdmin"", {" \n
                          "        (admin owner _this == 2) ||                // non-voted admin on DS" \n
                          "        {hasInterface && {_this isEqualTo player}} // localhost. returns admin owner _this = 0 for some reason" \n
                          "    }] call _defineFunc;" \n
-                         "    [""A3A_core_fnc_loadExtenders"", ""\x\a3a\addons\core\functions\init\fn_initExtenderDetection.sqf""] call _defineFunc;" \n
-                         "    [""A3A_core_fnc_validateExtenderCompat"", ""\x\a3a\addons\core\functions\init\fn_validateExtenderCompat.sqf""] call _defineFunc;" \n
+                         "    [""A3A_core_func_loadExtenders"", ""\x\a3a\addons\core\functions\init\fn_initExtenderDetection.sqf""] call _defineFunc;" \n
+                         "    [""A3A_core_func_validateExtenderCompat"", ""\x\a3a\addons\core\functions\init\fn_validateExtenderCompat.sqf""] call _defineFunc;" \n
                          "" \n
                          "	_gsmSetupOkay = true;" \n
                          "} catch {" \n
@@ -226,7 +226,7 @@ class FSM
                         itemno = 7;
                         init = /*%FSM<STATEINIT""">*/"""Looking for extenders..."" call _log;" \n
                          "" \n
-                         "[] call A3A_core_fnc_loadExtenders;" \n
+                         "[] call A3A_core_func_loadExtenders;" \n
                          ""/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
@@ -356,7 +356,7 @@ class FSM
                                         condition=/*%FSM<CONDITION""">*/"call {" \n
                                          "    if (isNull A3A_setupPlayer) exitWith {" \n
                                          "        private _players = allPlayers - entities ""HeadlessClient_F"";" \n
-                                         "        private _adminIndex = _players findIf { _x call A3A_core_fnc_isValidAdmin };" \n
+                                         "        private _adminIndex = _players findIf { _x call A3A_core_func_isValidAdmin };" \n
                                          "" \n
                                          "        if (_adminIndex >= 0) then {" \n
                                          "            A3A_setupPlayer = _players select _adminIndex;" \n
@@ -369,7 +369,7 @@ class FSM
                                          "        false;" \n
                                          "    };" \n
                                          "" \n
-                                         "    if (A3A_setupPlayer call A3A_core_fnc_isValidAdmin) exitWith { false };" \n
+                                         "    if (A3A_setupPlayer call A3A_core_func_isValidAdmin) exitWith { false };" \n
                                          "" \n
                                          "    [""Player %1 is no longer admin, disabling their setup dialog"", name A3A_setupPlayer] call _log;" \n
                                          "    A3A_startupState = _waitState; publicVariable ""A3A_startupState"";" \n
