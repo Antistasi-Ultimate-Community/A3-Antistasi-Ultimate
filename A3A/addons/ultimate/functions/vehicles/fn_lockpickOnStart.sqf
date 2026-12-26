@@ -47,4 +47,6 @@ if (!_isEngineer) then {
     _vehicle setVariable [QGVAR(lockpickUsed), _lockpickKit];
 };
 
+_unit setVariable[QGVAR(isLockpicking), true];
+
 true;
