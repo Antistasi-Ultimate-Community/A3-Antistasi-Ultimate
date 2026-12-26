@@ -51,7 +51,7 @@ if (_podseats != 1) then {
 	_pod setVelocity [0,0,-1];
 
 	private _bomb = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
-	_bomb setPosWorld (position _pod); 
+	_bomb setPosWorld getPosASL _pod; 
 	_bomb setDamage 1;
 
 	sleep 0.2;

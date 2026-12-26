@@ -18,7 +18,7 @@ _x moveInAny _podX;
 _podX setVelocity [0,0,-1];
 
 private _bomb = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
-_bomb setPosWorld (position _podX); 
+_bomb setPosWorld getPosASL _podX; 
 _bomb setDamage 1;
 
 sleep 0.05;

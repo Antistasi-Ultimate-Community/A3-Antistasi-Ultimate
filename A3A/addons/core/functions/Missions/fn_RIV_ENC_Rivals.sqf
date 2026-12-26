@@ -299,7 +299,7 @@ sleep 8;
 	waitUntil {_timeOut < time};
 
 	private _charge = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0]; 
-	_charge setPosWorld (position rivalsLaptop); 
+	_charge setPosWorld getPosASL rivalsLaptop; 
 	_charge setDamage 1; 
 
 	_intelLeader allowDamage true;
