@@ -82,11 +82,11 @@ switch (_action) do {
             true,
             true,
             "",
-            "(
-                !((_target getVariable ['Cargo', []]) isEqualTo [])
-                and !(_target getVariable ['LoadingCargo', false])
-                and ((vehicle _this) isEqualTo _this)
-            )",
+            "
+                (isNull objectParent _this) &&
+                (_target getVariable['Cargo', []] isNotEqualTo []) &&
+                !(_target getVariable['LoadingCargo', false])
+            ",
             5
         ];
         _object setUserActionText [

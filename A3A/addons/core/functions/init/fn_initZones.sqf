@@ -20,8 +20,8 @@ private ["_name", "_sizeX", "_sizeY", "_size", "_pos", "_mrk"];
 
 if ((toLower worldName) in ["altis", "chernarus_summer"]) then {
 	"((getText (_x >> ""type"")) == ""Hill"") &&
-	!((getText (_x >> ""name"")) isEqualTo """") &&
-	!(configName _x isEqualTo ""Magos"")"
+	((getText (_x >> ""name"")) isNotEqualTo """") &&
+	(configName _x isNotEqualTo ""Magos"")"
 	configClasses (configFile >> "CfgWorlds" >> worldName >> "Names") apply {
 
 		_name = configName _x;

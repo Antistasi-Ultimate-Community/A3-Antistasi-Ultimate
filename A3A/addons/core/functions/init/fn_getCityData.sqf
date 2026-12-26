@@ -12,7 +12,7 @@ private _disabledTowns = getArray (_mapInfo/"disabledTowns");
 private _hardCodedPopulation = _townPopulations isNotEqualTo [];
 
 private _cityConfigs = "(toLower getText (_x >> ""type"") in [""namecitycapital"",""namecity"",""namevillage"",""citycenter""]) &&
-!(getText (_x >> ""Name"") isEqualTo """") && !((configName _x) in _disabledTowns)"
+(getText (_x >> ""Name"") isNotEqualTo """") && !((configName _x) in _disabledTowns)"
 configClasses (configFile >> "CfgWorlds" >> worldName >> "Names");
 if (toLowerANSI worldName isEqualTo "blud_vidda") then {
 	private _rv133 = ("configName _x == 'DefaultKeyPoint32'" configClasses (configFile >> "CfgWorlds" >> worldName >> "Names")) select 0;

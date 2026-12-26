@@ -1,6 +1,6 @@
 private _outputData = [];
 
-"(getText (_x >> ""type"") in [""NameCityCapital"", ""NameCity"", ""NameVillage"", ""CityCenter""]) && !(getText (_x >> ""Name"") isEqualTo """")"
+"(getText(_x >> ""type"") in [""NameCityCapital"", ""NameCity"", ""NameVillage"", ""CityCenter""]) && (getText(_x >> ""Name"") isNotEqualTo """")"
 configClasses (configFile >> "CfgWorlds" >> worldName >> "Names") apply
 {
    private _nameX = configName _x;
