@@ -97,7 +97,6 @@ if (_medicX != _unit) then
     _medicX stop false;
     _medicX forceSpeed -1;				// Not sure what this is cleaning up exactly, but whatever
     _medicX doMove getPosATL _unit;
-    private _timeOut = time + 60;
     waitUntil[{
         (unitReady _medicX) || {_medicX distance _unit <= 2} || {!([_medicX, _unit] call _fnc_canHelp)}
     }, 60, 1];
