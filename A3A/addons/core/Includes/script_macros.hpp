@@ -78,22 +78,29 @@ Author:
 #define ESFUNC(component1,subcomponent1,func1) TRIPLES(PREFIX,DOUBLES(component1,subcomponent1),DOUBLES(fnc,func1))
 #define QESFUNC(component1,subcomponent1,func1) QUOTE(ESFUNC(component1,subcomponent1,func1))
 
+// Functions _usually_ live within this directory of their addon.
+// It's guarded with an `#ifndef` to allow overriding the default directory.
+#ifndef PATHTO_FNC_DIRECTORY
+    #define PATHTO_FNC_DIRECTORY functions
+#endif // PATHTO_FNC_DIRECTORY
+
+// Additional headers given to functions in `CfgFunctions.hpp`
 #define PATHTO_FNC_HEADERS \
     CFGFUNCTION_HEADER; \
     RECOMPILE
 
 // CBA's native `PATHTO_FNC` macro, but it expects functions to live in their
-// own subdirectory called "functions".
+// own subdirectory (defaults to `PATHTO_FNC_DIRECTORY` - "functions").
 #undef PATHTO_FNC
 #define PATHTO_FNC(func) class func { \
-    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,func))); \
+    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\DOUBLES(FUNCTION_NAME_INSERT,func))); \
     PATHTO_FNC_HEADERS; \
 }
 
 // No #undef here, as SPATHTO_FNC is new. Adapt to folder layouts where
 // functions live in categorized subfolders.
 #define SPATHTO_FNC(folder,func) class func { \
-    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
+    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
     PATHTO_FNC_HEADERS; \
 }
 
@@ -101,7 +108,7 @@ Author:
 // for the function. (postInit, preInit, etc.)
 #define SPATHTO_FNC_PHASE(folder,func,phase) class func { \
     phase = 1; \
-    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
+    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
     PATHTO_FNC_HEADERS; \
 }
 
@@ -113,13 +120,13 @@ Author:
 #ifdef DISABLE_COMPILE_CACHE
     #define LINKFUNC(var1) { call FUNC(var1) }
     #define LINKFUNCMAIN(var1) { call FUNCMAIN(var1) }
-    #define PREP(var1) FUNC(var1) = compile preprocessFileLineNumbers 'PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,var1))'
-    #define PREPMAIN(var1) FUNCMAIN(var1) = compile preprocessFileLineNumbers 'PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,var1))'
+    #define PREP(var1) FUNC(var1) = compile preprocessFileLineNumbers 'PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\DOUBLES(FUNCTION_NAME_INSERT,var1))'
+    #define PREPMAIN(var1) FUNCMAIN(var1) = compile preprocessFileLineNumbers 'PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\DOUBLES(FUNCTION_NAME_INSERT,var1))'
 #else
     #define LINKFUNC(var1) FUNC(var1)
     #define LINKFUNCMAIN(var1) FUNCMAIN(var1)
-    #define PREP(var1) ['PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,var1))', 'FUNC(var1)'] call SLX_XEH_COMPILE_NEW
-    #define PREPMAIN(var1) ['PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,var1))', 'FUNCMAIN(var1)'] call SLX_XEH_COMPILE_NEW
+    #define PREP(var1) ['PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\DOUBLES(FUNCTION_NAME_INSERT,var1))', 'FUNC(var1)'] call SLX_XEH_COMPILE_NEW
+    #define PREPMAIN(var1) ['PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,PATHTO_FNC_DIRECTORY\DOUBLES(FUNCTION_NAME_INSERT,var1))', 'FUNCMAIN(var1)'] call SLX_XEH_COMPILE_NEW
 #endif
 
 // Quote prefix
