@@ -859,8 +859,8 @@ class CfgFunctions
         };
         
         class reload_repack_turret_magazines {
-            SPATHTO_FNC(Scripts\RRTurretMagazines\scripts,reloadTurret);
-            SPATHTO_FNC(Scripts\RRTurretMagazines\scripts,monitorMagazines);
+            SPATHTO_FNC(..\Scripts\RRTurretMagazines\scripts,reloadTurret);
+            SPATHTO_FNC(..\Scripts\RRTurretMagazines\scripts,monitorMagazines);
         };
     };
 };
