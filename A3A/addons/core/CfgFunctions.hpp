@@ -84,7 +84,7 @@ class CfgFunctions
             SPATHTO_FNC(Ammunition,compatibleMagazinesWithExceptions);
             SPATHTO_FNC(Ammunition,configSort);
             SPATHTO_FNC(Ammunition,dress);
-            SPATHTO_FNC(Ammunition,empty);
+            SPATHTO_FNC(Ammunition,Empty);
             SPATHTO_FNC(Ammunition,equipmentClassToCategories);
             SPATHTO_FNC(Ammunition,equipmentIsValidForCurrentModset);
             SPATHTO_FNC(Ammunition,equipmentSort);
