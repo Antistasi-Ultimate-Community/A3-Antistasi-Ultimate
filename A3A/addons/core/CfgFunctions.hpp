@@ -378,7 +378,7 @@ class CfgFunctions
             SPATHTO_FNC(Garrison,createGarrisonLine);
             SPATHTO_FNC(Garrison,crewLocationStatics);
             SPATHTO_FNC(Garrison,getGarrison);
-            SPATHTO_FNC(Garrison,getGarrisonLimit);			
+            SPATHTO_FNC(Garrison,getGarrisonLimit);
             SPATHTO_FNC(Garrison,getGarrisonRatio);
             SPATHTO_FNC(Garrison,getGarrisonStatus);
             SPATHTO_FNC(Garrison,getRequested);
@@ -857,10 +857,12 @@ class CfgFunctions
             SPATHTO_FNC(UtilityItems,remainingFuel);
             SPATHTO_FNC(UtilityItems,rotateItem);
         };
-        
+
+        // This is outside the usual SPATHTO_FNC structure, no headers for you
         class reload_repack_turret_magazines {
-            SPATHTO_FNC(..\Scripts\RRTurretMagazines\scripts,reloadTurret);
-            SPATHTO_FNC(..\Scripts\RRTurretMagazines\scripts,monitorMagazines);
+            file = QPATHTOFOLDER(Scripts\RRTurretMagazines\scripts);
+            class reloadTurret {};
+            class monitorMagazines {};
         };
     };
 };
