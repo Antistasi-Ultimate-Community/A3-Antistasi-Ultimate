@@ -11,7 +11,7 @@
 */
 
 
-#include "..\defineCommon.inc"
+#include "defineCommon.inc"
 
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
@@ -39,7 +39,7 @@ FIX_LINE_NUMBERS()
 		private _dlcName = _this call GETDLC;\
 		if (_dlcName != "") then {\
 			_ctrlList lbSetPictureRight [_lbAdd,(modParams [_dlcName,["logo"]]) param [0,""]];\
-			_modID = MODLIST find _dlcName;\
+			private _modID = MODLIST find _dlcName;\
 			if (_modID < 0) then {_modID = MODLIST pushBack _dlcName;};\
 		};\
 	};
@@ -79,36 +79,6 @@ FIX_LINE_NUMBERS()
 
 #define IDCS	[IDCS_LEFT,IDCS_RIGHT]
 
-#define INITTYPES\
-		_types = [];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,["Uniform"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_VEST,["Vest"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_BACKPACK,["Backpack"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_HEADGEAR,["Headgear"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_GOGGLES,["Glasses"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_NVGS,["NVGoggles"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_BINOCULARS,["Binocular","LaserDesignator"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,["AssaultRifle","MachineGun","SniperRifle","Shotgun","Rifle","SubmachineGun"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,["Launcher","MissileLauncher","RocketLauncher"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_HANDGUN,["Handgun"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_MAP,["Map"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_GPS,["GPS","UAVTerminal"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_RADIO,["Radio"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_COMPASS,["Compass"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_WATCH,["Watch"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_FACE,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_VOICE,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_INSIGNIA,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,["AccessorySights"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,["AccessoryPointer"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,["AccessoryMuzzle"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD,["AccessoryBipod"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW,[/*"Grenade","SmokeShell"*/]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT,[/*"Mine","MineBounding","MineDirectional"*/]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC,["FirstAidKit","Medikit","MineDetector","ToolKit"]];
-
 #define STATS_WEAPONS\
 	["reloadtime","dispersion","maxzeroing","hit","mass","initSpeed"],\
 	[true,true,false,true,false,false]
@@ -141,7 +111,7 @@ FIX_LINE_NUMBERS()
 
 disableSerialization;
 
-_arrayContains = {
+private _arrayContains = {
 	private _item = toLower(param [1]);
 	(param[0]) findIf { toLower(_x) == _item } != -1
 };
@@ -161,10 +131,10 @@ private _minItemsMember = {
 // loop all magazines and find usable
 private _getUsableMagazines = {
 	params ["_usableMagazines"];
-	_magazines = [];
+	private _magazines = [];
 	{
-		_itemAvailable = _x select 0;
-		_amountAvailable = _x select 1;
+		private _itemAvailable = _x select 0;
+		private _amountAvailable = _x select 1;
 
 		if([_usableMagazines, _itemAvailable] call _arrayContains) then {
 			_magazines pushBack [_itemAvailable, _amountAvailable];
@@ -186,17 +156,17 @@ switch _mode do {
 
 		_data = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
 
-		_configArray = (
-			("isclass _x" configClasses (configFile >> "cfgweapons")) +
-			("isclass _x" configClasses (configFile >> "cfgvehicles")) +
-			("isclass _x" configClasses (configFile >> "cfgglasses"))
+		private _configArray = (
+			("isClass _x" configClasses (configFile >> "cfgweapons")) +
+			("isClass _x" configClasses (configFile >> "cfgvehicles")) +
+			("isClass _x" configClasses (configFile >> "cfgglasses"))
 		);
 
 		{
-			_class = _x;
-			_className = configName _x;
-			_scope = if (isNumber (_class >> "scopeArsenal")) then {getNumber (_class >> "scopeArsenal")} else {getNumber (_class >> "scope")};
-			_isBase = if (isArray (_x >> "muzzles")) then {(_className call bis_fnc_baseWeapon == _className)} else {true}; //-- Check if base weapon (true for all entity types)
+			private _class = _x;
+			private _className = configName _x;
+			private _scope = if (isNumber (_class >> "scopeArsenal")) then {getNumber (_class >> "scopeArsenal")} else {getNumber (_class >> "scope")};
+			private _isBase = if (isArray (_x >> "muzzles")) then {(_className call bis_fnc_baseWeapon == _className)} else {true}; //-- Check if base weapon (true for all entity types)
 			if (_scope == 2 && {getText (_class >> "model") != ""} && _isBase) then {
 				private ["_weaponType","_weaponTypeCategory"];
 				_weaponType = (_className call bis_fnc_itemType);
@@ -228,32 +198,32 @@ switch _mode do {
 						_items = _data select IDC_RSCDISPLAYARSENAL_TAB_FACE;
 						_items pushBack ([_x,_index]);
 					};
-				} forEach ("isclass _x" configClasses _x);
-			} forEach ("isclass _x" configClasses (configFile >> "cfgfaces"));
+				} forEach ("isClass _x" configClasses _x);
+			} forEach ("isClass _x" configClasses (configFile >> "cfgfaces"));
 
 			//--- Voices
 			{
-				_scope = if (isNumber (_x >> "scopeArsenal")) then {getNumber (_x >> "scopeArsenal")} else {getNumber (_x >> "scope")};
+				private _scope = if (isNumber (_x >> "scopeArsenal")) then {getNumber (_x >> "scopeArsenal")} else {getNumber (_x >> "scope")};
 				if (_scope == 2 && getText (_x >> "protocol") != "RadioProtocolBase") then {
 					private ["_items"];
 					_items = _data select IDC_RSCDISPLAYARSENAL_TAB_VOICE;
 					_items pushBack (configName _x);
 				};
-			} forEach ("isclass _x" configClasses (configFile >> "cfgvoice"));
+			} forEach ("isClass _x" configClasses (configFile >> "cfgvoice"));
 
 			//--- Insignia
 			{
 				private ["_items"];
-				_scope = if (isNumber (_x >> "scope")) then {getNumber (_x >> "scope")} else {2};
+				private _scope = if (isNumber (_x >> "scope")) then {getNumber (_x >> "scope")} else {2};
 				if (_scope == 2) then {
 					_items = _data select IDC_RSCDISPLAYARSENAL_TAB_INSIGNIA;
 					_items pushBack (configName _x);
 				};
-			} forEach ("isclass _x" configClasses (configFile >> "cfgunitinsignia"));
+			} forEach ("isClass _x" configClasses (configFile >> "cfgunitinsignia"));
 		};
 
 		//--- Magazines - Put and Throw
-		_magazinesThrowPut = [];
+		private _magazinesThrowPut = [];
 		{
 			private _weapon = _x select 0;
 			private _tab = _x select 1;
@@ -261,7 +231,7 @@ switch _mode do {
 			{
 				{
 					private _mag = _x;
-					if ({_x == _mag} count _magazines == 0) then {
+					if (_magazines findIf {_x == _mag} == -1) then {
 						private ["_cfgMag"];
 						_magazines pushBack _mag;
 						_cfgMag = configFile >> "cfgmagazines" >> _mag;
@@ -273,7 +243,7 @@ switch _mode do {
 						};
 					};
 				} forEach getArray (_x >> "magazines");
-			} forEach ("isclass _x" configClasses (configFile >> "cfgweapons" >> _weapon));
+			} forEach ("isClass _x" configClasses (configFile >> "cfgweapons" >> _weapon));
 		} forEach [
 			["throw",IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW],
 			["put",IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT]
@@ -285,7 +255,7 @@ switch _mode do {
 				private _items = _data select IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL;
 				_items pushBack configName _x;
 			};
-		} forEach ("isclass _x" configClasses (configFile >> "cfgmagazines"));
+		} forEach ("isClass _x" configClasses (configFile >> "cfgmagazines"));
 
 		missionNamespace setVariable ["bis_fnc_arsenal_data",_data];
 	};
@@ -310,20 +280,20 @@ switch _mode do {
 		///////////////////////////////
 
 		// Base tabs
-		_ctrlItemOptic = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC);
-		_ctrlItemOpticPos = ctrlPosition _ctrlItemOptic;
-		_ctrlItemAcc = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMACC);
-		_ctrlItemAccPos = ctrlPosition _ctrlItemAcc;
-		_ctrlItemMuzzle = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE);
-		_ctrlItemBipod = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD);
-		_posDiff = (_ctrlItemAccPos vectorAdd (_ctrlItemOpticPos vectorMultiply -1)) vectorMultiply 2;
+		private _ctrlItemOptic = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC);
+		private _ctrlItemOpticPos = ctrlPosition _ctrlItemOptic;
+		private _ctrlItemAcc = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMACC);
+		private _ctrlItemAccPos = ctrlPosition _ctrlItemAcc;
+		private _ctrlItemMuzzle = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE);
+		private _ctrlItemBipod = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD);
+		private _posDiff = (_ctrlItemAccPos vectorAdd (_ctrlItemOpticPos vectorMultiply -1)) vectorMultiply 2;
 
 		// Custom tabs
-		_ctrlTabLoadedMag = _display ctrlCreate ["RscButtonArsenal", IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG];
+		private _ctrlTabLoadedMag = _display ctrlCreate ["RscButtonArsenal", IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG];
 		_ctrlTabLoadedMag ctrlSetText "a3\ui_f\data\gui\rsc\rscdisplayarsenal\cargoMag_ca.paa";
 		_ctrlTabLoadedMag ctrlSetTooltip "Loaded Magazine (Primary Muzzle)";
 		_ctrlTabLoadedMag ctrlSetPosition _ctrlItemOpticPos;
-		_ctrlTabLoadedMag2 = _display ctrlCreate ["RscButtonArsenal", IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2];
+		private _ctrlTabLoadedMag2 = _display ctrlCreate ["RscButtonArsenal", IDC_RSCDISPLAYARSENAL_TAB + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2];
 		_ctrlTabLoadedMag2 ctrlSetText "a3\ui_f\data\gui\rsc\rscdisplayarsenal\cargoMisc_ca.paa";
 		_ctrlTabLoadedMag2 ctrlSetTooltip "Loaded Magazine (Secondary Muzzle)";
 		_ctrlTabLoadedMag2 ctrlSetPosition _ctrlItemAccPos;
@@ -339,10 +309,10 @@ switch _mode do {
 		} forEach [_ctrlItemOptic, _ctrlItemAcc, _ctrlItemMuzzle, _ctrlItemBipod];
 
 		// Custom lists
-		_ctrlListItemOptic = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC);
-		_ctrlListItemOpticPos = ctrlPosition _ctrlListItemOptic;
-		_ctrlListLoadedMag = _display ctrlCreate ["RscListBox", IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG];
-		_ctrlListLoadedMag2 = _display ctrlCreate ["RscListBox", IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2];
+		private _ctrlListItemOptic = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC);
+		private _ctrlListItemOpticPos = ctrlPosition _ctrlListItemOptic;
+		private _ctrlListLoadedMag = _display ctrlCreate ["RscListBox", IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG];
+		private _ctrlListLoadedMag2 = _display ctrlCreate ["RscListBox", IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2];
 		{
 			_x ctrlSetPosition _ctrlListItemOpticPos;
 			_x ctrlEnable false;
@@ -351,10 +321,10 @@ switch _mode do {
 		} forEach [_ctrlListLoadedMag, _ctrlListLoadedMag2];
 
 		// Custom sorts
-		_ctrlSortItemOptic = _display displayCtrl (IDC_RSCDISPLAYARSENAL_SORT + IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC);
-		_ctrlSortItemOpticPos = ctrlPosition _ctrlSortItemOptic;
-		_ctrlSortLoadedMag = _display ctrlCreate ["RscCombo", IDC_RSCDISPLAYARSENAL_SORT + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG];
-		_ctrlSortLoadedMag2 = _display ctrlCreate ["RscCombo", IDC_RSCDISPLAYARSENAL_SORT + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2];
+		private _ctrlSortItemOptic = _display displayCtrl (IDC_RSCDISPLAYARSENAL_SORT + IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC);
+		private _ctrlSortItemOpticPos = ctrlPosition _ctrlSortItemOptic;
+		private _ctrlSortLoadedMag = _display ctrlCreate ["RscCombo", IDC_RSCDISPLAYARSENAL_SORT + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG];
+		private _ctrlSortLoadedMag2 = _display ctrlCreate ["RscCombo", IDC_RSCDISPLAYARSENAL_SORT + IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2];
 		{
 			_x ctrlSetPosition _ctrlSortItemOpticPos;
 			_x ctrlEnable false;
@@ -487,67 +457,67 @@ switch _mode do {
 		_display displayAddEventHandler ["KeyDown",{['KeyDown',_this] call jn_fnc_arsenal;}];
 		_display displayAddEventHandler ["KeyUp",{['KeyUp',_this] call jn_fnc_arsenal;}];
 		//--- UI event handlers
-		_ctrlButtonClose = _display displayCtrl (getNumber (configFile >> "RscDisplayArsenal" >> "Controls" >> "ControlBar" >> "controls" >> "ButtonClose" >> "idc"));
+		private _ctrlButtonClose = _display displayCtrl (getNumber (configFile >> "RscDisplayArsenal" >> "Controls" >> "ControlBar" >> "controls" >> "ButtonClose" >> "idc"));
 		_ctrlButtonClose ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonClose ctrlAddEventHandler ["ButtonClick",{["buttonClose",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];
 
-		_ctrlButtonLoad = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONLOAD;
+		private _ctrlButtonLoad = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONLOAD;
 		_ctrlButtonLoad ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonLoad ctrlAddEventHandler ["ButtonClick",{["buttonLoad",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];
 
-		_ctrlTemplateButtonOK = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK;
+		private _ctrlTemplateButtonOK = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK;
 		_ctrlTemplateButtonOK ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlTemplateButtonOK ctrlAddEventHandler ["ButtonClick",{["buttonTemplateOK",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];//todo remove
 
-		_ctrlTemplateButtonDelete = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONDELETE;
+		private _ctrlTemplateButtonDelete = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONDELETE;
 		_ctrlTemplateButtonDelete ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlTemplateButtonDelete ctrlAddEventHandler ["ButtonClick",{["buttonTemplateDelete",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];
 
-		_ctrlButtonExport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONEXPORT;
+		private _ctrlButtonExport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONEXPORT;
 		_ctrlButtonExport ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonExport ctrlSetText "TODO";
 
-		_ctrlButtonImport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONIMPORT;
+		private _ctrlButtonImport = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONIMPORT;
 		_ctrlButtonImport ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonImport ctrlSetText localize "STR_JNA_ACT_DEF_GEAR_BUTTON";
 		_ctrlButtonImport ctrlSetTooltip localize "STR_JNA_ACT_DEF_GEAR";
 		_ctrlButtonImport ctrlAddEventHandler ["ButtonClick",{["buttonDefaultGear",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];
 
-		_ctrlButtonSave = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONSAVE;
+		private _ctrlButtonSave = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONSAVE;
 		_ctrlButtonSave ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonSave ctrlAddEventHandler ["ButtonClick",{["buttonSave",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];
 
-		_ctrlButtonRandom = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONRANDOM;
+		private _ctrlButtonRandom = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONRANDOM;
 		_ctrlButtonRandom ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlButtonRandom ctrlAddEventHandler ["ButtonClick",{["buttonInvToJNA",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];
 		_ctrlButtonRandom ctrlSetText localize "STR_JNA_ACT_MOVE_FROM_CRATE_TO_ARSENAL_BUTTON";
 		_ctrlButtonRandom ctrlSetTooltip localize "STR_JNA_ACT_MOVE_FROM_CRATE_TO_ARSENAL";
 
-		_ctrlArrowLeft = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWLEFT;
+		private _ctrlArrowLeft = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWLEFT;
 		_ctrlArrowLeft ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlArrowLeft ctrlAddEventHandler ["ButtonClick",{["buttonCargo",[ctrlParent (_this select 0),-1]] call jn_fnc_arsenal;}];
 
-		_ctrlArrowRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWRIGHT;
+		private _ctrlArrowRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_ARROWRIGHT;
 		_ctrlArrowRight ctrlRemoveAllEventHandlers "ButtonClick";
 		_ctrlArrowRight ctrlAddEventHandler ["ButtonClick",{["buttonCargo",[ctrlParent (_this select 0),+1]] call jn_fnc_arsenal;}];
 
-		_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+		private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
 		_ctrlTemplateValue ctrlRemoveAllEventHandlers "LBDblClick";
 		_ctrlTemplateValue ctrlAddEventHandler ["LBDblClick",{["buttonTemplateOK",[ctrlParent (_this select 0)]] call jn_fnc_arsenal;}];//todo remove
 
 		//disable annoying deselecting of tabs when you misclick
-		_ctrlMouseArea = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEAREA;
+		private _ctrlMouseArea = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEAREA;
 		_ctrlMouseArea ctrlRemoveEventHandler ["MouseButtonClick",0];
 
-		_ctrlButtonInterface = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONINTERFACE;
+		private _ctrlButtonInterface = _display displayCtrl IDC_RSCDISPLAYARSENAL_CONTROLSBAR_BUTTONINTERFACE;
 		_ctrlButtonInterface ctrlRemoveAllEventHandlers "ButtonClick";
 
 		//--- Menus
-		_sortValues = uiNamespace getVariable ["jn_fnc_arsenal_sort",[]];
+		private _sortValues = uiNamespace getVariable ["jn_fnc_arsenal_sort",[]];
 		{
-			_idc = _x;
+			private _idc = _x;
 
-			_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _idc);
+			private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _idc);
 			_ctrlList ctrlRemoveAllEventHandlers "LBSelChanged";
 			_ctrlList ctrlAddEventHandler ["MouseButtonUp",	{uiNamespace setVariable ['jna_userInput',true];}];
 			_ctrlList ctrlAddEventHandler ["LBSelChanged",	format ["
@@ -558,8 +528,8 @@ switch _mode do {
 			",_idc]];
 
 
-			_ctrlIcon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICON + _idc);
-			_ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _ctrlIcon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICON + _idc);
+			private _ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			{
 				_x ctrlRemoveAllEventHandlers "ButtonClick";
 				if (_idc in [IDCS_LEFT]) then {
@@ -570,8 +540,8 @@ switch _mode do {
 			} forEach [_ctrlIcon,_ctrlTab];
 
 			//sort
-			_sort = _sortValues param [_idc, SORT_DEFAULT];
-			_ctrlSort = _display displayCtrl (IDC_RSCDISPLAYARSENAL_SORT + _idc);
+			private _sort = _sortValues param [_idc, SORT_DEFAULT];
+			private _ctrlSort = _display displayCtrl (IDC_RSCDISPLAYARSENAL_SORT + _idc);
 			_ctrlSort ctrlRemoveAllEventHandlers "LBSelChanged";
 			_ctrlSort ctrlAddEventHandler ["LBSelChanged",format ["['SortBy',[_this,%1]] call jn_fnc_arsenal;",_idc]];
 
@@ -836,46 +806,46 @@ switch _mode do {
 	case "ReplaceBaseItems":{
 
 		//replace all items to base type
-		_loadout = getUnitLoadout player;//this crap doesnt save weapon attachments in containers
+		private _loadout = getUnitLoadout player;//this crap doesnt save weapon attachments in containers
 
-			_uniform = _loadout select 3;
-			_vest = _loadout select 4;
-			_backpack = _loadout select 5;
+		private _uniform = _loadout select 3;
+		private _vest = _loadout select 4;
+		private _backpack = _loadout select 5;
 
-			_primaryweapon = _loadout select 0;
-			_secondaryweapon = _loadout select 1;
-			_handgunweapon = _loadout select 2;
+		private _primaryweapon = _loadout select 0;
+		private _secondaryweapon = _loadout select 1;
+		private _handgunweapon = _loadout select 2;
 
-			_primaryweapon set [0,((_primaryweapon select 0) call BIS_fnc_baseWeapon)];
-			_secondaryweapon set [0,((_secondaryweapon select 0) call BIS_fnc_baseWeapon)];
-			_handgunweapon set [0,((_handgunweapon select 0) call BIS_fnc_baseWeapon)];
+		_primaryweapon set [0,((_primaryweapon select 0) call BIS_fnc_baseWeapon)];
+		_secondaryweapon set [0,((_secondaryweapon select 0) call BIS_fnc_baseWeapon)];
+		_handgunweapon set [0,((_handgunweapon select 0) call BIS_fnc_baseWeapon)];
 
-			//Some mod backpacks have no empty variant
-			if (_backpack isNotEqualTo []) then {
-				_backpack set [0,((_backpack select 0) call A3A_fnc_basicBackpack)];
-			};
+		//Some mod backpacks have no empty variant
+		if (_backpack isNotEqualTo []) then {
+			_backpack set [0,((_backpack select 0) call A3A_fnc_basicBackpack)];
+		};
 
-			_uniformitems = _uniform param [1,[]];
-			_vestitems = _vest param [1,[]];
-			_backpackitems = _backpack param [1,[]];
+		private _uniformitems = _uniform param [1,[]];
+		private _vestitems = _vest param [1,[]];
+		private _backpackitems = _backpack param [1,[]];
+		{
 			{
-				{
-					_item = _x param [0,[]];
-					_itemname = _item param [0,""];
-					if(typeName _item isEqualTo "ARRAY")then {
-						if(typeName _itemname isEqualTo "STRING")then {
-							if ( isClass (configFile >> "CFGweapons" >> _itemname)) then {
-								_item set [0,(_itemname call bis_fnc_baseWeapon)];
-							};
-						;}
-					};
-				}forEach _x;
-			}forEach [_uniformitems,_vestitems,_backpackitems]; //loop items in backpack
+				private _item = _x param [0,[]];
+				private _itemname = _item param [0,""];
+				if(typeName _item isEqualTo "ARRAY")then {
+					if(typeName _itemname isEqualTo "STRING")then {
+						if ( isClass (configFile >> "CFGweapons" >> _itemname)) then {
+							_item set [0,(_itemname call bis_fnc_baseWeapon)];
+						};
+					;}
+				};
+			}forEach _x;
+		}forEach [_uniformitems,_vestitems,_backpackitems]; //loop items in backpack
 		player setUnitLoadout _loadout;
 
 		//re-add attachmets, saved before opening arsenal
 		{
-			_container = _x;
+			private _container = _x;
 			{
 				_container addItemCargoGlobal [_x,1];
 			} forEach ((missionNamespace getVariable "jna_containerCargo_init") select _foreachindex);
@@ -883,18 +853,18 @@ switch _mode do {
 
 		//replace magazines with partial filled, just like it was before entering the box, entering the arsenal refilles all ammo
 		// Do this after setUnitLoadout, because that fills magazines when you have >1 with the same bullet count (BIS bug)
-		_mags = missionNamespace getVariable "jna_magazines_init";//get ammo list from before arsenal started
+		private _mags = missionNamespace getVariable "jna_magazines_init";//get ammo list from before arsenal started
 		{
 			if!(isNil "_x")then{
-				_container = switch _foreachindex do{
+				private _container = switch _foreachindex do{
 					case 0: {uniformContainer player;};
 					case 1: {vestContainer player;};
 					case 2: {backpackContainer player;};
 				};
 				clearMagazineCargoGlobal _container;
 				{
-					_item = _x select 0;
-					_amount = _x select 1;
+					private _item = _x select 0;
+					private _amount = _x select 1;
 					_container addMagazineAmmoCargo [_item,1,_amount];
 				}forEach _x;
 			};
@@ -911,14 +881,14 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "TabSelectLeft": {
 		_params params ["_display", "_index"];
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
 		//create list
 		["SearchReset",[_display displayCtrl A3A_IDC_SEARCH_LEFT_BUTTON]] call jn_fnc_arsenal;
 		["UpdateListGui",[ _display,_ctrlList,_index]] call jn_fnc_arsenal;
 
 
 		//add current selected items
-		_inventory_player = ["ListCurSel",[_index]] call jn_fnc_arsenal;
+		private _inventory_player = ["ListCurSel",[_index]] call jn_fnc_arsenal;
 		["UpdateItemAdd",[_index,_inventory_player,0]] call jn_fnc_arsenal;
 
 
@@ -928,8 +898,8 @@ switch _mode do {
 
 		//show selected, disable others
 		{
-			_idc = _x;
-			_active = _idc == _index;
+			private _idc = _x;
+			private _active = _idc == _index;
 
 			{
 				_ctrlList = _display displayCtrl (_x + _idc);
@@ -938,16 +908,16 @@ switch _mode do {
 				_ctrlList ctrlCommit FADE_DELAY;
 			} forEach [IDC_RSCDISPLAYARSENAL_LIST,IDC_RSCDISPLAYARSENAL_LISTDISABLED,IDC_RSCDISPLAYARSENAL_SORT];
 
-			_ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			_ctrlTab ctrlEnable !_active;
 
 			if (_active) then {
 				_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _idc);
-				_ctrlLineTabLeft = _display displayCtrl IDC_RSCDISPLAYARSENAL_LINETABLEFT;
+				private _ctrlLineTabLeft = _display displayCtrl IDC_RSCDISPLAYARSENAL_LINETABLEFT;
 				_ctrlLineTabLeft ctrlSetFade 0;
-				_ctrlTabPos = ctrlPosition _ctrlTab;
-				_ctrlLineTabPosX = (_ctrlTabPos select 0) + (_ctrlTabPos select 2) - 0.01;
-				_ctrlLineTabPosY = (_ctrlTabPos select 1);
+				private _ctrlTabPos = ctrlPosition _ctrlTab;
+				private _ctrlLineTabPosX = (_ctrlTabPos select 0) + (_ctrlTabPos select 2) - 0.01;
+				private _ctrlLineTabPosY = (_ctrlTabPos select 1);
 				_ctrlLineTabLeft ctrlSetPosition [
 					safeZoneX,//_ctrlLineTabPosX,
 					_ctrlLineTabPosY,
@@ -958,18 +928,18 @@ switch _mode do {
 				ctrlSetFocus _ctrlList;
 			};
 
-			_ctrlIcon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICON + _idc);
+			private _ctrlIcon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICON + _idc);
 			//_ctrlIcon ctrlsetfade ([1,0] select _active);
 			_ctrlIcon ctrlShow _active;
 			_ctrlIcon ctrlEnable !_active;
 
-			_ctrlIconBackground = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICONBACKGROUND + _idc);
+			private _ctrlIconBackground = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICONBACKGROUND + _idc);
 			_ctrlIconBackground ctrlShow _active;
 		} forEach [IDCS_LEFT];
 
 		//Show left list background
 		{
-			_ctrl = _display displayCtrl _x;
+			private _ctrl = _display displayCtrl _x;
 			_ctrl ctrlSetFade 0;
 			_ctrl ctrlCommit FADE_DELAY;
 		} forEach [
@@ -979,11 +949,11 @@ switch _mode do {
 		];
 
 		//--- Weapon magazines and attachments
-		_showItems = _index in [IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,IDC_RSCDISPLAYARSENAL_TAB_HANDGUN];
-		_fadeItems = [1,0] select _showItems;
+		private _showItems = _index in [IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,IDC_RSCDISPLAYARSENAL_TAB_HANDGUN];
+		private _fadeItems = [1,0] select _showItems;
 		{
-			_idc = _x;
-			_ctrl = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _idc = _x;
+			private _ctrl = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			_ctrl ctrlEnable _showItems;
 			_ctrl ctrlSetFade _fadeItems;
 			_ctrl ctrlCommit 0;//FADE_DELAY;
@@ -1014,11 +984,11 @@ switch _mode do {
 		};
 
 		//--- Containers
-		_showCargo = _index in [IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,IDC_RSCDISPLAYARSENAL_TAB_VEST,IDC_RSCDISPLAYARSENAL_TAB_BACKPACK];
-		_fadeCargo = [1,0] select _showCargo;
+		private _showCargo = _index in [IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,IDC_RSCDISPLAYARSENAL_TAB_VEST,IDC_RSCDISPLAYARSENAL_TAB_BACKPACK];
+		private _fadeCargo = [1,0] select _showCargo;
 		{
-			_idc = _x;
-			_ctrl = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _idc = _x;
+			private _ctrl = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			_ctrl ctrlEnable _showCargo;
 			_ctrl ctrlSetFade _fadeCargo;
 			_ctrl ctrlCommit 0;//FADE_DELAY;
@@ -1035,18 +1005,18 @@ switch _mode do {
 			IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT,
 			IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC
 		];
-		_ctrl = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _ctrl = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
 		_ctrl ctrlSetFade _fadeCargo;
 		_ctrl ctrlCommit FADE_DELAY;
 		if (_showCargo) then {
 			//update weigth
-			_load = switch _index do{
+			private _load = switch _index do{
 				case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM: {loadUniform player};
 				case IDC_RSCDISPLAYARSENAL_TAB_VEST: {loadVest player};
 				case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK: {loadBackpack player};
 			};
 
-			_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+			private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
 			_ctrlLoadCargo progressSetPosition _load;
 
 			['TabSelectRight',[_display, IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG]] call jn_fnc_arsenal;
@@ -1054,8 +1024,8 @@ switch _mode do {
 
 
 		//Show right list background
-		_showRight = _showItems || _showCargo;
-		_fadeRight = [1,0] select _showRight;
+		private _showRight = _showItems || _showCargo;
+		private _fadeRight = [1,0] select _showRight;
 		{
 			_ctrl = _display displayCtrl _x;
 			_ctrl ctrlSetFade _fadeRight;
@@ -1073,7 +1043,7 @@ switch _mode do {
 		private ["_ctrlList","_index","_cursel"];
 		_params params ["_display", "_index", ["_searchReset", true]];
 		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
-		_type = (ctrlType _ctrlList == 102);
+		private _type = (ctrlType _ctrlList == 102);
 
 		// Don't clear the search string from the search bar unless we're switching right-side tabs
 		// since this case is also used to rebuild the list *during* searches
@@ -1081,9 +1051,9 @@ switch _mode do {
 			["SearchReset",[_display displayCtrl A3A_IDC_SEARCH_RIGHT_BUTTON]] call jn_fnc_arsenal;
 		};
 
-		_inventory = switch _index do {
+		private _inventory = switch _index do {
 			case IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG: {
-				_usableMagazines = [];
+				private _usableMagazines = [];
 				{
 					_usableMagazines append (compatibleMagazines _x);
 				} forEach (weapons player - ["Throw","Put"]);
@@ -1092,11 +1062,11 @@ switch _mode do {
 				[_usableMagazines] call _getUsableMagazines;
 			};
 			case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG: {
-				_ctrlListPrimaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
-				_ctrlListSecondaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON);
-				_ctrlListHandgun = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN);
+				private _ctrlListPrimaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
+				private _ctrlListSecondaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON);
+				private _ctrlListHandgun = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN);
 
-				_weapon = switch true do {
+				private _weapon = switch true do {
 					case (ctrlEnabled _ctrlListPrimaryWeapon): {primaryWeapon player};
 					case (ctrlEnabled _ctrlListSecondaryWeapon): {secondaryWeapon player};
 					case (ctrlEnabled _ctrlListHandgun): {handgunWeapon player};
@@ -1105,10 +1075,10 @@ switch _mode do {
 				[compatibleMagazines [_weapon, "this"]] call _getUsableMagazines;
 			};
 			case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2: {
-				_ctrlListPrimaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
+				private _ctrlListPrimaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
 				if (!ctrlEnabled _ctrlListPrimaryWeapon || {primaryWeapon player isEqualTo ""}) exitWith { [] };
 				
-				_weapon = primaryWeapon player;
+				private _weapon = primaryWeapon player;
 				// below from core\functions\Ammunition\fn_randomRifle.sqf
 				// lookup real underbarrel GL magazine, because not everything is 40mm
 				private _config = configFile >> "CfgWeapons" >> _weapon;
@@ -1125,39 +1095,39 @@ switch _mode do {
 			case IDC_RSCDISPLAYARSENAL_TAB_ITEMACC;
 			case IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC;
 			case IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD: {
-				_ctrlListPrimaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
-				_ctrlListSecondaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON);
-				_ctrlListHandgun = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN);
+				private _ctrlListPrimaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON);
+				private _ctrlListSecondaryWeapon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON);
+				private _ctrlListHandgun = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN);
 
-				_weaponItems = switch true do {
+				private _weaponItems = switch true do {
 					case (ctrlEnabled _ctrlListPrimaryWeapon): {primaryWeaponItems player};
 					case (ctrlEnabled _ctrlListSecondaryWeapon): {secondaryWeaponItems player};
 					case (ctrlEnabled _ctrlListHandgun): {handgunItems player};
 					default {["","","",""]};
 				};
-				_accIndex = [
+				private _accIndex = [
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD
 				] find _index;
 
-				_item = _weaponItems select _accIndex;
+				private _item = _weaponItems select _accIndex;
 				["UpdateItemAdd",[_index,_item,0]] call jn_fnc_arsenal;
 				["ListSelectCurrent",[_display,_index,_item]] call jn_fnc_arsenal;
 			};
 			case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG: {
-				_item = currentMagazine player;
+				private _item = currentMagazine player;
 
 				["UpdateItemAdd",[_index,_item,0]] call jn_fnc_arsenal;
 				["ListSelectCurrent",[_display,_index,_item]] call jn_fnc_arsenal;
 			};
 			case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2: {
-				_weapon = primaryWeapon player;
+				private _weapon = primaryWeapon player;
 				if (_weapon isEqualTo "") exitWith {};
-				_weaponCfg = configFile >> "CfgWeapons" >> _weapon;
-				_muzzle = configName (_weaponCfg >> (getArray (_weaponCfg >> "muzzles") select 1));
-				_item = "";
+				private _weaponCfg = configFile >> "CfgWeapons" >> _weapon;
+				private _muzzle = configName (_weaponCfg >> (getArray (_weaponCfg >> "muzzles") select 1));
+				private _item = "";
 				{
 					if (_x in compatibleMagazines [_weapon, _muzzle]) exitWith { _item = _x};
 				} forEach (primaryWeaponMagazine player);
@@ -1170,18 +1140,18 @@ switch _mode do {
 			case IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW;
 			case IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT;
 			case IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC:{
-				_ctrlListUniform = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_UNIFORM);
-				_ctrlListVest = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_VEST);
-				_ctrlListBackPack = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_BACKPACK);
+				private _ctrlListUniform = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_UNIFORM);
+				private _ctrlListVest = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_VEST);
+				private _ctrlListBackPack = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_BACKPACK);
 
-				_items = switch true do {
+				private _items = switch true do {
 					case (ctrlEnabled _ctrlListUniform): {uniformItems player;};
 					case (ctrlEnabled _ctrlListVest): {vestItems player;};
 					case (ctrlEnabled _ctrlListBackPack): {backpackItems player;};
 					default {[];};
 				};
 
-				_itemsUnique = _items select {
+				private _itemsUnique = _items select {
 					private _type = _x call jn_fnc_arsenal_itemType;
 					_type isEqualTo _index || {_type isEqualTo IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL && {_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG}}
 				};
@@ -1206,12 +1176,12 @@ switch _mode do {
 
 
 
-		_ctrFrameRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_FRAMERIGHT;
-		_ctrBackgroundRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_BACKGROUNDRIGHT;
+		private _ctrFrameRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_FRAMERIGHT;
+		private _ctrBackgroundRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_BACKGROUNDRIGHT;
 
 		{
-			_idc = _x;
-			_active = _idc == _index;
+			private _idc = _x;
+			private _active = _idc == _index;
 			{
 				_ctrlList = _display displayCtrl (_x + _idc);
 				_ctrlList ctrlEnable _active;
@@ -1219,16 +1189,16 @@ switch _mode do {
 				_ctrlList ctrlCommit FADE_DELAY;
 			} forEach [IDC_RSCDISPLAYARSENAL_LIST,IDC_RSCDISPLAYARSENAL_LISTDISABLED,IDC_RSCDISPLAYARSENAL_SORT];
 
-			_ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
+			private _ctrlTab = _display displayCtrl (IDC_RSCDISPLAYARSENAL_TAB + _idc);
 			_ctrlTab ctrlEnable (!_active && ctrlFade _ctrlTab == 0);
 
 			if (_active) then {
 				_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _idc);
-				_ctrlLineTabRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_LINETABRIGHT;
+				private _ctrlLineTabRight = _display displayCtrl IDC_RSCDISPLAYARSENAL_LINETABRIGHT;
 				_ctrlLineTabRight ctrlSetFade 0;
-				_ctrlTabPos = ctrlPosition _ctrlTab;
-				_ctrlLineTabPosX = (ctrlPosition _ctrlList select 0) + (ctrlPosition _ctrlList select 2);
-				_ctrlLineTabPosY = (_ctrlTabPos select 1);
+				private _ctrlTabPos = ctrlPosition _ctrlTab;
+				private _ctrlLineTabPosX = (ctrlPosition _ctrlList select 0) + (ctrlPosition _ctrlList select 2);
+				private _ctrlLineTabPosY = (_ctrlTabPos select 1);
 				_ctrlLineTabRight ctrlSetPosition [
 					_ctrlLineTabPosX,
 					_ctrlLineTabPosY,
@@ -1238,8 +1208,8 @@ switch _mode do {
 				_ctrlLineTabRight ctrlCommit 0;
 				if (_searchReset) then { ctrlSetFocus _ctrlList };
 
-				_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
-				_ctrlListPos = ctrlPosition _ctrlList;
+				private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+				private _ctrlListPos = ctrlPosition _ctrlList;
 				_ctrlListPos set [3,(_ctrlListPos select 3) + (ctrlPosition _ctrlLoadCargo select 3)];
 				{
 					_x ctrlSetPosition _ctrlListPos;
@@ -1259,14 +1229,14 @@ switch _mode do {
 					uiNamespace setVariable ["jna_lastCargoListSelected", _idc];
 
 					//--- Update counts for all items in the list
-					_container = switch true do {
+					private _container = switch true do {
 						case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_UNIFORM))): {uniformContainer player};
 						case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_VEST))): {vestContainer player};
 						case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_BACKPACK))): {backpackContainer player};
 						default {objNull};
 					};
 
-					_items = if (!isNull _container) then {
+					private _items = if (!isNull _container) then {
 						if(_idc == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{
 							itemCargo _container;
 						} else {
@@ -1277,13 +1247,13 @@ switch _mode do {
 					};
 
 					for "_l" from 0 to ((lnbSize _ctrlList select 0) - 1) do {
-						_dataStr = _ctrlList lnbData [_l,0];
-						_data = call compile _dataStr;
-						_item = _data select 0;
-						_amount = 0;
+						private _dataStr = _ctrlList lnbData [_l,0];
+						private _data = call compile _dataStr;
+						private _item = _data select 0;
+						private _amount = 0;
 						{
-							_itemX = if(_idc == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{_x}else{_x select 0};
-							_amountX = if(_idc == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{1}else{_x select 1};
+							private _itemX = if(_idc == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{_x}else{_x select 0};
+							private _amountX = if(_idc == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{1}else{_x select 1};
 							if(_itemX == _item)then{
 								_amount = _amount + _amountX;
 							}
@@ -1295,12 +1265,12 @@ switch _mode do {
 				};
 			};
 
-			_ctrlIcon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICON + _idc);
+			private _ctrlIcon = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICON + _idc);
 			//_ctrlIcon ctrlenable false;
 			_ctrlIcon ctrlShow _active;
 			_ctrlIcon ctrlEnable (!_active && ctrlFade _ctrlTab == 0);
 
-			_ctrlIconBackground = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICONBACKGROUND + _idc);
+			private _ctrlIconBackground = _display displayCtrl (IDC_RSCDISPLAYARSENAL_ICONBACKGROUND + _idc);
 			_ctrlIconBackground ctrlShow _active;
 		} forEach [IDCS_RIGHT];
 		["SearchUpdateVisibility",[_display]] call jn_fnc_arsenal;
@@ -1309,12 +1279,12 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "CreateListAll":{
 		_params params ["_display"];
-		_inventory_box_all = jna_dataList;
+		private _inventory_box_all = jna_dataList;
 		{
-			_inventory_box = _x;
-			_index = _foreachindex;
+			private _inventory_box = _x;
+			private _index = _foreachindex;
 			if(_index in [IDCS_LEFT])then{
-				_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
+				private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
 				lbClear _ctrlList;
 				//create list with avalable items
 				["CreateList",[_display,_index,_inventory_box]] call jn_fnc_arsenal;
@@ -1326,7 +1296,7 @@ switch _mode do {
 	case "ListCurSel":{
 		_params params ["_index"];
 
-		_return = switch _index do {
+		private _return = switch _index do {
 			case IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON: {
 				primaryWeapon player;
 			};
@@ -1358,16 +1328,14 @@ switch _mode do {
 				binocular player;
 			};
 			case IDC_RSCDISPLAYARSENAL_TAB_RADIO:{
-				_return1 = "";
+				private _return1 = "";
 				{
 					if(_index == _x call jn_fnc_arsenal_itemType)exitWith{_return1 = _x};
 				}forEach assignedItems player;
 
 				//TFAR FIX
-				_radioName = getText(configFile >> "CfgWeapons" >> _return1 >> "tf_parent");
+				private _radioName = getText(configFile >> "CfgWeapons" >> _return1 >> "tf_parent");
 				if(_radioName isNotEqualTo "")then{_return1 = _radioName};
-
-				_return1;
 
 								//ACRE FIX
 				_radioName = getText(configFile >> "CfgVehicles" >> _return1 >> "acre_baseClass");
@@ -1381,7 +1349,7 @@ switch _mode do {
 			case IDC_RSCDISPLAYARSENAL_TAB_GPS;
 			case IDC_RSCDISPLAYARSENAL_TAB_COMPASS;
 			case IDC_RSCDISPLAYARSENAL_TAB_WATCH:{
-				_return1 = "";
+				private _return1 = "";
 				{
 					if(_index == _x call jn_fnc_arsenal_itemType)exitWith{_return1 = _x};
 				}forEach assignedItems player;
@@ -1400,7 +1368,7 @@ switch _mode do {
 				};
 				private _weaponItems = weaponsItems player select { _x select 0 isEqualTo _weapon } select 0;
 
-				_return1 = switch (_index) do {
+				private _return1 = switch (_index) do {
 					case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG: { _weaponItems select 4 };
 					case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG2: { _weaponItems select 5 };
 					case IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC: { _weaponItems select 3 };
@@ -1420,7 +1388,7 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "ListSelectCurrent":{
 		_params params ["_display", "_index", "_item"];
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
 
 
 		if(isNil "_item")then{
@@ -1428,9 +1396,9 @@ switch _mode do {
 		};
 
 		for "_l" from 0 to (lbSize _ctrlList - 1) do {
-			_dataStr = _ctrlList lbData _l;
-			_data = call compile _dataStr;
-			_item_l = _data select 0;
+			private _dataStr = _ctrlList lbData _l;
+			private _data = call compile _dataStr;
+			private _item_l = _data select 0;
 			if (_item isEqualTo _item_l) exitWith {
 				_ctrlList lbSetCurSel _l;
 			};
@@ -1440,8 +1408,8 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "CreateList":{
 		_params params ["_display", "_index", "_inventory"];
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
-		_type = (ctrlType _ctrlList == 102);
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
+		private _type = (ctrlType _ctrlList == 102);
 		if _type then{
 			lnbClear _ctrlList;
 		}else{
@@ -1458,7 +1426,7 @@ switch _mode do {
 			])then{
 
 				//add empty
-				_emptyString =  ("            Qty:    Name:          <Empty>");
+				private _emptyString =  ("            Qty:    Name:          <Empty>");
 				if(
 					_index in [
 						IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,
@@ -1468,16 +1436,16 @@ switch _mode do {
 				)then{
 					_emptyString = ("           ") + _emptyString; //little longer for bigger icons
 				};
-				_lbAdd = _ctrlList lbAdd _emptyString;
-				_data = str ["",0,""];
+				private _lbAdd = _ctrlList lbAdd _emptyString;
+				private _data = str ["",0,""];
 				_ctrlList lbSetData [_lbAdd,_data];
 			};
 		};
 
 		//fill
 		{
-			_item = _x select 0;
-			_amount = _x select 1;
+			private _item = _x select 0;
+			private _amount = _x select 1;
 			["CreateItem", [_display,_ctrlList,_index,_item,_amount,true]] call jn_fnc_arsenal;
 		} forEach _inventory;
 
@@ -1488,16 +1456,16 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "ListSort":{
 		_params params ["_display", "_index"];
-		_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
-		_type = (ctrlType _ctrlList == 102);
+		private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
+		private _type = (ctrlType _ctrlList == 102);
 	};
 
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "UpdateListGui":{
 		_params params ["_display", "_ctrlList", "_index"];
 
-		_type = (ctrlType _ctrlList == 102);
-		_rows = if _type then{ (lnbSize _ctrlList select 0) - 1}else{lbSize _ctrlList - 1};
+		private _type = (ctrlType _ctrlList == 102);
+		private _rows = if _type then{ (lnbSize _ctrlList select 0) - 1}else{lbSize _ctrlList - 1};
 		for "_l" from 0 to _rows do {
 			["UpdateItemGui",[_display,_ctrlList,_index,_l]] call jn_fnc_arsenal;
 		};
@@ -1538,14 +1506,14 @@ switch _mode do {
 
 		if((_index in [IDCS_RIGHT]) && !(ctrlEnabled _ctrlList)) exitWith{};
 
-		_l_found = -1;
-		_rowSize = if _type then{((lnbSize _ctrlList select 0) - 1);}else{(lbSize _ctrlList - 1);};
+		private _l_found = -1;
+		private _rowSize = if _type then{((lnbSize _ctrlList select 0) - 1);}else{(lbSize _ctrlList - 1);};
 		for "_l" from 0 to _rowSize do {
-			_dataStr = if _type then{_ctrlList lnbData [_l,0]}else{_ctrlList lbData _l};
-			_dataCurrent = call compile _dataStr;
-			_itemCurrent = _dataCurrent select 0;
-			_amountCurrent = _dataCurrent select 1;
-			_displayNameCurrent = _dataCurrent select 2;
+			private _dataStr = if _type then{_ctrlList lnbData [_l,0]}else{_ctrlList lbData _l};
+			private _dataCurrent = call compile _dataStr;
+			private _itemCurrent = _dataCurrent select 0;
+			private _amountCurrent = _dataCurrent select 1;
+			private _displayNameCurrent = _dataCurrent select 2;
 			if(_item isEqualTo _itemCurrent)exitWith{
 				_l_found = _l;
 				if(_amount == -1 || {_amountCurrent == -1})then{
@@ -1553,7 +1521,7 @@ switch _mode do {
 				}else{
 					_amount =_amountCurrent + _amount;
 				};
-				_data = str [_item,_amount,_displayNameCurrent];
+				private _data = str [_item,_amount,_displayNameCurrent];
 				if _type then{_ctrlList lnbSetData [[_l,0],_data]}else{_ctrlList lbSetData [_l,_data]};
 			};
 		};
@@ -1590,7 +1558,7 @@ switch _mode do {
 		};
 
 		//when used by vehicleArsenal;
-		_indexList = _index;
+		private _indexList = _index;
 		if(uiNamespace getVariable ["jn_type","arsenal"] isEqualTo "containerArsenal")then{
 			_indexList = [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL] select (_index in [IDCS_LEFT]);
 		};
@@ -1601,14 +1569,14 @@ switch _mode do {
 
 		if((_index in [IDCS_RIGHT]) && !(ctrlEnabled _ctrlList)) exitWith{};
 
-		_l_found = -1;
-		_rowSize = if _type then{((lnbSize _ctrlList select 0) - 1);}else{(lbSize _ctrlList - 1);};
+		private _l_found = -1;
+		private _rowSize = if _type then{((lnbSize _ctrlList select 0) - 1);}else{(lbSize _ctrlList - 1);};
 		for "_l" from 0 to _rowSize do {
-			_dataStr = if _type then{_ctrlList lnbData [_l,0]}else{_ctrlList lbData _l};
-			_dataCurrent = call compile _dataStr;
-			_itemCurrent = _dataCurrent select 0;
-			_amountCurrent = _dataCurrent select 1;
-			_displayNameCurrent = _dataCurrent select 2;
+			private _dataStr = if _type then{_ctrlList lnbData [_l,0]}else{_ctrlList lbData _l};
+			private _dataCurrent = call compile _dataStr;
+			private _itemCurrent = _dataCurrent select 0;
+			private _amountCurrent = _dataCurrent select 1;
+			private _displayNameCurrent = _dataCurrent select 2;
 			if(_item isEqualTo _itemCurrent)exitWith{
 				_l_found = _l;
 				if(_amount == -1)then{
@@ -1635,7 +1603,7 @@ switch _mode do {
 						_ctrlList lbSetCurSel (_cursel-1);
 					};
 				}else{
-					_data = str [_item,_amount,_displayNameCurrent];
+					private _data = str [_item,_amount,_displayNameCurrent];
 					if _type then{_ctrlList lnbSetData [[_l,0],_data]}else{_ctrlList lbSetData [_l,_data]};
 					["UpdateItemGui",[_display,_ctrlList,_index,_l_found]] call jn_fnc_arsenal;
 				};
@@ -1682,7 +1650,7 @@ switch _mode do {
 			_ctrlList lnbSetData [[_lbAdd,0],_data];
 			_ctrlList lnbSetPicture [[_lbAdd,0],getText (_xCfg >> "picture")];
 
-			_mass = if(_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{
+			private _mass = if(_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC)then{
 				getNumber (_xCfg >> "itemInfo" >> "mass");
 			}else{
 				getNumber (_xCfg >> "mass");
@@ -1699,7 +1667,7 @@ switch _mode do {
 				IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,
 				IDC_RSCDISPLAYARSENAL_TAB_HANDGUN
 			])then{
-				_ammo_logo = getText(configFile >> "RscDisplayArsenal" >> "Controls" >> "TabCargoMag" >> "text");
+				private _ammo_logo = getText(configFile >> "RscDisplayArsenal" >> "Controls" >> "TabCargoMag" >> "text");
 				_ctrlList lbSetPictureRight [_lbAdd,_ammo_logo];
 				_xCfg call ADDMODICON;
 			};
@@ -1730,14 +1698,14 @@ switch _mode do {
 				IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,
 				IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD
 			])then{
-				_weapon = switch true do {
+				private _weapon = switch true do {
 					case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON))): {primaryWeapon player};
 					case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON))): {secondaryWeapon player};
 					case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN))): {handgunWeapon player};
 					default {""};
 				};
-				_compatibleItems = compatibleItems _weapon;
-				if not (({_x == _item} count _compatibleItems > 0) || _item isEqualTo "")exitWith{
+				private _compatibleItems = compatibleItems _weapon;
+				if !(_item isEqualTo "" || { _compatibleItems findIf {_x == _item} != -1 }) exitWith {
 					_ctrlList lbSetColor [_lbAdd, [1,1,1,0.25]];
 				};
 				_xCfg call ADDMODICON;
@@ -1749,13 +1717,13 @@ switch _mode do {
 	case "UpdateItemGui":{
 		_params params ["_display", "_ctrlList", "_index", "_l"];
 
-		_type = (ctrlType _ctrlList == 102);
-		_cursel = lbCurSel _ctrlList;
-		_dataStr = if _type then{_ctrlList lnbData [_l,0]}else{_ctrlList lbData _l};
-		_data = call compile _dataStr;
-		_item = _data select 0;
-		_amount = _data select 1;
-		_displayName = _data select 2;
+		private _type = (ctrlType _ctrlList == 102);
+		private _cursel = lbCurSel _ctrlList;
+		private _dataStr = if _type then{_ctrlList lnbData [_l,0]}else{_ctrlList lbData _l};
+		private _data = call compile _dataStr;
+		private _item = _data select 0;
+		private _amount = _data select 1;
+		private _displayName = _data select 2;
 
 
 
@@ -1764,7 +1732,7 @@ switch _mode do {
 
 		//update name with counters and ammocounters (need to be done after sorting)
 		//TODO change to define
-		_checkAmount = {
+		private _checkAmount = {
 			private["_amount","_suffix","_prefix","_amountString"];
 			_amount = _this;
 
@@ -1792,29 +1760,29 @@ switch _mode do {
 
 		//grayout items for non members, right items are done in selectRight
 		// Except in the vehicle arsenal, where this function is used for the right items too
-		_grayout = false;
-		_min = [_index, _item] call _minItemsMember;
-		_initialEquipment = FactionGet(reb,"initialRebelEquipment");
+		private _grayout = false;
+		private _min = [_index, _item] call _minItemsMember;
+		private _initialEquipment = FactionGet(reb,"initialRebelEquipment");
 		if (_amount <= _min && {_amount != -1 && {!([player] call A3A_fnc_isMember)}}) then{_grayout = true};
 
 		//grayout attachments
-		private _isIncompatible = if (_index in [
+		private _isIncompatible = if !(_index in [
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,
 			IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD
 		]) then {
-			_weapon = switch true do {
+			false;
+		} else {
+			private _weapon = switch true do {
 				case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON))): {primaryWeapon player};
 				case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON))): {secondaryWeapon player};
 				case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN))): {handgunWeapon player};
 				default {""};
 			};
-			_compatibleItems = compatibleItems _weapon;
+			private _compatibleItems = compatibleItems _weapon;
 
-			!({_x == _item} count _compatibleItems > 0 || _item isEqualTo "")
-		} else {
-			false
+			!(_item isEqualTo "" || { _compatibleItems findIf {_x == _item} != -1 })
 		};
 
 		private _color = switch (true) do {
@@ -1844,9 +1812,9 @@ switch _mode do {
 		};
 
 		//ammmo icon for weapons
-		_ammo_logo = getText(configFile >> "RscDisplayArsenal" >> "Controls" >> "TabCargoMag" >> "text");
+		private _ammo_logo = getText(configFile >> "RscDisplayArsenal" >> "Controls" >> "TabCargoMag" >> "text");
 		if _type then{
-			_text = ((_amount call _checkAmount) + _displayName);
+			private _text = ((_amount call _checkAmount) + _displayName);
 			if(_index in [
 				IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,
 				IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,
@@ -1866,14 +1834,14 @@ switch _mode do {
 				IDC_RSCDISPLAYARSENAL_TAB_HANDGUN
 			])then{
 				//check how many useable mags there are
-				_ammoTotal = 0;
+				private _ammoTotal = 0;
 				//_compatableMagazines = server getVariable [format ["%1_mags", _item],[]];//TODO marker for changed entry
 				scopeName "updateWeapon";//TODO marker for changed entry
-				_compatableMagazines = compatibleMagazines _item;
+				private _compatableMagazines = compatibleMagazines _item;
 
 				{
 					private ["_amount"];
-					_magName = _x select 0;
+					private _magName = _x select 0;
 					_amount = _x select 1;
 					//if(_amount == -1)exitWith{_ammoTotal = -1};//TODO marker for changed entry
 					if ([_compatableMagazines, _magName] call _arrayContains) then {
@@ -1883,7 +1851,7 @@ switch _mode do {
 				} forEach (jna_dataList select IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL);
 
 				//change color;
-				_colorMult = switch (_item call BIS_fnc_itemType select 1) do{
+				private _colorMult = switch (_item call BIS_fnc_itemType select 1) do{
 					case "AssaultRifle": {1500};
 					case "Handgun": {400};
 					case "MachineGun": {4000};
@@ -1895,12 +1863,12 @@ switch _mode do {
 				};
 				_colorMult = _ammoTotal / _colorMult;
 				if(_colorMult > 1 || _ammoTotal == -1)then{_colorMult = 1};
-				_red = -0.6*_colorMult+0.8;
-				_green = 0.6*_colorMult+0.2;
+				private _red = -0.6*_colorMult+0.8;
+				private _green = 0.6*_colorMult+0.2;
 				_ctrlList lbSetPictureRightColorSelected [_l,[_red,_green,0.3,1]];
 				_ctrlList lbSetPictureRightColor [_l,[_red,_green,0.3,1]];
 
-				_strAmount = switch true do {
+				private _strAmount = switch true do {
 					case (_amount == 0): {
 						localize "STR_A3AP_arsenal_scarcity_0"
 					};
@@ -1925,7 +1893,7 @@ switch _mode do {
 					default{""};
 				};
 
-				_strAmmo = switch true do {
+				private _strAmmo = switch true do {
 					case (_colorMult == 0): {
 						localize "STR_A3AP_arsenal_scarcity_ammo_0"
 					};
@@ -1951,29 +1919,29 @@ switch _mode do {
 		_params params ["_display", "_ctrlList", "_index"];
 
 
-		_cursel = lbCurSel _ctrlList;
-		_type = (ctrlType _ctrlList == 102);
-		_dataStr = if _type then{_ctrlList lnbData [_cursel,0]}else{_ctrlList lbData _cursel};
-		_data = call compile _dataStr;
-		_item = _data select 0;
+		private _cursel = lbCurSel _ctrlList;
+		private _type = (ctrlType _ctrlList == 102);
+		private _dataStr = if _type then{_ctrlList lnbData [_cursel,0]}else{_ctrlList lbData _cursel};
+		private _data = call compile _dataStr;
+		private _item = _data select 0;
 
 
 		//--- Calculate load
-		_ctrlLoad = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOAD;
+		private _ctrlLoad = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOAD;
 		_ctrlLoad progressSetPosition load player;
 
 		//update weight
-		_load = switch true do {
+		private _load = switch true do {
 			case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_UNIFORM))): {loadUniform player};
 			case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_VEST))): {loadVest player};
 			case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_BACKPACK))): {loadBackpack player};
 			default {0};
 		};
 
-		_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
 		_ctrlLoadCargo progressSetPosition _load;
 
-		_itemCfg = switch _index do {
+		private _itemCfg = switch _index do {
 			case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK:	{configFile >> "cfgvehicles" >> _item};
 			case IDC_RSCDISPLAYARSENAL_TAB_GOGGLES:		{configFile >> "cfgglasses" >> _item};
 			case IDC_RSCDISPLAYARSENAL_TAB_LOADEDMAG;
@@ -2042,15 +2010,15 @@ switch _mode do {
 
 				if (_oldItem != _item) then {
 
-					_container = switch _index do{
+					private _container = switch _index do{
 						case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM:{uniformContainer player;};
 						case IDC_RSCDISPLAYARSENAL_TAB_VEST:{vestContainer player;};
 						case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK:{ backpackContainer player;};
 					};
 
-					_magazines = magazinesAmmoCargo _container;
+					private _magazines = magazinesAmmoCargo _container;
 
-					_items = [""] + (itemCargo _container);
+					private _items = [""] + (itemCargo _container);
 					{
 						_items append [
 							(_x select 0), //weapon
@@ -2099,7 +2067,7 @@ switch _mode do {
 						[_index, _item] call jn_fnc_arsenal_removeItem;
 					};
 					{
-						_canAdd = switch _index do{
+						private _canAdd = switch _index do{
 							case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM:{player canAddItemToUniform _x;};
 							case IDC_RSCDISPLAYARSENAL_TAB_VEST:{player canAddItemToVest _x;};
 							case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK:{player canAddItemToBackpack _x;};
@@ -2112,7 +2080,7 @@ switch _mode do {
 							};
 
 						}else{
-							_indexItem = _x call jn_fnc_arsenal_itemType;
+							private _indexItem = _x call jn_fnc_arsenal_itemType;
 							if!(_indexItem in [
 							   IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,
 							   IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL,
@@ -2126,10 +2094,10 @@ switch _mode do {
 
 					//add back ammo, if possible
 					{
-						_magazine = _x select 0;
-						_count = _x select 1;
+						private _magazine = _x select 0;
+						private _count = _x select 1;
 
-						_canAdd = switch _index do{
+						private _canAdd = switch _index do{
 							case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM:{player canAddItemToUniform _magazine;};
 							case IDC_RSCDISPLAYARSENAL_TAB_VEST:{player canAddItemToVest _magazine;};
 							case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK:{player canAddItemToBackpack _magazine;};
@@ -2137,13 +2105,13 @@ switch _mode do {
 						if(_canAdd)then{
 							_container addMagazineAmmoCargo [_magazine,1,_count];
 						}else{
-							_indexItem = _magazine call jn_fnc_arsenal_itemType;
+							private _indexItem = _magazine call jn_fnc_arsenal_itemType;
 							[_indexItem, _magazine, _count] call jn_fnc_arsenal_addItem;
 						};
 					}forEach _magazines;
 
 				};
-				_lastCargoListSelected = uiNamespace getVariable ["jna_lastCargoListSelected", IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG];
+				private _lastCargoListSelected = uiNamespace getVariable ["jna_lastCargoListSelected", IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG];
 				['TabSelectRight',[_display,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG]] call jn_fnc_arsenal;
 			};
 			case IDC_RSCDISPLAYARSENAL_TAB_HEADGEAR: {
@@ -2187,9 +2155,9 @@ switch _mode do {
 					[_index,_oldItem] call jn_fnc_arsenal_addItem;
 					if (_item != "") then{
 						player addWeapon _item;
-						_magazines = getArray (configFile >> "cfgweapons" >> _item >> "magazines");
+						private _magazines = getArray (configFile >> "cfgweapons" >> _item >> "magazines");
 						if (_magazines isNotEqualTo []) then {
-							_mag = (_magazines select 0);
+							private _mag = (_magazines select 0);
 							if([jna_dataList select IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL, _mag] call jn_fnc_arsenal_itemCount > 0)then{
 								if((player canAddItemToUniform _mag)||(player canAddItemToVest _mag)||(player canAddItemToBackpack _mag))then{
 									player addMagazine _mag;
@@ -2216,7 +2184,7 @@ switch _mode do {
 				};
 
 				if (_oldItem != _item) then {
-					_oldAttachments = switch _index do {
+					private _oldAttachments = switch _index do {
 						case IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON: {primaryWeaponItems player};
 						case IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON: {secondaryWeaponItems player};
 						case IDC_RSCDISPLAYARSENAL_TAB_HANDGUN: {handgunItems player};
@@ -2225,8 +2193,8 @@ switch _mode do {
 					_oldAttachments = _oldAttachments - [""];
 
 					//remove magazines
-					_oldMagazines = magazinesAmmoFull player;//["30Rnd_65x39_caseless_mag",30,false,-1,"Uniform"]
-					_loadout = getUnitLoadout player;
+					private _oldMagazines = magazinesAmmoFull player;//["30Rnd_65x39_caseless_mag",30,false,-1,"Uniform"]
+					private _loadout = getUnitLoadout player;
 					{player removeMagazineGlobal _x} forEach magazines player;
 
 
@@ -2258,16 +2226,16 @@ switch _mode do {
 					};
 
 					//re-add magazines
-					_loadoutNew = getUnitLoadout player;
+					private _loadoutNew = getUnitLoadout player;
 					_loadout set[_index, _loadoutNew select _index];
 					player setUnitLoadout _loadout;
-					_oldCompatableMagazines = compatibleMagazines _oldItem;
-					_newCompatableMagazines = compatibleMagazines _item;
+					private _oldCompatableMagazines = compatibleMagazines _oldItem;
+					private _newCompatableMagazines = compatibleMagazines _item;
 					{
-						_magazine = _x select 0;
+						private _magazine = _x select 0;
 						_amount = _x select 1;
-						_loaded = _x select 2;
-						_location = _x select 3;
+						private _loaded = _x select 2;
+						private _location = _x select 3;
 						if _loaded then{
 							if	((_location == 1 && _index == IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON) ||
 								(_location == 4 && _index == IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON) ||
@@ -2285,19 +2253,19 @@ switch _mode do {
 					}forEach _oldMagazines;
 
 					{ _x resize 2 } forEach _oldMagazines;
-					_newMagazines = magazinesAmmoFull player;
+					private _newMagazines = magazinesAmmoFull player;
 					{ _x resize 2 } forEach _newMagazines;
 
-					_updateMagazineList = [];
+					private _updateMagazineList = [];
 					{
-						_magazine = _x select 0;
+						private _magazine = _x select 0;
 						_amount = _x select 1;
-						_indexItem = _magazine call jn_fnc_arsenal_itemType;
+						private _indexItem = _magazine call jn_fnc_arsenal_itemType;
 						if (_indexItem < 0) then { continue };
 						[_indexItem, _magazine, _amount] call jn_fnc_arsenal_addItem;//TODO
 					}forEach(_oldMagazines - _newMagazines);
 
-					_newAttachments = switch _index do {
+					private _newAttachments = switch _index do {
 						case IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON: {primaryWeaponItems player};
 						case IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON: {secondaryWeaponItems player};
 						case IDC_RSCDISPLAYARSENAL_TAB_HANDGUN: {handgunItems player};
@@ -2347,9 +2315,9 @@ switch _mode do {
 				}forEach assignedItems player;
 
 				//TFAR FIX
-				_OldItemUnequal = _oldItem;
+				private _OldItemUnequal = _oldItem;
 				if(_index == IDC_RSCDISPLAYARSENAL_TAB_COMPASS)then{
-					_radioName = getText(configFile >> "CfgWeapons" >> _oldItem >> "tf_parent");
+					private _radioName = getText(configFile >> "CfgWeapons" >> _oldItem >> "tf_parent");
 					if(_radioName isNotEqualTo "")exitWith{
 						_OldItemUnequal = _radioName;
 					};
@@ -2358,7 +2326,7 @@ switch _mode do {
 				//ACRE FIX
 				_OldItemUnequal = _oldItem;
 				if(_index == IDC_RSCDISPLAYARSENAL_TAB_COMPASS)then{
-					_radioName = getText(configFile >> "CfgVehicles" >> _oldItem >> "acre_baseClass");
+					private _radioName = getText(configFile >> "CfgVehicles" >> _oldItem >> "acre_baseClass");
 					if(_radioName isNotEqualTo "")exitWith{
 						_OldItemUnequal = _radioName;
 					};
@@ -2379,7 +2347,7 @@ switch _mode do {
 			case IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE;
 			case IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD: {
 
-				_weapon = switch true do {
+				private _weapon = switch true do {
 					case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON))): {primaryWeapon player};
 					case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON))): {secondaryWeapon player};
 					case (ctrlEnabled (_display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + IDC_RSCDISPLAYARSENAL_TAB_HANDGUN))): {handgunWeapon player};
@@ -2387,12 +2355,12 @@ switch _mode do {
 				};
 
 				//prevent selecting grey items, needs to be this complicated because bis_fnc_compatibleItems returns some crap resolts like optic_aco instead of Optic_Aco
-				_compatibleItems = compatibleItems _weapon;
-				if not (({_x == _item} count _compatibleItems > 0) || _item isEqualTo "")exitWith{
+				private _compatibleItems = compatibleItems _weapon;
+				if !(_item isEqualTo "" || { _compatibleItems findIf {_x == _item} != -1 }) exitWith{
 					['TabSelectRight',[_display,_index]] call jn_fnc_arsenal;
 				};
 
-				_accIndex = [
+				private _accIndex = [
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,
 					IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,
@@ -2444,15 +2412,15 @@ switch _mode do {
 					case (ctrlEnabled _ctrlListSecondaryWeapon): { _weapon = secondaryWeapon player; _weaponMagazines = secondaryWeaponMagazine player };
 					case (ctrlEnabled _ctrlListHandgun): { _weapon = handgunWeapon player; _weaponMagazines = handgunMagazine player };
 				};
-				_oldMag = "";
+				private _oldMag = "";
 				{
 					if (_x in compatibleMagazines [_weapon, "this"]) exitWith { _oldMag = _x};
 				} forEach _weaponMagazines;
-				_oldAmmoCount = 0;
+				private _oldAmmoCount = 0;
 				{ if ((_x#0 == _oldMag) && (_x#2)) exitWith { _oldAmmoCount = _x#1 }; } forEach (magazinesAmmoFull player);
-				_newMag = _item;
-				_cfgAmmoCount = getNumber (configFile >> "CfgMagazines" >> _newMag >> "count");
-				_newAmmoCount = [_amount, _cfgAmmoCount] select ((_amount == -1) || (_amount > _cfgAmmoCount));
+				private _newMag = _item;
+				private _cfgAmmoCount = getNumber (configFile >> "CfgMagazines" >> _newMag >> "count");
+				private _newAmmoCount = [_amount, _cfgAmmoCount] select ((_amount == -1) || (_amount > _cfgAmmoCount));
 
 				switch true do {
 					case (ctrlEnabled _ctrlListPrimaryWeapon): {
@@ -2491,15 +2459,15 @@ switch _mode do {
 				// this all assumes a "standard" weapon with one primary muzzle, one and only one alternate muzzle (GL), and that the alternate muzzle only has one round (i.e. a normal rifle with single shot underbarrel grenade launcher)
 				// will probably break with anything weird like a masterkey / underbarrel shotgun or something else I can't think of rn
 				_index = IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL;
-				_weapon = primaryWeapon player;
+				private _weapon = primaryWeapon player;
 				if (_weapon isEqualTo "") exitWith {};
-				_weaponCfg = configFile >> "CfgWeapons" >> _weapon;
-				_muzzle = configName (_weaponCfg >> (getArray (_weaponCfg >> "muzzles") select 1));
-				_oldMag = "";
+				private _weaponCfg = configFile >> "CfgWeapons" >> _weapon;
+				private _muzzle = configName (_weaponCfg >> (getArray (_weaponCfg >> "muzzles") select 1));
+				private _oldMag = "";
 				{
 					if (_x in compatibleMagazines [_weapon, _muzzle]) exitWith { _oldMag = _x};
 				} forEach (primaryWeaponMagazine player);
-				_newMag = _item;
+				private _newMag = _item;
 
 				if (_oldMag != _newMag) then {
 					player removePrimaryWeaponItem _oldMag;
@@ -2528,18 +2496,18 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////
 	case "SelectItemRight": {
 		_params params ["_display", "_ctrlList", "_index"];
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
-		_type = (ctrlType _ctrlList == 102);
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _type = (ctrlType _ctrlList == 102);
 
 
 		//--- Get container
-		_indexLeft = -1;
+		private _indexLeft = -1;
 		{
-			_ctrlListLeft = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
+			private _ctrlListLeft = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
 			if (ctrlEnabled _ctrlListLeft) exitWith {_indexLeft = _x;};
 		} forEach [IDCS_LEFT];
 
-		_supply = switch _indexLeft do {
+		private _supply = switch _indexLeft do {
 			case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM: {
 				getText (configFile >> "CfgWeapons" >> uniform _center >> "ItemInfo" >> "containerClass")
 			};
@@ -2552,36 +2520,36 @@ switch _mode do {
 			default {""};
 		};
 
-		_maximumLoad = 1 max getNumber (configFile >> "CfgVehicles" >> _supply >> "maximumLoad");
+		private _maximumLoad = 1 max getNumber (configFile >> "CfgVehicles" >> _supply >> "maximumLoad");
 
-		_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
-		_load = _maximumLoad * (1 - progressPosition _ctrlLoadCargo);
+		private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _load = _maximumLoad * (1 - progressPosition _ctrlLoadCargo);
 
 
 
 		//-- Disable too heavy items
-		_rows = lnbSize _ctrlList select 0;
-		_columns = lnbSize _ctrlList select 1;
-		_colorWarning = ["IGUI","WARNING_RGB"] call bis_fnc_displayColorGet;
+		private _rows = lnbSize _ctrlList select 0;
+		private _columns = lnbSize _ctrlList select 1;
+		private _colorWarning = ["IGUI","WARNING_RGB"] call bis_fnc_displayColorGet;
 		_columns = count lnbGetColumnsPosition _ctrlList;
 		for "_r" from 0 to (_rows - 1) do {
-			_dataStr = _ctrlList lnbData [_r,0];
-			_data = call compile _dataStr;
-			_item = _data select 0;
-			_amount = _data select 1;
-			_grayout = false;
+			private _dataStr = _ctrlList lnbData [_r,0];
+			private _data = call compile _dataStr;
+			private _item = _data select 0;
+			private _amount = _data select 1;
+			private _grayout = false;
 
-			_min = [_index, _item] call _minItemsMember;
+			private _min = [_index, _item] call _minItemsMember;
 			if ((_amount <= _min) AND (_amount != -1) AND (_amount !=0) AND !(player call A3A_fnc_isMember)) then{_grayout = true};
 
-			_isIncompatible = _ctrlList lnbValue [_r,1];
-			_mass = _ctrlList lbValue (_r * _columns);
-			_alpha = [1.0,0.25] select (_mass > parseNumber (str _load));
-			_color = [[1,1,1,_alpha],[1,0.5,0,_alpha]] select _isIncompatible;
+			private _isIncompatible = _ctrlList lnbValue [_r,1];
+			private _mass = _ctrlList lbValue (_r * _columns);
+			private _alpha = [1.0,0.25] select (_mass > parseNumber (str _load));
+			private _color = [[1,1,1,_alpha],[1,0.5,0,_alpha]] select _isIncompatible;
 			if(_grayout)then{_color = [1,1,0,0.60];};
 			_ctrlList lnbSetColor [[_r,1],_color];
 			_ctrlList lnbSetColor [[_r,2],_color];
-			_text = _ctrlList lnbText [_r,1];
+			private _text = _ctrlList lnbText [_r,1];
 			_ctrlList lbSetTooltip [_r * _columns,[_text,_text + "\n(Not compatible with currently equipped weapons)"] select _isIncompatible];
 		};
 	};
@@ -2589,33 +2557,33 @@ switch _mode do {
 	///////////////////////////////////////////////////////////////////////////////////////////  event
 	case "buttonCargo": {
 		_params params ["_display", "_add"];
-		_selected = -1;
+		private _selected = -1;
 		{
-			_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
+			private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
 			if (ctrlEnabled _ctrlList) exitWith {_selected = _x;};
 		} forEach [IDCS_LEFT];
 
-		_ctrlList = ctrlnull;
-		_index = -1;
-		_lbcursel = -1;
+		private _ctrlList = ctrlnull;
+		private _index = -1;
+		private _lbcursel = -1;
 		{
 			_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
 			if (ctrlEnabled _ctrlList) exitWith {_lbcursel = lbCurSel _ctrlList;_index = _x};
 		} forEach [IDCS_RIGHT];
 
-		_dataStr = _ctrlList lnbData [_lbcursel,0];
-		_data = call compile _dataStr;
-		_item = _data select 0;
-		_amount = _data select 1;
+		private _dataStr = _ctrlList lnbData [_lbcursel,0];
+		private _data = call compile _dataStr;
+		private _item = _data select 0;
+		private _amount = _data select 1;
 
-		_load = 0;
-		_items = [];
-		_itemChanged = false;
+		private _load = 0;
+		private _items = [];
+		private _itemChanged = false;
 
-		_ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
+		private _ctrlLoadCargo = _display displayCtrl IDC_RSCDISPLAYARSENAL_LOADCARGO;
 
 		//save old weight
-		_loadOld = switch _selected do{
+		private _loadOld = switch _selected do{
 			case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM: {loadUniform player};
 			case IDC_RSCDISPLAYARSENAL_TAB_VEST: {loadVest player};
 			case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK: {loadBackpack player};
@@ -2623,12 +2591,12 @@ switch _mode do {
 
 
 		//remove or add
-		_count = 1;
+		private _count = 1;
 
 		if(((_amount > 0 || _amount == -1) || _add < 0) && (_add != 0))then{
 
 			if (_add > 0) then {//add
-				_min = [_index, _item] call _minItemsMember;
+				private _min = [_index, _item] call _minItemsMember;
 				if((_amount <= _min) AND (_amount != -1) AND !(player call A3A_fnc_isMember)) exitWith{
 					['showMessage',[_display, localize "STR_JNA_ACT_ONLY_MEMBERS"]] call jn_fnc_arsenal;
 				};
@@ -2638,8 +2606,8 @@ switch _mode do {
 					if(_amount != -1)then{
 						if(_amount<_count)then{_count = _amount};
 					};
-					_canAdd = false;
-					_container = switch _selected do{
+					private _canAdd = false;
+					private _container = switch _selected do{
 						case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM: {_canAdd = player canAddItemToUniform _item; uniformContainer player};
 						case IDC_RSCDISPLAYARSENAL_TAB_VEST: {_canAdd = player canAddItemToVest _item; vestContainer player;};
 						case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK: {_canAdd = player canAddItemToBackpack _item; backpackContainer player;};
@@ -2657,19 +2625,19 @@ switch _mode do {
 			} else {//remove
 				if(_index in [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL])then{
 
-					_container = switch _selected do{
+					private _container = switch _selected do{
 						case IDC_RSCDISPLAYARSENAL_TAB_UNIFORM: {uniformContainer player};
 						case IDC_RSCDISPLAYARSENAL_TAB_VEST: {vestContainer player;};
 						case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK: {backpackContainer player;};
 					};
 
 					//save mags in list and remove them
-					_mags = magazinesAmmoCargo _container;
+					private _mags = magazinesAmmoCargo _container;
 					if (_mags findIf {(_x select 0) isEqualTo _item} == -1) exitWith {};
 					clearMagazineCargoGlobal _container;
 
 					//add back magazines exept the one that needs to be removed
-					_removed = false;
+					private _removed = false;
 					{
 						if((_x select 0) isEqualTo _item && !_removed)then{
 							_count = _x select 1;//this mag is removed
@@ -2697,7 +2665,7 @@ switch _mode do {
 		};
 
 		if(_loadOld isNotEqualTo _load)then{
-			_amountOld = parseNumber (_ctrlList lnbText [_lbcursel,2]);
+			private _amountOld = parseNumber (_ctrlList lnbText [_lbcursel,2]);
 			if(_add > 0)then{
 				_ctrlList lnbSetText [[_lbcursel,2],str (_amountOld + _count)];
 				[_index, _item, _count]call jn_fnc_arsenal_removeItem;
@@ -2729,11 +2697,11 @@ switch _mode do {
 	case "showMessage": {
 		if !(isNil {missionNamespace getVariable "BIS_fnc_arsenal_message"}) then {terminate (missionNamespace getVariable "BIS_fnc_arsenal_message")};
 
-		_spawn = _params spawn {
+		private _spawn = _params spawn {
 			disableSerialization;
 			params ["_display", "_message"];
 
-			_ctrlMessage = _display displayCtrl IDC_RSCDISPLAYARSENAL_MESSAGE;
+			private _ctrlMessage = _display displayCtrl IDC_RSCDISPLAYARSENAL_MESSAGE;
 			_ctrlMessage ctrlSetText _message;
 			_ctrlMessage ctrlSetFade 1;
 			_ctrlMessage ctrlCommit 0;
@@ -2750,7 +2718,7 @@ switch _mode do {
 	case "hideMessage":{
 		_params params ["_display"];
 		if !(isNil {missionNamespace getVariable "BIS_fnc_arsenal_message"}) then {terminate (missionNamespace getVariable "BIS_fnc_arsenal_message")};
-		_ctrlMessage = _display displayCtrl IDC_RSCDISPLAYARSENAL_MESSAGE;
+		private _ctrlMessage = _display displayCtrl IDC_RSCDISPLAYARSENAL_MESSAGE;
 		_ctrlMessage ctrlSetFade 1;
 		_ctrlMessage ctrlCommit FADE_DELAY;
 	};
@@ -2759,11 +2727,11 @@ switch _mode do {
 	case "showMessageEndless": {
 		if !(isNil {missionNamespace getVariable "BIS_fnc_arsenal_message"}) then {terminate (missionNamespace getVariable "BIS_fnc_arsenal_message")};
 
-		_spawn = _params spawn {
+		private _spawn = _params spawn {
 			disableSerialization;
 			params ["_display", "_message"];
 
-			_ctrlMessage = _display displayCtrl IDC_RSCDISPLAYARSENAL_MESSAGE;
+			private _ctrlMessage = _display displayCtrl IDC_RSCDISPLAYARSENAL_MESSAGE;
 			_ctrlMessage ctrlSetText _message;
 			_ctrlMessage ctrlSetFade 1;
 			_ctrlMessage ctrlCommit 0;
@@ -2782,32 +2750,32 @@ switch _mode do {
 		if (isClass _itemCfg) then {			
 			private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _index);
 			private _curSel = lbCurSel _ctrlList;
-			_dataStr = if (ctrlType _ctrlList == 102) then {_ctrlList lnbData [_curSel,0]} else {_ctrlList lbData _curSel};
-			_data = call compile _dataStr;
-			_item = _data select 0;
+			private _dataStr = if (ctrlType _ctrlList == 102) then {_ctrlList lnbData [_curSel,0]} else {_ctrlList lbData _curSel};
+			private _data = call compile _dataStr;
+			private _item = _data select 0;
 
-			_ctrlInfo = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFO;
+			private _ctrlInfo = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFO;
 			_ctrlInfo ctrlSetFade 0;
 			_ctrlInfo ctrlCommit FADE_DELAY;
 
-			_ctrlInfoName = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFONAME;
+			private _ctrlInfoName = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFONAME;
 			_ctrlInfoName ctrlSetText ((_item call bis_fnc_itemType) select 1);
 
-			_ctrlInfoAuthor = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFOAUTHOR;
+			private _ctrlInfoAuthor = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFOAUTHOR;
 			_ctrlInfoAuthor ctrlSetText "";
 			[_itemCfg,_ctrlInfoAuthor] call bis_fnc_overviewauthor;
 
 			//--- DLC / mod icon
-			_ctrlDLC = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_DLCICON;
-			_ctrlDLCBackground = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_DLCBACKGROUND;
-			_dlc = _itemCfg call GETDLC;
+			private _ctrlDLC = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_DLCICON;
+			private _ctrlDLCBackground = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_DLCBACKGROUND;
+			private _dlc = _itemCfg call GETDLC;
 			if (_dlc != "") then { // && _fullVersion 
 
-				_dlcParams = modParams [_dlc,["name","logo","logoOver"]];
-				_name = _dlcParams param [0,""];
-				_logo = _dlcParams param [1,""];
-				_logoOver = _dlcParams param [2,""];
-				_fieldManualTopicAndHint = getArray (configFile >> "cfgMods" >> _dlc >> "fieldManualTopicAndHint");
+				private _dlcParams = modParams [_dlc,["name","logo","logoOver"]];
+				private _name = _dlcParams param [0,""];
+				private _logo = _dlcParams param [1,""];
+				private _logoOver = _dlcParams param [2,""];
+				private _fieldManualTopicAndHint = getArray (configFile >> "cfgMods" >> _dlc >> "fieldManualTopicAndHint");
 
 				_ctrlDLC ctrlSetTooltip _name;
 				_ctrlDLC ctrlSetText _logo;
@@ -2824,11 +2792,11 @@ switch _mode do {
 			_ctrlDLCBackground ctrlCommit FADE_DELAY;
 
 		} else {
-			_ctrlInfo = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFO;
+			private _ctrlInfo = _display displayCtrl IDC_RSCDISPLAYARSENAL_INFO_INFO;
 			_ctrlInfo ctrlSetFade 1;
 			_ctrlInfo ctrlCommit FADE_DELAY;
 
-			_ctrlStats = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATS;
+			private _ctrlStats = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATS;
 			_ctrlStats ctrlSetFade 1;
 			_ctrlStats ctrlCommit FADE_DELAY;
 		};
@@ -2841,28 +2809,28 @@ switch _mode do {
 		private _display = uiNamespace getVariable "arsenalDisplay";
 
 		if (isClass _itemCfg) then {
-			_ctrlStats = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATS;
+			private _ctrlStats = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATS;
 
-			_ctrlStatsPos = ctrlPosition _ctrlStats;
+			private _ctrlStatsPos = ctrlPosition _ctrlStats;
 			_ctrlStatsPos set [0,0];
 			_ctrlStatsPos set [1,0];
-			_ctrlBackground = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATSBACKGROUND;
-			_barMin = 0.01;
-			_barMax = 1;
+			private _ctrlBackground = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATSBACKGROUND;
+			private _barMin = 0.01;
+			private _barMax = 1;
 
-			_statControls = [
+			private _statControls = [
 				[IDC_RSCDISPLAYARSENAL_STATS_STAT1,IDC_RSCDISPLAYARSENAL_STATS_STATTEXT1],
 				[IDC_RSCDISPLAYARSENAL_STATS_STAT2,IDC_RSCDISPLAYARSENAL_STATS_STATTEXT2],
 				[IDC_RSCDISPLAYARSENAL_STATS_STAT3,IDC_RSCDISPLAYARSENAL_STATS_STATTEXT3],
 				[IDC_RSCDISPLAYARSENAL_STATS_STAT4,IDC_RSCDISPLAYARSENAL_STATS_STATTEXT4],
 				[IDC_RSCDISPLAYARSENAL_STATS_STAT5,IDC_RSCDISPLAYARSENAL_STATS_STATTEXT5]
 			];
-			_rowH = 1 / (count _statControls + 1);
-			_fnc_showStats = {
-				_h = _rowH;
+			private _rowH = 1 / (count _statControls + 1);
+			private _fnc_showStats = {
+				private _h = _rowH;
 				{
-					_ctrlStat = _display displayCtrl ((_statControls select _foreachindex) select 0);
-					_ctrlText = _display displayCtrl ((_statControls select _foreachindex) select 1);
+					private _ctrlStat = _display displayCtrl ((_statControls select _foreachindex) select 0);
+					private _ctrlText = _display displayCtrl ((_statControls select _foreachindex) select 1);
 					if (_x isNotEqualTo []) then {
 						_ctrlStat progressSetPosition (_x select 0);
 						_ctrlText ctrlSetText toUpper (_x select 1);
@@ -2888,24 +2856,24 @@ switch _mode do {
 				case IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON;
 				case IDC_RSCDISPLAYARSENAL_TAB_HANDGUN: {
 					_ctrlStats ctrlSetFade 0;
-					_statsExtremes = uiNamespace getVariable "bis_fnc_arsenal_weaponStats";
+					private _statsExtremes = uiNamespace getVariable "bis_fnc_arsenal_weaponStats";
 					if !(isNil "_statsExtremes") then {
-						_statsMin = _statsExtremes select 0;
-						_statsMax = _statsExtremes select 1;
+						private _statsMin = _statsExtremes select 0;
+						private _statsMax = _statsExtremes select 1;
 
-						_stats = [
+						private _stats = [
 							[_itemCfg],
 							STATS_WEAPONS,
 							_statsMin
 						] call bis_fnc_configExtremes;
 						_stats = _stats select 1;
 
-						_statReloadSpeed = linearConversion [_statsMin select 0,_statsMax select 0,_stats select 0,_barMax,_barMin];
-						_statDispersion = linearConversion [_statsMin select 1,_statsMax select 1,_stats select 1,_barMax,_barMin];
-						_statMaxRange = linearConversion [_statsMin select 2,_statsMax select 2,_stats select 2,_barMin,_barMax];
-						_statHit = linearConversion [_statsMin select 3,_statsMax select 3,_stats select 3,_barMin,_barMax];
-						_statMass = linearConversion [_statsMin select 4,_statsMax select 4,_stats select 4,_barMin,_barMax];
-						_statInitSpeed = linearConversion [_statsMin select 5,_statsMax select 5,_stats select 5,_barMin,_barMax];
+						private _statReloadSpeed = linearConversion [_statsMin select 0,_statsMax select 0,_stats select 0,_barMax,_barMin];
+						private _statDispersion = linearConversion [_statsMin select 1,_statsMax select 1,_stats select 1,_barMax,_barMin];
+						private _statMaxRange = linearConversion [_statsMin select 2,_statsMax select 2,_stats select 2,_barMin,_barMax];
+						private _statHit = linearConversion [_statsMin select 3,_statsMax select 3,_stats select 3,_barMin,_barMax];
+						private _statMass = linearConversion [_statsMin select 4,_statsMax select 4,_stats select 4,_barMin,_barMax];
+						private _statInitSpeed = linearConversion [_statsMin select 5,_statsMax select 5,_stats select 5,_barMin,_barMax];
 						if (getNumber (_itemCfg >> "type") == 4) then {
 							[
 								[],
@@ -2931,22 +2899,22 @@ switch _mode do {
 				case IDC_RSCDISPLAYARSENAL_TAB_BACKPACK;
 				case IDC_RSCDISPLAYARSENAL_TAB_HEADGEAR: {
 					_ctrlStats ctrlSetFade 0;
-					_statsExtremes = uiNamespace getVariable "bis_fnc_arsenal_equipmentStats";
+					private _statsExtremes = uiNamespace getVariable "bis_fnc_arsenal_equipmentStats";
 					if !(isNil "_statsExtremes") then {
-						_statsMin = _statsExtremes select 0;
-						_statsMax = _statsExtremes select 1;
+						private _statsMin = _statsExtremes select 0;
+						private _statsMax = _statsExtremes select 1;
 
-						_stats = [
+						private _stats = [
 							[_itemCfg],
 							STATS_EQUIPMENT,
 							_statsMin
 						] call bis_fnc_configExtremes;
 						_stats = _stats select 1;
 
-						_statArmorShot = linearConversion [_statsMin select 0,_statsMax select 0,_stats select 0,_barMin,_barMax];
-						_statArmorExpl = linearConversion [_statsMin select 1,_statsMax select 1,_stats select 1,_barMin,_barMax];
-						_statMaximumLoad = linearConversion [_statsMin select 2,_statsMax select 2,_stats select 2,_barMin,_barMax];
-						_statMass = linearConversion [_statsMin select 3,_statsMax select 3,_stats select 3,_barMin,_barMax];
+						private _statArmorShot = linearConversion [_statsMin select 0,_statsMax select 0,_stats select 0,_barMin,_barMax];
+						private _statArmorExpl = linearConversion [_statsMin select 1,_statsMax select 1,_stats select 1,_barMin,_barMax];
+						private _statMaximumLoad = linearConversion [_statsMin select 2,_statsMax select 2,_stats select 2,_barMin,_barMax];
+						private _statMass = linearConversion [_statsMin select 3,_statsMax select 3,_stats select 3,_barMin,_barMax];
 
 						if (getNumber (_itemCfg >> "isbackpack") == 1) then {
 							_statArmorShot = _barMin;
@@ -2981,7 +2949,7 @@ switch _mode do {
 			};
 			_ctrlStats ctrlCommit FADE_DELAY;
 		} else {
-			_ctrlStats = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATS;
+			private _ctrlStats = _display displayCtrl IDC_RSCDISPLAYARSENAL_STATS_STATS;
 			_ctrlStats ctrlSetFade 1;
 			_ctrlStats ctrlCommit FADE_DELAY;
 		};
@@ -2992,9 +2960,9 @@ switch _mode do {
 		_params params ["_display"];
 
 		{
-			_index = _x;
-			_item = ["ListCurSel",[_index]] call jn_fnc_arsenal;
-			_ctrlTab = _display displayCtrl(IDC_RSCDISPLAYARSENAL_TAB + _index);
+			private _index = _x;
+			private _item = ["ListCurSel",[_index]] call jn_fnc_arsenal;
+			private _ctrlTab = _display displayCtrl(IDC_RSCDISPLAYARSENAL_TAB + _index);
 
 			//check if some item was selected
 			if(_item isEqualTo "")then{
@@ -3008,10 +2976,10 @@ switch _mode do {
 	/////////////////////////////////////////////////////////////////////////////////////////// event
 	case "KeyDown": {
 		_params params ["_display", "_key", "_shift", "_ctrl", "_alt"];
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
-		_return = false;
-		_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
-		_inTemplate = ctrlFade _ctrlTemplate == 0;
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _return = false;
+		private _ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
+		private _inTemplate = ctrlFade _ctrlTemplate == 0;
 
 		// Skip special keybinds if we're typing in the search bar
 		if (_key != DIK_ESCAPE && {ctrlIDC (focusedCtrl _display) in [A3A_IDC_SEARCH_LEFT_EDIT, A3A_IDC_SEARCH_RIGHT_EDIT]}) exitWith { false };
@@ -3023,7 +2991,7 @@ switch _mode do {
 					_ctrlTemplate ctrlCommit 0;
 					_ctrlTemplate ctrlEnable false;
 
-					_ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
+					private _ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
 					_ctrlMouseBlock ctrlEnable false;
 				} else {
 					if (true) then {["buttonClose",[_display]] spawn jn_fnc_arsenal;} else {_display closeDisplay 2;};
@@ -3035,7 +3003,7 @@ switch _mode do {
 			case (_key in [DIK_RETURN,DIK_NUMPADENTER]): {
 				_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
 				if (ctrlFade _ctrlTemplate == 0) then {
-					if (BIS_fnc_arsenal_type == 0) then {
+					if (0 == BIS_fnc_arsenal_type) then {
 						["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;
 					} else {
 						["buttonTemplateOK",[_display]] spawn jn_fnc_arsenal;
@@ -3152,7 +3120,7 @@ switch _mode do {
 
 		/////////////////////////////////////////////////////////////////////////////////
 		// uniform
-		_itemsUniform = [];
+		private _itemsUniform = [];
 		if(A3A_hasACEMedical)then{
 			_itemsUniform pushBack ["ACE_elasticBandage",2];
 			_itemsUniform pushBack ["ACE_packingBandage",2];
@@ -3181,9 +3149,9 @@ switch _mode do {
 		} forEach (uniformItems player);
 		//add non existing items to uniform
 		{
-			_item = _x select 0;
-			_amount = _x select 1;
-			_amountAdded = 0;
+			private _item = _x select 0;
+			private _amount = _x select 1;
+			private _amountAdded = 0;
 			while {(_amountAdded < _amount) && (player canAddItemToUniform _x)}do{
 				_amountAdded = _amountAdded + 1;
 				player addItemToUniform _item;
@@ -3196,7 +3164,7 @@ switch _mode do {
 
 		/////////////////////////////////////////////////////////////////////////////////
 		// backpack stuff
-		_itemsBackpack = [];
+		private _itemsBackpack = [];
 
 		if([player] call A3A_fnc_isMedic)then{
 
@@ -3243,9 +3211,9 @@ switch _mode do {
 
 		//add non existing items
 		{
-			_item = _x select 0;
-			_amount = _x select 1;
-			_amountAdded = 0;
+			private _item = _x select 0;
+			private _amount = _x select 1;
+			private _amountAdded = 0;
 			while {(_amountAdded < _amount) && (player canAddItemToBackpack _x)}do{
 				_amountAdded = _amountAdded + 1;
 				player addItemToBackpack _item;
@@ -3259,9 +3227,9 @@ switch _mode do {
 		/////////////////////////////////////////////////////////////////////////////////
 		//assigned items
 		{
-			_index = _x select 0;
-			_item = _x select 1;
-			_itemCurrent = ["ListCurSel",[_index]] call jn_fnc_arsenal;
+			private _index = _x select 0;
+			private _item = _x select 1;
+			private _itemCurrent = ["ListCurSel",[_index]] call jn_fnc_arsenal;
 			if(_itemCurrent isEqualTo "")then{
 				player linkItem _item;
 
@@ -3282,12 +3250,12 @@ switch _mode do {
 		_params params ["_display"];
 		['showTemplates',[_display]] call jn_fnc_arsenal;
 
-		_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
+		private _ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
 		_ctrlTemplate ctrlSetFade 0;
 		_ctrlTemplate ctrlCommit 0;
 		_ctrlTemplate ctrlEnable true;
 
-		_ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
+		private _ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
 		_ctrlMouseBlock ctrlEnable true;
 		ctrlSetFocus _ctrlMouseBlock;
 
@@ -3295,11 +3263,11 @@ switch _mode do {
 			(_display displayCtrl _x) ctrlSetText localize "str_disp_int_load";
 		} forEach [IDC_RSCDISPLAYARSENAL_TEMPLATE_TITLE,IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK];
 		{
-			_ctrl = _display displayCtrl _x;
+			private _ctrl = _display displayCtrl _x;
 			_ctrl ctrlShow false;
 			_ctrl ctrlEnable false;
 		} forEach [IDC_RSCDISPLAYARSENAL_TEMPLATE_TEXTNAME,IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME];
-		_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+		private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
 		if (lnbCurSelRow _ctrlTemplateValue < 0) then {_ctrlTemplateValue lnbSetCurSelRow 0;};
 		ctrlSetFocus _ctrlTemplateValue;
 	};
@@ -3308,30 +3276,30 @@ switch _mode do {
 		_params params ["_display"];
 		['showTemplates',[_display]] call jn_fnc_arsenal;
 
-		_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
+		private _ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
 		_ctrlTemplate ctrlSetFade 0;
 		_ctrlTemplate ctrlCommit 0;
 		_ctrlTemplate ctrlEnable true;
 
-		_ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
+		private _ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
 		_ctrlMouseBlock ctrlEnable true;
 
 		{
 			(_display displayCtrl _x) ctrlSetText localize "str_disp_int_save";
 		} forEach [IDC_RSCDISPLAYARSENAL_TEMPLATE_TITLE,IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK];
 		{
-			_ctrl = _display displayCtrl _x;
+			private _ctrl = _display displayCtrl _x;
 			_ctrl ctrlShow true;
 			_ctrl ctrlEnable true;
 		} forEach [IDC_RSCDISPLAYARSENAL_TEMPLATE_TEXTNAME,IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME];
 
-		_ctrlTemplateName = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME;
+		private _ctrlTemplateName = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME;
 		ctrlSetFocus _ctrlTemplateName;
 
-		_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
-		_ctrlTemplateButtonOK = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK;
+		private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+		private _ctrlTemplateButtonOK = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK;
 		_ctrlTemplateButtonOK ctrlEnable true;
-		_ctrlTemplateButtonDelete = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONDELETE;
+		private _ctrlTemplateButtonDelete = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONDELETE;
 		_ctrlTemplateButtonDelete ctrlEnable ((lnbSize _ctrlTemplateValue select 0) > 0);
 
 		['showMessage',[_display,localize "STR_A3_RscDisplayArsenal_message_save"]] call bis_fnc_arsenal;
@@ -3339,10 +3307,10 @@ switch _mode do {
 
 	case "buttonTemplateOK": {
 		_params params ["_display"];
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
-		_hideTemplate = true;
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _hideTemplate = true;
 
-		_ctrlTemplateName = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME;
+		private _ctrlTemplateName = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME;
 		if (ctrlEnabled _ctrlTemplateName) then {
 			//--- Save
 			[
@@ -3356,13 +3324,13 @@ switch _mode do {
 			] call bis_fnc_saveInventory;
 		} else {
 			//--- Load
-			_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+			private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
 			if ((_ctrlTemplateValue lbValue lnbCurSelRow _ctrlTemplateValue) >= 0) then {
-				_inventory = _ctrlTemplateValue lnbText [lnbCurSelRow _ctrlTemplateValue,0];
+				private _inventory = _ctrlTemplateValue lnbText [lnbCurSelRow _ctrlTemplateValue,0];
 				_inventory call jn_fnc_arsenal_loadinventory;
 
 				{
-					_ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
+					private _ctrlList = _display displayCtrl (IDC_RSCDISPLAYARSENAL_LIST + _x);
 					if(ctrlEnabled _ctrlList) exitWith {
 						["TabSelectLeft", [_display, _x]] call jn_fnc_arsenal;
 					};
@@ -3375,22 +3343,22 @@ switch _mode do {
 			};
 		};
 		if (_hideTemplate) then {
-			_ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
+			private _ctrlTemplate = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_TEMPLATE;
 			_ctrlTemplate ctrlSetFade 1;
 			_ctrlTemplate ctrlCommit 0;
 			_ctrlTemplate ctrlEnable false;
 
-			_ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
+			private _ctrlMouseBlock = _display displayCtrl IDC_RSCDISPLAYARSENAL_MOUSEBLOCK;
 			_ctrlMouseBlock ctrlEnable false;
 		};
 	};
 
 	case "buttonTemplateDelete": {
 		_params params ["_display"];
-		_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
-		_cursel = lnbCurSelRow _ctrlTemplateValue;
-		_name = _ctrlTemplateValue lnbText [_cursel,0];
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+		private _cursel = lnbCurSelRow _ctrlTemplateValue;
+		private _name = _ctrlTemplateValue lnbText [_cursel,0];
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
 		[_center,[profileNamespace,_name],nil,true] call bis_fnc_saveInventory;
 		['showTemplates',[_display]] call jn_fnc_arsenal;
 		_ctrlTemplateValue lnbSetCurSelRow (_cursel max (lbSize _ctrlTemplateValue - 1));
@@ -3401,27 +3369,27 @@ switch _mode do {
 	case "showTemplates": {
 		_params params ["_display"];
 
-		_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+		private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
 		lnbClear _ctrlTemplateValue;
-		_data = profileNamespace getVariable ["bis_fnc_saveInventory_data",[]];
-		_center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
+		private _data = profileNamespace getVariable ["bis_fnc_saveInventory_data",[]];
+		private _center = (missionNamespace getVariable ["BIS_fnc_arsenal_center",player]);
 
 		for "_i" from 0 to (count _data - 1) step 2 do {
-			_name = _data select _i;
-			_inventory = _data select (_i + 1);
+			private _name = _data select _i;
+			private _inventory = _data select (_i + 1);
 
-			_inventoryWeapons = [
+			private _inventoryWeapons = [
 				(_inventory select 5), //--- Binocular
 				(_inventory select 6 select 0), //--- Primary weapon
 				(_inventory select 7 select 0), //--- Secondary weapon
 				(_inventory select 8 select 0) //--- Handgun
 			] - [""];
-			_inventoryMagazines = (
+			private _inventoryMagazines = (
 				(_inventory select 0 select 1) + //--- Uniform
 				(_inventory select 1 select 1) + //--- Vest
 				(_inventory select 2 select 1) //--- Backpack items
 			) - [""];
-			_inventoryItems = (
+			private _inventoryItems = (
 				[_inventory select 0 select 0] + (_inventory select 0 select 1) + //--- Uniform
 				[_inventory select 1 select 0] + (_inventory select 1 select 1) + //--- Vest
 				(_inventory select 2 select 1) + //--- Backpack items
@@ -3432,10 +3400,10 @@ switch _mode do {
 				(_inventory select 8 select 1) + //--- Handgun items
 				(_inventory select 9) //--- Assigned items
 			) - [""];
-			_inventoryBackpacks = [_inventory select 2 select 0] - [""];
+			private _inventoryBackpacks = [_inventory select 2 select 0] - [""];
 
 
-			_lbAdd = _ctrlTemplateValue lnbAddRow [_name];
+			private _lbAdd = _ctrlTemplateValue lnbAddRow [_name];
 			_ctrlTemplateValue lnbSetPicture [[_lbAdd,1],getText (configFile >> "cfgweapons" >> (_inventory select 6 select 0) >> "picture")];
 			_ctrlTemplateValue lnbSetPicture [[_lbAdd,2],getText (configFile >> "cfgweapons" >> (_inventory select 7 select 0) >> "picture")];
 			_ctrlTemplateValue lnbSetPicture [[_lbAdd,3],getText (configFile >> "cfgweapons" >> (_inventory select 8 select 0) >> "picture")];
@@ -3453,17 +3421,17 @@ switch _mode do {
 
 	case "templateSelChanged": {
 		_params params ["_display"];
-		_ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
-		_ctrlTemplateName = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME;
+		private _ctrlTemplateValue = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_VALUENAME;
+		private _ctrlTemplateName = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_EDITNAME;
 		_ctrlTemplateName ctrlSetText (_ctrlTemplateValue lnbText [lnbCurSelRow _ctrlTemplateValue,0]);
 
-		_cursel = lnbCurSelRow _ctrlTemplateValue;
+		private _cursel = lnbCurSelRow _ctrlTemplateValue;
 
-		_ctrlTemplateButtonOK = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK;
+		private _ctrlTemplateButtonOK = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONOK;
 		//_ctrlTemplateButtonOK ctrlenable (_cursel >= 0 && (_ctrlTemplateValue lbvalue _cursel) >= 0);
 		_ctrlTemplateButtonOK ctrlEnable true;
 
-		_ctrlTemplateButtonDelete = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONDELETE;
+		private _ctrlTemplateButtonDelete = _display displayCtrl IDC_RSCDISPLAYARSENAL_TEMPLATE_BUTTONDELETE;
 		//_ctrlTemplateButtonDelete ctrlenable (_cursel >= 0);
 		_ctrlTemplateButtonDelete ctrlEnable true;
 	};

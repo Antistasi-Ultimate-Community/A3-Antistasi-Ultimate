@@ -66,7 +66,7 @@ else
         // Assumes that they'll get out if the crew are murdered.
         _unit setVariable ["spawner", false];            // local-only, use to distinguish when spawner status is removed
         _unit addEventHandler ["GetOutMan", {
-            _unit = _this select 0;
+            params["_unit"];
             if (!isNil {_unit getVariable "spawner"}) then {
                 _unit setVariable ["spawner",true,true];
             };

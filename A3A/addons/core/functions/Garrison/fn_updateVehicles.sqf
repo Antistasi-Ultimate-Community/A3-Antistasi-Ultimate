@@ -10,16 +10,16 @@ params ["_preference"];
 
 for "_i" from 0 to ((count _preference) - 1) do
 {
-  _data = _preference select _i;
-  _vehicle = _data select 0;
-  _cargo = _data select 2;
+  private _data = _preference select _i;
+  private _vehicle = _data select 0;
+  private _cargo = _data select 2;
 
   //All possible land types LAND_START, LAND_LIGHT, LAND_DEFAULT, LAND_APC, LAND_ATTACK, LAND_TANK, LAND_AIR
   //All possible heli types HELI_PATROL, HELI_LIGHT, HELI_TRANSPORT, HELI_DEFAULT, HELI_ATTACK
   //All possible air types AIR_DRONE, AIR_GENERIC, AIR_DEFAULT
   //All other types EMPTY
 
-  _newVehicle = _vehicle;
+  private _newVehicle = _vehicle;
   if(!(_vehicle in ["EMPTY", "LAND_TANK", "LAND_AIR", "HELI_ATTACK", "AIR_DEFAULT"])) then
   {
     //Vehicle not fully upgraded, continue upgrading
@@ -46,7 +46,7 @@ for "_i" from 0 to ((count _preference) - 1) do
   _data set [0, _newVehicle];
 
   //All possible cargo groups EMPTY, GROUP, SQUAD, AA, AT
-  _newCargo = _cargo;
+  private _newCargo = _cargo;
   if(!(_cargo in ["EMPTY", "AA", "AT"])) then
   {
     if(_newVehicle in ["LAND_START", "LAND_LIGHT", "LAND_DEFAULT"]) then

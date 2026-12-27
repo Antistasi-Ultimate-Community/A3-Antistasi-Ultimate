@@ -5,7 +5,7 @@ Info("InitGarrisons started");
 
 // This function is now only called for a new game
 
-_fnc_initGarrison =
+private _fnc_initGarrison =
 {
     params ["_marker", "_occGroups", "_invGroups"];
     private _garrNum = [_marker] call A3A_fnc_garrisonSize;

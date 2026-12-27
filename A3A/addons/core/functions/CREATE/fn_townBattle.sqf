@@ -123,7 +123,7 @@ private _vehicleClass = selectRandom ["vehiclesLightArmed", "vehiclesLightUnarme
 private _vipVehicleClass = selectRandom (A3A_faction_reb getOrDefault [_vehicleClass, A3A_faction_reb get "vehiclesBasic"]);
 private _vipVehicleData = [_nearestRoad, (random 360), _vipVehicleClass, _groupVIP] call A3A_fnc_spawnVehicle;
 private _vipVehicle = _vipVehicleData select 0;
-{deleteVehicle _x} forEach (crew _vipVehicle);
+deleteVehicle(crew _vipVehicle);
 
 // Spawn "vip"
 private _unitTypeCiv = A3A_faction_civ getOrDefault ["unitVIP", ""];
@@ -231,7 +231,7 @@ if (time > _missionExpireTime) exitWith {
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
 
     [_vipVehicle] spawn A3A_fnc_VEHDespawner;
-    {deleteVehicle _x} forEach (_effectsUnits + _effectsVehicle + _effectsFire);
+    deleteVehicle(_effectsUnits + _effectsVehicle + _effectsFire);
     { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
 };
 
@@ -240,7 +240,7 @@ if ((_vip distance2D _posDest > _sizeFail) || !([_vip] call A3A_fnc_canFight)) e
     [_taskId, _mrkDest, _closestAdminMarker, _vip] spawn _fnc_endMission;
 
     [_vipVehicle] spawn A3A_fnc_VEHDespawner;
-    {deleteVehicle _x} forEach (_effectsUnits + _effectsVehicle + _effectsFire);
+    deleteVehicle(_effectsUnits + _effectsVehicle + _effectsFire);
     { [_x] remoteExec ["A3A_fnc_repairRuinedBuilding", 2] } forEach _damagedBuildings;
 };
 
@@ -338,9 +338,9 @@ private _groupsEnemy = _crewGroups + _cargoGroups;
 
 // When the city marker is despawned, get rid of everything
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};
-{deleteVehicle _x} forEach _soldiers;
-{deleteVehicle _x} forEach _effectsFire;
-{deleteVehicle _x} forEach _effectsUnits;
+deleteVehicle _soldiers;
+deleteVehicle _effectsFire;
+deleteVehicle _effectsUnits;
 {deleteGroup _x} forEach _groupsEnemy;
 deleteVehicle _vip;
 

@@ -82,7 +82,7 @@ if (A3A_hasTFARBeta && startWithLongRangeRadio) then {_initialRebelEquipment app
 _initialRebelEquipment append ["Chemlight_blue","Chemlight_green","Chemlight_red","Chemlight_yellow"];
 ["initialRebelEquipment", _initialRebelEquipment] call _fnc_saveToTemplate;
 
-_rebUniforms = [
+private _rebUniforms = [
     "gm_gc_army_uniform_soldier_80_blk", 
     "gm_ge_uniform_soldier_tshirt_90_flk", 
     "gm_ge_uniform_soldier_tshirt_90_oli",

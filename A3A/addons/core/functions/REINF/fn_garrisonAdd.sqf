@@ -23,7 +23,7 @@ if (_unitType == FactionGet(reb,"unitCrew") && _markerX in (watchpostsFIA + road
 	[localize "STR_garrison_garrison_header", localize "STR_garrison_error_no_mortar", localize "STR_notifiers_fail_type"] call SCRT_fnc_ui_showDynamicTextMessage;
 };
 
-_positionX = getMarkerPos _markerX;
+private _positionX = getMarkerPos _markerX;
 
 if ([_positionX] call A3A_fnc_enemyNearCheck) exitWith {
 	[localize "STR_garrison_garrison_header", localize "STR_garrison_error_enemies_near", localize "STR_notifiers_fail_type"] call SCRT_fnc_ui_showDynamicTextMessage;
