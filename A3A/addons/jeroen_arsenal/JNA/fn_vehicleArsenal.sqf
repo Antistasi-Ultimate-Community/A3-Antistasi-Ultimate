@@ -16,32 +16,6 @@
 
 #define FADE_DELAY	0.15
 
-#define MODLIST ["","curator","kart","heli","mark","expansion","expansionpremium"]
-
-#define GETDLC\
-	{\
-		private _dlc = "";\
-		private _addons = configsourceaddonlist _this;\
-		if (_addons isNotEqualTo []) then {\
-			private _mods = configsourcemodlist (configfile >> "CfgPatches" >> _addons select 0);\
-			if (_mods isNotEqualTo []) then {\
-				_dlc = _mods select 0;\
-			};\
-		};\
-		_dlc\
-	};
-
-#define ADDMODICON\
-	{\
-		private _dlcName = _this call GETDLC;\
-		if (_dlcName != "") then {\
-			_ctrlList lbsetpictureright [_lbAdd,(modParams [_dlcName,["logo"]]) param [0,""]];\
-			_modID = MODLIST find _dlcName;\
-			if (_modID < 0) then {_modID = MODLIST pushback _dlcName;};\
-			_ctrlList lbsetvalue [_lbAdd,_modID];\
-		};\
-	};
-
 #define IDCS_LEFT\
 	IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,\
 	IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,\
@@ -71,44 +45,6 @@
 	IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC\
 
 #define IDCS	[IDCS_LEFT,IDCS_RIGHT]
-
-#define INITTYPES\
-		_types = [];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,["Uniform"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_VEST,["Vest"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_BACKPACK,["Backpack"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_HEADGEAR,["Headgear"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_GOGGLES,["Glasses"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_NVGS,["NVGoggles"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_BINOCULARS,["Binocular","LaserDesignator"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,["AssaultRifle","MachineGun","SniperRifle","Shotgun","Rifle","SubmachineGun"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,["Launcher","MissileLauncher","RocketLauncher"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_HANDGUN,["Handgun"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_MAP,["Map"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_GPS,["GPS","UAVTerminal"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_RADIO,["Radio"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_COMPASS,["Compass"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_WATCH,["Watch"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_FACE,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_VOICE,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_INSIGNIA,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,["AccessorySights"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,["AccessoryPointer"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,["AccessoryMuzzle"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD,["AccessoryBipod"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW,[/*"Grenade","SmokeShell"*/]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT,[/*"Mine","MineBounding","MineDirectional"*/]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC,["FirstAidKit","Medikit","MineDetector","ToolKit"]];
-
-#define STATS_WEAPONS\
-	["reloadtime","dispersion","maxzeroing","hit","mass","initSpeed"],\
-	[true,true,false,true,false,false]
-
-#define STATS_EQUIPMENT\
-	["passthrough","armor","maximumLoad","mass"],\
-	[false,false,false,false]
 
 #define ERROR if !(_item in _disabledItems) then {_disabledItems set [count _disabledItems,_item];};
 
