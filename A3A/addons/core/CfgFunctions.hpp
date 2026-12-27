@@ -648,9 +648,9 @@ class CfgFunctions
         };
 
         class ShortID {
-            SPATHTO_FNC(ShortID,shortID_create);
-            SPATHTO_FNC(ShortID,shortID_format);
-            SPATHTO_FNC(ShortID,shortID_init);
+            SPATHTO_FNC(Utility\ShortID,shortID_create);
+            SPATHTO_FNC(Utility\ShortID,shortID_format);
+            SPATHTO_FNC(Utility\ShortID,shortID_init);
         };
 
         class Supports {
@@ -734,20 +734,20 @@ class CfgFunctions
         };
 
         class FunctionsTemplates {
-            SPATHTO_FNC(FunctionsTemplates,aceModCompat);
-            SPATHTO_FNC(FunctionsTemplates,compatibilityLoadFaction);
-            SPATHTO_FNC(FunctionsTemplates,compileGroups);
-            SPATHTO_FNC(FunctionsTemplates,compileMissionAssets);
-            SPATHTO_FNC(FunctionsTemplates,getLoadout);
-            SPATHTO_FNC(FunctionsTemplates,loadFaction);
-            SPATHTO_FNC(FunctionsTemplates,loadRivals);
-            SPATHTO_FNC(FunctionsTemplates,loadAddon);
-            SPATHTO_FNC(FunctionsTemplates,rhsModCompat);
+            SPATHTO_FNC(Templates,aceModCompat);
+            SPATHTO_FNC(Templates,compatibilityLoadFaction);
+            SPATHTO_FNC(Templates,compileGroups);
+            SPATHTO_FNC(Templates,compileMissionAssets);
+            SPATHTO_FNC(Templates,getLoadout);
+            SPATHTO_FNC(Templates,loadFaction);
+            SPATHTO_FNC(Templates,loadRivals);
+            SPATHTO_FNC(Templates,loadAddon);
+            SPATHTO_FNC(Templates,rhsModCompat);
         };
 
         class ItemSets {
-            SPATHTO_FNC(ItemSets,itemset_medicalSupplies);
-            SPATHTO_FNC(ItemSets,itemset_miscEssentials);
+            SPATHTO_FNC(Templates\Itemsets,itemset_medicalSupplies);
+            SPATHTO_FNC(Templates\Itemsets,itemset_miscEssentials);
         };
 
         class Loadouts {
@@ -791,11 +791,11 @@ class CfgFunctions
         };
 
         class uintToHex {
-            SPATHTO_FNC(uintToHex,uint12ToHex);
-            SPATHTO_FNC(uintToHex,uint16ToHex);
-            SPATHTO_FNC(uintToHex,uint20ToHex);
-            SPATHTO_FNC(uintToHex,uint24ToHex);
-            SPATHTO_FNC(uintToHex,uintToHexGenTables);
+            SPATHTO_FNC(Utility\uintToHex,uint12ToHex);
+            SPATHTO_FNC(Utility\uintToHex,uint16ToHex);
+            SPATHTO_FNC(Utility\uintToHex,uint20ToHex);
+            SPATHTO_FNC(Utility\uintToHex,uint24ToHex);
+            SPATHTO_FNC(Utility\uintToHex,uintToHexGenTables);
         };
 
         class Undercover {
