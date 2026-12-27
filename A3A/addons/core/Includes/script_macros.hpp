@@ -78,25 +78,31 @@ Author:
 #define ESFUNC(component1,subcomponent1,func1) TRIPLES(PREFIX,DOUBLES(component1,subcomponent1),DOUBLES(fnc,func1))
 #define QESFUNC(component1,subcomponent1,func1) QUOTE(ESFUNC(component1,subcomponent1,func1))
 
+#define PATHTO_FNC_HEADERS \
+    CFGFUNCTION_HEADER; \
+    RECOMPILE
+
+// CBA's native `PATHTO_FNC` macro, but it expects functions to live in their
+// own subdirectory called "functions".
 #undef PATHTO_FNC
 #define PATHTO_FNC(func) class func { \
     file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\DOUBLES(FUNCTION_NAME_INSERT,func))); \
-    CFGFUNCTION_HEADER; \
-    RECOMPILE; \
+    PATHTO_FNC_HEADERS; \
 }
+
 // No #undef here, as SPATHTO_FNC is new. Adapt to folder layouts where
 // functions live in categorized subfolders.
 #define SPATHTO_FNC(folder,func) class func { \
     file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
-    CFGFUNCTION_HEADER; \
-    RECOMPILE; \
+    PATHTO_FNC_HEADERS; \
 }
 
+// SPATHTO_FNC_PHASE is similar to SPATHTO_FNC but allows specifying a phase
+// for the function. (postInit, preInit, etc.)
 #define SPATHTO_FNC_PHASE(folder,func,phase) class func { \
-    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
     phase = 1; \
-    CFGFUNCTION_HEADER; \
-    RECOMPILE; \
+    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
+    PATHTO_FNC_HEADERS; \
 }
 
 // Function definition macros with compile cache support.
