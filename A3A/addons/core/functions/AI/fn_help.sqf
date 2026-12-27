@@ -98,7 +98,9 @@ if (_medicX != _unit) then
     _medicX forceSpeed -1;				// Not sure what this is cleaning up exactly, but whatever
     _medicX doMove getPosATL _unit;
     private _timeOut = time + 60;
-    waitUntil { sleep 1; !([_medicX, _unit] call _fnc_canHelp) or (unitReady _medicX) or (_medicX distance _unit <= 2) or (time > _timeOut) };
+    waitUntil[{
+        (unitReady _medicX) || {_medicX distance _unit <= 2} || {!([_medicX, _unit] call _fnc_canHelp)}
+    }, 60, 1];
 
     // Couldn't get close enough or abandoned for some reason
     if (!([_medicX, _unit] call _fnc_canHelp) or (_unit distance _medicX > 3)) exitWith {

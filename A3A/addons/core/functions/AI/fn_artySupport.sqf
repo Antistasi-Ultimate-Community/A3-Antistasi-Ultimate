@@ -7,9 +7,7 @@ private ["_groups","_artyArray","_artyRoundsArr","_hasAmmunition","_areReady","_
 _groups = hcSelected player;
 private _fdc = leader (_groups select 0);
 private _unitsX = [];
-{private _groupX = _x;
-{_unitsX pushBack _x} forEach units _groupX;
-} forEach _groups;
+_groups apply { _unitsX append units _x };
 typeAmmunition = "";
 _artyArray = [];
 _artyRoundsArr = [];

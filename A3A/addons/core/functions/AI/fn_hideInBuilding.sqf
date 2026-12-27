@@ -36,7 +36,9 @@ _x doMove _pos;
 	{
 	params ["_unit", "_pos"];
 	private _timeOut = time + 60;
-	waitUntil {sleep 1; (_unit distance _pos < 1.5) or !(alive _unit) or (time > _timeOut) or !(_unit getVariable ["maneuvering",false])};
+	waitUntil[{
+	    !alive _unit || {!(_unit getVariable ["maneuvering",false])} || {_unit distance _pos < 1.5}
+	}, 60, 1];
 	_unit enableAI "TARGET";
 	_unit enableAI "AUTOTARGET";
 	_unit enableAI "SUPPRESSION";

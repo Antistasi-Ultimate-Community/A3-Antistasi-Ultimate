@@ -542,13 +542,13 @@ switch (_varName) do {
     };
 
     case 'constructionsX': {
-        {
+        _varValue apply {
             _x params["_typeVehX", "_posVeh", "_xVectorUp", "_xVectorDir"];
             private _veh = createVehicle [_typeVehX,[0,0,1000],[],0,"CAN_COLLIDE"];
             _veh setPosWorld _posVeh;
             _veh setVectorDirAndUp [_xVectorDir,_xVectorUp];
             constructionsToSave pushBack _veh;
-        } forEach _varvalue;
+        };
         publicVariable "constructionsToSave";
     };
 

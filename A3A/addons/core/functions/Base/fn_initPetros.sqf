@@ -83,12 +83,7 @@ petros addEventHandler
 [
     "HandleDamage",
     {
-    private _part = _this select 1;
-    private _damage = _this select 2;
-    private _injurer = _this select 3;
-
-    private _victim = _this select 0;
-    private _instigator = _this select 6;
+    params ["_victim", "_part", "_damage", "_injurer", "", "", "_instigator"];
     if (isPlayer _injurer) then
     {
         _damage = (_this select 0) getHitPointDamage (_this select 7);
@@ -133,8 +128,8 @@ petros addMPEventHandler ["MPKilled",
     if ((side _killer == Invaders) or (side _killer == Occupants) and !(isPlayer _killer) and !(isNull _killer)) then
     {
         garrison setVariable ["Synd_HQ", [], true];
-        private _hr = server getVariable "hr";
-        private _res = server getVariable "resourcesFIA";
+        private _hr = server getVariable ["hr", 0];
+        private _res = server getVariable ["resourcesFIA", 0];
         [-1*(round(_hr*0.9)), -1*(round(_res*0.9))] spawn A3A_fnc_resourcesFIA;
         [] spawn A3A_fnc_petrosDeathMonitor;
     }

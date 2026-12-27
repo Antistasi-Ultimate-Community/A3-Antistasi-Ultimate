@@ -208,7 +208,7 @@ player addEventHandler ["FiredMan", {
     params["_player"];
     if (captive _player) then {
         //if ({((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout player > 1.4)} count allUnits > 0) then
-        if (allUnits findIf { (_x distance player < 300) && (side _x in[Invader, Occupants]) } != -1) then {
+        if (allUnits findIf { side _x in[Invader, Occupants] && {_x distance player < 300} } != -1) then {
             [_player,false] remoteExec ["setCaptive",0,_player];
             _player setCaptive false;
         }
@@ -237,7 +237,7 @@ player addEventHandler ["InventoryOpened", {
         _containerX = _this select 1;
         _typeX = typeOf _containerX;
         if (((_containerX isKindOf "Man") and (!alive _containerX)) or (_typeX in [A3A_faction_occ get "ammobox", A3A_faction_inv get "ammobox", A3A_faction_riv get "ammobox"])) then {
-            if (allUnits findIf { (_x knowsAbout _playerX > 1.4) && (side _x in[Invader, Occupants]) } != -1) then {
+            if (allUnits findIf { side _x in[Invader, Occupants] && {_x knowsAbout _playerX > 1.4} } != -1) then {
                 [_playerX,false] remoteExec ["setCaptive",0,_playerX];
                 _playerX setCaptive false;
             }
@@ -260,7 +260,7 @@ player addEventHandler ["InventoryOpened", {
 player addEventHandler ["HandleHeal", {
     params["_player"];
     if (captive _player) then {
-        if (allUnits findIf {((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout player > 1.4)} != -1) then {
+        if (allUnits findIf {side _x in[Invader, Occupants] && {_x knowsAbout player > 1.4}} != -1) then {
             [_player,false] remoteExec ["setCaptive",0,_player];
             _player setCaptive false;
         }

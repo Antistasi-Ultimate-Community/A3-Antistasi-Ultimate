@@ -4,7 +4,7 @@
 	Author: Jeroen Notenbomer
 
 	Description:
-	Gets array of seats with there index and a propper name
+	Gets array of seats with their index and a proper name
 
 	Parameter(s):
 		Object - vehicle with seats

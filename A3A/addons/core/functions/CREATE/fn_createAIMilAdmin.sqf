@@ -305,8 +305,6 @@ if (count (units _grpPOW) != count _POWs) then {
 	garrison setVariable [_marker + "_powCD", time + 3600, true];
 };
 
-// deleteVehicle _POWs;
-// deleteGroup _grpPOW;
 if (!isNil "_grpPOW") then {
 	[_grpPOW] spawn A3A_fnc_groupDespawner;
 };

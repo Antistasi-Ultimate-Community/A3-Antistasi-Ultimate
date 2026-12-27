@@ -71,9 +71,7 @@ if (typeOf _object in FactionGet(all,"vehiclesDropPod") ) then {
 
 	player spawn {
 		for "_i" from 0 to 200 do {
-			private _vx = vectorUp _this select 0;
-			private _vy = vectorUp _this select 1;
-			private _vz = vectorUp _this select 2;
+			(vectorUp _this) params ["_vx", "_vy", "_vz"];
 			private _coef = 0.01 - (0.0001 * _i);
 			_this setVectorUp [
 			_vx+(-_coef+random (2*_coef)),

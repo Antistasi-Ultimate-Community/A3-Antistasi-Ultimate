@@ -21,7 +21,7 @@ if (_rebel) then {
     };
 
     sleep 5;
-    {[_city,_x] spawn A3A_fnc_deleteControls} forEach controlsX;
+    controlsX apply { [_city, _x] spawn A3A_fnc_deleteControls };
     [] call A3A_fnc_tierCheck;
 } else {
     ["TaskFailed", ["", format [localize "STR_notifiers_city_joined",_city,FactionGet(occ,"name")]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];

@@ -37,7 +37,11 @@ private _mag = (magazines _engineerX select {(_x call BIS_fnc_itemType) select 0
 _engineerX removeMagazineGlobal _mag;
 if (_engineerX != leader _engineerX) then {_engineerX doMove (getPos (leader _engineerX))} else {_engineerX call A3A_fnc_recallGroup};
 private _timeOut = time + 60;
-waitUntil {sleep 5; (allUnits findIf {(side _x == _side) and (_x distance _building < 20)} == -1) or (time > _timeOut) or !(alive _engineerX)};
+waitUntil [
+    {!alive _engineerX || {allUnits findIf {(side _x == _side) && {_x distance _building < 20}} == -1}},
+    60,
+    5
+];
 
 if (time <= _timeOut) then {_mineX setDamage 1};
 _engineerX enableAI "TARGET";
