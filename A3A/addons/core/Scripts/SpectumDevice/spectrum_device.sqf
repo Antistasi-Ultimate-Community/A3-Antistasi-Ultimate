@@ -55,7 +55,7 @@ fnc_sa_calc_terrain_fade ={
 		_l = 0.1;
 		_r = 1.0;
 		_m = 0.5;
-		_middle = [((_pos_obj select 0) + (_pos_player select 0)) / 2.0, ((_pos_obj select 1) + (_pos_player select 1)) / 2.0, ((_pos_obj select 2) + (_pos_player select 2)) / 2.0];
+        _middle = (_pos_obj vectorAdd _pos_player) vectorMultiply (1/2);
 		private _base = _middle select 2;
 
 		while {(_r - _l) > 0.1} do {
