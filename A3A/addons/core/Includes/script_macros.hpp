@@ -92,6 +92,13 @@ Author:
     RECOMPILE; \
 }
 
+#define SPATHTO_FNC_PHASE(folder,func,phase) class func { \
+    file = QUOTE(PATHTO_SYS(PREFIX,COMPONENT_PATH_FRAGMENT_F,functions\folder\DOUBLES(FUNCTION_NAME_INSERT,func))); \
+    phase = 1; \
+    CFGFUNCTION_HEADER; \
+    RECOMPILE; \
+}
+
 // Function definition macros with compile cache support.
 // Need to be overwritten from CBA because of our different function source file
 // naming convention (CBA functions\fnc_foo.sqf vs our functions\fn_foo.sqf). 
