@@ -552,97 +552,34 @@ switch (_varName) do {
         publicVariable "constructionsToSave";
     };
 
-    case 'watchpostsFIA': {
-        if (count (_varValue select 0) == 2) then {
-            {
-                _x params ["_positionX", "_garrison"];
-                private _mrk = createMarker [format ["FIAWatchpost%1", random 1000], _positionX];
-                _mrk setMarkerShapeLocal "ICON";
-                _mrk setMarkerTypeLocal "A3AU_watchpost_mrk";
-                _mrk setMarkerColorLocal colorTeamPlayer;
-                _mrk setMarkerText "";
-                spawner setVariable [_mrk,2,true];
-                if (_garrison isNotEqualTo []) then {garrison setVariable [_mrk,_garrison,true]};
-                sidesX setVariable [_mrk,teamPlayer,true];
-                watchpostsFIA pushBack _mrk;
-            } forEach _varvalue;
-
-            if (watchpostsFIA isNotEqualTo []) then {[watchpostsFIA] remoteExec ["A3U_fnc_mrkUpdateBulk", 0, true]};
-        };
-    };
-    case 'roadblocksFIA': {
-        if (count (_varValue select 0) == 2) then {
-            {
-                _x params ["_positionX", "_garrison"];
-                private _mrk = createMarker [format ["FIARoadblock%1", random 1000], _positionX];
-                _mrk setMarkerShapeLocal "ICON";
-                _mrk setMarkerTypeLocal "A3AU_roadblock_mrk";
-                _mrk setMarkerColorLocal colorTeamPlayer;
-                _mrk setMarkerText "";
-                spawner setVariable [_mrk,2,true];
-                if (_garrison isNotEqualTo []) then {garrison setVariable [_mrk,_garrison,true]};
-                sidesX setVariable [_mrk,teamPlayer,true];
-                roadblocksFIA pushBack _mrk;
-            } forEach _varvalue;
-
-            if (roadblocksFIA isNotEqualTo []) then {[roadblocksFIA] remoteExec ["A3U_fnc_mrkUpdateBulk", 0, true]};
-        };
-    };
-    case 'aapostsFIA': {
-        if (count (_varValue select 0) >= 2) then {
-            {
-                _x params ["_positionX", "_garrison", "_staticPositions"];
-                private _mrk = createMarker [format ["FIAAApost%1", random 1000], _positionX];
-                _mrk setMarkerShapeLocal "ICON";
-                _mrk setMarkerTypeLocal "A3AU_antiair_mrk";
-                _mrk setMarkerColorLocal colorTeamPlayer;
-                _mrk setMarkerText "";
-                spawner setVariable [_mrk,2,true];
-                if (_garrison isNotEqualTo []) then {garrison setVariable [_mrk,_garrison,true]};
-                if (_staticPositions isNotEqualTo []) then {staticPositions setVariable [_mrk,_staticPositions,true]};
-                sidesX setVariable [_mrk,teamPlayer,true];
-                aapostsFIA pushBack _mrk;
-            } forEach _varvalue;
-
-            if (aapostsFIA isNotEqualTo []) then {[aapostsFIA] remoteExec ["A3U_fnc_mrkUpdateBulk", 0, true]};
-        };	
-    };
-    case 'atpostsFIA': {
-        if (count (_varValue select 0) >= 2) then {
-            {
-                _x params ["_positionX", "_garrison", "_staticPositions"];
-                private _mrk = createMarker [format ["FIAATpost%1", random 1000], _positionX];
-                _mrk setMarkerShapeLocal "ICON";
-                _mrk setMarkerTypeLocal "A3AU_antitank_mrk";
-                _mrk setMarkerColorLocal colorTeamPlayer;
-                _mrk setMarkerText "";
-                spawner setVariable [_mrk,2,true];
-                if (_garrison isNotEqualTo []) then {garrison setVariable [_mrk,_garrison,true]};
-                if (_staticPositions isNotEqualTo []) then {staticPositions setVariable [_mrk,_staticPositions,true]};
-                sidesX setVariable [_mrk,teamPlayer,true];
-                atpostsFIA pushBack _mrk;
-            } forEach _varvalue;
-
-            if (atpostsFIA isNotEqualTo []) then {[atpostsFIA] remoteExec ["A3U_fnc_mrkUpdateBulk", 0, true]};
-        };		
-    };
+    case 'watchpostsFIA';
+    case 'roadblocksFIA';
+    case 'aapostsFIA';
+    case 'atpostsFIA';
     case 'hmgpostsFIA': {
-        if (count (_varValue select 0) >= 2) then {
+        // I acknowledge that a switch in switch is kind of gross, but it saves code duplication for these markers in their own cases
+        switch (_varName) do {
+            case 'watchpostsFIA': { ["FIAWatchpost%1", "A3AU_watchpost_mrk", watchpostsFIA] };
+            case 'roadblocksFIA': { ["FIARoadblock%1", "A3AU_roadblock_mrk", roadblocksFIA] };
+            case 'aapostsFIA': { ["FIAAApost%1", "A3AU_antiair_mrk", aapostsFIA] };
+            case 'atpostsFIA': { ["FIAATpost%1", "A3AU_antitank_mrk", atpostsFIA] };
+            case 'hmgpostsFIA': { ["FIAHMGpost%1", "A3AU_hmg_mrk", hmgpostsFIA] };
+        } params ["_markerName", "_markerType", "_markerArray"];
+        if (count (_varValue select 0) == 2) then {
             {
-                _x params ["_positionX", "_garrison", "_staticPositions"];
-                private _mrk = createMarker [format ["FIAHmgpost%1", random 1000], _positionX];
+                _x params ["_positionX", "_garrison"];
+                private _mrk = createMarker [format [_markerName, random 1000], _positionX];
                 _mrk setMarkerShapeLocal "ICON";
-                _mrk setMarkerTypeLocal "A3AU_hmg_mrk";
+                _mrk setMarkerTypeLocal _markerType;
                 _mrk setMarkerColorLocal colorTeamPlayer;
                 _mrk setMarkerText "";
                 spawner setVariable [_mrk,2,true];
                 if (_garrison isNotEqualTo []) then {garrison setVariable [_mrk,_garrison,true]};
-                if (_staticPositions isNotEqualTo []) then {staticPositions setVariable [_mrk,_staticPositions,true]};
                 sidesX setVariable [_mrk,teamPlayer,true];
-                hmgpostsFIA pushBack _mrk;
-            } forEach _varvalue;
+                _markerArray pushBack _mrk;
+            } forEach _varValue;
 
-            if (hmgpostsFIA isNotEqualTo []) then {[hmgpostsFIA] remoteExec ["A3U_fnc_mrkUpdateBulk", 0, true]};
+            if (_markerArray isNotEqualTo []) then {[_markerArray] remoteExec ["A3U_fnc_mrkUpdateBulk", 0, true]};
         };
     };
 
