@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private ["_allMarker", "_placementMarker", "_split", "_start", "_data"];
 
 _allMarker = allMapMarkers;

@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [
 	"_crate",
 	["_crateWepTypeMax", crateWepTypeMax], "_crateWepNum",

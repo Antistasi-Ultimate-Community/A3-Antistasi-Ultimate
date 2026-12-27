@@ -5,7 +5,6 @@
  */
 scriptName "initVarServer.sqf";
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("initVarServer started");
 
 params ["_saveData"];
@@ -292,7 +291,6 @@ if (A3A_hasTFAR) then
 	{
 		[] spawn {
             #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 			waitUntil {sleep 1; !isNil "TF_server_addon_version"};
             Info("Initializing TFAR settings");
 			["TF_no_auto_long_range_radio", true, true,"mission"] call CBA_settings_fnc_set;						//set to false and players will spawn with LR radio.

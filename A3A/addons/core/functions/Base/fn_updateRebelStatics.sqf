@@ -9,7 +9,6 @@
     Scope: Wherever you want to put garrison groups, probably server or HC
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_target"];
 

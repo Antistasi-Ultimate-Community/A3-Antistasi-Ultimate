@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer) exitWith {};
 private ["_subObject","_ammunition","_originX","_destinationX"];
 _originX = _this select 0;

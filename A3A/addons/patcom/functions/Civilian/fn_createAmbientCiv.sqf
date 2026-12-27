@@ -21,7 +21,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_markerX"];
 
 // We only want to run on the server and not on the players

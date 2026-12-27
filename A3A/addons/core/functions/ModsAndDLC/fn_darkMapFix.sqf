@@ -17,7 +17,6 @@
     License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!canSuspend) exitWith {Error("executed in non-suspendable environment")};
 
 private _darkMaps = ["cam_lao_nam", "vn_khe_sanh"];

@@ -16,7 +16,6 @@ private _rivalsGroup = [] call SCRT_fnc_rivals_chooseGroupToSpawn;
 */
 
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 private _groupAndVehicleToSpawn = switch (inactivityLevelRivals) do {
 	case 5: {

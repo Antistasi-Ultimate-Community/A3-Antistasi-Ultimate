@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 #ifdef UseDoomGUI
     ERROR("Disabled due to UseDoomGUI Switch.")

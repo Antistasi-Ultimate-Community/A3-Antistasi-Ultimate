@@ -19,7 +19,6 @@ if !(canSuspend) exitWith
     [] spawn A3A_fnc_startTestingTimer;
 };
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug("Starting testing timer now");
 

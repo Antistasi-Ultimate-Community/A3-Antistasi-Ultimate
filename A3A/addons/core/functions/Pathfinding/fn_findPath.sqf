@@ -29,7 +29,6 @@ params
     ["_avoid", [], [[]]]
 ];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #define WORKSTATE_UNTOUCHED         0
 #define WORKSTATE_OPENED            1
 #define WORKSTATE_CLOSED            2

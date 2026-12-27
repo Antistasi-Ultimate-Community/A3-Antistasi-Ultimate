@@ -10,7 +10,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_plane", "_target", "_supportName", "_waypoint"];
 private _group = group driver _plane;

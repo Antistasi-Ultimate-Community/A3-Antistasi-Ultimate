@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_side"];
 
 if (isNil "_side" || {typeName _side != "SIDE"}) exitWith {Error("Cannot empty groups on bad side")};
