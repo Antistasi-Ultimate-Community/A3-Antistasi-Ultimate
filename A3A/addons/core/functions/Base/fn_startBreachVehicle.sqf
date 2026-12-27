@@ -117,7 +117,12 @@ _caller setVariable ["breachVeh", _vehicle];
 _caller setVariable ["animsDone",false];
 _caller setVariable ["cancelBreach",false];
 
-private _action = _caller addAction [localize "STR_antistasi_actions_cancel_breaching", {(_this select 1) setVariable ["cancelBreach",true]},nil,6,true,true,"","(isPlayer _this) && (_this == vehicle _this)"];
+private _action = _caller addAction[
+    localize "STR_antistasi_actions_cancel_breaching", 
+    { (_this select 1) setVariable["cancelBreach", true] },
+    nil,6,true,true,"",
+    QUOTE(isPlayer _this && isNull objectParent _this)
+];
 _vehicle removeAction _actionID;
 
 _caller addEventHandler ["AnimDone",
@@ -204,12 +209,12 @@ _vehicle setHit [_bodyHitPoint, _result];
 
 if(((damage _vehicle) + _damageDealt) > 0.9) exitWith
 {
-  private _bomb = "SatchelCharge_Remote_Ammo_Scripted" createVehicle (getPos _vehicle);
+  private _bomb = "SatchelCharge_Remote_Ammo_Scripted" createVehicle getPos _vehicle;
   _bomb setDamage 1;
   _vehicle setDamage 1;
 };
 
-playSound3D [ "A3\Sounds_F\environment\ambient\battlefield\battlefield_explosions3.wss", _vehicle, false, (getPos _vehicle), 4, 1, 0 ];
+playSound3D["A3\Sounds_F\environment\ambient\battlefield\battlefield_explosions3.wss", _vehicle, false, getPosASL _vehicle, 4, 1, 0];
 
 sleep 0.5;
 _vehicle lock 0;

@@ -3,7 +3,7 @@ params ["_medic", "_target", "_dragPos"];
 
 _medic setUnitPos "MIDDLE";
 _medic playAction "grabDrag";
-_timeOut = time + 5;
+private _timeOut = time + 5;
 waitUntil {sleep 0.3; ((animationState _medic) == "AmovPercMstpSlowWrflDnon_AcinPknlMwlkSlowWrflDb_2") or ((animationState _medic) == "AmovPercMstpSnonWnonDnon_AcinPknlMwlkSnonWnonDb_2") or !([_medic] call A3A_fnc_canFight) or (_timeOut < time)};
 if !([_medic] call A3A_fnc_canFight) exitWith {};
 

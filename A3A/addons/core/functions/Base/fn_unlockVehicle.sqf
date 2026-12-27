@@ -9,7 +9,7 @@ if (!alive _veh) exitWith {[localize "STR_A3A_Base_unlockVehicle_header", "You c
 if (_veh isKindOf "Man") exitWith {[localize "STR_A3A_Base_unlockVehicle_header", format [localize "STR_A3A_Base_unlockVehicle_cantunlock",name _veh]] call SCRT_fnc_misc_deniedHint;};
 
 if (not(_veh isKindOf "AllVehicles")) exitWith {[localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_noallveh"] call SCRT_fnc_misc_deniedHint;};
-_ownerX = _veh getVariable "ownerX";
+private _ownerX = _veh getVariable "ownerX";
 
 if (isNil "_ownerX") exitWith {[localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_noowner"] call SCRT_fnc_misc_deniedHint;};
 

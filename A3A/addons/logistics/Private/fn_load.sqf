@@ -112,7 +112,6 @@ if (_weapon && !_instant) then {
 };
 
 //initial attachement, hide uglyness
-_vectorUp = if (_cargo isKindOf "CAManBase") then {[0,0,0]} else {[0,0,1]};
 _location set [1, _yStart];
 _cargo hideObjectGlobal true;
 _cargo attachTo [_vehicle,_location];

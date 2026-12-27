@@ -19,7 +19,7 @@ if (_numWreckedAntennas > 0 && {_shouldSpawnRepairThisTick && {!("REP" in A3A_ac
     private _potentials = [];
     {
         if (!isNil "_x" && {!isNull _x}) then {
-            _markerX = [markersX, _x] call BIS_fnc_nearestPosition;
+            private _markerX = [markersX, _x] call BIS_fnc_nearestPosition;
             if (sidesX getVariable [_markerX,sideUnknown] == Occupants and {spawner getVariable _markerX == 2}) exitWith {
                 _potentials pushBack [_markerX,_x];
             };
@@ -39,7 +39,7 @@ if (_numWreckedAntennas > 0 && {_shouldSpawnRepairThisTick && {!("REP" in A3A_ac
         if (random 100 < _chance) then {
             _changingX = true;
             destroyedSites = destroyedSites - [_x];
-            _nameX = [_x] call A3A_fnc_localizar;
+            private _nameX = [_x] call A3A_fnc_localizar;
             ["TaskSucceeded", ["", format [localize "STR_notifiers_city_rebuilt",_nameX]]] remoteExec ["BIS_fnc_showNotification",[teamPlayer,civilian]];
             sleep 2;
         };

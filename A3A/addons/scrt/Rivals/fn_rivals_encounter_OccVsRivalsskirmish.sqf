@@ -47,14 +47,14 @@ private _specOpsArray2 = if (_difficult2) then {selectRandom (A3A_faction_riv ge
 //selectRandom ((A3A_faction_riv get "groupsFireteam") + (A3A_faction_riv get "groupsAA") + (A3A_faction_riv get "groupsAT")); //mid
 //(A3A_faction_riv get "groupsSquad") //good?
 
-_skirmishposition = [_originPosition, distanceSPWN*0.75, distanceSPWN, 1, 0, 10, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;///pos player , distance distance spwn
-_skirmishposition2 = [_skirmishposition, 400, 550, 1, 0, 10, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+private _skirmishposition = [_originPosition, distanceSPWN*0.75, distanceSPWN, 1, 0, 10, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;///pos player , distance distance spwn
+private _skirmishposition2 = [_skirmishposition, 400, 550, 1, 0, 10, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
 
 private _fnc_spawngroups = {
 	params ["_amount","_amount2", "_vehiclesAmount" , "_vehiclesAmount2" , "_difficult" , "_difficult2"];
 	for "_i" from 1 to _amount do {
-		_skirmishpositionActuall = [_skirmishposition, 100, 250, 1, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-		_InfGroup = [_skirmishpositionActuall, _side, _specOpsArray] call A3A_fnc_spawnGroup;
+		private _skirmishpositionActuall = [_skirmishposition, 100, 250, 1, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+		private _InfGroup = [_skirmishpositionActuall, _side, _specOpsArray] call A3A_fnc_spawnGroup;
 		{[_x] call A3A_fnc_NATOinit} forEach units _InfGroup;
 		_InfGroup setBehaviourStrong "AWARE";
 		private _wp = _InfGroup addWaypoint [_skirmishposition, 50];
@@ -67,19 +67,19 @@ private _fnc_spawngroups = {
 					((_faction get "vehiclesLightUnarmed") + (_faction get "vehiclesLightArmed") + (_faction get "vehiclesAirborne") + (_faction get "vehiclesLightTanks") + (_faction get "vehiclesMilitiaAPCs") + 
 					(_faction get "vehiclesMilitiaLightArmed") + (_faction get "vehiclesMilitiaCars"))
 		};///add a check for a crew or vehicle type, if met order getout because weak vehicle or unarmed.
-		_vehicledata = [_skirmishpositionActuall, 0, _vehicles, _side] call A3A_fnc_spawnVehicle;
-		_vehicle = _vehicledata select 0;
-		_vehiclegroup = _vehicledata select 2;
+		private _vehicledata = [_skirmishpositionActuall, 0, _vehicles, _side] call A3A_fnc_spawnVehicle;
+		private _vehicle = _vehicledata select 0;
+		private _vehiclegroup = _vehicledata select 2;
 		[_vehicle, Occupants] call A3A_fnc_AIVEHinit;
 		_vehiclegroup setBehaviourStrong "AWARE";
 		units _vehiclegroup join _InfGroup;
 		if (_difficult) then {
-			_UAVtype = selectRandom (_faction get "uavsPortable");
-			_uav = createVehicle [_UAVtype, _skirmishpositionActuall, [], 0, "FLY"];
+			private _UAVtype = selectRandom (_faction get "uavsPortable");
+			private _uav = createVehicle [_UAVtype, _skirmishpositionActuall, [], 0, "FLY"];
 			[_side, _uav] call A3A_fnc_createVehicleCrew;
 			[_uav, _side] call A3A_fnc_AIVEHinit;
 			_vehiclesArray pushBack _uav;
-			_groupUAV = group (crew _uav select 1);
+			private _groupUAV = group (crew _uav select 1);
 			{[_x] joinSilent _InfGroup} forEach units _groupUAV;
 		};
 		[_InfGroup, "Patrol_Attack", 0, 300, 1000, true, _skirmishposition, true] call A3A_fnc_patrolLoop;
@@ -87,8 +87,8 @@ private _fnc_spawngroups = {
 		_vehiclesArray pushBack _vehicle;
 	};
 	for "_i" from 1 to _amount2 do {
-		_skirmishpositionActuall2 = [_skirmishposition2, 125, 150, 1, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
-		_Rivalsgroup = [_skirmishpositionActuall2, _side2, _specOpsArray2] call A3A_fnc_RivalsSpawnGroup;
+		private _skirmishpositionActuall2 = [_skirmishposition2, 125, 150, 1, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+		private _Rivalsgroup = [_skirmishpositionActuall2, _side2, _specOpsArray2] call A3A_fnc_RivalsSpawnGroup;
 		{[_x] call A3A_fnc_NATOinit} forEach units _Rivalsgroup;
 		_Rivalsgroup setBehaviourStrong "AWARE";
 		private _wp = _Rivalsgroup  addWaypoint [_skirmishposition, 50];
@@ -98,9 +98,9 @@ private _fnc_spawngroups = {
 
 		private _vehicles2 = if (_difficult2) then {selectRandom ((A3A_faction_riv get "vehiclesRivalsAPCs") + (A3A_faction_riv get "vehiclesRivalsTanks"))} else {selectRandom ((A3A_faction_riv get "vehiclesRivalsCars") + 
 		(A3A_faction_riv get "vehiclesRivalsLightArmed") + (A3A_faction_riv get "vehiclesRivalsTrucks"))};
-		_vehicledata2 = [_skirmishpositionActuall2, 0,_vehicles2, _side2] call A3A_fnc_RivalsSpawnVehicle;
-		_vehicle2 = _vehicledata2 select 0;
-		_vehiclegroup2 = _vehicledata2 select 2;
+		private _vehicledata2 = [_skirmishpositionActuall2, 0,_vehicles2, _side2] call A3A_fnc_RivalsSpawnVehicle;
+		private _vehicle2 = _vehicledata2 select 0;
+		private _vehiclegroup2 = _vehicledata2 select 2;
 		[_vehicle2, Invaders] call A3A_fnc_AIVEHinit;
 		_vehiclegroup2 setBehaviourStrong "AWARE";
 		units _vehiclegroup2 join _Rivalsgroup;
@@ -141,11 +141,11 @@ private _allEnemiesSide2 = (units _side) inAreaArray [_skirmishposition, 500, 50
 private _spottedEnemies = [];
 private _spottedEnemies2 = [];
 for "_i" from 0 to 3 do {
-    if (count _allEnemiesSide1 == 0) exitWith {};
+    if (_allEnemiesSide1 isEqualTo []) exitWith {};
     private _index = floor random (count _allEnemiesSide1);
     _spottedEnemies pushBack (_allEnemiesSide1 # _index);
     _allEnemiesSide1 deleteAt _index;
-	if (count _allEnemiesSide2 == 0) exitWith {};
+	if (_allEnemiesSide2 isEqualTo []) exitWith {};
     private _index2 = floor random (count _allEnemiesSide2);
     _spottedEnemies2 pushBack (_allEnemiesSide2 # _index2);
     _allEnemiesSide2 deleteAt _index2;

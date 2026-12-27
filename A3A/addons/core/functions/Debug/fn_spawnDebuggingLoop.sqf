@@ -4,7 +4,7 @@ shouldRunDebuggingLoop = true;
 debug_shouldCleanGroups = true;
 debug_cleanGroupDelay = 7200;
 
-_lastGroupCleanTime = 0;
+private _lastGroupCleanTime = 0;
 
 while {shouldRunDebuggingLoop} do {
 

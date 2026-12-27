@@ -7,7 +7,7 @@ if (!([player] call A3A_fnc_hasRadio)) exitWith {
 #ifdef UseDoomGUI
 	ERROR("Disabled due to UseDoomGUI Switch.")
 #else
-	_nul = createDialog "squadOptions";
+	createDialog "squadOptions";
 #endif
 
 sleep 1;

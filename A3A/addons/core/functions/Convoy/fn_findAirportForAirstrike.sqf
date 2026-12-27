@@ -28,7 +28,7 @@ if(_destination isEqualType "") then
 };
 
 //Sort by side
-_possibleAirports = airportsX select {sidesX getVariable [_x, sideUnknown] == _side};
+private _possibleAirports = airportsX select {sidesX getVariable [_x, sideUnknown] == _side};
 
 //Sort by further criteria
 _possibleAirports = _possibleAirports select
@@ -49,9 +49,9 @@ else
 };
 
 //Sort by max distance and killzones (TODO what are killzones and how are they working??)
-_suitableAirports = [];
+private _suitableAirports = [];
 {
-    _posbase = getMarkerPos _x;
+    private _posbase = getMarkerPos _x;
     if ((_destinationPos distance2D _posbase < distanceForAirAttack) /*&& (({_x == _markerX} count (killZones getVariable [_x,[]])) < 3)*/) then
     {
         _suitableAirports pushBack _x;

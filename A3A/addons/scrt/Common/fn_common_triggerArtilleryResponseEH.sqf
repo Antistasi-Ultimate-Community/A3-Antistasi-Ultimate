@@ -12,7 +12,7 @@ if (!isNull _gunner && {side _gunner != teamPlayer}) exitWith {};
 
 private _dataX = _artillery getVariable ["detection", [position _artillery,0]];
 private _positionX = position _artillery;
-_chance = _dataX select 1;
+private _chance = _dataX select 1;
 if ((_positionX distance (_dataX select 0)) < 300) then {
     _chance = _chance + 2;
 } else {
@@ -39,7 +39,7 @@ if (random 100 < _chance) then {
 
     if (_bases isNotEqualTo []) then {
         private _base = selectRandom _bases;
-        _sideX = sidesX getVariable [_base, sideUnknown];
+        private _sideX = sidesX getVariable [_base, sideUnknown];
         
         private _reveal = [_positionX, _sideX] call A3A_fnc_calculateSupportCallReveal;
         [_sideX, _artillery, markerPos _base, (random [0.5, 2.5, 4]), _reveal] remoteExec ["A3A_fnc_requestSupport", 2];

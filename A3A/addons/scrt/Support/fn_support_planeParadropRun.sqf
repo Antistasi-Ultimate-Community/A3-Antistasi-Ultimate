@@ -28,12 +28,12 @@ _wp1 setWaypointType "MOVE";
 _wp1 setWaypointSpeed "FULL";
 _wp1 setWaypointBehaviour "CARELESS";
 
-_wp2 = group paradropPlane addWaypoint [_positionDestination, 1];
+private _wp2 = group paradropPlane addWaypoint [_positionDestination, 1];
 _wp2 setWaypointSpeed "LIMITED";
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true", "private _crew = fullCrew [(vehicle this), 'cargo', false]; {private _unit = _x select 0; moveOut _unit;} forEach _crew;isSupportMarkerPlacingLocked=false;publicVariable 'isSupportMarkerPlacingLocked';"];
 
-_wp3 = group paradropPlane addWaypoint [_finPosition, 2];
+private _wp3 = group paradropPlane addWaypoint [_finPosition, 2];
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointSpeed "FULL";
 
@@ -51,7 +51,7 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove paradropPlane) then { sleep A3A_GCThreshold };
 deleteVehicle paradropPlane;
-{deleteVehicle _x} forEach _planeCrew;
+deleteVehicle _planeCrew;
 deleteGroup _groupPlane;
 
 paradropPlane = nil;

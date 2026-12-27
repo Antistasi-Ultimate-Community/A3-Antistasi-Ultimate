@@ -19,7 +19,6 @@
 */
 #include "..\script_component.hpp"
 FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 params ["_vehicle", ["_instant", false, [true]]];
 private _fileName = "fn_logistics_unload";
 
@@ -48,7 +47,7 @@ private _objStringVehicle = str _vehicle splitString ":" joinString "";
 private _localOnly = _vehicle in [missionNamespace getVariable ["HR_GRG_previewVeh", objNull], missionNamespace getVariable ["HR_GRG_dispVehicle", objNull]];
 
 //update list of nodes on vehicle
-_updateList = {
+private _updateList = {
     params ["_vehicle", "_node"];
     private _list = _vehicle getVariable [QGVAR(Nodes),[]];
     private _index = _list find _node;
@@ -155,15 +154,7 @@ if (_localOnly) then {
 };
 
 if (_isLootcrate) then {
-    _nil = [_cargo] spawn {
-        params["_cargo"];
-        if (!isNil "_cargo" && {alive _cargo}) then {
-            private _timeOut = time + 10;
-            waitUntil {_timeOut < time};
-            _cargo allowDamage true;
-        };
-        terminate _thisScript;
-    };
+    [{ _this allowDamage true }, _cargo, 10] call CBA_fnc_waitAndExecute;
 };
 
 //update list

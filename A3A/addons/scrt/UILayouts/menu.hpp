@@ -538,7 +538,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.29 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_ai_control_tooltip";
-			action = "closeDialog 0; if ((count groupselectedUnits player > 0) and (count hcSelected player > 0)) exitWith {[localize 'STR_antistasi_dialogs_ai_control_title', localize 'STR_generic_ai_control_one_only'] call A3A_fnc_customHint;}; if (count groupselectedUnits player == 1) then {nul = [groupselectedUnits player] spawn A3A_fnc_controlunit}; if (count hcSelected player == 1) then {nul = [hcSelected player] spawn A3A_fnc_controlHCsquad;};";
+			action = "closeDialog 0; if ((count groupselectedUnits player > 0) and (count hcSelected player > 0)) exitWith {[localize 'STR_antistasi_dialogs_ai_control_title', localize 'STR_generic_ai_control_one_only'] call A3A_fnc_customHint;}; if (count groupselectedUnits player == 1) then {[groupselectedUnits player] spawn A3A_fnc_controlunit}; if (count hcSelected player == 1) then {[hcSelected player] spawn A3A_fnc_controlHCsquad;};";
 		};
 
 		class l2Button: SimpleButton
@@ -558,7 +558,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.486 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_garrison_units_tooltip";
-			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {nul = [groupselectedUnits player] spawn A3A_fnc_addToGarrison} else {if (count (hcSelected player) > 0) then {nul = [hcSelected player] spawn A3A_fnc_addToGarrison}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_garrison_garrison_header', localize 'STR_generic_no_units_squads_selected'] call A3A_fnc_customHint;}";
+			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {[groupselectedUnits player] spawn A3A_fnc_addToGarrison} else {if (count (hcSelected player) > 0) then {[hcSelected player] spawn A3A_fnc_addToGarrison}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_garrison_garrison_header', localize 'STR_generic_no_units_squads_selected'] call A3A_fnc_customHint;}";
 		};
 
 		class l4Button: SimpleButton
@@ -568,7 +568,7 @@ class aiManagement: SimpleMenuBigger
 			x = QUOTE(0.257187 * safezoneW + safezoneX);
 			y = QUOTE(0.584 * safezoneH + safezoneY);
 			tooltip = "$STR_antistasi_dialogs_dismiss_tooltip";
-			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {nul = [groupselectedUnits player] spawn A3A_fnc_dismissPlayerGroup} else {if (count (hcSelected player) > 0) then {nul = [hcSelected player] spawn A3A_fnc_dismissSquad}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_generic_dismiss_squads', localize 'STR_generic_no_units_squads_selected'] call A3A_fnc_customHint;}";
+			action = "closeDialog 0;if (count groupselectedUnits player > 0) then {[groupselectedUnits player] spawn A3A_fnc_dismissPlayerGroup} else {if (count (hcSelected player) > 0) then {[hcSelected player] spawn A3A_fnc_dismissSquad}}; if ((count groupselectedUnits player == 0) and (count hcSelected player == 0)) then {[localize 'STR_generic_dismiss_squads', localize 'STR_generic_no_units_squads_selected'] call A3A_fnc_customHint;}";
 		};
 
 		class l5Button: SimpleButton

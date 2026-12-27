@@ -113,7 +113,7 @@ private _vipUniforms = [
 
 ["uniforms", _civUniforms + _pressUniforms + _workerUniforms+ _vipUniforms] call _fnc_saveToTemplate;          //Uniforms given to the Arsenal, Allowed for Undercover and given to Rebel Ai that go Undercover
 
-_civHats = [
+private _civHats = [
     "H_SPE_CIV_Fedora_Cap_1",
     "H_SPE_CIV_Fedora_Cap_2",
     "H_SPE_CIV_Fedora_Cap_3",

@@ -18,9 +18,7 @@ publicVariable "staticsToFlip";
 private _crewGroup = crew _target;
 
 if (unitIsUAV _target) exitWith {
-    {
-        deleteVehicle _x;  
-    } forEach (_crewGroup);
+    deleteVehicle _crewGroup;
 };
 
 // kick any AIs out of the vehicle

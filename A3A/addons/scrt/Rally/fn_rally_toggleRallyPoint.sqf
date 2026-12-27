@@ -31,9 +31,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
     isRallyPointPlaced = false;
     publicVariable "isRallyPointPlaced";
 
-    {
-        deleteVehicle _x;
-    } forEach rallyProps;
+    deleteVehicle rallyProps;
 
     rallyProps = nil;
     publicVariable "rallyProps";

@@ -63,7 +63,7 @@ if (_veh isKindOf "Car" or {_veh isKindOf "Tank"}) then {
 	switch (true) do {
 		case (_veh isKindOf "Car"): {
 			_veh addEventHandler ["HandleDamage",{if (((_this select 1) find "wheel" != -1) and ((_this select 4=="") or (side (_this select 3) != teamPlayer)) and (!isPlayer driver (_this select 0))) then {0} else {(_this select 2)}}];
-			if ({"SmokeLauncher" in (_veh weaponsTurret _x)} count (allTurrets _veh) > 0) then {
+			if ((allTurrets _veh) findIf {"SmokeLauncher" in (_veh weaponsTurret _x)} != -1) then {
 				_veh setVariable ["within",true];
 				_veh addEventHandler ["GetOut", {private _veh = _this select 0; if (side (_this select 2) != teamPlayer) then {if (_veh getVariable "within") then {_veh setVariable ["within",false];}}}];
 				_veh addEventHandler ["GetIn", {private _veh = _this select 0; if (side (_this select 2) != teamPlayer) then {_veh setVariable ["within",true]}}];
@@ -154,7 +154,7 @@ if (_side == civilian) then {
 	_veh addEventHandler ["HandleDamage", {
 		private _veh = _this select 0;
 		if (side(_this select 3) == teamPlayer) then {
-			_driverX = driver _veh;
+			private _driverX = driver _veh;
 			if (side group _driverX == civilian) then {_driverX leaveVehicle _veh};
 			_veh removeEventHandler ["HandleDamage", _thisEventHandler];
 		};
