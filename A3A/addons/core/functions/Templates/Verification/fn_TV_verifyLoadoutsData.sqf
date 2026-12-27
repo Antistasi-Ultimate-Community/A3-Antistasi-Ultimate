@@ -34,7 +34,7 @@
         
 */
 // #include "..\..\..\script_component.hpp"
-// params ["_faction", "_templatePath"];
+params ["_faction", "_templatePath"];
 private _failedLoadouts = createHashMap;
 private _loadoutsValid = true;
 
