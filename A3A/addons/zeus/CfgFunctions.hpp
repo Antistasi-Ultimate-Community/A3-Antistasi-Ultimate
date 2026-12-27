@@ -1,18 +1,13 @@
-class CfgFunctions
-{
-    class ADDON
-    {
-        class init
-        {
-            file = QPATHTOFOLDER(functions\init);
-            class initUnit {};
-            class initVehicle {};
-            class initModule {};
+class CfgFunctions {
+    class ADDON {
+        class init {
+            SPATHTO_FNC(init,initModule);
+            SPATHTO_FNC(init,initUnit);
+            SPATHTO_FNC(init,initVehicle);
         };
-        class modules
-        {
-            file = QPATHTOFOLDER(functions\modules);
-            class addToHC {};
+
+        class modules {
+            SPATHTO_FNC(modules,addToHC);
         };
     };
 };
