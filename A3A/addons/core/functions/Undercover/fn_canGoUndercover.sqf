@@ -148,11 +148,11 @@ if ((player distance2D getMarkerPos _base < _size * 2) && (sidesX getVariable [_
 
 if
 (
-    {
+    allUnits findIf {
         ((side _x == Invaders) || (side _x == Occupants)) &&
         {(_x knowsAbout player > 1.4) &&
         {_x distance player < 500}}
-    } count allUnits > 0
+    } != -1
 ) exitWith
 {
     ["Undercover", localize "STR_A3A_fn_undercover_canGoUn_no_spotted"] call A3A_fnc_customHint;

@@ -26,7 +26,7 @@ private _itemsCargo = getItemCargo _container;
 private _containerClassNames = (everyContainer _container) apply {_x select 0};
 private _items = [];
 
-if (count _itemsCargo > 0) then {
+if (_itemsCargo isNotEqualTo []) then {
     {
         if !(_x in _containerClassNames) then {
             _items pushBack [_x, (_itemsCargo select 1) select _forEachIndex];

@@ -21,8 +21,9 @@ private _pos2 = _LeaderX getPos [_dist,_ang - 45];
 		};
 	};
 } forEach _unitsX;
-_timeOut = time + 60;
 
-waitUntil {sleep 5; !([_nearX] call A3A_fnc_canFight) or (time > _timeOut)};
+waitUntil[{
+    !([_nearX] call A3A_fnc_canFight)
+}, 60, 5];
 
 {_x call A3A_fnc_recallGroup} forEach _unitsX;

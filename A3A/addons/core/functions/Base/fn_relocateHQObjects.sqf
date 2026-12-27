@@ -39,8 +39,8 @@ private _alignNormals = {
 };
 
 private _firePos = [_newPosition, 3, getDir petros] call BIS_Fnc_relPos;
-_rnd = getDir petros;
-_pos = [_firePos, 3, _rnd] call BIS_Fnc_relPos;
+private _rnd = getDir petros;
+private _pos = [_firePos, 3, _rnd] call BIS_Fnc_relPos;
 boxX setPos _pos;
 _rnd = _rnd + 45;
 _pos = [_firePos, 3, _rnd] call BIS_Fnc_relPos;
@@ -50,7 +50,7 @@ _rnd = _rnd + 45;
 _pos = [_firePos, 3, _rnd] call BIS_Fnc_relPos;
 _rnd = _rnd + 45;
 _pos = [_firePos, 3, _rnd] call BIS_Fnc_relPos;
-_emptyPos = _pos findEmptyPosition [0,50,(typeOf flagX)];
+private _emptyPos = _pos findEmptyPosition [0,50,(typeOf flagX)];
 _pos = [_pos, _emptyPos] select (_emptyPos isNotEqualTo []);
 flagX setPos _pos;
 _rnd = _rnd + 45;

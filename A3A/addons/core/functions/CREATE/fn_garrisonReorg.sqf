@@ -21,8 +21,8 @@ if (_pool isEqualTo []) exitWith {_this};
 private _result = [];
 while {_pool isNotEqualTo []} do
 	{
-	_squad = [];
-	_countX = A3A_rebelGarrisonGroupSize;
+	private _squad = [];
+	private _countX = A3A_rebelGarrisonGroupSize;
 	if (_slCount > 0) then
 		{
 		_squad pushBack _slClass;

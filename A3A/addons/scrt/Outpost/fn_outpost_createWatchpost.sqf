@@ -24,7 +24,7 @@ private _taskId = "outpostTask" + str A3A_taskCount;
 private _typeGroup = A3A_faction_reb get "groupSniper";
 private _typeVehX = (A3A_faction_reb get "vehiclesBasic") select 0;
 
-_groupX = [["Synd_HQ"] call A3A_fnc_findAiSpawnPosition, teamPlayer, _typeGroup] call A3A_fnc_spawnGroup;
+private _groupX = [["Synd_HQ"] call A3A_fnc_findAiSpawnPosition, teamPlayer, _typeGroup] call A3A_fnc_spawnGroup;
 _groupX setGroupId ["Watch"];
 
 private _helperData = ["outpost"] call FUNCMAIN(findSpawnHelperPosition);
@@ -47,7 +47,7 @@ waitUntil {
 	sleep 1;
 	(!isNil "cancelEstabTask" && {cancelEstabTask}) || 
 	{_units findIf {[_x] call A3A_fnc_canFight} == -1 || 
-	{{alive _x && {_x distance _position < 35}} count units _groupX > 0 ||
+	{units _groupX findIf {alive _x && {_x distance _position < 35}} != -1 ||
 	{(dateToNumber date > _dateLimitNum)}}}
 };
 
@@ -60,7 +60,7 @@ switch (true) do {
 	};
 	case (_units findIf {[_x] call A3A_fnc_canFight && {_x distance _position < 35}} != -1): {
 		if (isPlayer leader _groupX) then {
-			_owner = (leader _groupX) getVariable ["owner",leader _groupX];
+			private _owner = (leader _groupX) getVariable ["owner",leader _groupX];
 			(leader _groupX) remoteExec ["removeAllActions",leader _groupX];
 			_owner remoteExec ["selectPlayer",leader _groupX];
 			// (leader _groupX) setVariable ["owner",_owner,true];
@@ -76,7 +76,7 @@ switch (true) do {
 		markersX pushBack _marker;
 		publicVariable "markersX";
 		spawner setVariable [_marker,2,true];
-		_nul = [0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
 		_marker setMarkerTypeLocal "A3AU_watchpost_mrk";
 		_marker setMarkerColorLocal colorTeamPlayer;
 		_marker setMarkerText "";
@@ -97,8 +97,6 @@ estabNetworkId = nil;
 _commanderNetworkId publicVariableClient "estabNetworkId";
 
 theBoss hcRemoveGroup _groupX;
-{
-    deleteVehicle _x
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteVehicle _truckX;
 deleteGroup _groupX;

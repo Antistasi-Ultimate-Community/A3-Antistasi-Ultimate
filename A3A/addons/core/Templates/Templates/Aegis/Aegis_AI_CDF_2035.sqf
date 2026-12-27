@@ -259,13 +259,13 @@ _loadoutData set ["goggles", ["G_Combat", "G_Combat_Goggles_blk_F"]];
 //    Special Forces Loadout Data    //
 ///////////////////////////////////////
 
-_sfOptics = ["optic_ACO_grn", 1, "optic_Aco", 1, "optic_Holosight", 1, "optic_Hamr", 1, "optic_ACO_grn_AK_F", 1, "Aegis_optic_ACOG", 1, "Aegis_optic_1p87", 1, "Aegis_optic_ICO", 1, "Aegis_optic_ROS", 1, "optic_LRCO_blk_F", 1, "", 1];
-_sfLROptics = [ "optic_DMS", 1,  "optic_MRCO", 1,  "optic_LRPS", 1,  "optic_Nightstalker", 1,  "optic_NVS", 1,  "optic_tws", 1];
-_sfRails = [ "acc_pointer_IR", 1, "acc_flashlight", 1, "Aegis_acc_pointer_DM", 1, "", 1];
-_sf545Muzzles = [ "muzzle_mzls_545", 0.3, "aegis_muzzle_snds_pbs_545_blk", 1, "muzzle_snds_545", 1, "", 0.3];
-_sf65Muzzles = [ "muzzle_snds_H", 1, "muzzle_mzls_H", 0.3, "", 0.3];
-_sf556Muzzles = [ "muzzle_snds_M", 1, "muzzle_mzls_M", 0.3, "", 0.3];
-_sf762Muzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 0.3, "aegis_muzzle_snds_sr25_blk", 1, "", 0.3];
+private _sfOptics = ["optic_ACO_grn", 1, "optic_Aco", 1, "optic_Holosight", 1, "optic_Hamr", 1, "optic_ACO_grn_AK_F", 1, "Aegis_optic_ACOG", 1, "Aegis_optic_1p87", 1, "Aegis_optic_ICO", 1, "Aegis_optic_ROS", 1, "optic_LRCO_blk_F", 1, "", 1];
+private _sfLROptics = [ "optic_DMS", 1,  "optic_MRCO", 1,  "optic_LRPS", 1,  "optic_Nightstalker", 1,  "optic_NVS", 1,  "optic_tws", 1];
+private _sfRails = [ "acc_pointer_IR", 1, "acc_flashlight", 1, "Aegis_acc_pointer_DM", 1, "", 1];
+private _sf545Muzzles = [ "muzzle_mzls_545", 0.3, "aegis_muzzle_snds_pbs_545_blk", 1, "muzzle_snds_545", 1, "", 0.3];
+private _sf65Muzzles = [ "muzzle_snds_H", 1, "muzzle_mzls_H", 0.3, "", 0.3];
+private _sf556Muzzles = [ "muzzle_snds_M", 1, "muzzle_mzls_M", 0.3, "", 0.3];
+private _sf762Muzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 0.3, "aegis_muzzle_snds_sr25_blk", 1, "", 0.3];
 
 private _sfLoadoutData = _loadoutData call _fnc_copyLoadoutData; 
 _sfLoadoutData set ["uniforms", ["U_I_CDF_Uniform_01_gloves_digi_F", "U_I_CDF_Uniform_01_shortsleeve_gloves_digi_F", "U_I_CDF_Gorka_01_wdl_F"]];
@@ -358,15 +358,15 @@ _sfLoadoutData set ["sniperRifles", [
 //    Elite Loadout Data       //
 /////////////////////////////////
 
-_eliteOptics = ["optic_ACO_grn", 1, "optic_Aco", 1, "optic_Holosight", 1, "optic_Hamr", 1, "optic_ACO_grn_AK_F", 1, "Aegis_optic_ACOG", 1, "Aegis_optic_1p87", 1, "Aegis_optic_ICO", 1, "Aegis_optic_ROS", 1, "optic_LRCO_blk_F", 1, "", 5];
-_eliteLROptics = [ "optic_DMS", 1,  "optic_MRCO", 1,  "optic_LRPS", 1,  "optic_Nightstalker", 1,  "optic_NVS", 1,  "optic_tws", 1];
-_eliteRails = [ "acc_pointer_IR", 1, "acc_flashlight", 1, "Aegis_acc_pointer_DM", 1, "", 5];
-_elite545Muzzles = [ "muzzle_mzls_545", 1, "aegis_muzzle_snds_pbs_545_blk", 1, "muzzle_snds_545", 1, "", 5];
-_elite65Muzzles = [ "muzzle_snds_H", 1, "muzzle_mzls_H", 1, "", 5];
-_elite556Muzzles = [ "muzzle_snds_M", 1, "muzzle_mzls_M", 1, "", 5];
-_elite762DMRMuzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 1, "aegis_muzzle_snds_sr25_blk", 1, "", 5];
-_elite762Muzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 1, "aegis_muzzle_snds_pbs_762_blk", 1, "", 5];
-_elite58Muzzles = [ "muzzle_mzls_58_F", 1, "", 5];
+private _eliteOptics = ["optic_ACO_grn", 1, "optic_Aco", 1, "optic_Holosight", 1, "optic_Hamr", 1, "optic_ACO_grn_AK_F", 1, "Aegis_optic_ACOG", 1, "Aegis_optic_1p87", 1, "Aegis_optic_ICO", 1, "Aegis_optic_ROS", 1, "optic_LRCO_blk_F", 1, "", 5];
+private _eliteLROptics = [ "optic_DMS", 1,  "optic_MRCO", 1,  "optic_LRPS", 1,  "optic_Nightstalker", 1,  "optic_NVS", 1,  "optic_tws", 1];
+private _eliteRails = [ "acc_pointer_IR", 1, "acc_flashlight", 1, "Aegis_acc_pointer_DM", 1, "", 5];
+private _elite545Muzzles = [ "muzzle_mzls_545", 1, "aegis_muzzle_snds_pbs_545_blk", 1, "muzzle_snds_545", 1, "", 5];
+private _elite65Muzzles = [ "muzzle_snds_H", 1, "muzzle_mzls_H", 1, "", 5];
+private _elite556Muzzles = [ "muzzle_snds_M", 1, "muzzle_mzls_M", 1, "", 5];
+private _elite762DMRMuzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 1, "aegis_muzzle_snds_sr25_blk", 1, "", 5];
+private _elite762Muzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 1, "aegis_muzzle_snds_pbs_762_blk", 1, "", 5];
+private _elite58Muzzles = [ "muzzle_mzls_58_F", 1, "", 5];
 
 private _eliteLoadoutData = _loadoutData call _fnc_copyLoadoutData; 
 _eliteLoadoutData set ["uniforms", ["U_I_CDF_Uniform_01_gloves_digi_F", "U_I_CDF_Uniform_01_shortsleeve_gloves_digi_F", "U_I_CDF_Uniform_01_F", "U_I_CDF_Uniform_01_gloves_F", "U_I_CDF_Uniform_01_shortsleeve_F", "U_I_CDF_Uniform_01_shortsleeve_gloves_F", "U_I_CDF_Gorka_01_wdl_F"]];
@@ -516,16 +516,16 @@ _eliteLoadoutData set ["sniperRifles", [
 //    Military Loadout Data    //
 /////////////////////////////////
 
-_milOptics = ["optic_ACO_grn", 1, "optic_Aco", 1, "optic_Holosight", 1, "optic_Hamr", 1, "optic_ACO_grn_AK_F", 1, "Aegis_optic_ACOG", 1, "Aegis_optic_1p87", 1, "Aegis_optic_ICO", 1, "Aegis_optic_ROS", 1, "optic_LRCO_blk_F", 1, "", 8];
-_milLROptics = [ "optic_DMS", 1,  "optic_MRCO", 1,  "optic_LRPS", 1,  "optic_Nightstalker", 1,  "optic_NVS", 1,  "optic_tws", 1];
-_milRails = [ "acc_pointer_IR", 1, "acc_flashlight", 1, "Aegis_acc_pointer_DM", 1, "", 8];
-_mil545Muzzles = [ "muzzle_mzls_545", 1, "aegis_muzzle_snds_pbs_545_blk", 1, "muzzle_snds_545", 1, "", 8];
-_mil65Muzzles = [ "muzzle_snds_H", 1, "muzzle_mzls_H", 1, "", 8];
-_mil556Muzzles = [ "muzzle_snds_M", 1, "muzzle_mzls_M", 1, "", 8];
-_mil58Muzzles = [ "muzzle_mzls_58_F", 1, "", 8];
-_mil762DMRMuzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 1, "aegis_muzzle_snds_sr25_blk", 1, "", 8];
-_mil762Muzzles = ["muzzle_mzls_B", 1, "", 8];
-_mil9mmMuzzles = ["muzzle_mzls_L", 1, "", 8];
+private _milOptics = ["optic_ACO_grn", 1, "optic_Aco", 1, "optic_Holosight", 1, "optic_Hamr", 1, "optic_ACO_grn_AK_F", 1, "Aegis_optic_ACOG", 1, "Aegis_optic_1p87", 1, "Aegis_optic_ICO", 1, "Aegis_optic_ROS", 1, "optic_LRCO_blk_F", 1, "", 8];
+private _milLROptics = [ "optic_DMS", 1,  "optic_MRCO", 1,  "optic_LRPS", 1,  "optic_Nightstalker", 1,  "optic_NVS", 1,  "optic_tws", 1];
+private _milRails = [ "acc_pointer_IR", 1, "acc_flashlight", 1, "Aegis_acc_pointer_DM", 1, "", 8];
+private _mil545Muzzles = [ "muzzle_mzls_545", 1, "aegis_muzzle_snds_pbs_545_blk", 1, "muzzle_snds_545", 1, "", 8];
+private _mil65Muzzles = [ "muzzle_snds_H", 1, "muzzle_mzls_H", 1, "", 8];
+private _mil556Muzzles = [ "muzzle_snds_M", 1, "muzzle_mzls_M", 1, "", 8];
+private _mil58Muzzles = [ "muzzle_mzls_58_F", 1, "", 8];
+private _mil762DMRMuzzles = [ "muzzle_snds_B", 1, "muzzle_mzls_B", 1, "aegis_muzzle_snds_sr25_blk", 1, "", 8];
+private _mil762Muzzles = ["muzzle_mzls_B", 1, "", 8];
+private _mil9mmMuzzles = ["muzzle_mzls_L", 1, "", 8];
 
 private _militaryLoadoutData = _loadoutData call _fnc_copyLoadoutData; 
 _militaryLoadoutData set ["uniforms", ["U_I_CDF_Uniform_01_gloves_digi_F", "U_I_CDF_Uniform_01_shortsleeve_gloves_digi_F", "U_I_CDF_Uniform_01_F", "U_I_CDF_Uniform_01_gloves_F", "U_I_CDF_Uniform_01_shortsleeve_F", "U_I_CDF_Uniform_01_shortsleeve_gloves_F", "U_I_CDF_Gorka_01_wdl_F"]];

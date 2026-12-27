@@ -12,18 +12,14 @@ private _time = serverTime;
 
 if (_overridePosition isEqualTo [] && {[getPosATL _vehicle, _radius] call A3A_fnc_enemyNearCheck}) exitWith {
     if (hasInterface) then {
-        {
-            [localize "STR_antistasi_actions_looter_enemies_nearby"] remoteExecCall ["systemChat", _x];
-        } forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+        [localize "STR_antistasi_actions_looter_enemies_nearby"] remoteExecCall["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
         playSound "A3AP_UiFailure";
 	};
 };
 
 if ((_time - (_vehicle getVariable ["lastLooted", -10])) < 10) exitWith {
 	if (hasInterface) then {
-        {
-            [localize "STR_antistasi_actions_looter_cooldown_text"] remoteExecCall ["systemChat", _x];
-        } forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+        [localize "STR_antistasi_actions_looter_cooldown_text"] remoteExecCall["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
         playSound "A3AP_UiFailure";
 	};
 };
@@ -37,9 +33,7 @@ private _supplies = (_position nearSupplies _radius) select {
 };
 
 if(_supplies isEqualTo []) exitWith {
-    {
-        localize "STR_antistasi_actions_no_loot_text" remoteExec ["systemChat", _x];
-    } forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+    [localize "STR_antistasi_actions_no_loot_text"] remoteExec["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
 };
 
 private _moneyEarned = 0;
@@ -47,12 +41,12 @@ private _moneyEarned = 0;
 private _data = [];
 
 {
-    _lootContainer = _x;
+    private _lootContainer = _x;
 
-    _magazines = magazineCargo _lootContainer;
-    _weaponsWithAttachments = weaponsItems _lootContainer;
-    _items = itemCargo _lootContainer;
-    _backpacks = backpackCargo _lootContainer;
+    private _magazines = magazineCargo _lootContainer;
+    private _weaponsWithAttachments = weaponsItems _lootContainer;
+    private _items = itemCargo _lootContainer;
+    private _backpacks = backpackCargo _lootContainer;
 
     if ((lootCrateUnlockedItems isEqualTo true)) then {
 
@@ -71,7 +65,7 @@ private _data = [];
     if (_magazines isNotEqualTo []) then {
         {
             if(_x in arrayMoney) then {
-                _moneyIndex = arrayMoney find _x;
+                private _moneyIndex = arrayMoney find _x;
                 if (_moneyIndex isNotEqualTo -1) then {
                     _moneyEarned = _moneyEarned + (arrayMoneyAmount select _moneyIndex);
                 };
@@ -136,7 +130,7 @@ private _data = [];
             if (_lootContainerMagazines isNotEqualTo []) then {
                 {
                     if (_x in arrayMoney) then {
-                        _moneyIndex = arrayMoney find _x;
+                        private _moneyIndex = arrayMoney find _x;
                         if(_moneyIndex isNotEqualTo -1) then {
                             _moneyEarned = _moneyEarned + (arrayMoneyAmount select _moneyIndex);
                         };
@@ -184,11 +178,11 @@ private _data = [];
 
 
 if (_moneyEarned > 0) then {
-    _allPlayers = call SCRT_fnc_misc_getRebelPlayers;
-    _playersCount = count _allPlayers;
+    private _allPlayers = call SCRT_fnc_misc_getRebelPlayers;
+    private _playersCount = count _allPlayers;
     
     if (_playersCount > 0) then {
-        _incomePerPlayer = round(_moneyEarned / _playersCount);
+        private _incomePerPlayer = round(_moneyEarned / _playersCount);
         {
             [_incomePerPlayer, _x] call A3A_fnc_addMoneyPlayer;
         } forEach _allPlayers;
@@ -200,6 +194,6 @@ if (_moneyEarned > 0) then {
 private _volume = [_radius, 500] select (_overridePosition isNotEqualTo []);
 playSound3D ["x\A3A\addons\core\Sounds\Misc\LootSuccess.ogg", _vehicle, false, getPosASL _vehicle, 3, 1, _volume];
 
-{
-    localize "STR_antistasi_actions_successful_loot_text" remoteExec ["systemChat", _x];
-} forEach ([_radius, _vehicle] call SCRT_fnc_common_getNearPlayers);
+localize "STR_antistasi_actions_successful_loot_text" remoteExec["systemChat", [_radius, _vehicle] call SCRT_fnc_common_getNearPlayers];
+
+nil;

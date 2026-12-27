@@ -61,7 +61,7 @@ if !(isNil "_seatsAndTurrets") then {//for vehicle loading cargo
         if (!isNil "SA_Put_Away_Tow_Ropes") then {
             //detach tow ropes attached to cargo
             {
-                _veh = ropeAttachedTo _x;
+                private _veh = ropeAttachedTo _x;
                 if (!isNull _veh) then {[_veh,player] call SA_Put_Away_Tow_Ropes};
             } forEach attachedObjects _vehicle;
             //detach tow ropes from cargo
