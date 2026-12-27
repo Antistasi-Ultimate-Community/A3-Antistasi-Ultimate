@@ -330,6 +330,7 @@ class CfgFunctions
             SPATHTO_FNC(DEBUG,spawnDebuggingLoop);
 
             // Deliberately leave those without recompile instructions
+            file = QPATHTOFOLDER(functions\debug);
             #ifndef __A3_DEBUG__
             class prepFunctions {};
             #else
