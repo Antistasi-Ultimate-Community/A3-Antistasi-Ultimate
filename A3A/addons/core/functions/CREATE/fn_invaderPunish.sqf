@@ -168,5 +168,5 @@ forcedSpawn = forcedSpawn - [_mrkDest]; publicVariable "forcedSpawn";
 
 // When the city marker is despawned, get rid of the civilians
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};
-{deleteVehicle _x} forEach _civilians;
+deleteVehicle _civilians;
 {deleteGroup _x} forEach _civGroups;

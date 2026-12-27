@@ -39,7 +39,7 @@ while {alive _unit} do
 		{
 		if (alive _truckX) then
 			{
-			if ((count magazineCargo _truckX > 0) and (_unit distance (getMarkerPos respawnTeamPlayer) < 50)) then
+			if ((magazineCargo _truckX isNotEqualTo []) and (_unit distance (getMarkerPos respawnTeamPlayer) < 50)) then
 				{
 				[_truckX,boxX] remoteExec ["A3A_fnc_ammunitionTransfer",2];
 				sleep 30;
@@ -56,23 +56,23 @@ while {alive _unit} do
 			[_unit] orderGetIn false;
 			_minesX = [_minesX,[],{_unit distance _x},"ASCEND"] call BIS_fnc_sortBy;
 			_countX = 0;
-			_total = count _minesX;
+			private _total = count _minesX;
 			while {(alive _unit) and (_countX < _total)} do
 				{
 				_mineX = _minesX select _countX;
 				[_unit] orderGetIn false;
 				_unit doMove position _mineX;
-				_timeOut = time + 15;
+				private _timeOut = time + 15;
 				waitUntil {sleep 0.5; (_unit distance _mineX < 8) or (!alive _unit) or (time > _timeOut)};
 				if (alive _unit) then
 					{
 					_unit action ["Deactivate",_unit,_mineX];
 					//_unit action ["deactivateMine", _unit];
 					sleep 3;
-					_toDelete = nearestObjects [position _unit, ["WeaponHolderSimulated", "GroundWeaponHolder", "WeaponHolder"], 9];
+					private _toDelete = nearestObjects [position _unit, ["WeaponHolderSimulated", "GroundWeaponHolder", "WeaponHolder"], 9];
 					if (_toDelete isNotEqualTo []) then
 						{
-						_wh = _toDelete select 0;
+						private _wh = _toDelete select 0;
 						if (alive _truckX) then {_truckX addMagazineCargoGlobal [((magazineCargo _wh) select 0),1]};
 						deleteVehicle _mineX;
 						deleteVehicle _wh;

@@ -335,9 +335,9 @@ _sfLoadoutData set ["backpacks", ["E22_RAF_B_Kitbag_alpine", 4, "E22_RAF_B_Comba
 _sfLoadoutData set ["helmets", ["H_Watchcap_blk", 3, "E22_RAF_H_Helmet_Sparrow_standard_alpine_cover_F", 3, "E22_RAF_H_Helmet_Sparrow_headset_alpine_cover_F", 3, "E22_RAF_H_HelmetHBK_alpine_F", 3, "E22_RAF_H_HelmetHBK_headset_alpine_F", 3]];
 _sfLoadoutData set ["slHat", ["H_Watchcap_blk", 3, "E22_RAF_H_Helmet_Sparrow_standard_alpine_cover_F", 3, "E22_RAF_H_Helmet_Sparrow_headset_alpine_cover_F", 3, "E22_RAF_H_HelmetHBK_alpine_F", 3, "E22_RAF_H_HelmetHBK_headset_alpine_F", 3]];
 
-_sfRifleOptics = ["optic_Hamr", 4, "optic_Yorris", 2];
-_sfSlRifleOptics = ["optic_ACO_grn", 1, "optic_Hamr", 4];
-_sfAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
+private _sfRifleOptics = ["optic_Hamr", 4, "optic_Yorris", 2];
+private _sfSlRifleOptics = ["optic_ACO_grn", 1, "optic_Hamr", 4];
+private _sfAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
 
 _sfLoadoutData set ["slRifles", [
     ["E22_RAF_arifle_AK12_black_F", "E22_RAF_muzzle_snds_545_black", _sfAttachments, _sfSlRifleOptics, ["E22_RAF_30Rnd_545x39_AK12_Mag_black_F", "E22_RAF_30Rnd_545x39_AK12_Mag_black_F"], [], ""], 6,
@@ -359,7 +359,7 @@ _sfLoadoutData set ["grenadeLaunchers", [
     ["arifle_MSBS65_GL_black_F", "muzzle_snds_H", _sfAttachments, _sfRifleOptics, ["30Rnd_65x39_caseless_msbs_mag", "30Rnd_65x39_caseless_msbs_mag"], ["UGL_FlareWhite_F", "UGL_FlareWhite_F", "1Rnd_SmokeRed_Grenade_shell", "1Rnd_SmokeGreen_Grenade_shell", "1Rnd_SmokeBlue_Grenade_shell"], ""], 6
 ]];
 
-_sfSMGOptics = ["", 10];
+private _sfSMGOptics = ["", 10];
 _sfLoadoutData set ["SMGs", [
     ["SMG_03_black", "muzzle_snds_570", _sfAttachments, _sfSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
     ["SMG_03C_black", "muzzle_snds_570", _sfAttachments, _sfSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
@@ -367,18 +367,18 @@ _sfLoadoutData set ["SMGs", [
     ["SMG_03C_TR_black", "muzzle_snds_570", _sfAttachments, _sfSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3
 ]];
 
-_sfMGOptics = ["optic_Arco_AK_blk_F", 3.5, "optic_Hamr", 4.5, "optic_DMS", 3.5];
+private _sfMGOptics = ["optic_Arco_AK_blk_F", 3.5, "optic_Hamr", 4.5, "optic_DMS", 3.5];
 _sfLoadoutData set ["machineGuns", [
     ["E22_RAF_arifle_RPK12_black_F", "E22_RAF_muzzle_snds_545_black", _sfAttachments, _sfMGOptics, ["E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_Green_F"], [], ""], 10
 ]];
 
-_sfMarksmanOptics = ["optic_Arco_AK_blk_F", 3, "optic_MRCO", 3, "optic_DMS", 6];
+private _sfMarksmanOptics = ["optic_Arco_AK_blk_F", 3, "optic_MRCO", 3, "optic_DMS", 6];
 _sfLoadoutData set ["marksmanRifles", [
     ["E22_RAF_srifle_SVD12_black_F", "muzzle_snds_B", _sfAttachments, _sfMarksmanOptics, ["E22_RAF_16Rnd_762x54_SVD12_Mag_black_F","E22_RAF_16Rnd_762x54_SVD12_Mag_black_F"], [], ""], 5,
     ["E22_RAF_srifle_DMR_01_black_F", "muzzle_snds_B", _sfAttachments, _sfMarksmanOptics, ["E22_RAF_10Rnd_762x54_VS121_Mag_black_F","E22_RAF_10Rnd_762x54_VS121_Mag_black_F"], [], "bipod_02_F_blk"], 5
 ]];
 
-_sfSniperOptics = ["optic_DMS", 10];
+private _sfSniperOptics = ["optic_DMS", 10];
 _sfLoadoutData set ["sniperRifles", [
     ["arifle_MSBS65_Mark_black_F", "muzzle_snds_H", "", _sfSniperOptics, ["30Rnd_65x39_caseless_msbs_mag","30Rnd_65x39_caseless_msbs_mag"], [], "bipod_02_F_blk"], 10
 ]];
@@ -408,9 +408,9 @@ _eliteLoadoutData set ["backpacks", ["E22_RAF_B_Kitbag_alpine", 4, "E22_RAF_B_Co
 _eliteLoadoutData set ["helmets", ["E22_RAF_H_Helmet_Sparrow_standard_alpine_cover_F", 3, "E22_RAF_H_Helmet_Sparrow_headset_alpine_cover_F", 3, "E22_RAF_H_HelmetHBK_alpine_F", 3, "E22_RAF_H_HelmetHBK_headset_alpine_F", 3]];
 _eliteLoadoutData set ["slHat", ["E22_RAF_H_Helmet_Sparrow_standard_alpine_cover_F", 3, "E22_RAF_H_Helmet_Sparrow_headset_alpine_cover_F", 3, "E22_RAF_H_HelmetHBK_alpine_F", 3, "E22_RAF_H_HelmetHBK_headset_alpine_F", 3]];
 
-_eliteRifleOptics = ["optic_Hamr", 4, "optic_Yorris", 2];
-_eliteSlRifleOptics = ["optic_ACO_grn", 1, "optic_Hamr", 4];
-_eliteAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
+private _eliteRifleOptics = ["optic_Hamr", 4, "optic_Yorris", 2];
+private _eliteSlRifleOptics = ["optic_ACO_grn", 1, "optic_Hamr", 4];
+private _eliteAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
 
 _eliteLoadoutData set ["slRifles", [
     ["E22_RAF_arifle_AK12_black_F", "", _eliteAttachments, _eliteSlRifleOptics, ["E22_RAF_30Rnd_545x39_AK12_Mag_black_F", "E22_RAF_30Rnd_545x39_AK12_Mag_black_F"], [], ""], 6,
@@ -432,7 +432,7 @@ _eliteLoadoutData set ["grenadeLaunchers", [
     ["arifle_MSBS65_GL_black_F", "", _eliteAttachments, _eliteRifleOptics, ["30Rnd_65x39_caseless_msbs_mag", "30Rnd_65x39_caseless_msbs_mag"], ["UGL_FlareWhite_F", "UGL_FlareWhite_F", "1Rnd_SmokeRed_Grenade_shell", "1Rnd_SmokeGreen_Grenade_shell", "1Rnd_SmokeBlue_Grenade_shell"], ""], 6
 ]];
 
-_eliteSMGOptics = ["", 10];
+private _eliteSMGOptics = ["", 10];
 _eliteLoadoutData set ["SMGs", [
     ["SMG_03_black", "", _eliteAttachments, _eliteSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
     ["SMG_03C_black", "", _eliteAttachments, _eliteSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
@@ -440,18 +440,18 @@ _eliteLoadoutData set ["SMGs", [
     ["SMG_03C_TR_black", "", _eliteAttachments, _eliteSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3
 ]];
 
-_eliteMGOptics = ["optic_Arco_AK_blk_F", 3.5, "optic_Hamr", 4.5, "optic_DMS", 3.5];
+private _eliteMGOptics = ["optic_Arco_AK_blk_F", 3.5, "optic_Hamr", 4.5, "optic_DMS", 3.5];
 _eliteLoadoutData set ["machineGuns", [
     ["E22_RAF_arifle_RPK12_black_F", "", _eliteAttachments, _eliteMGOptics, ["E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_Green_F"], [], ""], 10
 ]];
 
-_eliteMarksmanOptics = ["optic_Arco_AK_blk_F", 3, "optic_MRCO", 3, "optic_DMS", 6];
+private _eliteMarksmanOptics = ["optic_Arco_AK_blk_F", 3, "optic_MRCO", 3, "optic_DMS", 6];
 _eliteLoadoutData set ["marksmanRifles", [
     ["E22_RAF_srifle_SVD12_black_F", "", _eliteAttachments, _eliteMarksmanOptics, ["E22_RAF_16Rnd_762x54_SVD12_Mag_black_F","E22_RAF_16Rnd_762x54_SVD12_Mag_black_F"], [], ""], 5,
     ["E22_RAF_srifle_DMR_01_black_F", "", _eliteAttachments, _eliteMarksmanOptics, ["E22_RAF_10Rnd_762x54_VS121_Mag_black_F","E22_RAF_10Rnd_762x54_VS121_Mag_black_F"], [], "bipod_02_F_blk"], 5
 ]];
 
-_eliteSniperOptics = ["optic_DMS", 10];
+private _eliteSniperOptics = ["optic_DMS", 10];
 _eliteLoadoutData set ["sniperRifles", [
     ["arifle_MSBS65_Mark_black_F", "", "", _eliteSniperOptics, ["30Rnd_65x39_caseless_msbs_mag","30Rnd_65x39_caseless_msbs_mag"], [], "bipod_02_F_blk"], 10
 ]];
@@ -481,9 +481,9 @@ _militaryLoadoutData set ["Hvests", ["E22_RAF_V_CarrierRigKBT_01_command_alpine_
 _militaryLoadoutData set ["backpacks", ["E22_RAF_B_Kitbag_alpine", 4, "E22_RAF_B_CombatPack_alpine", 4, "E22_RAF_B_TacticalPack_alpine", 2]];
 _militaryLoadoutData set ["helmets", ["E22_RAF_H_Helmet_Sparrow_standard_alpine_F", 1, "E22_RAF_H_Helmet_Sparrow_headset_alpine_F", 1, "E22_RAF_H_Helmet_Sparrow_standard_alpine_cover_F", 3, "E22_RAF_H_Helmet_Sparrow_headset_alpine_cover_F", 3]];
 
-_militaryRifleOptics = ["optic_ACO_grn", 4, "optic_Yorris", 4, "optic_Hamr", 2, "", 4];
-_militarySlRifleOptics = ["optic_ACO_grn", 2, "optic_Yorris", 4, "optic_Hamr", 4];
-_militaryAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
+private _militaryRifleOptics = ["optic_ACO_grn", 4, "optic_Yorris", 4, "optic_Hamr", 2, "", 4];
+private _militarySlRifleOptics = ["optic_ACO_grn", 2, "optic_Yorris", 4, "optic_Hamr", 4];
+private _militaryAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
 
 _militaryLoadoutData set ["slRifles", [
     ["E22_RAF_arifle_AK12_black_F", "", _militaryAttachments, _militarySlRifleOptics, ["E22_RAF_30Rnd_545x39_AK12_Mag_black_F", "E22_RAF_30Rnd_545x39_AK12_Mag_black_F"], [], ""], 6,
@@ -510,7 +510,7 @@ _militaryLoadoutData set ["grenadeLaunchers", [
     ["arifle_MSBS65_GL_black_F", "", _militaryAttachments, _militaryRifleOptics, ["30Rnd_65x39_caseless_msbs_mag", "30Rnd_65x39_caseless_msbs_mag"], ["UGL_FlareWhite_F", "UGL_FlareWhite_F", "1Rnd_SmokeRed_Grenade_shell", "1Rnd_SmokeGreen_Grenade_shell", "1Rnd_SmokeBlue_Grenade_shell"], ""], 6
 ]];
 
-_militarySMGOptics = ["", 10];
+private _militarySMGOptics = ["", 10];
 _militaryLoadoutData set ["SMGs", [
     ["SMG_03_black", "", _militaryAttachments, _militarySMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
     ["SMG_03C_black", "", _militaryAttachments, _militarySMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
@@ -518,18 +518,18 @@ _militaryLoadoutData set ["SMGs", [
     ["SMG_03C_TR_black", "", _militaryAttachments, _militarySMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3
 ]];
 
-_militaryMGOptics = ["optic_Arco_AK_blk_F", 3.5, "optic_Hamr", 2.5];
+private _militaryMGOptics = ["optic_Arco_AK_blk_F", 3.5, "optic_Hamr", 2.5];
 _militaryLoadoutData set ["machineGuns", [
     ["E22_RAF_arifle_RPK12_black_F", "", _militaryAttachments, _militaryMGOptics, ["E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_Green_F"], [], ""], 10
 ]];
 
-_militaryMarksmanOptics = ["optic_Arco_AK_blk_F", 3, "optic_MRCO", 3, "optic_DMS", 6];
+private _militaryMarksmanOptics = ["optic_Arco_AK_blk_F", 3, "optic_MRCO", 3, "optic_DMS", 6];
 _militaryLoadoutData set ["marksmanRifles", [
     ["E22_RAF_srifle_SVD12_black_F", "", _militaryAttachments, _militaryMarksmanOptics, ["E22_RAF_16Rnd_762x54_SVD12_Mag_black_F","E22_RAF_16Rnd_762x54_SVD12_Mag_black_F"], [], ""], 5,
     ["E22_RAF_srifle_DMR_01_black_F", "", _militaryAttachments, _militaryMarksmanOptics, ["E22_RAF_10Rnd_762x54_VS121_Mag_black_F","E22_RAF_10Rnd_762x54_VS121_Mag_black_F"], [], "bipod_02_F_blk"], 5
 ]];
 
-_militarySniperOptics = ["optic_DMS", 10];
+private _militarySniperOptics = ["optic_DMS", 10];
 _militaryLoadoutData set ["sniperRifles", [
     ["arifle_MSBS65_Mark_black_F", "", "", _militarySniperOptics, ["30Rnd_65x39_caseless_msbs_mag","30Rnd_65x39_caseless_msbs_mag"], [], "bipod_02_F_blk"], 10
 ]];
@@ -556,8 +556,8 @@ _policeLoadoutData set ["uniforms", ["E22_RAF_U_CombatUniform_01_sweater_alpine_
 _policeLoadoutData set ["vests", ["JCA_V_CarrierRigKBT_01_compact_black_F", 4, "JCA_V_CarrierRigKBT_01_command_black_F", 2]];
 _policeLoadoutData set ["helmets", ["JCA_H_Beret_01_black_F", 10, "H_Watchcap_blk", 10, "JCA_H_balaclava_01_black_F", 5]];
 
-_policeSMGOptics = ["", 10];
-_policeAttachments = ["", 10];
+private _policeSMGOptics = ["", 10];
+private _policeAttachments = ["", 10];
 _policeLoadoutData set ["SMGs", [
     ["SMG_03_black", "", _policeAttachments, _policeSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
     ["SMG_03C_black", "", _policeAttachments, _policeSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
@@ -577,9 +577,9 @@ _militiaLoadoutData set ["Hvests", ["E22_RAF_V_CarrierRigKBT_01_command_alpine_F
 _militiaLoadoutData set ["backpacks", ["E22_RAF_B_Kitbag_alpine", 4, "E22_RAF_B_CombatPack_alpine", 4, "E22_RAF_B_TacticalPack_alpine", 2]];
 _militiaLoadoutData set ["helmets", ["H_Watchcap_blk", 5, "E22_RAF_H_Beret_01_alpine_F", 4, "E22_RAF_H_Helmet_Sparrow_standard_alpine_F", 2, "E22_RAF_H_Helmet_Sparrow_headset_alpine_F", 1]];
 
-_militiaRifleOptics = ["optic_ACO_grn", 2, "optic_Yorris", 2, "", 8];
-_militiaSlRifleOptics = ["optic_ACO_grn", 2, "optic_Hamr", 4, "", 5];
-_militiaAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
+private _militiaRifleOptics = ["optic_ACO_grn", 2, "optic_Yorris", 2, "", 8];
+private _militiaSlRifleOptics = ["optic_ACO_grn", 2, "optic_Hamr", 4, "", 5];
+private _militiaAttachments = ["acc_flashlight", 4, "acc_pointer_IR", 2, "", 6];
 
 _militiaLoadoutData set ["slRifles", [
     ["E22_RAF_arifle_AK12_black_F", "", _militiaAttachments, _militiaSlRifleOptics, ["E22_RAF_30Rnd_545x39_AK12_Mag_black_F", "E22_RAF_30Rnd_545x39_AK12_Mag_black_F"], [], ""], 6,
@@ -603,7 +603,7 @@ _militiaLoadoutData set ["grenadeLaunchers", [
     ["E22_RAF_arifle_AK12_GL_black_F", "", _militiaAttachments, _militiaRifleOptics, ["E22_RAF_30Rnd_545x39_AK12_Mag_black_F", "E22_RAF_30Rnd_545x39_AK12_Mag_black_F"], ["UGL_FlareWhite_F", "UGL_FlareWhite_F", "1Rnd_SmokeRed_Grenade_shell", "1Rnd_SmokeGreen_Grenade_shell", "1Rnd_SmokeBlue_Grenade_shell"], ""], 6
 ]];
 
-_militiaSMGOptics = ["", 10];
+private _militiaSMGOptics = ["", 10];
 _militiaLoadoutData set ["SMGs", [
     ["SMG_03_black", "", _militiaAttachments, _militiaSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
     ["SMG_03C_black", "", _militiaAttachments, _militiaSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3,
@@ -611,18 +611,18 @@ _militiaLoadoutData set ["SMGs", [
     ["SMG_03C_TR_black", "", _militiaAttachments, _militiaSMGOptics, ["50Rnd_570x28_SMG_03"], [], ""], 3
 ]];
 
-_militiaMGOptics = ["optic_Arco_AK_blk_F", 3.5, "", 8.5];
+private _militiaMGOptics = ["optic_Arco_AK_blk_F", 3.5, "", 8.5];
 _militiaLoadoutData set ["machineGuns", [
     ["E22_RAF_arifle_RPK12_black_F", "", _militiaAttachments, _militiaMGOptics, ["E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_F", "E22_RAF_75Rnd_545x39_RPK12_Mag_black_Green_F"], [], ""], 10
 ]];
 
-_militiaMarksmanOptics = ["optic_Arco_AK_blk_F", 5, "optic_MRCO", 4, "optic_DMS", 3];
+private _militiaMarksmanOptics = ["optic_Arco_AK_blk_F", 5, "optic_MRCO", 4, "optic_DMS", 3];
 _militiaLoadoutData set ["marksmanRifles", [
     ["E22_RAF_srifle_SVD12_black_F", "", _militiaAttachments, _militiaMarksmanOptics, ["E22_RAF_16Rnd_762x54_SVD12_Mag_black_F","E22_RAF_16Rnd_762x54_SVD12_Mag_black_F"], [], ""], 5,
     ["E22_RAF_srifle_DMR_01_black_F", "", _militiaAttachments, _militiaMarksmanOptics, ["E22_RAF_10Rnd_762x54_VS121_Mag_black_F","E22_RAF_10Rnd_762x54_VS121_Mag_black_F"], [], "bipod_02_F_blk"], 5
 ]];
 
-_militiaSniperOptics = ["optic_DMS", 10];
+private _militiaSniperOptics = ["optic_DMS", 10];
 _militiaLoadoutData set ["sniperRifles", [
     ["arifle_MSBS65_Mark_black_F", "", "", _militiaSniperOptics, ["30Rnd_65x39_caseless_msbs_mag","30Rnd_65x39_caseless_msbs_mag"], [], "bipod_02_F_blk"], 10
 ]];

@@ -77,7 +77,7 @@ if (_globalSave) then
 			_totalMoney = _totalMoney + _unitPrice;
 		};
 		private _veh = objectParent _x;
-		if (isNull _veh || {_veh in staticsToSave}) exitWith {};
+		if (isNull _veh || {_veh in staticsToSave}) then { continue };
 		if (_x == driver _veh || {_x == gunner _veh && {_veh isKindOf "LandVehicle" || {_veh isKindOf "Ship"}}}) then {
 			private _vehPrice = [typeOf _veh] call A3A_fnc_vehiclePrice;
 			_totalMoney = _totalMoney + _vehPrice;

@@ -186,7 +186,7 @@ Info("Setting things in motion...");
 
 if (dateToNumber date < _dateLimitNum) then {
 	for "_i" from 0 to round (random [3,5,6]) do {
-		_firePosition = [
+		private _firePosition = [
 			_startingRoadPosition, 
 			1,
 			20,
@@ -354,7 +354,7 @@ sleep 30;
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
-{deleteVehicle _x} forEach _others;
+deleteVehicle _others;
 
 deleteVehicle _foodSacks;
 private _emptybox = "Land_Pallet_F" createVehicle (getPos _foodSacks);
