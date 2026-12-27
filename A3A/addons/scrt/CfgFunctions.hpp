@@ -1,310 +1,274 @@
 class CfgFunctions {
-	class SCRT {
-		class Arsenal {
-			file = QPATHTOFOLDER(Arsenal);
-			class arsenal_getSimilarWeapons {};
-			class arsenal_loadoutArsenal {}; 
-			class arsenal_clearLoadout {};
-		};
+    class SCRT {
+        class Arsenal {
+            SPATHTO_FNC(..\Arsenal,arsenal_clearLoadout);
+            SPATHTO_FNC(..\Arsenal,arsenal_getSimilarWeapons);
+            SPATHTO_FNC(..\Arsenal,arsenal_loadoutArsenal);
+        };
 
-		class Common {
-			file = QPATHTOFOLDER(Common);
-			class common_attachLightSource {};
-			class common_addRandomMoneyCargo {};
-        	class common_addRandomMoneyMagazine {};
-			class common_getNearPlayers {};
-			class common_addActionMove {};
-        	class common_removeActionMove {};
-			class common_moveStatic {};
-        	class common_moveObject {};
-			class common_set3dIcons {};
-			class common_fixCupRhsLaunchers {};
-			class common_getMilAdminGarrisonPositions {};
-			class common_selectAndApplyLeaderIntel {};
-			class common_defeatFactionIfPossible {};
-			class common_getPromotionThreshold {};
-			class common_rebelSalary {};
-			class common_givePrisonerReleasePaycheck {};
-			class common_unflipVehicle {};
-			class common_shareFactionMoneyWithMembers {};
-			class common_sinkShip {};
-			class common_panicFlee {};
-			class common_scanHorizon {};
-			class common_hcTransfer {};
-			class common_chemicalDamage {};
-			class common_recon {};
-        	class common_reveal {};
-			class common_moveOutpostStatic {};
-			class common_findSafePositionForVehicle {};
-			class common_fillSupplyDrop {};
-			class common_supplyDrop {};
-			class common_paradropVehicle {};
-			class common_unconsciousEventHandler {};
-			class common_airdropCargo {};
-			class common_triggerArtilleryResponseEH {};
-			class common_buyReviveKitBox {};
-			class common_revive {};
-			class common_updateArsenal {};
-		};
+        class Common {
+            SPATHTO_FNC(..\Common,common_addActionMove);
+            SPATHTO_FNC(..\Common,common_addRandomMoneyCargo);
+            SPATHTO_FNC(..\Common,common_addRandomMoneyMagazine);
+            SPATHTO_FNC(..\Common,common_airdropCargo);
+            SPATHTO_FNC(..\Common,common_attachLightSource);
+            SPATHTO_FNC(..\Common,common_buyReviveKitBox);
+            SPATHTO_FNC(..\Common,common_chemicalDamage);
+            SPATHTO_FNC(..\Common,common_defeatFactionIfPossible);
+            SPATHTO_FNC(..\Common,common_fillSupplyDrop);
+            SPATHTO_FNC(..\Common,common_findSafePositionForVehicle);
+            SPATHTO_FNC(..\Common,common_fixCupRhsLaunchers);
+            SPATHTO_FNC(..\Common,common_getMilAdminGarrisonPositions);
+            SPATHTO_FNC(..\Common,common_getNearPlayers);
+            SPATHTO_FNC(..\Common,common_getPromotionThreshold);
+            SPATHTO_FNC(..\Common,common_givePrisonerReleasePaycheck);
+            SPATHTO_FNC(..\Common,common_hcTransfer);
+            SPATHTO_FNC(..\Common,common_moveObject);
+            SPATHTO_FNC(..\Common,common_moveOutpostStatic);
+            SPATHTO_FNC(..\Common,common_moveStatic);
+            SPATHTO_FNC(..\Common,common_panicFlee);
+            SPATHTO_FNC(..\Common,common_paradropVehicle);
+            SPATHTO_FNC(..\Common,common_rebelSalary);
+            SPATHTO_FNC(..\Common,common_recon);
+            SPATHTO_FNC(..\Common,common_removeActionMove);
+            SPATHTO_FNC(..\Common,common_reveal);
+            SPATHTO_FNC(..\Common,common_revive);
+            SPATHTO_FNC(..\Common,common_scanHorizon);
+            SPATHTO_FNC(..\Common,common_selectAndApplyLeaderIntel);
+            SPATHTO_FNC(..\Common,common_set3dIcons);
+            SPATHTO_FNC(..\Common,common_shareFactionMoneyWithMembers);
+            SPATHTO_FNC(..\Common,common_sinkShip);
+            SPATHTO_FNC(..\Common,common_supplyDrop);
+            SPATHTO_FNC(..\Common,common_triggerArtilleryResponseEH);
+            SPATHTO_FNC(..\Common,common_unconsciousEventHandler);
+            SPATHTO_FNC(..\Common,common_unflipVehicle);
+            SPATHTO_FNC(..\Common,common_updateArsenal);
+        };
 
-		class Effect {
-			file = QPATHTOFOLDER(Effect);
-      class effect_crashingEffects {};
-			class effect_createBurningDebrisEffect {};
-			class effect_createGasEffect {};
-			class effect_createSmallExplosionEffect {};
-			class effect_orbitalDropEffect {};
-		};
+        class Effect {
+            SPATHTO_FNC(..\Effect,effect_createBurningDebrisEffect);
+            SPATHTO_FNC(..\Effect,effect_createGasEffect);
+            SPATHTO_FNC(..\Effect,effect_createSmallExplosionEffect);
+            SPATHTO_FNC(..\Effect,effect_crashingEffects);
+            SPATHTO_FNC(..\Effect,effect_orbitalDropEffect);
+        };
 
-		class Rally {
-			file = QPATHTOFOLDER(Rally);
-			class rally_toggleRallyPoint {};
-			class rally_placeRallyPoint {};
-			class rally_travelToRallyPoint {};
-			class rally_deleteRallyPoint {};
-		};
+        class Rally {
+            SPATHTO_FNC(..\Rally,rally_deleteRallyPoint);
+            SPATHTO_FNC(..\Rally,rally_placeRallyPoint);
+            SPATHTO_FNC(..\Rally,rally_toggleRallyPoint);
+            SPATHTO_FNC(..\Rally,rally_travelToRallyPoint);
+        };
 
-		class Trader {
-			file = QPATHTOFOLDER(Trader);
-			class trader_prepareTraderQuest {};
-			class trader_createTrader {};
-			class trader_setStockType {};
-			class trader_addVehicleMarketAction {};
-			class trader_removeUnlockedItemsFromStock {};
-			class trader_rerollTrader {};
-			class trader_setTraderDiscount {};
-		};
+        class Trader {
+            SPATHTO_FNC(..\Trader,trader_addVehicleMarketAction);
+            SPATHTO_FNC(..\Trader,trader_createTrader);
+            SPATHTO_FNC(..\Trader,trader_prepareTraderQuest);
+            SPATHTO_FNC(..\Trader,trader_removeUnlockedItemsFromStock);
+            SPATHTO_FNC(..\Trader,trader_rerollTrader);
+            SPATHTO_FNC(..\Trader,trader_setStockType);
+            SPATHTO_FNC(..\Trader,trader_setTraderDiscount);
+        };
 
-		class Loot {
-			file = QPATHTOFOLDER(Loot);
-			class loot_gatherLoot {};
-        	class loot_addActionLoot {};
-        	class loot_removeActionLoot {};
-        	class loot_createLootCrate {};
-		};
+        class Loot {
+            SPATHTO_FNC(..\Loot,loot_addactionloot);
+            SPATHTO_FNC(..\Loot,loot_createlootcrate);
+            SPATHTO_FNC(..\Loot,loot_gatherloot);
+            SPATHTO_FNC(..\Loot,loot_removeactionloot);
+        };
 
-		class Misc {
-			file = QPATHTOFOLDER(Misc);
-			class misc_getMissionTitle {};
-			class misc_getWorldName {};
-			class misc_getWorldPlaces {};
-			class misc_deniedHint {};
-			class misc_orbitingCamera {};
-			class misc_followCamera {};
-			class misc_updateRichPresence {};
-			class misc_getAccentColor {};
-			class misc_createBelonging {};
-			class misc_extendPosition {};
-			class misc_isInHouse {};
-			class misc_getLoadoutName {};
-			class misc_tryInitVehicle {};
-			class misc_getRebelPlayers {};
-			class misc_getTimeLimit {};
-			class misc_canAddItemToContainer {};
-    	};
+        class Misc {
+            SPATHTO_FNC(..\Misc,misc_canAddItemToContainer);
+            SPATHTO_FNC(..\Misc,misc_createBelonging);
+            SPATHTO_FNC(..\Misc,misc_deniedHint);
+            SPATHTO_FNC(..\Misc,misc_extendPosition);
+            SPATHTO_FNC(..\Misc,misc_followCamera);
+            SPATHTO_FNC(..\Misc,misc_getAccentColor);
+            SPATHTO_FNC(..\Misc,misc_getLoadoutName);
+            SPATHTO_FNC(..\Misc,misc_getMissionTitle);
+            SPATHTO_FNC(..\Misc,misc_getRebelPlayers);
+            SPATHTO_FNC(..\Misc,misc_getTimeLimit);
+            SPATHTO_FNC(..\Misc,misc_getWorldName);
+            SPATHTO_FNC(..\Misc,misc_getWorldPlaces);
+            SPATHTO_FNC(..\Misc,misc_isInHouse);
+            SPATHTO_FNC(..\Misc,misc_orbitingCamera);
+            SPATHTO_FNC(..\Misc,misc_tryInitVehicle);
+            SPATHTO_FNC(..\Misc,misc_updateRichPresence);
+        };
 
-		class Paradrop {
-			file = QPATHTOFOLDER(Paradrop);
-			class paradrop_getPlayersToParadrop {};
-			class paradrop_prepare {};
-			class paradrop_movePlayerToPlane {};
-			class paradrop_jump {};
-		};
+        class Paradrop {
+            file = QPATHTOFOLDER(Paradrop);
+            SPATHTO_FNC(..\Paradrop,paradrop_getPlayersToParadrop);
+            SPATHTO_FNC(..\Paradrop,paradrop_jump);
+            SPATHTO_FNC(..\Paradrop,paradrop_movePlayerToPlane);
+            SPATHTO_FNC(..\Paradrop,paradrop_prepare);
+        };
 
-		class Unit {
-			file = QPATHTOFOLDER(Unit);
-			class unit_getUnitMap {};
-			class unit_getTiered {};
-			class unit_flattenTier {};
-		};
+        class Unit {
+            file = QPATHTOFOLDER(Unit);
+            SPATHTO_FNC(..\Unit,UNIT_GETUNITMAP);
+            SPATHTO_FNC(..\Unit,UNIT_GETTIERED);
+            SPATHTO_FNC(..\Unit,UNIT_FLATTENTIER);
+        };
 
-		class Garrison {
-			file = QPATHTOFOLDER(Garrison);
-			class garrison_rollOversizeGarrison {};
-			class garrison_rollOversizeVehicle {};
-		};
+        class Garrison {
+            file = QPATHTOFOLDER(Garrison);
+            SPATHTO_FNC(..\Garrison,garrison_rollOversizeGarrison);
+            SPATHTO_FNC(..\Garrison,garrison_rollOversizeVehicle);
+        };
 
-		class Build {
-			file = QPATHTOFOLDER(Build);
-			class build_prepareAndStartConstruction {};
-			class build_addConstruction {};
-			class build_saveConstruction {};
-			class build_updateConstruction {};
-			class build_removeConstruction {};
-			class build_trimConstructions {};
-			class build_initZeusPersistence {};
-		};
+        class Build {
+            SPATHTO_FNC(..\Build,build_addConstruction);
+            SPATHTO_FNC(..\Build,build_initZeusPersistence);
+            SPATHTO_FNC(..\Build,build_prepareAndStartConstruction);
+            SPATHTO_FNC(..\Build,build_removeConstruction);
+            SPATHTO_FNC(..\Build,build_saveConstruction);
+            SPATHTO_FNC(..\Build,build_trimConstructions);
+            SPATHTO_FNC(..\Build,build_updateConstruction);
+        };
 
-		class Location {
-			file = QPATHTOFOLDER(Location);
-			class location_createPatrols {};
-			class location_removeMilAdmin {};
-		};
+        class Location {
+            SPATHTO_FNC(..\Location,location_createpatrols);
+            SPATHTO_FNC(..\Location,location_removemiladmin);
+        };
 
-		class Outpost {
-			file = QPATHTOFOLDER(Outpost);
-			class outpost_createWatchpost {};
-			class outpost_createWatchpostDistance {};
-			class outpost_createRoadblock {};
-			class outpost_createRoadblockDistance {};
-			class outpost_createAa {};
-			class outpost_createAaDistance {};
-			class outpost_createAt {};
-			class outpost_createAtDistance {};
-			class outpost_createHmg {};
-			class outpost_createHmgDistance {};
-			class outpost_cancelOutpostTask {};
-		};
+        class Outpost {
+            SPATHTO_FNC(..\Outpost,outpost_cancelOutpostTask);
+            SPATHTO_FNC(..\Outpost,outpost_createAa);
+            SPATHTO_FNC(..\Outpost,outpost_createAaDistance);
+            SPATHTO_FNC(..\Outpost,outpost_createAt);
+            SPATHTO_FNC(..\Outpost,outpost_createAtDistance);
+            SPATHTO_FNC(..\Outpost,outpost_createHmg);
+            SPATHTO_FNC(..\Outpost,outpost_createHmgDistance);
+            SPATHTO_FNC(..\Outpost,outpost_createRoadblock);
+            SPATHTO_FNC(..\Outpost,outpost_createRoadblockDistance);
+            SPATHTO_FNC(..\Outpost,outpost_createWatchpost);
+            SPATHTO_FNC(..\Outpost,outpost_createWatchpostDistance);
+        };
 
-		class UI {
-			file = QPATHTOFOLDER(UI);
-			class ui_dispose {};
-			class ui_showMessage {};
-			class ui_switchButton {};
-			class ui_toggleMenuBlur {};
-			class ui_getSwitchLookup {};
-			class ui_updateSupportMenu {};
-			class ui_toggleCommanderMenu {};
-			class ui_showDynamicTextMessage {};
-			class ui_changeTab {};
+        class UI {
+            SPATHTO_FNC(..\UI,ui_assignRivalsAttackLocationEventHandler);
+            SPATHTO_FNC(..\UI,ui_changeTab);
+            SPATHTO_FNC(..\UI,ui_clearOutpost);
+            SPATHTO_FNC(..\UI,ui_clearRivals);
+            SPATHTO_FNC(..\UI,ui_clearSupport);
+            SPATHTO_FNC(..\UI,ui_createConstructionMenu);
+            SPATHTO_FNC(..\UI,ui_createRebelLoadoutMenu);
+            SPATHTO_FNC(..\UI,ui_disbandGarrisonEventHandler);
+            SPATHTO_FNC(..\UI,ui_dispose);
+            SPATHTO_FNC(..\UI,ui_editParamsMenu);
+            SPATHTO_FNC(..\UI,ui_establishOutpostEventHandler);
+            SPATHTO_FNC(..\UI,ui_getSwitchLookup);
+            SPATHTO_FNC(..\UI,ui_hqTabEventHandler);
+            SPATHTO_FNC(..\UI,ui_launchSupport);
+            SPATHTO_FNC(..\UI,ui_manageSupportTabEventHandler);
+            SPATHTO_FNC(..\UI,ui_minefieldEventHandler);
+            SPATHTO_FNC(..\UI,ui_populateBlackMarket);
+            SPATHTO_FNC(..\UI,ui_populateCommanderMenu);
+            SPATHTO_FNC(..\UI,ui_populateGameOptionsMenu);
+            SPATHTO_FNC(..\UI,ui_populateRebelMenu);
+            SPATHTO_FNC(..\UI,ui_populateVehicleBox);
+            SPATHTO_FNC(..\UI,ui_prepareConstructionBuild);
+            SPATHTO_FNC(..\UI,ui_prepareConstructionRemoval);
+            SPATHTO_FNC(..\UI,ui_recruitGarrisonEventHandler);
+            SPATHTO_FNC(..\UI,ui_respawnPetros);
+            SPATHTO_FNC(..\UI,ui_setAssignRivalsAttackLocationMode);
+            SPATHTO_FNC(..\UI,ui_setAvailableBuildingTypes);
+            SPATHTO_FNC(..\UI,ui_setBuildTypeCostText);
+            SPATHTO_FNC(..\UI,ui_setDisbandMode);
+            SPATHTO_FNC(..\UI,ui_setEstablishOutpostMode);
+            SPATHTO_FNC(..\UI,ui_setMinefieldCost);
+            SPATHTO_FNC(..\UI,ui_setMinefieldMode);
+            SPATHTO_FNC(..\UI,ui_setOutpostCost);
+            SPATHTO_FNC(..\UI,ui_setRebuildAssetMode);
+            SPATHTO_FNC(..\UI,ui_setRecruitMode);
+            SPATHTO_FNC(..\UI,ui_setSupportCostText);
+            SPATHTO_FNC(..\UI,ui_showDynamicTextMessage);
+            SPATHTO_FNC(..\UI,ui_showMessage);
+            SPATHTO_FNC(..\UI,ui_showRivalsActivity);
+            SPATHTO_FNC(..\UI,ui_switchButton);
+            SPATHTO_FNC(..\UI,ui_toggleCommanderMenu);
+            SPATHTO_FNC(..\UI,ui_toggleMenuBlur);
+            SPATHTO_FNC(..\UI,ui_updateSupportMenu);
+        };
 
-			class ui_clearSupport {};
-        	class ui_clearOutpost {};
-        	class ui_clearRivals {};
+        class Encounter  {
+            SPATHTO_FNC(..\Encounter,encounter_civHeli);
+            SPATHTO_FNC(..\Encounter,encounter_civPlane);
+            SPATHTO_FNC(..\Encounter,encounter_fleeingCivConvoy);
+            SPATHTO_FNC(..\Encounter,encounter_frontlineSkirmish);
+            SPATHTO_FNC(..\Encounter,encounter_gameEventLoop);
+            SPATHTO_FNC(..\Encounter,encounter_HeliSlingloadCargo);
+            SPATHTO_FNC(..\Encounter,encounter_MedEvac);
+            SPATHTO_FNC(..\Encounter,encounter_police);
+            SPATHTO_FNC(..\Encounter,encounter_policeHostages);
+            SPATHTO_FNC(..\Encounter,encounter_policeSkirmish);
+            SPATHTO_FNC(..\Encounter,encounter_postAmbush);
+            SPATHTO_FNC(..\Encounter,encounter_postAmbushConvoy);
+            SPATHTO_FNC(..\Encounter,encounter_postBattle);
+            SPATHTO_FNC(..\Encounter,encounter_repair);
+            SPATHTO_FNC(..\Encounter,encounter_selectAndExecuteEvent);
+            SPATHTO_FNC(..\Encounter,encounter_SpecOpsAirdrop);
+            SPATHTO_FNC(..\Encounter,encounter_vehicleMove);
+            SPATHTO_FNC(..\Encounter,encounter_vehiclePatrol);
+        };
 
-			class ui_setDisbandMode {};
-			class ui_setRecruitMode {};
-			class ui_setMinefieldMode {};
-			class ui_setRebuildAssetMode {};
-			class ui_setEstablishOutpostMode {};
-			class ui_setAssignRivalsAttackLocationMode {};
+        class Support {
+            SPATHTO_FNC(..\Support,support_chemicalBomb);
+            SPATHTO_FNC(..\Support,support_flareBarrage);
+            SPATHTO_FNC(..\Support,support_lootHeli);
+            SPATHTO_FNC(..\Support,support_planeParadropRun);
+            SPATHTO_FNC(..\Support,support_planePayloadedRun);
+            SPATHTO_FNC(..\Support,support_planeReconRun);
+            SPATHTO_FNC(..\Support,support_smokeBarrage);
+        };
 
-			class ui_respawnPetros {};
+        class Composition {
+            SPATHTO_FNC(..\Composition,composition_rivals1);
+            SPATHTO_FNC(..\Composition,composition_rivals2);
+            SPATHTO_FNC(..\Composition,composition_rivals3);
+        };
 
-			class ui_setOutpostCost {};
-			class ui_setMinefieldCost {};
-			class ui_setSupportCostText {};
-			class ui_setBuildTypeCostText {};
+        class Rivals {
+            SPATHTO_FNC(..\Rivals,rivals_activate);
+            SPATHTO_FNC(..\Rivals,rivals_activityUpdateLoop);
+            SPATHTO_FNC(..\Rivals,rivals_addProgressToRivalsLocationReveal);
+            SPATHTO_FNC(..\Rivals,rivals_calculateActivity);
+            SPATHTO_FNC(..\Rivals,rivals_chooseGroupToSpawn);
+            SPATHTO_FNC(..\Rivals,rivals_createLaptop);
+            SPATHTO_FNC(..\Rivals,rivals_defeat);
+            SPATHTO_FNC(..\Rivals,rivals_destroyLocation);
+            SPATHTO_FNC(..\Rivals,rivals_encounter_carDemo);
+            SPATHTO_FNC(..\Rivals,rivals_encounter_heliRaid);
+            SPATHTO_FNC(..\Rivals,rivals_encounter_OccVsRivalsskirmish);
+            SPATHTO_FNC(..\Rivals,rivals_encounter_policeVsRivalsskirmish);
+            SPATHTO_FNC(..\Rivals,rivals_encounter_rovingMortar);
+            SPATHTO_FNC(..\Rivals,rivals_encounter_uavFlyby);
+            SPATHTO_FNC(..\Rivals,rivals_eventLoop);
+            SPATHTO_FNC(..\Rivals,rivals_excludeLocation);
+            SPATHTO_FNC(..\Rivals,rivals_findSuitableEncounterPosition);
+            SPATHTO_FNC(..\Rivals,rivals_getActivityLevelString);
+            SPATHTO_FNC(..\Rivals,rivals_getEventCooldown);
+            SPATHTO_FNC(..\Rivals,rivals_getLocations);
+            SPATHTO_FNC(..\Rivals,rivals_getOperationRadius);
+            SPATHTO_FNC(..\Rivals,rivals_imprison);
+            SPATHTO_FNC(..\Rivals,rivals_mortarRoutine);
+            SPATHTO_FNC(..\Rivals,rivals_plantCarDemoCharge);
+            SPATHTO_FNC(..\Rivals,rivals_prepareQuest);
+            SPATHTO_FNC(..\Rivals,rivals_reduceActivity);
+            SPATHTO_FNC(..\Rivals,rivals_revealLocation);
+            SPATHTO_FNC(..\Rivals,rivals_rollProbability);
+            SPATHTO_FNC(..\Rivals,rivals_searchDataOnLaptop);
+            SPATHTO_FNC(..\Rivals,rivals_searchDataOnLaptopTask);
+            SPATHTO_FNC(..\Rivals,rivals_selectAndExecuteEvent);
+            SPATHTO_FNC(..\Rivals,rivals_selectIntel);
+            SPATHTO_FNC(..\Rivals,rivals_trySpawnCarDemo);
+            SPATHTO_FNC(..\Rivals,rivals_trySpawnWanderingGroup);
+        };
 
-			class ui_hqTabEventHandler {};
-			class ui_minefieldEventHandler {};
-			class ui_establishOutpostEventHandler {};
-			class ui_disbandGarrisonEventHandler {};
-			class ui_manageSupportTabEventHandler {};
-			class ui_recruitGarrisonEventHandler {};
-			class ui_assignRivalsAttackLocationEventHandler {};
-			
-			class ui_populateRebelMenu {};
-			class ui_populateCommanderMenu {};
-			class ui_populateGameOptionsMenu {};
-
-			class ui_setAvailableBuildingTypes {};
-			
-			class ui_createConstructionMenu {};
-			class ui_prepareConstructionBuild {};
-        	class ui_prepareConstructionRemoval {};
-
-			class ui_populateVehicleBox {};
-			class ui_populateBlackMarket {};
-
-			class ui_editParamsMenu {};
-			class ui_createRebelLoadoutMenu {};
-
-			class ui_launchSupport {};
-
-			class ui_showRivalsActivity {};
-		};
-
-		class Encounter  {
-			file = QPATHTOFOLDER(Encounter);
-			class encounter_gameEventLoop {};
-			class encounter_selectAndExecuteEvent {};
-			class encounter_civHeli {};
-			class encounter_civPlane {};
-			class encounter_police {};
-			class encounter_policeSkirmish {};
-			class encounter_policeHostages {};
-			class encounter_vehicleMove {};
-			class encounter_vehiclePatrol {};
-			class encounter_postAmbush {};
-			class encounter_postAmbushConvoy {};
-			class encounter_postBattle {};
-			class encounter_repair {};
-			class encounter_MedEvac {};
-			class encounter_fleeingCivConvoy {};
-			class encounter_HeliSlingloadCargo {};
-			class encounter_frontlineSkirmish {};
-			class encounter_SpecOpsAirdrop {};
-		};
-
-		class Support {
-			file = QPATHTOFOLDER(Support);
-			class support_planePayloadedRun {};
-			class support_planeReconRun {};
-			class support_chemicalBomb {};
-			class support_flareBarrage {};
-			class support_smokeBarrage {};
-			class support_planeParadropRun {};
-			class support_lootHeli {};
-		};
-
-		class Composition {
-			file = QPATHTOFOLDER(Composition);
-			class composition_rivals1 {};
-			class composition_rivals2 {};
-			class composition_rivals3 {};
-		};
-
-		class Rivals {
-			file = QPATHTOFOLDER(Rivals);
-			class rivals_activate {};
-			class rivals_defeat {};
-			class rivals_calculateActivity {};
-			class rivals_reduceActivity {};
-        	class rivals_activityUpdateLoop {};
-			class rivals_rollProbability {};
-			class rivals_getOperationRadius {};
-			class rivals_getActivityLevelString {}; 
-
-			class rivals_imprison {};
-
-			class rivals_trySpawnCarDemo {};
-			class rivals_plantCarDemoCharge {};
-			class rivals_mortarRoutine {};
-			
-			class rivals_prepareQuest {};
-			class rivals_searchDataOnLaptopTask {};
-
-			class rivals_selectIntel {};
-			class rivals_createLaptop {};
-        	class rivals_searchDataOnLaptop {};
-
-			class rivals_chooseGroupToSpawn {};
-			class rivals_trySpawnWanderingGroup {};
-
-			class rivals_eventLoop {};
-			class rivals_getEventCooldown {};
-			class rivals_selectAndExecuteEvent {};
-			class rivals_findSuitableEncounterPosition {};
-
-			class rivals_encounter_carDemo {};
-			class rivals_encounter_uavFlyby {};
-			class rivals_encounter_rovingMortar {};
-			class rivals_encounter_heliRaid {};
-			class rivals_encounter_OccVsRivalsskirmish {};
-			class rivals_encounter_policeVsRivalsskirmish {};
-			
-			class rivals_addProgressToRivalsLocationReveal {};
-			class rivals_revealLocation {};
-			class rivals_getLocations {};
-			class rivals_excludeLocation {};
-			class rivals_destroyLocation {};
-		};
-		
-		class AI {
-			file = QPATHTOFOLDER(AI);
-			class ai_getNearFriendlyUnits {}; 
-			class ai_possessFriendlyUnit {};
-		};
-	};
+        class AI {
+            SPATHTO_FNC(..\AI,ai_getNearFriendlyUnits);
+            SPATHTO_FNC(..\AI,ai_possessFriendlyUnit);
+        };
+    };
 };
