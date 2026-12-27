@@ -96,7 +96,6 @@ class CfgFunctions {
         };
 
         class Garrison {
-            file = QPATHTOFOLDER(Garrison);
             SPATHTO_FNC(Garrison,garrison_rollOversizeGarrison);
             SPATHTO_FNC(Garrison,garrison_rollOversizeVehicle);
         };
@@ -147,7 +146,6 @@ class CfgFunctions {
         };
 
         class Paradrop {
-            file = QPATHTOFOLDER(Paradrop);
             SPATHTO_FNC(Paradrop,paradrop_getPlayersToParadrop);
             SPATHTO_FNC(Paradrop,paradrop_jump);
             SPATHTO_FNC(Paradrop,paradrop_movePlayerToPlane);
@@ -265,7 +263,6 @@ class CfgFunctions {
         };
 
         class Unit {
-            file = QPATHTOFOLDER(Unit);
             SPATHTO_FNC(Unit,unit_getUnitMap);
             SPATHTO_FNC(Unit,unit_getTiered);
             SPATHTO_FNC(Unit,unit_flattenTier);
