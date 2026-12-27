@@ -29,8 +29,9 @@ if(_playersCount > 0) then {
 
     Info_2("Share per player: %1, quantity of players: %2",str _sharePerPlayer,str _playersCount);
 
+    [_sharePerPlayer] remoteExec["A3A_fnc_resourcesPlayer", _affectedPlayers];
+
     { 
-        [_sharePerPlayer] remoteExec ["A3A_fnc_resourcesPlayer", _x];
         private _paycheckText = format [
             localize "STR_comms_mp_money_share",
             name theBoss,
@@ -39,7 +40,7 @@ if(_playersCount > 0) then {
             A3A_faction_civ get "currencySymbol"
     	];
 
-		[petros, "income", _paycheckText] remoteExec ["A3A_fnc_commsMP", _x];
+		[petros, "income", _paycheckText] remoteExec["A3A_fnc_commsMP", _x];
     } forEach _affectedPlayers;
 };
 

@@ -49,9 +49,7 @@ private _item = false;
 } forEach _childrenNames;
 _childrenNames = nil;  // clear redundant names-list memory before recursing.
 deleteLocation _parent;  // Deleting the parent before recursing prevents infinite loop from self-referencing trees.
-{
-    deleteVehicle _x;
-} forEach _childrenObjects;
+deleteVehicle _childrenObjects;
 {
     [_x,_purge] call A3A_fnc_remNestedObject;
 } forEach _childrenLocations;

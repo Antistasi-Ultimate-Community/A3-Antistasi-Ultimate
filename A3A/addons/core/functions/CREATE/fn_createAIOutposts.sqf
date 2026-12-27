@@ -95,17 +95,17 @@ if (_patrol) then {
 };
 
 if (_frontierX and {_markerX in outposts} && {!A3U_disableMortars}) then {
-	_typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
-	_typeVehX = selectRandom (_faction get "staticMortars");
-	_spawnParameter = [_markerX, "Mortar"] call A3A_fnc_findSpawnPosition;
+	private _typeUnit = [_faction get "unitTierStaticCrew"] call SCRT_fnc_unit_getTiered;
+	private _typeVehX = selectRandom (_faction get "staticMortars");
+	private _spawnParameter = [_markerX, "Mortar"] call A3A_fnc_findSpawnPosition;
 	if (_spawnParameter isEqualType []) then {
 		_spawnsUsed pushBack _spawnParameter#2;
-		_groupX = createGroup _sideX;
-		_veh = _typeVehX createVehicle (_spawnParameter select 0);
+		private _groupX = createGroup _sideX;
+		private _veh = _typeVehX createVehicle (_spawnParameter select 0);
 
 		[_groupX] call A3A_fnc_artilleryAdd;
 
-		_unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_groupX, _typeUnit, _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
 		_unit moveInGunner _veh;
 		[_unit,_markerX] call A3A_fnc_NATOinit;
 		_groups pushBack _groupX;
@@ -122,7 +122,7 @@ _spawnsUsed append (_ret select 3);
 { [_x, _sideX] call A3A_fnc_AIVEHinit } forEach _vehiclesX;
 
 if(random 100 < (40 + tierWar * 3)) then {
-	_large = (random 100 < (30 + tierWar * 2));
+	private _large = (random 100 < (30 + tierWar * 2));
 	[_markerX, _large] spawn A3A_fnc_placeIntel;
 };
 
@@ -133,10 +133,10 @@ if (!isNil "_flagSpawn") then { _spawnsUsed pushBack _flagSpawn };
 ([_markerX] call A3A_fnc_createZoneAmmoBox) params ["_ammoBox", "_ammoBoxSpawn"];
 if (!isNil "_ammoBoxSpawn") then { _spawnsUsed pushBack _ammoBoxSpawn };
 
-_roads = _positionX nearRoads _size;
+private _roads = _positionX nearRoads _size;
 
 if (_markerX in seaports) then {
-	_typeVehX = selectRandom (_faction get "vehiclesGunBoats");
+	private _typeVehX = selectRandom (_faction get "vehiclesGunBoats");
 	private _mrkMar = seaSpawn select {getMarkerPos _x inArea _markerX};
 	if(_mrkMar isNotEqualTo []) then {
 		private _pos = (getMarkerPos (_mrkMar select 0)) findEmptyPosition [0,20,_typeVehX];
@@ -155,8 +155,8 @@ if (_markerX in seaports) then {
 	};
 } else {
 	if (_frontierX && {_roads isNotEqualTo []}) then {
-		_dist = 0;
-		_road = objNull;
+		private _dist = 0;
+		private _road = objNull;
 		{
 			if ((position _x) distance _positionX > _dist) then {
 				_road = _x;
@@ -210,7 +210,7 @@ if (_markerX in seaports) then {
 	};
 };
 
-_spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
 private _veh = nil;
 
 if (_spawnParameter isEqualType []) then {
@@ -300,10 +300,10 @@ _countX = 0;
 
 if (!isNull _antenna) then {
 	if ((typeOf _antenna == "Land_TTowerBig_1_F") or {typeOf _antenna == "Land_TTowerBig_2_F"}) then {
-		_groupX = createGroup _sideX;
+		private _groupX = createGroup _sideX;
 		_pos = getPosATL _antenna;
-		_dir = getDir _antenna;
-		_posF = _pos getPos [2,_dir];
+		private _dir = getDir _antenna;
+		private _posF = _pos getPos [2,_dir];
 		_posF set [2,23.1];
 		if (typeOf _antenna == "Land_TTowerBig_2_F") then
 		{
@@ -338,7 +338,7 @@ waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 deleteMarker _mrk;
 
 { if (alive _x) then { deleteVehicle _x } } forEach _soldiers;
-{ deleteVehicle _x } forEach _dogs;
+deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
 
 {

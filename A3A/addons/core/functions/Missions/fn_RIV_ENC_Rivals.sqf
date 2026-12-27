@@ -280,7 +280,7 @@ sleep 2.5;
 
 sleep 8;
 
-_nul = [] spawn {
+[] spawn {
 	sleep 60;
 	[
 		format [(localize "STR_rivals_intel_first_task"), ([] call SCRT_fnc_misc_getWorldName), A3A_faction_riv get "name", A3A_faction_riv get "nameLeader"], true
@@ -299,7 +299,7 @@ _nul = [] spawn {
 	waitUntil {_timeOut < time};
 
 	private _charge = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0]; 
-	_charge setPosWorld (position rivalsLaptop); 
+	_charge setPosWorld getPosASL rivalsLaptop; 
 	_charge setDamage 1; 
 
 	_intelLeader allowDamage true;
@@ -446,7 +446,7 @@ sleep 10;
 
 sleep 30;
 
-{deleteVehicle _x} forEach _effects;
+deleteVehicle _effects;
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 

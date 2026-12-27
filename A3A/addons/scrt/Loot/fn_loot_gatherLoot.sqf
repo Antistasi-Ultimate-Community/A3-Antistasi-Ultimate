@@ -36,12 +36,12 @@ private _moneyEarned = 0;
 private _data = [];
 
 {
-    _lootContainer = _x;
+    private _lootContainer = _x;
 
-    _magazines = magazineCargo _lootContainer;
-    _weaponsWithAttachments = weaponsItems _lootContainer;
-    _items = itemCargo _lootContainer;
-    _backpacks = backpackCargo _lootContainer;
+    private _magazines = magazineCargo _lootContainer;
+    private _weaponsWithAttachments = weaponsItems _lootContainer;
+    private _items = itemCargo _lootContainer;
+    private _backpacks = backpackCargo _lootContainer;
 
     if ((lootCrateUnlockedItems isEqualTo true)) then {
 
@@ -60,7 +60,7 @@ private _data = [];
     if (_magazines isNotEqualTo []) then {
         {
             if(_x in arrayMoney) then {
-                _moneyIndex = arrayMoney find _x;
+                private _moneyIndex = arrayMoney find _x;
                 if (_moneyIndex isNotEqualTo -1) then {
                     _moneyEarned = _moneyEarned + (arrayMoneyAmount select _moneyIndex);
                 };
@@ -125,7 +125,7 @@ private _data = [];
             if (_lootContainerMagazines isNotEqualTo []) then {
                 {
                     if (_x in arrayMoney) then {
-                        _moneyIndex = arrayMoney find _x;
+                        private _moneyIndex = arrayMoney find _x;
                         if(_moneyIndex isNotEqualTo -1) then {
                             _moneyEarned = _moneyEarned + (arrayMoneyAmount select _moneyIndex);
                         };
@@ -173,11 +173,11 @@ private _data = [];
 
 
 if (_moneyEarned > 0) then {
-    _allPlayers = call SCRT_fnc_misc_getRebelPlayers;
-    _playersCount = count _allPlayers;
+    private _allPlayers = call SCRT_fnc_misc_getRebelPlayers;
+    private _playersCount = count _allPlayers;
     
     if (_playersCount > 0) then {
-        _incomePerPlayer = round(_moneyEarned / _playersCount);
+        private _incomePerPlayer = round(_moneyEarned / _playersCount);
         {
             [_incomePerPlayer, _x] call A3A_fnc_addMoneyPlayer;
         } forEach _allPlayers;
