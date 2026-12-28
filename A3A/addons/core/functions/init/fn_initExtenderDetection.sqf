@@ -39,7 +39,7 @@ private _ignore = [
     QUOTE(DOUBLES(PREFIX,zeus))
 ] apply { toLowerANSI _x };
 
-private _validation = missionNamespace getVariable[QFUNC(validateExtenderCompat), { false }];
+private _validation = missionNamespace getVariable["A3A_core_func_validateExtenderCompat", { false }];
 private _extenders = QUOTE(
     (getArray(_x >> 'requiredAddons') apply { toLowerANSI _x } arrayIntersect _ignore) isNotEqualTo []
 ) configClasses(configFile >> "CfgPatches") select {

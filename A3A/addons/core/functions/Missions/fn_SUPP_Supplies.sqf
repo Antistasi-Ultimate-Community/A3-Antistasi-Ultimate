@@ -38,7 +38,7 @@ _truckX allowDamage false;
 [_truckX] call A3A_Logistics_fnc_addLoadAction;
 _truckX addAction ["Delivery infos",
 	{
-		_text = format [localize "STR_A3A_Missions_SUPP_Supplies_tip",(_this select 0) getVariable "destinationX"];
+		private _text = format [localize "STR_A3A_Missions_SUPP_Supplies_tip",(_this select 0) getVariable "destinationX"];
 		[localize "STR_A3A_Missions_SUPP_Supplies_tip_header", _text] remoteExecCall ["A3A_fnc_customHint",_this select 2];
 	},
 	nil,
@@ -97,7 +97,7 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 		_groupX2WP setWaypointSpeed "FULL";
 	};
 
-	{_friendX = _x;
+	{private _friendX = _x;
 		if (captive _friendX) then {
 			[_friendX,false] remoteExec ["setCaptive",0,_friendX];
 			_friendX setCaptive false;
@@ -111,7 +111,7 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 	} forEach ([300,0,_truckX,teamPlayer] call A3A_fnc_distanceUnits);
 
 	while {_countX > 0 and {dateToNumber date < _dateLimitNum and {!isNull _truckX}}} do {
-		while {(_countX > 0) and (_truckX distance _positionX < 40) and ({[_x] call A3A_fnc_canFight} count ([80,0,_truckX,teamPlayer] call A3A_fnc_distanceUnits) == count ([80,0,_truckX,teamPlayer] call A3A_fnc_distanceUnits)) and ({(side _x == Occupants) and (_x distance _truckX < 50)} count allUnits == 0) and (dateToNumber date < _dateLimitNum) and (isNull attachedTo _truckX)} do {
+		while {(_countX > 0) and (_truckX distance _positionX < 40) and ({[_x] call A3A_fnc_canFight} count ([80,0,_truckX,teamPlayer] call A3A_fnc_distanceUnits) == count ([80,0,_truckX,teamPlayer] call A3A_fnc_distanceUnits)) and (allUnits findIf {(side _x == Occupants) and (_x distance _truckX < 50)} == -1) and (dateToNumber date < _dateLimitNum) and (isNull attachedTo _truckX)} do {
 			
 			// --- NEW: Custom Hint Loop ---
 			private _timerText = format ["<t size='1.25' align='center'>%1:<br/>%2s</t>", localize "STR_A3U_rebuild_time_remaining", _countX];
@@ -140,7 +140,7 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 			_countX = _countX - 1;
 		};
 		if (_countX > 0) then {
-			if (((_truckX distance _positionX > 40) or (not([80,1,_truckX,teamPlayer] call A3A_fnc_distanceUnits)) or ({(side _x == Occupants) and (_x distance _truckX < 50)} count allUnits != 0)) and (alive _truckX)) then {
+			if (((_truckX distance _positionX > 40) or (not([80,1,_truckX,teamPlayer] call A3A_fnc_distanceUnits)) or (allUnits findIf {(side _x == Occupants) and (_x distance _truckX < 50)} != -1)) and (alive _truckX)) then {
 				
 				// Clear the timer and push a standard custom hint warning
 				{
@@ -151,7 +151,7 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 				} forEach ([100,0,_truckX,teamPlayer] call A3A_fnc_distanceUnits);
 
 			};
-			waitUntil {sleep 1; ((_truckX distance _positionX < 40) and ([80,1,_truckX,teamPlayer] call A3A_fnc_distanceUnits) and ({(side _x == Occupants) and (_x distance _truckX < 50)} count allUnits == 0)) or (dateToNumber date > _dateLimitNum) or (isNull _truckX)};
+			waitUntil {sleep 1; ((_truckX distance _positionX < 40) and ([80,1,_truckX,teamPlayer] call A3A_fnc_distanceUnits) and (allUnits findIf {(side _x == Occupants) and (_x distance _truckX < 50)} == -1)) or (dateToNumber date > _dateLimitNum) or (isNull _truckX)};
 		};
 		if (_countX < 1) exitWith {};
 	};

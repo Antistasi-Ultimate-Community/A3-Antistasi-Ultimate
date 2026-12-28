@@ -42,7 +42,7 @@ if (_itemCategory isEqualTo "Magazine") then {
 			switch (_forEachIndex) do {
 				case 0: {
 					if ((primaryWeaponMagazine _unit) isEqualTo []) then {
-						_compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
+						private _compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
 						if (_classname in _compatibleWeaponItems) then {
 							_unit addPrimaryWeaponItem _classname;
 							_added = true;
@@ -51,7 +51,7 @@ if (_itemCategory isEqualTo "Magazine") then {
 				};
 				case 1: {
 					if ((secondaryWeaponMagazine _unit) isEqualTo []) then {
-						_compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
+						private _compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
 						if (_classname in _compatibleWeaponItems) then {
 							_unit addSecondaryWeaponItem _classname;
 							_added = true;
@@ -60,7 +60,7 @@ if (_itemCategory isEqualTo "Magazine") then {
 				};
 				case 2: {
 					if ((handgunMagazine _unit) isEqualTo []) then {
-						_compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
+						private _compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
 						if (_classname in _compatibleWeaponItems) then {
 							_unit addHandgunItem _classname;
 							_added = true;
@@ -100,7 +100,7 @@ if (_itemCategory isEqualTo "Magazine") then {
 		if (_itemType in ["AccessorySights", "AccessoryPointer", "AccessoryMuzzle", "AccessoryBipod"]) exitWith {
 			{
 				if (_x isNotEqualTo "") then {
-					_compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
+					private _compatibleWeaponItems = (_x call HALs_store_fnc_getCompatibleItems) apply {toLower _x};
 					if (_classname in _compatibleWeaponItems) exitWith {
 						switch (_forEachIndex) do {
 							case 0: {_unit addPrimaryWeaponItem _classname; _added = true;};

@@ -41,7 +41,7 @@ if (_potentials isNotEqualTo []) then {
 	_countX = (round random 4) + 3;
 	_spawnPos = _positionX;
 	for "_i" from 0 to _countX do {
-		_postmp = [_positionX, 5, random 360] call BIS_Fnc_relPos;
+		private _postmp = [_positionX, 5, random 360] call BIS_Fnc_relPos;
 		_posHouse pushBack _postmp;
 	};
 };
@@ -63,8 +63,8 @@ private _infantrySquadArray = [
 ] select _difficultX;
 private _vehiclePatrol = "";
 private _stolenVehicle = "";
-_vehiclePatrolType = selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesMilitiaLightArmed") + (_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesMilitiaTrucks"));
-_stolenVehicleType = if (_difficultX) then {
+private _vehiclePatrolType = selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesMilitiaLightArmed") + (_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesMilitiaTrucks"));
+private _stolenVehicleType = if (_difficultX) then {
     selectRandom ((_faction get "vehiclesLightAPCs") +(_faction get "vehiclesLightArmed") + (_faction get "vehiclesTrucks"));
 } else {
     selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesTrucks") + (_faction get "vehiclesMilitiaLightArmed") + (_faction get "vehiclesMilitiaCars") + (_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesMilitiaTrucks"));
@@ -118,7 +118,7 @@ private _unitTypes = [(_faction get "unitMilitiaGrunt"),(_faction get "unitMilit
 "loadouts_occ_elite_Rifleman","loadouts_occ_militia_Marksman","loadouts_occ_military_Marksman","loadouts_occ_elite_Marksman","loadouts_occ_militia_Sniper",
 "loadouts_occ_military_Sniper","loadouts_occ_elite_Sniper"];
 for "_i" from 0 to _countX do {
-	_unitRandom = selectRandom _unitTypes;
+	private _unitRandom = selectRandom _unitTypes;
 	if (_sideX == Occupants) then {
 		if (_potentials isNotEqualTo []) then {
 			
@@ -171,9 +171,9 @@ if (count _soldersPatrol <= (count (_soldersPatrol))/2) then { ///doesn't work ,
 };//sending QRF if things didn't go well for patrol group	
 	
 //};
-waitUntil {sleep 1; {alive _x} count _Deserters == 0 or {{(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _Deserters > 0}};
+waitUntil {sleep 1; _Deserters findIf {alive _x} == -1 or {{(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _Deserters > 0}};
 private _bonus = [1, 2] select (_difficultX);
-if ({alive _x} count _Deserters == 0) then {
+if (_Deserters findIf {alive _x} == -1) then {
 	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
 	{[_x,false] remoteExec ["setCaptive",0,_x]; _x setCaptive false} forEach _Deserters;
 	[-5*_bonus,theBoss] call A3A_fnc_addScorePlayer;
@@ -185,8 +185,8 @@ if ({alive _x} count _Deserters == 0) then {
 	private _invertedMultiplier = 2 - _hrMultiplier; 
 
 	_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _Deserters;
-	_hr = ceil((2 * _countX) * _invertedMultiplier);
-	_resourcesFIA = 100 * _countX*_bonus;
+	private _hr = ceil((2 * _countX) * _invertedMultiplier);
+	private _resourcesFIA = 100 * _countX*_bonus;
 	[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[0,5*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];

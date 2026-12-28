@@ -102,7 +102,7 @@ while {(spawner getVariable _markerX != 2) and (_countX < _num)} do {
 waitUntil {sleep 1;(spawner getVariable _markerX == 2)};
 
 {if (alive _x) then {deleteVehicle _x}} forEach _soldiers;
-{deleteVehicle _x} forEach _dogs;
+deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "City", false]] call FUNCMAIN(triggerLocalEvent);

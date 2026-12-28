@@ -56,8 +56,8 @@ while {true} do {
     if (_road isNotEqualTo [] && {_road findIf {
         private _roadPos = position _x;
         (_roadPos distance2D _originPosition > 500) &&
-        ({_roadPos distance2D _x < 700} count _cityPositions == 0) &&
-        ({_roadPos distance2D _x < 700} count _militaryPositions == 0)
+        (_cityPositions findIf {_roadPos distance2D _x < 700} == -1) &&
+        (_militaryPositions findIf {_roadPos distance2D _x < 700} == -1)
     } != -1}) exitWith {};
     
     _radiusX = _radiusX + 5;
@@ -107,7 +107,7 @@ for "_i" from 0 to (random [1,2,3]) do {
 };
 
 for "_i" from 0 to (random [10,12,14]) do {
-    _firePosition2 = [
+    private _firePosition2 = [
         _roadPosition, 
         1,
         60,
@@ -461,7 +461,7 @@ waitUntil {
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
-{deleteVehicle _x} forEach _others;
+deleteVehicle _others;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

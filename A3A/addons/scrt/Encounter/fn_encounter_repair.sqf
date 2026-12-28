@@ -166,7 +166,7 @@ _repairVehicle setDir _dirvehRepair;
 
 // Send repair vehicle to crash site
 private _wp = _groupRepair addWaypoint [_roadPosition, 2];
-_wp setWaypointCombatMode "SAFE";
+_wp setWaypointCombatMode "WHITE";
 private _timeOut = time + 1200;
 
 waitUntil { 
@@ -207,9 +207,9 @@ private _nearestBase = [(outposts + milbases + airportsX + factories) select {si
 private _targetMarker = if (isNil "_nearestBase" || {_nearestBase == ""}) then {_marker} else {_nearestBase};
 
 private _wp = _groupRepair addWaypoint [(getMarkerPos _targetMarker), 40];
-_wp setWaypointCombatMode "SAFE";
+_wp setWaypointCombatMode "WHITE";
 private _wp2 = _groupCrew addWaypoint [(getMarkerPos _targetMarker), 40];
-_wp2 setWaypointCombatMode "SAFE";
+_wp2 setWaypointCombatMode "WHITE";
 
 waitUntil { 
     sleep 5; 
