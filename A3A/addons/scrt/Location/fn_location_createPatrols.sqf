@@ -53,7 +53,7 @@ while {_countX < _patrolCount} do {
 	_groupX = [_spawnPosition, _side, _typeGroup, false, true] call A3A_fnc_spawnGroup;
 	if !(isNull _groupX) then {
 		if ((random 10 < 2.5) && {_typeGroup isNotEqualTo _sniperGroup}) then {
-			_dog = [_groupX, "Fin_random_F",_spawnPosition,[],0,"FORM"] call A3A_fnc_createUnit;
+			private _dog = [_groupX, "Fin_random_F",_spawnPosition,[],0,"FORM"] call A3A_fnc_createUnit;
 			_dogs pushBack _dog;
 			[_dog] spawn A3A_fnc_guardDog;
 		};

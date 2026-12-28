@@ -39,12 +39,10 @@ private _typeX = switch (true) do {
 
 switch (true) do {
 	case (_side in [teamPlayer, sideUnknown]): {
-		_enemyX = false;
 		_formatX = "n";
 		_color = colorTeamPlayer;
 	};
 	case (_side == civilian): {
-		_enemyX = false;
 		_formatX = "b";
 		_color = colorCivilian;
 	};

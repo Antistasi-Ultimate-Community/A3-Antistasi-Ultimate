@@ -50,7 +50,7 @@ private _bodyguardClass = [FactionGet(occ,"unitRifle")] call SCRT_fnc_unit_getTi
 
 private _traitorIdentity = [A3A_faction_reb, FactionGet(occ,"unitTraitor")] call A3A_fnc_createRandomIdentity;
 _traitorIdentity set ["speaker", "NoVoice"];
-_traitor = [_groupTraitor, FactionGet(occ,"unitTraitor"), _posTraitor, [], 0, "NONE", _traitorIdentity] call A3A_fnc_createUnit;
+private _traitor = [_groupTraitor, FactionGet(occ,"unitTraitor"), _posTraitor, [], 0, "NONE", _traitorIdentity] call A3A_fnc_createUnit;
 _traitor allowDamage false;
 _traitor setPos _posTraitor;
 
@@ -95,7 +95,7 @@ while {_roads isEqualTo []} do {
 
 private _road = _roads select 0;
 private _posroad = getPos _road;
-_roadcon = roadsConnectedTo _road;
+private _roadcon = roadsConnectedTo _road;
 if (_roadCon isEqualTo []) then {
     Error_1("Road has no connection :%1.",position _road);
 };
@@ -125,7 +125,7 @@ private _typeGroup = if (random 10 < tierWar) then {
 private _groupX = [_positionX,Occupants, _typeGroup] call A3A_fnc_spawnGroup;
 sleep 1;
 if (random 10 < 2.5) then {
-	_dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
+	private _dog = [_groupX, "Fin_random_F",_positionX,[],0,"FORM"] call A3A_fnc_createUnit;
 	[_dog] spawn A3A_fnc_guardDog;
 	};
 [_groupX, "Patrol_Area", 25, 50, 100, false, [], false] call A3A_fnc_patrolLoop;
@@ -136,16 +136,16 @@ waitUntil {
 	traitorIntel ||
 	{dateToNumber date > _dateLimitNum or
 	{not alive _traitor or
-	{{_traitor knowsAbout _x > 1.4} count ([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) > 0
+	{([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) findIf {_traitor knowsAbout _x > 1.4} != -1
 }}}};
 
-if ({_traitor knowsAbout _x > 1.4} count ([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) > 0) then {
+if (([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits) findIf {_traitor knowsAbout _x > 1.4} != -1) then {
 	{_x enableAI "MOVE"} forEach units _groupTraitor;
 	_traitor assignAsDriver _veh;
 	[_traitor] orderGetIn true;
-	_wp0 = _groupTraitor addWaypoint [_posVeh, 0];
+	private _wp0 = _groupTraitor addWaypoint [_posVeh, 0];
 	_wp0 setWaypointType "GETIN";
-	_wp1 = _groupTraitor addWaypoint [_posBase,1];
+	private _wp1 = _groupTraitor addWaypoint [_posBase,1];
 	_wp1 setWaypointType "MOVE";
 	_wp1 setWaypointBehaviour "CARELESS";
 	_wp1 setWaypointSpeed "FULL";
@@ -162,7 +162,8 @@ waitUntil  {
 if (!alive _traitor || {traitorIntel}) then {
 	[_taskId, "AS", "SUCCEEDED", true] call A3A_fnc_taskSetState;
 	if(traitorIntel && (alive _traitor)) then {
-		{[petros,"hint", localize "STR_hints_AS_traitor_intel"] remoteExec ["A3A_fnc_commsMP",_x]} forEach ([500,0,_traitor,teamPlayer] call A3A_fnc_distanceUnits);
+		private _targets = [500, 0, _traitor, teamPlayer] call A3A_fnc_distanceUnits;
+		[petros, "hint", localize "STR_hints_AS_traitor_intel"] remoteExec["A3A_fnc_commsMP", _targets];
 
 		moveOut _traitor;
 		_traitor join grpNull;
@@ -171,13 +172,13 @@ if (!alive _traitor || {traitorIntel}) then {
 		_traitor setUnitPos "UP";
 		_traitor playMoveNow "AmovPercMstpSnonWnonDnon_AmovPercMstpSsurWnonDnon";
 
-		_wp1 = _groupTraitor addWaypoint [_posBase, 0];
+		private _wp1 = _groupTraitor addWaypoint [_posBase, 0];
 		_wp1 setWaypointType "MOVE";
 		_wp1 setWaypointBehaviour "CARELESS";
 		_wp1 setWaypointSpeed "FULL";
 	};
 
-	_factor = 1;
+	private _factor = 1;
 	if(_difficultX) then {_factor = 2;};
     Debug("aggroEvent | Rebels won a traitor mission");
 	[Occupants, 15 * _factor, 120] remoteExec ["A3A_fnc_addAggression",2];
@@ -194,8 +195,8 @@ else
 	[_taskId, "AS", "FAILED", true] call A3A_fnc_taskSetState;
 	if (_difficultX) then {[-20,theBoss] call A3A_fnc_addScorePlayer} else {[-10,theBoss] call A3A_fnc_addScorePlayer};
 	if (dateToNumber date > _dateLimitNum) then {
-		_hrT = server getVariable "hr";
-		_resourcesFIAT = server getVariable "resourcesFIA";
+		private _hrT = server getVariable "hr";
+		private _resourcesFIAT = server getVariable "resourcesFIA";
 		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec ["A3A_fnc_resourcesFIA",2];
 	}
 	else {

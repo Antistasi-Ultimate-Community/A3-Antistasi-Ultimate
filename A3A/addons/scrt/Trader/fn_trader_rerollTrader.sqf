@@ -56,9 +56,7 @@ publicVariable "traderX";
 
 Debug("Deleting trader objects.");
 
-{
-    deleteVehicle _x;
-} forEach traderObjects;
+deleteVehicle traderObjects;
 
 sleep 1.5;
 
