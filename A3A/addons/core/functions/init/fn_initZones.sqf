@@ -8,7 +8,6 @@
 //only touch the commented arrays
 scriptName "initZones.sqf";
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("initZones started");
 
 forcedSpawn = [];

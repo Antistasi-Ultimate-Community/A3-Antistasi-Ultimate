@@ -13,8 +13,8 @@ private _fnc_walk = {
 	};
 };
 
-{
-	private _fac = missionNamespace getVariable ["A3A_faction_" + _x, nil];
+private _fnc_collectFactionClasses = {
+	private _fac = missionNamespace getVariable ["A3A_faction_" + _this, nil];
 	if (!isNil "_fac" && {_fac isEqualType createHashMap}) then {
 		{
 			// vehicle lists are big and never sellable; cosmetics aren't either
@@ -23,6 +23,10 @@ private _fnc_walk = {
 			[_y, 0] call _fnc_walk;
 		} forEach _fac;
 	};
-} forEach ["occ", "inv", "reb", "riv"];
+};
+
+["occ", "reb"] apply { _x call _fnc_collectFactionClasses };
+if (gameMode isNotEqualTo 3) then { "inv" call _fnc_collectFactionClasses };
+if (areRivalsEnabled) then { "riv" call _fnc_collectFactionClasses };
 
 _out

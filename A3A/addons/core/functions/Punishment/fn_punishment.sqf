@@ -35,7 +35,6 @@ License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Comm
 */
 params ["_instigator","_timeAdded","_offenceAdded",["_victim",objNull],["_customMessage",""]];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //////////////////Settings//////////////////
 private _depreciationCoef = 0.75;	// Modifies the drop-off curve of the punishment score; a higher number drops off quicker, a lower number lingers longer.

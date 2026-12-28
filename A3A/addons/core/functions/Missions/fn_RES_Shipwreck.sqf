@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Mission: Rescue the smugglers
 if (!isServer and hasInterface) exitWith{};

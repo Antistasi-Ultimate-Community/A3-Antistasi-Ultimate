@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 // convert killzones into [base, target] array
 private _allKillzones = [];
 {

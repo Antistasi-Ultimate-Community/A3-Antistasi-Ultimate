@@ -19,7 +19,6 @@ Example:
 [_vehicle] call SCRT_fnc_misc_tryInitVehicle;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params [
 	["_vehicle", objNull, [objNull, ""]],

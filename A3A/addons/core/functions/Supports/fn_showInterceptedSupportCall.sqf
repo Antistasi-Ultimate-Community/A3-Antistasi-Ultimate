@@ -16,7 +16,6 @@
         Nothing
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_reveal", "_position", "_side", "_supportType", "_markerType", "_markerLifeTime"];
 

@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_suppData", "_side", "_oppositeSide", "_faction", "_vehType","_resPool", "_airport", "_sleepTime", "_reveal"];
 _suppData params ["_supportName", "_side", "_suppType", "_suppCenter", "_suppRadius", "_suppTarget"];
@@ -109,8 +108,7 @@ private _heavyGunnerList = [];
 [_gunship, _mainGunnerList, _mainGunner, _supportName] spawn
 {
     #include "..\..\script_component.hpp"
-    FIX_LINE_NUMBERS()
-    params ["_gunship", "_mainGunnerList", "_mainGunner", "_supportName"];
+        params ["_gunship", "_mainGunnerList", "_mainGunner", "_supportName"];
 
     private _fnc_executeFireOrder =
     {
@@ -225,8 +223,7 @@ private _heavyGunnerList = [];
 [_gunship, _heavyGunnerList, _heavyGunner, _supportName] spawn ///_heavyGunnerList
 {
     #include "..\..\script_component.hpp"
-    FIX_LINE_NUMBERS()
-    params ["_gunship", "_heavyGunnerList", "_heavyGunner", "_supportName"]; ///_heavyGunner
+        params ["_gunship", "_heavyGunnerList", "_heavyGunner", "_supportName"]; ///_heavyGunner
 
     private _fnc_executeFireOrder =
     {

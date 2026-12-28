@@ -21,7 +21,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_markerX", ["_maxResourceCivilians", 4]];
 
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];

@@ -25,7 +25,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_unit", "_type", "_index"];
 
 _unit removeEventHandler [_type, _index];

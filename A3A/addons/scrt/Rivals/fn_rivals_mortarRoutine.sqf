@@ -16,7 +16,6 @@ params ["_mortar", "_crewGroup", "_supportName", "_sleepTime"];
 */
 
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 Info_1("Sleep time: %1",str _sleepTime);
 

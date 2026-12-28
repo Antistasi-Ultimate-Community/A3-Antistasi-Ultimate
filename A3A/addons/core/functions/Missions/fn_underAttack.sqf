@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_markerX", "_sideEny", "_sideX", ["_roadblockTemp", true], ["_isRival", false]];
 
 if ([_markerX] call BIS_fnc_taskExists) exitWith {}; 

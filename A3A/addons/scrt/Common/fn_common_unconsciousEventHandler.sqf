@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 #include "\a3\ui_f\hpp\definedikcodes.inc"
 
 params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];

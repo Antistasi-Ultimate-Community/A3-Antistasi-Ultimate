@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Trace_1(QFUNCMAIN(savePlayer),_this);
 
 if (!isServer) exitWith {
