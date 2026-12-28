@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 private _lootCrateType = FactionGet(reb,"lootCrate");
 private _cost = lootCratePrice;

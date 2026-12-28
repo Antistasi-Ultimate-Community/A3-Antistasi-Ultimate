@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_markerX"];
 //Mission: Rescue the prisoners
 if (!isServer and hasInterface) exitWith{};

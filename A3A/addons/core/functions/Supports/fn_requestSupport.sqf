@@ -16,7 +16,6 @@ Examples:
     [Occupants, _enemyUnit, getposATL _injured, 4, 0.75] call A3A_fnc_requestSupport;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_target", "_caller", "_precision", "_reveal"];        // might not be a unit, so we can't just use caller
 

@@ -2,7 +2,6 @@ params ["_winner", "_markerX"];
 
 if (!isServer) exitWith {};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 
 Debug_2("Changing side of %1 to %2",_markerX,_winner);

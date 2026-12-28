@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 waitUntil {!isNull player};
 //format [localize "STR_antistasi_journal_entry_header_tutorial_1"]
 //format [localize "STR_antistasi_journal_entry_text_tutorial_1"]

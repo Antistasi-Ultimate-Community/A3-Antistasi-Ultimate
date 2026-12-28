@@ -18,7 +18,6 @@
     Example: [_target] remoteExec ["A3A_Logistics_fnc_unload",2];
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_vehicle", ["_instant", false, [true]]];
 private _fileName = "fn_logistics_unload";
 

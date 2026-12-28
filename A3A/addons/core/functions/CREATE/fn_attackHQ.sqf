@@ -12,7 +12,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 //Mission: HQ is under attack
 if (!isServer) exitWith { Error("Server-only function miscalled") };
 

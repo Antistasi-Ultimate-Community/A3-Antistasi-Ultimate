@@ -1,6 +1,5 @@
 if (!isServer and hasInterface) exitWith{};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 

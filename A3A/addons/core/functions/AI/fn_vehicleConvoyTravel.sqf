@@ -13,7 +13,6 @@ Parameters:
     <OBJECT> Lead (first) vehicle in convoy
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_vehicle", "_route", "_convoy", "_maxSpeed", ["_critical", false], ["_isQRF", false], ["_followDistances", [15, 30]], ["_leadVehicle", objNull]];
 
 private _maxSpeedOriginal = _maxSpeed;

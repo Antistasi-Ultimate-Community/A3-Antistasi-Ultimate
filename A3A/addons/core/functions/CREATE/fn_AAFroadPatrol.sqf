@@ -1,6 +1,5 @@
 //ToDo: this function needs a refactor bad
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug("Spawning AAF Road Patrol");
 

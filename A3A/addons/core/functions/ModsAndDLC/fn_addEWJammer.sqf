@@ -19,7 +19,6 @@
         [_vehicles] call A3A_fnc_addEWJammer;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params [["_vehicles", [], [[]]], ["_chance", 0.33, [0]]];
 

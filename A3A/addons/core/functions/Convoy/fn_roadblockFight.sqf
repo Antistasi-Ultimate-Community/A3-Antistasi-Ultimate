@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_units", "_roadblockMarker"];
 
 private _nightTimeBonus = [0, 0.25] select (dayTime < 6 || {dayTime > 22});
