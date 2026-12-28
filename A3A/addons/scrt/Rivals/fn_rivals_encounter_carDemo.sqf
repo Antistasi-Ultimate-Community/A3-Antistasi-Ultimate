@@ -1,6 +1,5 @@
 #include "Constants.inc"
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params [["_overridePosition", []], ["_overrideRadius", -1], ["_proximityChance", 40]];
  

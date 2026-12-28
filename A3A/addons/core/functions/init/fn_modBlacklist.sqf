@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _bad = false;
 
 if (missionNamespace getVariable ["MCC_isMode",false]) then {_bad = true};

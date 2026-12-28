@@ -14,7 +14,6 @@ Return Value:
     <NIL>
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_activeSupport", "_target", "_targPos"];
 

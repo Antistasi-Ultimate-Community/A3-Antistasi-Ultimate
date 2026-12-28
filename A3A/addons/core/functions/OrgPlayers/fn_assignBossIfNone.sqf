@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if !(isServer) exitWith { Error("Attempted to call server function as non-server") };
 params [["_memberForced", false]];

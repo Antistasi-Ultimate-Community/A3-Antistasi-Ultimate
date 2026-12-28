@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params ["_position", "_direction", "_moneyCost", "_hrCost", "_commanderNetworkId"];
 

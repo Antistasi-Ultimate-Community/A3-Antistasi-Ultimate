@@ -36,7 +36,6 @@
 */
 
 #include "..\..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_faction", "_side", "_templatePath"];
 
 //===========|

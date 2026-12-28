@@ -27,7 +27,6 @@ params
     ["_endNav", 0, [0]]
 ];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if(_startNav == -1) exitWith
 {
     Error("No navnode found to start pathfinding at");

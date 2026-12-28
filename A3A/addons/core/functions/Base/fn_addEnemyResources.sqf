@@ -12,7 +12,6 @@ Arguments:
     <STRING> Resource pool type, currently "attack", "defence" or "legacy"
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (!isServer) exitWith { Error("Server-only function miscalled") };
 
