@@ -20,7 +20,6 @@ Example: ["AIVehInit", "A3A_Events_example"] call A3A_Events_fnc_removeEventList
 License: MIT License
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if !(params [
       ["_event", "", [""]]
     , ["_id", "", [""]]

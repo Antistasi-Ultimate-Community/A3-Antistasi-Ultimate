@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #pragma hemtt ignore_variables ["_thisScript"]
 
 private _groupX = _this;

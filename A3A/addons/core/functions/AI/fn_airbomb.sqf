@@ -4,7 +4,6 @@
 
 params ["_plane", "_bombType", "_bombCount", "_bombRunLength", ["_isRivals", false]];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Debug_1("Executing on: %1",clientOwner);
 
 //Ensure reasonable bomb run lenght

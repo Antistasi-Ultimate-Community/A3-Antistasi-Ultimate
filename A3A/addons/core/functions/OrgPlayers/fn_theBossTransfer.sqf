@@ -1,6 +1,5 @@
 if !(isServer) exitWith {};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [["_newBoss", objNull], ["_silent", false]];
 
 if (!isNull theBoss) then

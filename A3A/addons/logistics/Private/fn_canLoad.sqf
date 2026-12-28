@@ -30,7 +30,6 @@
         -9: Units in cargo seats blocking loading
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params [ ["_vehicle", objNull, [objNull] ], ["_object", objNull, [objNull] ] ];
 if !(alive _vehicle) exitWith {-1}; //vehicle destroyed

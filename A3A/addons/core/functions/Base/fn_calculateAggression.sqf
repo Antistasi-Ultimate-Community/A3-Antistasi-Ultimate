@@ -13,7 +13,6 @@ params [["_silent", false]];
         Nothing
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Calculate the new values from the stacks
 private _newOccupantsValue = 0;

@@ -22,7 +22,6 @@ Example:
 #include "..\..\script_component.hpp"
 #include "\x\A3A\addons\core\functions\Builder\placerDefines.hpp"
 #define BOTTOM safeZoneH + safeZoneY
-FIX_LINE_NUMBERS()
 
 params[["_mode","onLoad"], ["_params",[]]];
 

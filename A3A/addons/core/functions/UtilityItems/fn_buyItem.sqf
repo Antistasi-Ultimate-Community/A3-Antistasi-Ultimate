@@ -14,7 +14,6 @@ Example:
     [player, _fuelDrum # 0] call A3A_fnc_buyItem
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_unit", "_itemClass"];
 

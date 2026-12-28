@@ -1,7 +1,6 @@
 
 // Just for debugging probably
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // Both units must be local. Non-local unit might be resolved at some point.
 

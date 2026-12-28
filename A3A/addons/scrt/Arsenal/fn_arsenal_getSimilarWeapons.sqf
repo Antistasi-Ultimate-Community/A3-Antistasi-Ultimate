@@ -9,7 +9,6 @@
 // 	How to use:
 // 	[_weapons] call SCRT_fn_common_getSimilarWeapons;
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 #define BLACKLISTED_CLASSES ["Rifle_Base_F", "Rifle_Long_Base_F","Rifle_Short_Base_F", "Pistol_Base_F", "Launcher_Base_F","gm_rifle_base", "gm_machineGun_base", "gm_launcher_base", "vn_rifle", "vn_rifle762", "vn_lmg", "vn_pistol","vn_rifle_boltaction_base","vn_rifle_boltaction_clip_base","vn_shotgun","vn_smg","vn_sa7","vn_Launcher_Base_F","vn_rpg2","Uns_Rifle","Uns_Rifle762","Uns_LMG","Uns_HMG","uns_Shotgun","uns_Rifle_boltaction_base","uns_Rifle_boltaction_clip_base","Uns_Pistol"]
 

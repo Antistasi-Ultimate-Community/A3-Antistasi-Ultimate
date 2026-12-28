@@ -18,7 +18,6 @@ Example: ["AIVehInit"] call A3A_Events_fnc_removeAllEventListeners;
 License: MIT License
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if !(params [ ["_event", "", [""]] ]) exitWith { Error_1("Invalid params passed: %1",_this)};
 
 private _cbaEvent = configFile >> "A3A" >> "Events" >> _event;

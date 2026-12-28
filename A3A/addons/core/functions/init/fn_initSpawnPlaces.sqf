@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #define SPACING     1
 
 params ["_marker", "_placementMarker"];

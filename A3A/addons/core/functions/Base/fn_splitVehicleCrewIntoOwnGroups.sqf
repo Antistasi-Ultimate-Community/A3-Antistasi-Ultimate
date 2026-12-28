@@ -10,7 +10,6 @@
 
 params ["_vehicle"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug_2("Splitting the crew of %1, type of %2",_vehicle,typeOf _vehicle);
 
