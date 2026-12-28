@@ -86,7 +86,7 @@ while {_endTime > serverTime && !([_cancellationTokenUUID] call _fnc_cancelReque
         };    // Per napalm as every effect needs to be rendered.
         { _storageNamespace setVariable [getPlayerUID _x, true]; } forEach _allRenderers;
     };
-    { [_pos, _startTime,_cancellationTokenUUID] remoteExec ["A3A_fnc_napalmParticles",_x]; } forEach _allRenderers;
+    [_pos, _startTime,_cancellationTokenUUID] remoteExec["A3A_fnc_napalmParticles", _allRenderers];
 
 
     // Damage

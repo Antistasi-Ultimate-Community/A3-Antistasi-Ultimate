@@ -85,7 +85,7 @@ outlw_KB_updateKeyText =
 
 outlw_KB_modifierSwitch =
 {
-	_mod = _this select 0;
+	private _mod = _this select 0;
 	
 	if (_mod == 0) then
 	{

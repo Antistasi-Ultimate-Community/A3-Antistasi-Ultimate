@@ -185,11 +185,11 @@ private _searchBoatPosition = [
 ] call BIS_fnc_findSafePos;
 
 private _boatData = [_searchBoatPosition, 0, _boatClass, _sideX] call A3A_fnc_spawnVehicle;
-_boatVeh = _boatData select 0;
+private _boatVeh = _boatData select 0;
 [_boatVeh, _sideX] call A3A_fnc_AIVEHinit;
-_boatCrew = _boatData select 1;
+private _boatCrew = _boatData select 1;
 {[_x] call A3A_fnc_NATOinit} forEach _boatCrew;
-_boatGroup = _boatData select 2;
+private _boatGroup = _boatData select 2;
 
 [_boatGroup, _shipPosition, 250] call bis_fnc_taskPatrol;
 
@@ -245,13 +245,13 @@ private _truckPosition = [
 ] call BIS_fnc_findSafePos;
 
 private _truckData = [_truckPosition, 0, _truckClass, _sideX] call A3A_fnc_spawnVehicle;
-_truckVeh = _truckData select 0;
+private _truckVeh = _truckData select 0;
 (driver _truckVeh) action ["lightOff", _truckVeh];  
 sleep 0.5;
 [_truckVeh, _sideX] call A3A_fnc_AIVEHinit;
-_truckCrew = _truckData select 1;
-{deleteVehicle _x} forEach _truckCrew;
-_truckGroup = _truckData select 2;
+private _truckCrew = _truckData select 1;
+deleteVehicle _truckCrew;
+private _truckGroup = _truckData select 2;
 deleteGroup _truckGroup;
 
 _truckVeh setDir ([_truckVeh, selectRandom _POWS] call BIS_fnc_dirTo);
@@ -323,7 +323,7 @@ if(random 100 < 50) then {
 
 waitUntil {
     sleep 1; 
-    ({alive _x} count _POWs == 0) or 
+    (_POWs findIf {alive _x} == -1) or 
     ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0) or 
     (dateToNumber date > _dateLimitNum)
 };
@@ -350,13 +350,13 @@ if (dateToNumber date > _dateLimitNum) then {
 
 waitUntil {
     sleep 1; 
-    ({alive _x} count _POWs == 0) or 
+    (_POWs findIf {alive _x} == -1) or 
     ({(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 50)} count _POWs > 0)
 };
 
-_bonus = [1, 2] select (_difficultX);
+private _bonus = [1, 2] select (_difficultX);
 
-if ({alive _x} count _POWs == 0) then {
+if (_POWs findIf {alive _x} == -1) then {
 	[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
 	{
         [_x,false] remoteExec ["setCaptive",0,_x]; 
@@ -369,8 +369,8 @@ if ({alive _x} count _POWs == 0) then {
 
     private _rebels = call SCRT_fnc_misc_getRebelPlayers;
 
-	_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
-	_resourcesFIA = 100 * _countX * _bonus;
+	private _countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
+	private _resourcesFIA = 100 * _countX * _bonus;
 	[_countX, _resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[0, 10 *_bonus, _positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 
@@ -407,11 +407,11 @@ if ({alive _x} count _POWs == 0) then {
 //////////////
 sleep 60;
 
-_items = [];
-_ammunition = [];
-_weaponsX = [];
+private _items = [];
+private _ammunition = [];
+private _weaponsX = [];
 {
-_unit = _x;
+private _unit = _x;
     if (_unit distance getMarkerPos respawnTeamPlayer < 150) then {
 	{if (!(([_x] call BIS_fnc_baseWeapon) in unlockedWeapons)) then {_weaponsX pushBack ([_x] call BIS_fnc_baseWeapon)}} forEach weapons _unit;
 	{if (!(_x in unlockedMagazines)) then {_ammunition pushBack _x}} forEach magazines _unit;
@@ -433,9 +433,7 @@ deleteGroup _grpPOW;
 
 [_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
 
-{
-    deleteVehicle _x;
-} forEach _effects + _props;
+deleteVehicle(_effects + _props);
 
 deleteMarker _shoreMarker;
 deleteMarker "ShoreMarker";

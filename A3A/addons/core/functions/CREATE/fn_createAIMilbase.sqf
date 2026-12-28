@@ -141,7 +141,7 @@ _spawnsUsed append (_ret select 3);
 {[_x, _sideX] call A3A_fnc_AIVEHinit} forEach (_ret select 1);
 
 if(random 100 < (50 + tierWar * 3)) then {
-	_large = (random 100 < (40 + tierWar * 2));
+	private _large = (random 100 < (40 + tierWar * 2));
 	[_markerX, _large] spawn A3A_fnc_placeIntel;
 };
 
@@ -182,7 +182,7 @@ if (!_busy) then
 	} forEach _vehTypes;
 	for "_i" from 1 to (round (random 2)) do
 	{
-		_spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
+		private _spawnParameter = [_markerX, "Vehicle"] call A3A_fnc_findSpawnPosition;
 		if (_spawnParameter isEqualType []) then
 		{
 			private _veh = nil;
@@ -273,7 +273,7 @@ if (random 10 < (tierWar + difficultyCoef)) then {
 			_veh setDir (_spawnParameter select 1);
 		};
 
-		_groupVeh = [_sideX, _veh] call A3A_fnc_createVehicleCrew;
+		private _groupVeh = [_sideX, _veh] call A3A_fnc_createVehicleCrew;
 		{[_x,_markerX] call A3A_fnc_NATOinit} forEach units _groupVeh;
 		[_veh, _sideX] call A3A_fnc_AIVEHinit;
 		_soldiers append units _groupVeh;
@@ -362,9 +362,9 @@ _spawnsUsed call A3A_fnc_freeSpawnPositions;
 
 deleteMarker _mrk;
 { if (alive _x) then { deleteVehicle _x } } forEach _soldiers;
-{ deleteVehicle _x } forEach _dogs;
+deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
-{ deleteVehicle _x } forEach _props;
+deleteVehicle _props;
 
 _spawnsUsed call A3A_fnc_freeSpawnPositions;
 

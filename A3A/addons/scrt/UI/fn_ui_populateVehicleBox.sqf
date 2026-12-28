@@ -17,7 +17,7 @@ switch (_category) do {
 			(A3A_faction_reb get 'vehiclesCivBoat') select {_x isNotEqualTo ""};
 		
 		private _civAircrafts = (A3A_faction_reb get "vehiclesCivHeli") + (A3A_faction_reb get 'vehiclesCivPlane');
-		if (_civAircrafts isNotEqualTo [] && {{sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count airportsX > 0}) then {
+		if (_civAircrafts isNotEqualTo [] && {airportsX findIf {sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} != -1}) then {
 			_civilianVehicles append _civAircrafts;
 		};
 
@@ -45,7 +45,7 @@ switch (_category) do {
 	case "civheli": {
         private _civilianVehicles = [];
 		private _civAircrafts = (A3A_faction_reb get "vehiclesCivHeli");
-		if (_civAircrafts isNotEqualTo [] && {{sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count airportsX > 0}) then {
+		if (_civAircrafts isNotEqualTo [] && {airportsX findIf {sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} != -1}) then {
 			_civilianVehicles append _civAircrafts;
 		};
 
@@ -56,7 +56,7 @@ switch (_category) do {
         private _civilianVehicles = [];
 		
 		private _civAircrafts = (A3A_faction_reb get 'vehiclesCivPlane');
-		if (_civAircrafts isNotEqualTo [] && {{sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count airportsX > 0}) then {
+		if (_civAircrafts isNotEqualTo [] && {airportsX findIf {sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} != -1}) then {
 			_civilianVehicles append _civAircrafts;
 		};
 
@@ -85,7 +85,7 @@ switch (_category) do {
 		};
 
 		private _milAircrafts = A3A_faction_reb get "vehiclesPlane";
-		if (_milAircrafts isNotEqualTo [] && {{sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count airportsX > 0}) then {
+		if (_milAircrafts isNotEqualTo [] && {airportsX findIf {sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} != -1}) then {
 			_militaryVehicles append _milAircrafts;
 		};
 
@@ -140,7 +140,7 @@ switch (_category) do {
 	case "militaryplane": {
 		private _militaryVehicles =[];
 		private _milAircrafts = A3A_faction_reb get "vehiclesPlane";
-		if (_milAircrafts isNotEqualTo [] && {{sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} count airportsX > 0}) then {
+		if (_milAircrafts isNotEqualTo [] && {airportsX findIf {sidesX getVariable [_x,sideUnknown] isEqualTo teamPlayer} != -1}) then {
 			_militaryVehicles append _milAircrafts;
 		};
 		_vehicleClasses = _militaryVehicles;
