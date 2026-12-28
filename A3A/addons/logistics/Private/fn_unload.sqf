@@ -45,6 +45,8 @@ if (_cargoIndex < 0) exitWith {};
 
 (_loaded select _cargoIndex) params ["_cargo", "_node"];
 
+_vehicle setVariable [QUOTE(DOUBLES(A3A_ultimate_a3ovg_cargo_loading,cargo)), _cargo];
+
 if !(
     ((gunner _cargo) isEqualTo _cargo)
     or ((gunner _cargo) isEqualTo objNull)
