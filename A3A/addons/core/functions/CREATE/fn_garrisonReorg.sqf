@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (count _this <= A3A_rebelGarrisonGroupSize) exitWith {_this};
 private _SLcount = {_x in FactionGet(all,"SquadLeaders")} count _this;
 private _medCount = {_x in FactionGet(all,"Medics")} count _this;

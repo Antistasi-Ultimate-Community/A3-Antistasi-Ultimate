@@ -16,7 +16,7 @@ while { true } do {
 	private _humans = allPlayers - (entities "HeadlessClient_F");
 
 	isNil {
-		private _want = round (missionNamespace getVariable ["ABZ_vendorCount", 3]);
+		private _want = round (missionNamespace getVariable [QGVAR(vendorCount), 3]);
 		if (count ABZ_vendors < _want) then {
 			private _e = [ABZ_nextId] call ABZ_fnc_vendorCreate;
 			if (_e isNotEqualTo []) then {
@@ -33,7 +33,7 @@ while { true } do {
 					};
 					["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_WordOnTheStreet", _e select 5, _e select 1, _jobTxt]]] call CBA_fnc_globalEvent;
 				};
-				Info_3("[ABZ] New trader %1 (#%2) at %3",_e select 5,_e select 0,_e select 1);
+				Info_3("New trader %1 (#%2) at %3",_e select 5,_e select 0,_e select 1);
 				call ABZ_fnc_queueSave;
 			};
 		};

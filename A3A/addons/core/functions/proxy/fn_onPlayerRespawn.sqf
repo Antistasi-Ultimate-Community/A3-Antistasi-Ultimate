@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (isDedicated) exitWith {};
 params ["_newUnit","_oldUnit"];
 
@@ -272,3 +271,5 @@ if (staminaEnabled isEqualTo false) then {
  
 private _newWeaponSway = swayEnabled / 100;
 _newUnit setCustomAimCoef _newWeaponSway;
+
+[CBA_EVENT_CLIENT_PLAYER_RESPAWNED, [_newUnit], _newUnit] call FUNCMAIN(triggerTargetEvent);

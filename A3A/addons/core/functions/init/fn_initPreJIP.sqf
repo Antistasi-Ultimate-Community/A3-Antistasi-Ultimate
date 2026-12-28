@@ -17,7 +17,6 @@ Environment: Unscheduled
 Public: Yes
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug("fn_initPreJIP Started");
 

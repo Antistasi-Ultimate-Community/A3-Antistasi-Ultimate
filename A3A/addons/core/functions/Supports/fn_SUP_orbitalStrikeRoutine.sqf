@@ -14,7 +14,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_supportName", "_side", "_delay", "_impactPosition", "_reveal"];
 

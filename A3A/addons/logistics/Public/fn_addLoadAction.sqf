@@ -19,7 +19,6 @@
     Example: [_object] call A3A_Logistics_fnc_addLoadAction;
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [["_object", objNull, [objNull]], ["_action", "load"],["_breakUC",false]];
 
 if (isNull _object) exitWith {

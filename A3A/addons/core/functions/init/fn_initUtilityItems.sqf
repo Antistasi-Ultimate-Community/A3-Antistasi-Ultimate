@@ -9,7 +9,6 @@ Environment: Server, must be called after faction loading
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _fuelDrum = FactionGet(reb,"vehicleFuelDrum");
 private _fuelTank = FactionGet(reb,"vehicleFuelTank");

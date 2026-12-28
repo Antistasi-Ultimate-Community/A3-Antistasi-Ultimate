@@ -19,7 +19,6 @@ Example:
     [] call A3A_fnc_loadNavGrid;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if !(isNil "roadDataDone") exitWith
 {
