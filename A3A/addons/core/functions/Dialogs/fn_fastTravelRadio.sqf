@@ -194,12 +194,6 @@ if (!_esHC) then {
 		_timePassed = _timePassed + 1;
 	};
 };
-private _exit = false;
-if (limitedFT == 1 or limitedFT == 2) then {
-	_vehicles = [];
-	{if (!isNull objectParent _x) then {_vehicles pushBackUnique (vehicle _x)}} forEach units _groupX;
-	{if ((vehicle _x) in _vehicles) exitWith {_checkForPlayer = true}} forEach (call A3A_fnc_playableUnits);
-};
 
 if (_checkForPlayer and !_isValidTargetLocation) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_cancel",groupId _groupX]] call A3A_fnc_customHint;

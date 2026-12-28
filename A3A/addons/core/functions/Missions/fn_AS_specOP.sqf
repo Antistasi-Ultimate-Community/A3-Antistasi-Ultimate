@@ -45,7 +45,7 @@ if ((spawner getVariable _markerX != 2) and {(sidesX getVariable [_markerX,sideU
 
 waitUntil {
 	sleep 1; 
-	_aliveCount = {alive _x} count units _groupX;
+	private _aliveCount = {alive _x} count units _groupX;
 	Info_1("SpecOps team alive count: %1",str _aliveCount);
 	dateToNumber date > _dateLimitNum or {sidesX getVariable [_markerX,sideUnknown] == teamPlayer or {_aliveCount == 0}}};
 

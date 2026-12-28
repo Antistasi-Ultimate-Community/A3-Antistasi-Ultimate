@@ -21,7 +21,7 @@ private _limit = if (_difficultX) then {
 };
 _limit params ["_dateLimitNum", "_displayTime"];
 
-_nameDest = [_markerX] call A3A_fnc_localizar;
+private _nameDest = [_markerX] call A3A_fnc_localizar;
 private _taskString = format [
 	localize "STR_A3A_Missions_AS_Official_task_desc",
 	_faction get "name",
@@ -92,7 +92,7 @@ if (!alive _official) then {
 
 sleep 30;
 
-{deleteVehicle _x} forEach units _grp;
+deleteVehicle units _grp;
 deleteGroup _grp;
 
 [_taskId, "AS", 1200] spawn A3A_fnc_taskDelete;

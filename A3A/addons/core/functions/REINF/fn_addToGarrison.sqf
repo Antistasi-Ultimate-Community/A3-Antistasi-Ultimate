@@ -134,8 +134,8 @@ if (spawner getVariable _nearX != 2) then {
         _x setVariable ["markerX",_nearX,true];
         _x setVariable ["spawner",nil,true];
         _x addEventHandler ["Killed", {
-            _victim = _this select 0;
-            _markerX = _victim getVariable "markerX";
+            params["_victim"];
+            private _markerX = _victim getVariable "markerX";
             if (!isNil "_markerX") then {
                 if (sidesX getVariable [_markerX,sideUnknown] == teamPlayer) then {
                     [_victim getVariable "unitType",teamPlayer,_markerX,-1] remoteExec ["A3A_fnc_garrisonUpdate",2];
@@ -161,7 +161,7 @@ if (spawner getVariable _nearX != 2) then {
 };
 
 if (!_noDeletion) then {
-    {deleteVehicle _x} forEach (_unitsX select {alive _x});
+    deleteVehicle(_unitsX select {alive _x});
     deleteGroup _groupX;
 } else {
     {
@@ -173,7 +173,7 @@ if (!_noDeletion) then {
             call FUNCMAIN(postmortem);
             if ((isPlayer _killer) and (side _killer == teamPlayer)) then {
                 if (!isMultiplayer) then {
-                    _nul = [0,20] remoteExec ["A3A_fnc_resourcesFIA",2];
+                    [0,20] remoteExec ["A3A_fnc_resourcesFIA",2];
                     _killer addRating 1000;
                 };
             } else {

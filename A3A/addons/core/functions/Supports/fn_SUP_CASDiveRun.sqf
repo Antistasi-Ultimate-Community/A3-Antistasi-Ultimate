@@ -133,7 +133,7 @@ Debug_2("Fire intervals for run dist %1: %2",_runDist,_fireIntervals);
 addMissionEventHandler ["EachFrame",
 {
     _thisArgs params ["_plane", "_target", "_startTime", "_timeForRun", "_transform", "_fireParams", "_fireFnc", "_fireIntervals"];
-    _interval = (time - _startTime) / _timeForRun;
+    private _interval = (time - _startTime) / _timeForRun;
 
     if (!alive _target or (_plane distance2D _target) < 300 or _interval > 0.95 or !canMove _plane or isNull driver _plane) exitWith {
         Debug_1("EachFrame handler terminated with interval %1",_interval);
