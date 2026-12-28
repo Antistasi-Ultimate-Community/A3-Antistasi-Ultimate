@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // Script wants to sleep a couple of lines further down. When calling garbage
 // cleaner from commander menu, this script is called in unscheduled env, though.
@@ -31,20 +30,20 @@ Debug("Moving dead solders out of vehicles...");
 Debug("Finished moving soldiers out of vehicles; executing garbage clean.");
 sleep 0.5;
 
-{ deleteVehicle _x } forEach allDead;
-{ deleteVehicle _x } forEach (allMissionObjects "WeaponHolder");
-{ deleteVehicle _x } forEach (allMissionObjects "WeaponHolderSimulated");
+deleteVehicle allDead;
+deleteVehicle allMissionObjects "WeaponHolder";
+deleteVehicle allMissionObjects "WeaponHolderSimulated";
 { [_x, 500] call _fnc_distCheck } forEach (allMissionObjects FactionGet(occ,"surrenderCrate"));// Surrender boxes NATO
 { [_x, 500] call _fnc_distCheck } forEach (allMissionObjects FactionGet(inv,"surrenderCrate"));// Surrender boxes CSAT
 { [_x, 500] call _fnc_distCheck } forEach (allMissionObjects FactionGet(riv,"surrenderCrate"));// Surrender boxes Rivals
-{ deleteVehicle _x } forEach (allMissionObjects "Leaflet_05_F");				// Drone drop leaflets
-{ deleteVehicle _x } forEach (allMissionObjects "Ejection_Seat_Base_F");		// All vanilla ejection seats
-{ deleteVehicle _x } forEach (allMissionObjects "Land_Pallet_F");		// Pallets from Supplies mission
+deleteVehicle allMissionObjects "Leaflet_05_F";				// Drone drop leaflets
+deleteVehicle allMissionObjects "Ejection_Seat_Base_F";		// All vanilla ejection seats
+deleteVehicle allMissionObjects "Land_Pallet_F";		// Pallets from Supplies mission
 
-{ deleteVehicle _x } forEach (allMissionObjects "BloodPool_01_Large_New_F");
-{ deleteVehicle _x } forEach (allMissionObjects "BloodSplatter_01_Large_New_F");
-{ deleteVehicle _x } forEach (allMissionObjects "BloodSplatter_01_Medium_New_F");
-{ deleteVehicle _x } forEach (allMissionObjects "BloodPool_01_Medium_New_F");
+deleteVehicle allMissionObjects "BloodPool_01_Large_New_F";
+deleteVehicle allMissionObjects "BloodSplatter_01_Large_New_F";
+deleteVehicle allMissionObjects "BloodSplatter_01_Medium_New_F";
+deleteVehicle allMissionObjects "BloodPool_01_Medium_New_F";
 
 private _lootCrateType = FactionGet(reb,"lootCrate");
 // Cleanup rebel vehicles
@@ -60,21 +59,21 @@ private _lootCrateType = FactionGet(reb,"lootCrate");
 } forEach (vehicles select {_x getVariable ["ownerSide", sideUnknown] == teamPlayer});
 
 if (A3A_hasACE) then {
-	{ deleteVehicle _x } forEach (allMissionObjects "ACE_bodyBagObject");
-	{ deleteVehicle _x } forEach (allMissionObjects "UserTexture1m_F");						// ACE spraycan tags
-	{ deleteVehicle _x } forEach (allMissionObjects "ace_cookoff_Turret_MBT_01");			//MBT turret wrecks
-	{ deleteVehicle _x } forEach (allMissionObjects "ace_cookoff_Turret_MBT_02");
+	deleteVehicle allMissionObjects "ACE_bodyBagObject";
+	deleteVehicle allMissionObjects "UserTexture1m_F";						// ACE spraycan tags
+	deleteVehicle allMissionObjects "ace_cookoff_Turret_MBT_01";			//MBT turret wrecks
+	deleteVehicle allMissionObjects "ace_cookoff_Turret_MBT_02";
 };
 
-if (isClass (configFile/"CfgPatches"/"rhsgref_main")) then {//ToDo: these should be moved to owner mod detection and not the broad one as we may allow some rhs factions without all of rhs modset loaded
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_a10_acesII_seat");		// Ejection seat for A-10 and F-22
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_a10_canopy");			// other canopies delete on ground contact
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_k36d5_seat");			// AFRF ejection seat
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_vs1_seat");			// another dumb ejection seat
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_mi28_door_pilot");			// another garbage piece not being cleaned
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_mi28_door_gunner");		// another garbage piece not being cleaned
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_mi28_wing_left");			// another garbage piece not being cleaned
-	{ deleteVehicle _x } forEach (allMissionObjects "rhs_mi28_wing_right");			// another garbage piece not being cleaned
+if (isClass (configFile/"CfgPatches"/"rhsgref_main")) then {	//ToDo: these should be moved to owner mod detection and not the broad one as we may allow some rhs factions without all of rhs modset loaded
+	deleteVehicle allMissionObjects "rhs_a10_acesII_seat";		// Ejection seat for A-10 and F-22
+	deleteVehicle allMissionObjects "rhs_a10_canopy";			// other canopies delete on ground contact
+	deleteVehicle allMissionObjects "rhs_k36d5_seat";			// AFRF ejection seat
+	deleteVehicle allMissionObjects "rhs_vs1_seat";				// another dumb ejection seat
+	deleteVehicle allMissionObjects "rhs_mi28_door_pilot";		// another garbage piece not being cleaned
+	deleteVehicle allMissionObjects "rhs_mi28_door_gunner";		// another garbage piece not being cleaned
+	deleteVehicle allMissionObjects "rhs_mi28_wing_left";		// another garbage piece not being cleaned
+	deleteVehicle allMissionObjects "rhs_mi28_wing_right";		// another garbage piece not being cleaned
 };
 
 // Do not localise timeSpan, it is broadcast to all connected clients.

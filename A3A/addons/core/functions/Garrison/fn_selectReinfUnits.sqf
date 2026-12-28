@@ -10,7 +10,6 @@ params ["_base", "_target", ["_isAir", false], ["_bypass", false]];
 *     _unitsSend : ARRAY : The units in the correct format
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _maxUnitSend = garrison getVariable [format ["%1_recruit", _base], 0];
 if(_maxUnitSend < 3 && {!_bypass}) exitWith

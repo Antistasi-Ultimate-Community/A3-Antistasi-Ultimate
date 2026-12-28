@@ -70,12 +70,12 @@ switch (supportType) do {
 	};
 };
 
-_wp2 = group _plane addWaypoint [_positionDestination, 1];
+private _wp2 = group _plane addWaypoint [_positionDestination, 1];
 if (!_isHelicopter) then { _wp2 setWaypointSpeed "LIMITED" };
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true", "isSupportMarkerPlacingLocked=false;publicVariable 'isSupportMarkerPlacingLocked';"];
 
-_wp3 = group _plane addWaypoint [_finPosition, 2];
+private _wp3 = group _plane addWaypoint [_finPosition, 2];
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointSpeed "FULL";
 
@@ -83,9 +83,8 @@ sleep 50;
 
 
 if (canMove _plane && {alive _plane}) then {
-	{
-    	[petros, "support", _text] remoteExec ["A3A_fnc_commsMP", _x];
-	} forEach ([1000, _positionDestination] call SCRT_fnc_common_getNearPlayers);
+	private _targets = [1000, _positionDestination] call SCRT_fnc_common_getNearPlayers;
+	[petros, "support", _text] remoteExec["A3A_fnc_commsMP", _targets];
 };
 
 
@@ -101,5 +100,5 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove _plane) then { sleep A3A_GCThreshold };
 deleteVehicle _plane;
-{deleteVehicle _x} forEach _planeCrew;
+deleteVehicle _planeCrew;
 deleteGroup _groupPlane;

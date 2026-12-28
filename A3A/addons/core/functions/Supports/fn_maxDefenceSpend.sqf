@@ -19,7 +19,6 @@ Examples:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_target", "_callPos", ["_maxResMod", 1]];
 private _targetSide = if (_target isEqualType objNull) then { side group _target } else { _target };

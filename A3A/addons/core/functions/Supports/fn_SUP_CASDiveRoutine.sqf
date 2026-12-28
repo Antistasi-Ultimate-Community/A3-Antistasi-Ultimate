@@ -9,7 +9,6 @@ Arguments:
     <SCALAR> Amount of information to reveal to rebels, 0-1
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug_1("CASRoutine called with %1",_this);
 
@@ -65,6 +64,6 @@ if (canMove _plane && {driver _plane call A3A_fnc_canFight}) then
     private _timeout = time + (getPos _plane distance2D _spawnPos) / 20;
     waitUntil { sleep 2; (currentWaypoint _group != 0) or (time > _timeout) };
     if (time > _timeout) exitWith {};
-    { deleteVehicle _x } forEach (units _group);
+    deleteVehicle(units _group);
     deleteVehicle _plane;
 };

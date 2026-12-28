@@ -20,7 +20,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_group"];
 
@@ -78,7 +77,7 @@ if ((side leader _group) == civilian) then {
 
     if (PATCOM_DEBUG) then {
         {
-            private _PathEH = _x addEventHandler ["PathCalculated", {
+            _x addEventHandler ["PathCalculated", {
                 _this spawn A3A_fnc_debug3DPath;
             }];
         } forEach (units _group);

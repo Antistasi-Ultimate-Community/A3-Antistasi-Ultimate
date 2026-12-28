@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer) exitWith {};
 private ["_subObject","_ammunition","_originX","_destinationX"];
 _originX = _this select 0;
@@ -17,19 +16,19 @@ if (isNil {	// Run in unschedule scope.
 
 
 _ammunition= [];
-_items = [];
+private _items = [];
 _ammunition = magazineCargo _originX;
 _items = itemCargo _originX;
-_weaponsX = [];
-_weaponsItemsCargo = weaponsItemsCargo _originX;
-_backpcks = [];
+private _weaponsX = [];
+private _weaponsItemsCargo = weaponsItemsCargo _originX;
+private _backpcks = [];
 
 if (backpackCargo _originX isNotEqualTo []) then {
 	{
 		_backpcks pushBack (_x call A3A_fnc_basicBackpack);
 	} forEach backpackCargo _originX;
 };
-_containers = everyContainer _originX;
+private _containers = everyContainer _originX;
 if (_containers isNotEqualTo []) then {
 	for "_i" from 0 to (count _containers) - 1 do {
 		_subObject = magazineCargo ((_containers select _i) select 1);
@@ -45,7 +44,7 @@ if (!isNil "_weaponsItemsCargo") then {
 		{
 			_weaponsX pushBack ([(_x select 0)] call BIS_fnc_baseWeapon);
 			for "_i" from 1 to (count _x) - 1 do {
-				_thingX = _x select _i;
+				private _thingX = _x select _i;
 				if (_thingX isEqualType "") then {
 					if (_thingX != "") then {_items pushBack _thingX};
 				}
@@ -67,10 +66,10 @@ if (!isNil "_weaponsItemsCargo") then {
 // 	};
 // };
 
-_weaponsFinal = [];
-_weaponsFinalCount = [];
+private _weaponsFinal = [];
+private _weaponsFinalCount = [];
 {
-	_weaponX = _x;
+	private _weaponX = _x;
 	if ((!(_weaponX in _weaponsFinal)) && (!(_weaponX in unlockedWeapons))) then {
 		_weaponsFinal pushBack _weaponX;
 		_weaponsFinalCount pushBack ({_x == _weaponX} count _weaponsX);
@@ -83,13 +82,13 @@ if (_weaponsFinal isNotEqualTo []) then {
 	};
 };
 
-_ammunitionFinal = [];
-_ammunitionFinalCount = [];
+private _ammunitionFinal = [];
+private _ammunitionFinalCount = [];
 if (isNil "_ammunition") then {
 	Error_4("Ammunition transmission error. I had this: %1 and these containers: %2, the originX was a %3 and the objectX is defined as: %4",magazineCargo _originX,everyContainer _originX,typeOf _originX,_originX);
 } else {
 	{
-		_weaponX = _x;
+		private _weaponX = _x;
 		if ((not(_weaponX in _ammunitionFinal)) and (not(_weaponX in unlockedMagazines))) then {
 			_ammunitionFinal pushBack _weaponX;
 			_ammunitionFinalCount pushBack ({_x == _weaponX} count _ammunition);
@@ -104,10 +103,10 @@ if (_ammunitionFinal isNotEqualTo []) then {
 	};
 };
 
-_itemsFinal = [];
-_itemsFinalCount = [];
+private _itemsFinal = [];
+private _itemsFinalCount = [];
 {
-	_weaponX = _x;
+	private _weaponX = _x;
 	if ((not(_weaponX in _itemsFinal)) and (not(_weaponX in unlockedItems))) then {
 		_itemsFinal pushBack _weaponX;
 		_itemsFinalCount pushBack ({_x == _weaponX} count _items);
@@ -120,10 +119,10 @@ if (_itemsFinal isNotEqualTo []) then {
 	};
 };
 
-_backpcksFinal = [];
-_backpcksFinalCount = [];
+private _backpcksFinal = [];
+private _backpcksFinalCount = [];
 {
-	_weaponX = _x;
+	private _weaponX = _x;
 	if ((not(_weaponX in _backpcksFinal)) and (not(_weaponX in unlockedBackpacks))) then {
 		_backpcksFinal pushBack _weaponX;
 		_backpcksFinalCount pushBack ({_x == _weaponX} count _backpcks);
@@ -148,7 +147,7 @@ else {
 
 if (_destinationX == boxX) then {
 	if ((_originX isKindOf "ReammoBox_F") && {_originX != vehicleBox}) then {deleteVehicle _originX};
-	_updated = [] call A3A_fnc_arsenalManage;
+	private _updated = [] call A3A_fnc_arsenalManage;
 	if (_updated != "") then {
 		_updated = format [localize "STR_hints_arsenal_transfer_updated", _updated];
 		[petros,"income",_updated] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];

@@ -197,7 +197,7 @@ outlw_MR_populateMagListBox =
 
 	for "_n" from 0 to ((count _magTypes) - 1) do
 	{
-		_magCountStr = str(_magCounts select _n);
+		private _magCountStr = str(_magCounts select _n);
 
 		if (_magCounts select _n < 10) then
 		{
@@ -274,8 +274,8 @@ outlw_MR_hideFull =
 	_magCounts = _this select 3;
 
 	_returnMagTypes = [];
-	_returnMagAmmoCounts = [];
-	_returnMagAmmoCaps = [];
+	private _returnMagAmmoCounts = [];
+	private _returnMagAmmoCaps = [];
 	_returnMagCounts = [];
 
 	_a = 0;
@@ -812,9 +812,9 @@ outlw_MR_moveToList =
 
 outlw_MR_optionsMenu =
 {
-	_posGroup = ctrlPosition ((uiNamespace getVariable "outlw_MR_Dialog_Main") displayCtrl 9000);
-	_posBottom = ctrlPosition ((uiNamespace getVariable "outlw_MR_Dialog_Main") displayCtrl 8998);
-	_posTop = ctrlPosition ((uiNamespace getVariable "outlw_MR_Dialog_Main") displayCtrl 8997);
+	private _posGroup = ctrlPosition ((uiNamespace getVariable "outlw_MR_Dialog_Main") displayCtrl 9000);
+	private _posBottom = ctrlPosition ((uiNamespace getVariable "outlw_MR_Dialog_Main") displayCtrl 8998);
+	private _posTop = ctrlPosition ((uiNamespace getVariable "outlw_MR_Dialog_Main") displayCtrl 8997);
 
 	if ([9006,9001,9000,8999,8998,8997] call outlw_MR_isAnimating) exitWith {};
 

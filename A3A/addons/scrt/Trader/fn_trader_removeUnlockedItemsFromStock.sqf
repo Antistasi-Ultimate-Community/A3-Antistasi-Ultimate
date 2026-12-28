@@ -1,5 +1,4 @@
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _trader = if (!isNil "traderX") then {
     traderX

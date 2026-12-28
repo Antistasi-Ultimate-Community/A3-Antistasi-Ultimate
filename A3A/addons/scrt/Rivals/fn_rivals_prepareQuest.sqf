@@ -1,8 +1,7 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 private _posBase = getMarkerPos respawnTeamPlayer;
-_potentials = [];
+private _potentials = [];
 
 private _sites = citiesX select {
     private _markerPos = getMarkerPos _x; 

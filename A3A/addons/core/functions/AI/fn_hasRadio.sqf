@@ -22,7 +22,6 @@ Example: [_unit] call A3A_fnc_hasRadio;
 License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_unit"];
 
 haveRadio || {_unit call A3A_fnc_hasARadio}

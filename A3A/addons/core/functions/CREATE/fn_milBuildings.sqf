@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private ["_positionX","_size","_buildings","_groupX","_typeUnit","_sideX","_building","_typeB","_frontierX","_typeVehX","_veh","_vehiclesX","_soldiers","_pos","_ang","_markerX","_unit","_return"];
 _markerX = _this select 0;
 _positionX = getMarkerPos _markerX;
@@ -172,22 +171,20 @@ for "_i" from 0 to (count _buildings) - 1 do
         if ((_typeB == "Land_Cargo_Tower_V1_F") or (_typeB == "Land_Cargo_Tower_V1_No1_F") or (_typeB == "Land_Cargo_Tower_V1_No2_F") or (_typeB == "Land_Cargo_Tower_V1_No3_F") or (_typeB == "Land_Cargo_Tower_V1_No4_F") or (_typeB == "Land_Cargo_Tower_V1_No5_F") or (_typeB == "Land_Cargo_Tower_V1_No6_F") or (_typeB == "Land_Cargo_Tower_V1_No7_F") or (_typeB == "Land_Cargo_Tower_V2_F") or (_typeB == "Land_Cargo_Tower_V3_F") or (_typeB == "Land_Cargo_Tower_V4_F")) exitWith			// just the big towers which have 3 .50 cals on top
         {
             private _type = selectRandom (_faction get "staticMGs");
-            _dir = getDir _building;
-            _zOffset = [0, 0, -0.3]; //fix spawn hight
-            _Tdir = _dir + 90; //relative rotation to building
-            _zpos = AGLToASL (_building buildingPos 11); //relative East
+            private _dir = getDir _building;
+            private _zOffset = [0, 0, -0.3]; //fix spawn hight
+            private _Tdir = _dir + 90; //relative rotation to building
+            private _zpos = AGLToASL (_building buildingPos 11); //relative East
             _pos = _zpos getPos [-1, _Tdir]; //offset
             _zpos = _zpos vectorAdd _zOffset;
             _pos = ASLToATL ([_pos select 0, _pos select 1, _zpos select 2]);
             [_type, _pos, _Tdir] call _fnc_spawnStatic;
-            sleep 0.5;			// why only here?
             _Tdir = _dir + 0;
             _zpos = AGLToASL (_building buildingPos 13); //relative North
             _pos = _zpos getPos [-0.8, _Tdir]; //offset
             _zpos = _zpos vectorAdd _zOffset;
             _pos = ASLToATL ([_pos select 0, _pos select 1, _zpos select 2]);
             [_type, _pos, _Tdir] call _fnc_spawnStatic;
-            sleep 0.5;
             _Tdir = _dir + 180;
             _zpos = AGLToASL (_building buildingPos 16); //relative South
             _pos = _zpos getPos [-0.2, _Tdir]; //offset
@@ -514,11 +511,9 @@ for "_i" from 0 to (count _buildings) - 1 do
             private _zpos = AGLToASL (_building buildingPos 0);
             private _pos = _zpos getPos [0, _dir];            // zeroes Z value because BIS
             _pos = ASLToATL ([_pos select 0, _pos select 1, _zpos select 2]);
-            private _unit = [_type, _pos, _dir] call _fnc_spawnStaticUnit;
+            [_type, _pos, _dir] call _fnc_spawnStaticUnit;
         };
     };
 };
-
-
 
 [_groupX,_vehiclesX,_soldiers,_spawnsUsed]

@@ -16,10 +16,6 @@ if (!isNil "supportMarkerDestination") then {
 deleteMarkerLocal "BRStart";
 deleteMarkerLocal "BRFin";
 
-if (!isNil "forbiddenParadropZones") then {
-    {deleteMarkerLocal _x} forEach forbiddenParadropZones;
-};
-
 if (getMarkerColor "LootHeliAreaMarker" != "") then {
     deleteMarkerLocal "LootHeliAreaMarker";
 };

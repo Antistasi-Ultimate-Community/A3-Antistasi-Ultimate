@@ -33,7 +33,6 @@ Example:
     [] call A3A_fnc_goUndercover;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _result = [] call A3A_fnc_canGoUndercover;
 
@@ -137,7 +136,7 @@ while {_reason == ""} do
         {
             if (!(isOnRoad position _veh) && {(_veh nearRoads 50) isEqualTo []}) then
             {
-                if ({((side _x == Invaders) || (side _x == Occupants)) && ((_x knowsAbout player > 1.4) || (_x distance player < 350))} count allUnits > 0) then
+                if (allUnits findIf {((side _x == Invaders) || (side _x == Occupants)) && ((_x knowsAbout player > 1.4) || (_x distance player < 350))} != -1) then
                 {
                     _reason = "Highway";
                 };
@@ -148,7 +147,7 @@ while {_reason == ""} do
     {
         if (_healingTarget != objNull && {side _healingTarget != civilian && {_healingTarget isKindOf "Man"}}) exitWith
         {
-            if ({((side _x == Invaders) or(side _x == Occupants)) and((_x knowsAbout player > 1.4) or(_x distance player < 350))} count allUnits > 0) then
+            if (allUnits findIf {((side _x == Invaders) or(side _x == Occupants)) and((_x knowsAbout player > 1.4) or(_x distance player < 350))} != -1) then
             {
                 _reason = "BadMedic2";
             }
@@ -159,7 +158,7 @@ while {_reason == ""} do
         };
         if ((primaryWeapon player != "") || (secondaryWeapon player != "") || (handgunWeapon player != "") || (vest player != "") || (getNumber(configFile >> "CfgWeapons" >> headgear player >> "ItemInfo" >> "HitpointsProtectionInfo" >> "Head" >> "armor") > 2) || (hmd player != "") || (!(uniform player in (A3A_faction_civ get "uniforms")))) exitWith
         {
-            if ({((side _x == Invaders) or (side _x == Occupants)) and ((_x knowsAbout player > 1.4) or (_x distance player < 350))} count allUnits > 0) then
+            if (allUnits findIf {((side _x == Invaders) or (side _x == Occupants)) and ((_x knowsAbout player > 1.4) or (_x distance player < 350))} != -1) then
             {
                 _reason = "clothes2"
             }

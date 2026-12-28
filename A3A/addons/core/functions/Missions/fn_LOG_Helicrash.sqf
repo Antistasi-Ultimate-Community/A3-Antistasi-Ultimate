@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 
 //Mission: Steal ammo box from helicrash
@@ -36,7 +35,7 @@ _potentialSites = _potentialSites select {sidesX getVariable [_x,sideUnknown] !=
 private _deliverySite = getMarkerPos _markerX;
 if(_potentialSites isNotEqualTo []) then {
     //TODO: find closest enemy outposts
-    _randomEnemySite = selectRandom _potentialSites;
+    private _randomEnemySite = selectRandom _potentialSites;
     _deliverySite = getMarkerPos _randomEnemySite;
 };
 
@@ -51,7 +50,7 @@ private _respawnTeamPlayerMarkerPos = getMarkerPos respawnTeamPlayer;
 while {true} do {
 	_posCrashOrigin = _missionOriginPos getPos [_distance,_angle];
     _respawnTeamPlayerMarkerPos = getMarkerPos respawnTeamPlayer;
-    _outOfBounds = _posCrashOrigin findIf { (_x < 0) || {_x > worldSize}} != -1;
+    private _outOfBounds = _posCrashOrigin findIf { (_x < 0) || {_x > worldSize}} != -1;
 	if (!surfaceIsWater _posCrashOrigin 
         && _posCrashOrigin distance _respawnTeamPlayerMarkerPos < 4000 
         && _posCrashOrigin distance _respawnTeamPlayerMarkerPos > 1000
@@ -102,7 +101,7 @@ while {_iterations < 30} do {
     if(_crashPosition distance _respawnTeamPlayerMarkerPos < 1000 && _crashPosition distance _respawnTeamPlayerMarkerPos > 4000) exitWith {};
     _iterations = _iterations + 1; 
 };
-if (count _crashPosition == 0) then {_crashPosition = _posCrashOrigin};
+if (_crashPosition isEqualTo []) then {_crashPosition = _posCrashOrigin};
 
 Debug_1("Helicrash position has been found after %1 iterations.",str _iterations);
 Info_1("Helicrash position: %1",str _crashPosition);
@@ -135,16 +134,16 @@ _vehicles pushBack _helicopter;
 
 //creating pilot body
 //pilot body will stay as monument to my failed efforts to make this mission as "rescue pilot" task 
-_groupPilot = createGroup _sideX;
-_pilot = [_groupPilot, _pilotClass, _crashPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-_pilotPosition = position _pilot;
-_bloodSplatter = createVehicle ["BloodSplatter_01_Large_New_F", [_pilotPosition select 0, _pilotPosition select 1, (_pilotPosition select 2) + 0.05], [], 0,  "CAN_COLLIDE"];
+private _groupPilot = createGroup _sideX;
+private _pilot = [_groupPilot, _pilotClass, _crashPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+private _pilotPosition = position _pilot;
+private _bloodSplatter = createVehicle ["BloodSplatter_01_Large_New_F", [_pilotPosition select 0, _pilotPosition select 1, (_pilotPosition select 2) + 0.05], [], 0,  "CAN_COLLIDE"];
 _pilot setDamage 1;
 
 _effectsAndProps append [_pilot, _bloodSplatter];
 
 for "_i" from 0 to (random [3,5,6]) do {
-    _firePosition = [
+    private _firePosition = [
         _crashPosition, 
         2,
         25,
@@ -190,12 +189,12 @@ private _rebelTaskText = format [
 [_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
 //loiter helicopter
-_searchHeliData = [[(_crashPosition select 0) + random 100, (_crashPosition select 1) + random 100, 300 + random 500], 0, _searchHeliClass, _sideX] call A3A_fnc_spawnVehicle;
-_searchHeliVeh = _searchHeliData select 0;
+private _searchHeliData = [[(_crashPosition select 0) + random 100, (_crashPosition select 1) + random 100, 300 + random 500], 0, _searchHeliClass, _sideX] call A3A_fnc_spawnVehicle;
+private _searchHeliVeh = _searchHeliData select 0;
 [_searchHeliVeh, _sideX] call A3A_fnc_AIVEHinit;
-_searchHeliCrew = _searchHeliData select 1;
+private _searchHeliCrew = _searchHeliData select 1;
 {[_x] call A3A_fnc_NATOinit} forEach _searchHeliCrew;
-_heliVehicleGroup = _searchHeliData select 2;
+private _heliVehicleGroup = _searchHeliData select 2;
 
 private _pilot = driver _searchHeliVeh;
 _pilot disableAI "LIGHTS";
@@ -209,7 +208,7 @@ _groups pushBack _heliVehicleGroup;
 _vehicles pushBack _searchHeliVeh;
 
 if(_searchHeliClass in (_faction get "vehiclesHelisLight")) then {
-    _heliLoiterWaypoint = _heliVehicleGroup addWaypoint [_crashPosition, 0];
+    private _heliLoiterWaypoint = _heliVehicleGroup addWaypoint [_crashPosition, 0];
     _heliLoiterWaypoint setWaypointType "LOITER";
     _heliLoiterWaypoint setWaypointBehaviour "SAFE";
     [_heliVehicleGroup, 0] setWaypointLoiterRadius 400;
@@ -270,7 +269,7 @@ private _cargoVehicleCrew = units _cargoVehicleGroup;
 _groups pushBack _cargoVehicleGroup;
 _vehicles pushBack _cargoVehicle;
 
-_cargoGroupX = [_missionOriginPos, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
+private _cargoGroupX = [_missionOriginPos, _sideX, _infantrySquadArray] call A3A_fnc_spawnGroup;
 {
     _x assignAsCargo _cargoVehicle; 
     _x moveInCargo _cargoVehicle; 
@@ -280,7 +279,7 @@ _cargoGroupX = [_missionOriginPos, _sideX, _infantrySquadArray] call A3A_fnc_spa
 deleteGroup _cargoGroupX;
 
 //crashsite patrollers
-_patrolGroup = [_crashPosition, _sideX, _specOpsArray] call A3A_fnc_spawnGroup;
+private _patrolGroup = [_crashPosition, _sideX, _specOpsArray] call A3A_fnc_spawnGroup;
 { 
     [_x] call A3A_fnc_NATOinit;
 } forEach units _patrolGroup;
@@ -289,7 +288,7 @@ _groups pushBack _patrolGroup;
 [_patrolGroup, _crashPosition, 100] call bis_fnc_taskPatrol;
 
 //moving to crash site
-_cargoVehicleWp = _cargoVehicleGroup addWaypoint [position _box, 1];
+private _cargoVehicleWp = _cargoVehicleGroup addWaypoint [position _box, 1];
 //_cargoVehicleWp setWaypointType "GETOUT";
 _cargoVehicleWp setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) leaveVehicle (assignedVehicle this)"];
 _cargoVehicleWp setWaypointBehaviour "SAFE";
@@ -303,14 +302,14 @@ waitUntil {
 }}}};
 
 if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver _cargoVehicle)}) then {
-    _allParticipatingUnits = [];
+    private _allParticipatingUnits = [];
     {
         _allParticipatingUnits append (units _x);
     } forEach _groups;
 
-    _isEnemyKnowsAboutTeamplayer = false;
+    private _isEnemyKnowsAboutTeamplayer = false;
     {
-        _rebel = _x;
+        private _rebel = _x;
         {
             if(_x knowsAbout _rebel > 1.4) exitWith { _isEnemyKnowsAboutTeamplayer = true; };
         } forEach _allParticipatingUnits;
@@ -330,7 +329,7 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
 
     Info("Cargo truck has reached helicopter, starting doing some actions...");
 
-    _waypointTimeout = time + 15;
+    private _waypointTimeout = time + 15;
     waitUntil{sleep 1; time > _waypointTimeout };
 
     private _cargoSquad = units _cargoVehicleGroup; 
@@ -338,12 +337,12 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
         moveOut _x;
     } forEach _cargoSquad;
 
-    _cargoTimeout = time + (random [40,60,80]);
+    private _cargoTimeout = time + (random [40,60,80]);
     waitUntil{sleep 1; time > _cargoTimeout };
 
-    if(({alive _x} count units _cargoVehicleGroup) > 0) then {
+    if(units _cargoVehicleGroup findIf { alive _x } != -1) then {
         Info("Putting pilot in bodybag.");
-        _bodyBag = createVehicle  ["Land_Bodybag_01_black_F", position _pilot, [], 0, "CAN_COLLIDE"];
+        private _bodyBag = createVehicle  ["Land_Bodybag_01_black_F", position _pilot, [], 0, "CAN_COLLIDE"];
         _effectsAndProps pushBack _bodyBag;
         deleteVehicle _pilot;
     } else {
@@ -353,7 +352,7 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
     _cargoTimeout = time + (random [40,60,80]);
     waitUntil{sleep 1; time > _cargoTimeout };
 
-    if(({alive _x} count units _cargoVehicleGroup) > 3 && {alive _cargoVehicle}) then {
+    if (alive _cargoVehicle && {{alive _x} count units _cargoVehicleGroup > 3}) then {
         Info("Putting ammobox inside truck");
 
         private _return = [_cargoVehicle, _box] call A3A_Logistics_fnc_canLoad;
@@ -373,7 +372,7 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
         [_crashPosition, _helicopter, _cargoVehicle] spawn {
             params ["_crashPosition", "_helicopter", "_cargoVehicle"];
             waitUntil {sleep 1; _cargoVehicle distance _crashPosition > 150};
-            _shell = "Sh_155mm_AMOS" createVehicle position _helicopter;
+            private _shell = "Sh_155mm_AMOS" createVehicle position _helicopter;
             _shell setVelocity [0,1,-1];
             _helicopter setDamage 1;
         };
@@ -392,11 +391,11 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
         };
     };
 
-    _cargoWp1 = _cargoVehicleGroup addWaypoint [_box, 0];
+    private _cargoWp1 = _cargoVehicleGroup addWaypoint [_box, 0];
     _cargoWp1 setWaypointType "GETIN";
     _cargoWp1 setWaypointBehaviour "SAFE";
 
-    _cargoWp2 = _cargoVehicleGroup addWaypoint [_deliverySite, 1];
+    private _cargoWp2 = _cargoVehicleGroup addWaypoint [_deliverySite, 1];
     _cargoWp2 setWaypointType "MOVE";
     if(_isEnemyKnowsAboutTeamplayer) then {
         _cargoWp2 setWaypointBehaviour "AWARE";
@@ -409,7 +408,7 @@ if(_cargoVehicle distance _box < 50 && {alive _cargoVehicle} && {!isNull (driver
             deleteWaypoint [_heliVehicleGroup, _i];
         };
     };
-    _searchHeliWp1 = _heliVehicleGroup addWaypoint [_deliverySite, 2];
+    private _searchHeliWp1 = _heliVehicleGroup addWaypoint [_deliverySite, 2];
     _searchHeliWp1 setWaypointType "MOVE";
     if(_isEnemyKnowsAboutTeamplayer) then {
         _searchHeliWp1 setWaypointBehaviour "AWARE";
@@ -465,9 +464,7 @@ switch(true) do {
 
 sleep 30;
 
-{
-    deleteVehicle _x;
-} forEach _effectsAndProps;
+deleteVehicle _effectsAndProps;
 
 [_taskId, "LOG", 1200] spawn A3A_fnc_taskDelete;
 

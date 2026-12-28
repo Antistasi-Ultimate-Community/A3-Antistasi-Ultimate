@@ -24,7 +24,6 @@
 
 if (!isServer and hasInterface) exitWith{};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
@@ -94,7 +93,7 @@ while {(spawner getVariable _spawnKey != 2) and (_countParked < _numParked)} do 
             };
 
             private _width = 2.65 max (getRoadInfo _road # 1 / 2 - 1);
-            _pos = [_p1, _width, _dirveh + 90] call BIS_Fnc_relPos;
+            private _pos = [_p1, _width, _dirveh + 90] call BIS_Fnc_relPos;
             _typeVehX = selectRandomWeighted civVehiclesWeighted;
 
             private _veh = _typeVehX createVehicle _pos;
@@ -208,7 +207,7 @@ if ([_markerX,false] call A3A_fnc_fogCheck > 0.2) then {
 
 
                     // Create Vehicle waypoints
-                    _posDestination = getPosATL (selectRandom (nearestTerrainObjects [getMarkerPos (selectRandom _patrolCities), ["ROAD", "TRACK"], 250, false, true]));
+                    private _posDestination = getPosATL (selectRandom (nearestTerrainObjects [getMarkerPos (selectRandom _patrolCities), ["ROAD", "TRACK"], 250, false, true]));
                     private _wp = _groupP addWaypoint [_posDestination,0];
                     _wp setWaypointType "MOVE";
                     _wp setWaypointSpeed "LIMITED";

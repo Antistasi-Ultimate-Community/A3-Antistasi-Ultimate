@@ -2,7 +2,6 @@ params ["_winner", "_markerX"];
 
 if (!isServer) exitWith {};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 
 Debug_2("Changing side of %1 to %2",_markerX,_winner);
@@ -63,6 +62,10 @@ if (_winner == teamPlayer) then
 	// Old garrison surrender
 	private _oldGarrison = units _loser select { _x getVariable ["markerX", ""] == _markerX };
 	{ [_x] remoteExec ["A3A_fnc_surrenderAction", _x] } forEach _oldGarrison;
+
+	// Remove AI from UAVs (radar, SAM, etc) on marker capture, so rebel AI doesn't destroy captured zone UAVs
+	private _uavs = allUnitsUAV select { side _x isEqualTo _loser && {_x inArea _markerX}};
+	_uavs apply { [_x] remoteExec ["deleteVehicleCrew", _x] };
 
 	// Cap to 0.6 max to reward captures without previous support calls
 	private _resources = [_loser, teamPlayer, _markerX, 0.6] call A3A_fnc_maxDefenceSpend;
@@ -355,7 +358,7 @@ else
 	[_staticWeapons, _markerX] spawn {
 		params ["_statics", "_markerX"];
 		waitUntil { sleep 1; spawner getVariable _markerX == 2 };
-		{ deleteVehicle _x } forEach (_statics - staticsToSave);
+		deleteVehicle(_statics - staticsToSave);
 	};
 
 	if (!isNull _flagX) then

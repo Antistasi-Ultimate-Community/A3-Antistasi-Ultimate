@@ -210,14 +210,14 @@ private _fnc_validateWeapon = { // weapon and all its attachments including maga
 };
 
 //container validator
-_fnc_validContainerMag = { //magazines within a container is valid
+private _fnc_validContainerMag = { //magazines within a container is valid
     params ["_class", "_magCount", "_bulletCount"];
     private _maxCount = getNumber (configFile/"CfgMagazines"/_class/"count");
     ["CfgMagazines",_class] call _fnc_validClassCaseSensitive
     && _bulletCount <= _maxCount //we ignore mag quantity as that would be a much more complex calc for little to no gain as loadout items vary with modsett not just template
 };
 
-_fnc_validateContainerContents = { //container and its contents are valid
+private _fnc_validateContainerContents = { //container and its contents are valid
     private _valid = true;
     {
         if (_x#0 isEqualTo "") exitWith {true};

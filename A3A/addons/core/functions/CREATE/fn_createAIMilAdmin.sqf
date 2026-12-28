@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params["_marker"];
 
@@ -96,10 +95,11 @@ private _cratePositions = _positionsTuple select 2;
 private _leaderPositions = _positionsTuple select 3;
 private _powPositions = _positionsTuple select 4;
 
-private _soilderCount = if (_isDifficult) then {round (random [4, 6, 8])} else {round (random [3, 5, 7])};
+private _soldierCount = if (_isDifficult) then {round (random [4, 6, 8])} else {round (random [3, 5, 7])};
 private _garrisonGroup = createGroup _side;
 private _pickedIndexes = [];
-for "_i" from 0 to _soilderCount do {
+private _protectedSoldiers = [];
+for "_i" from 0 to _soldierCount do {
 	private _buildingPosIndex = selectRandom _soldierPositions;
 	private _findIndex = _pickedIndexes find _buildingPosIndex;
 	while {_findIndex != -1} do {
@@ -117,10 +117,14 @@ for "_i" from 0 to _soilderCount do {
 	_soldier setUnitPos "UP";
 	_soldier disableAI "PATH";
 	[_soldier] call A3A_fnc_NATOinit;
-	sleep 0.5;
-	_soldier allowDamage true;
 	_soldiers pushBack _soldier;
+	_protectedSoldiers pushBack _soldier;
 };
+
+// ? Assuming the old sleep before allowing damage was to protect against building collisions on spawn?
+// Not sure it's needed, but let's just sleep once for the whole garrison since they should spawn pretty quickly.
+sleep 0.5;
+{ _x allowDamage true } forEach _protectedSoldiers;
 _groups pushBack _garrisonGroup;
 
 /////////////
@@ -138,7 +142,7 @@ if (_powCd == 0) then {
 		private _buildingPosIndex = selectRandom _powPositions;
 		private _buildingPosition = _buildingPositions select _buildingPosIndex;
 
-		_unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
 		_unit allowDamage false;
 		[_unit,true] remoteExec ["setCaptive",0,_unit];
 		_unit setCaptive true;
@@ -237,8 +241,11 @@ private _ammoBox = if (garrison getVariable [_marker + "_lootCD", 0] == 0) then 
 	[_ammoBox, nil, true] call A3A_Logistics_fnc_addLoadAction;
 	[_ammoBox] remoteExec ["SCRT_fnc_common_addActionMove", [teamPlayer, civilian], _ammoBox];
 
-	sleep 2;
-	_ammoBox allowDamage true;
+	[_ammoBox] spawn {
+		// Here too, not sure why we need to sleep before allowing damage, but let's do it in the background instead of blocking the garrison creation script for an entire 2s
+		sleep 2;
+		(_this#0) allowDamage true;
+	};
 
 	_ammoBox;
 } else { objNull };
@@ -266,7 +273,7 @@ switch (true) do {
 
 waitUntil {sleep 1; (spawner getVariable _marker == 2)};
 
-{deleteVehicle _x} forEach (_soldiers select {alive _x});
+deleteVehicle(_soldiers select {alive _x});
 {deleteGroup _x} forEach _groups;
 
 {
@@ -290,8 +297,6 @@ if (count (units _grpPOW) != count _POWs) then {
 	garrison setVariable [_marker + "_powCD", time + 3600, true];
 };
 
-// {deleteVehicle _x} forEach _POWs;
-// deleteGroup _grpPOW;
 if (!isNil "_grpPOW") then {
 	[_grpPOW] spawn A3A_fnc_groupDespawner;
 };

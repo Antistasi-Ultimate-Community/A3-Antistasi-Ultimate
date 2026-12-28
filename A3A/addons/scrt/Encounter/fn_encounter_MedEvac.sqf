@@ -1,6 +1,5 @@
 #include "Constants.inc"
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 Info("medical Event Init.");
 
@@ -34,8 +33,8 @@ while {true} do {
         private _roadPos = position _x;
         // Main condition with added check for military bases
         (_roadPos distance2D _originPosition > 500) &&
-        ({_roadPos distance2D _x < 700} count _cityPositions == 0) &&
-        ({_roadPos distance2D _x < 700} count _militaryPositions == 0)
+        (_cityPositions findIf {_roadPos distance2D _x < 700} == -1) &&
+        (_militaryPositions findIf {_roadPos distance2D _x < 700} == -1)
     } != -1}) exitWith {};
     
     _radiusX = _radiusX + 5;
@@ -183,7 +182,7 @@ _groups pushBack _groupMedevac;
 _MedicalVehicle setDir _dirvehMedical; // Random direction for the medical vehicle
 
 private _wp = _groupMedevac addWaypoint [_roadPosition, 20];
-_wp setWaypointCombatMode "SAFE";
+_wp setWaypointCombatMode "WHITE";
 if (_MedicalVehicle isKindOf "Air") then {
 	_wp setWaypointType "GETOUT";
 };
@@ -236,7 +235,7 @@ _wp setWaypointType "GETIN";
 
 sleep 20;
 private _wp = _groupMedevac addWaypoint [(getMarkerPos _marker), 40];
-_wp setWaypointCombatMode "SAFE";
+_wp setWaypointCombatMode "WHITE";
 _wp setWaypointType "GETOUT";
 
 waitUntil { 

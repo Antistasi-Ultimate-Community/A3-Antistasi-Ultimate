@@ -18,7 +18,6 @@ Example:
 [] spawn SCRT_fnc_rivals_trySpawnWanderingGroup;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 
 params ["_marker"];

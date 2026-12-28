@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
-_bad = false;
+private _bad = false;
 
 if (missionNamespace getVariable ["MCC_isMode",false]) then {_bad = true};
 if (isClass (configFile >> "CfgVehicles" >> "ALiVE_require")) then {_bad = true};

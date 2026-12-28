@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params
 [
     ["_convoyID", -1, [1]],
@@ -93,7 +92,7 @@ for "_i" from 1 to (_pointsCount - 1) do
       if(_isDebug) then {_debugObject setPos _currentPos;};
 
       //Search for nearby roadblocks
-      _roadBlocks = roadblocksFIA select {(getMarkerPos _x distance _currentPos < 250) && {isOnRoad (getMarkerPos _x)}};
+      private _roadBlocks = roadblocksFIA select {(getMarkerPos _x distance _currentPos < 250) && {isOnRoad (getMarkerPos _x)}};
       if(_roadBlocks isNotEqualTo []) then
       {
         _currentRoadBlock = _roadBlocks select 0;

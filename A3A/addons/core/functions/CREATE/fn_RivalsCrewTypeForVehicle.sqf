@@ -19,7 +19,6 @@
         [west,cursorObject] call A3A_fnc_crewTypeForVehicle;  // Returns some NATO Crew Unit type
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_side", "_vehicle"];
 
 private _sideIndex = [opfor] find _side;

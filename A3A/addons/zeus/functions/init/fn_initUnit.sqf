@@ -29,7 +29,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (isNil {areRivalsDiscovered}) exitWith {
 	private _message = localize "STR_A3U_Zeus_Misc_Dialog_NotAntistasiUltimate";

@@ -291,6 +291,11 @@ class CfgFunctions
             class createVehicleQRFBehaviour {};
             class createZoneAmmoBox {};
             class createZoneFlag {};
+            class createZoneGarrison {};
+            class createZoneMortars {};
+            class createZoneSamSite {};
+            class createZoneVehicles {};
+            class createZoneVehiclesPool {};
             class crewTypeForVehicle {};
             class FIAinitBases {};
             class findSpawnPosition {};
@@ -330,9 +335,14 @@ class CfgFunctions
             file = QPATHTOFOLDER(functions\debug);
             class deleteEmptyGroupsOnSide {};
             class installSchrodingersBuildingFix {};
-            class prepFunctions {};
             class spawnDebuggingLoop {};
-        };
+            #ifndef __A3_DEBUG__
+            class prepFunctions {};
+            #else
+            class prepFunctions { preInit = 1; };
+            class runPostInitFuncs { postInit = 1; };
+            #endif // __A3_DEBUG__
+       };
 
         class Dialogs {
             file = QPATHTOFOLDER(functions\Dialogs);
@@ -506,6 +516,7 @@ class CfgFunctions
 
         class ModsAndDLC {
             file = QPATHTOFOLDER(functions\ModsAndDLC);
+            class addEWJammer {};
             class darkMapFix {};
             class getModOfConfigClass {};
         };

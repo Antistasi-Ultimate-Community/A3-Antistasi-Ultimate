@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer and hasInterface) exitWith{};
 
 params ["_markerX"];
@@ -84,8 +83,6 @@ while {(spawner getVariable _markerX != 2) and (_countX < _num)} do {
 		_soldiers pushBack _x;
 	} forEach units _groupX;
 
-	sleep 1;
-
 	// Only spawn dog units with Occupant forces.
 	if (_isAAF) then {
 		if (random 10 < 2.5) then {
@@ -104,7 +101,7 @@ while {(spawner getVariable _markerX != 2) and (_countX < _num)} do {
 waitUntil {sleep 1;(spawner getVariable _markerX == 2)};
 
 {if (alive _x) then {deleteVehicle _x}} forEach _soldiers;
-{deleteVehicle _x} forEach _dogs;
+deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "City", false]] call FUNCMAIN(triggerLocalEvent);

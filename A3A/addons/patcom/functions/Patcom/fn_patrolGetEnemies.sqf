@@ -1,12 +1,9 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_group"];
 
 private _side = side _group;
-private _enemySides = [];
 private _knownEnemies = [];
-
-_enemySides = if (gameMode isEqualTo 2) then {
+private _enemySides = if (gameMode isEqualTo 2) then {
     switch (_side) do {
         case (teamPlayer): { [Occupants, Invaders, sideEnemy] };
         case (Occupants);

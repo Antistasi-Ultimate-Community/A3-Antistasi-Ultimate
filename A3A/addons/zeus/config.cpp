@@ -358,14 +358,13 @@ class CfgPatches
         };
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3A_Core", "A3_Characters_F"};
+        requiredAddons[] = {"A3A_core", "A3_Characters_F"};
         author = AUTHOR;
         authors[] = { AUTHORS };
         authorUrl = "";
         VERSION_CONFIG;
     };
 };
-
 
 #include "cfgFactionClasses.hpp"
 #include "cfgEditorSubcategories.hpp"

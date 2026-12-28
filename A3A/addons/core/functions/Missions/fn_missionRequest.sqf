@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if(!isServer) exitWith { Error("Server-only function miscalled") };
 
@@ -93,16 +92,16 @@ switch (_type) do {
 		
 		private _milAdmins = _possibleMarkers select {_x in milAdministrationsX };
 		if (_milAdmins isNotEqualTo []) exitWith {
-			_site = selectRandom _milAdmins;
+			private _site = selectRandom _milAdmins;
 			[[_site],"A3A_fnc_CON_MilAdmin"] remoteExec ["A3A_fnc_scheduler",2];
 		};
 
 		private _possibleFrontlineMarkers = ([airportsX + milbases + outposts + seaports + factories + resourcesX, petros, true] call A3A_fnc_findIfNearAndHostile) select {_x call A3A_fnc_isFrontlineNoFia};
 		if (_possibleFrontlineMarkers isNotEqualTo []) then {
-			_site = selectRandom _possibleFrontlineMarkers;
+			private _site = selectRandom _possibleFrontlineMarkers;
 			[[_site],"A3A_fnc_CON_Outpost_Compet"] remoteExec ["A3A_fnc_scheduler",2];
 		} else {
-			_site = selectRandom _possibleMarkers;
+			private _site = selectRandom _possibleMarkers;
 			[[_site],"A3A_fnc_CON_Outpost"] remoteExec ["A3A_fnc_scheduler",2];
 		};
 	};

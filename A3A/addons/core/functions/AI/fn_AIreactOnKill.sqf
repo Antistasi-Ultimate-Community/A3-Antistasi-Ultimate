@@ -21,7 +21,6 @@ Example:
 [_unit, _group, _killer] spawn A3A_fnc_AIreactOnKill;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // TODO: what exactly should killer parameter be here?
 params ["_unit", "_group", "_killer"];

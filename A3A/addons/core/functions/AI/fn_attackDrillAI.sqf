@@ -1,26 +1,25 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #pragma hemtt ignore_variables ["_thisScript"]
 
 private _groupX = _this;
 if !(isNil {_groupX getVariable "A3A_AIScriptHandle"}) exitWith {};			// hmm
 _groupX setVariable ["A3A_AIScriptHandle", _thisScript];
 
-_objectivesX = _groupX call A3A_fnc_enemyList;
+private _objectivesX = _groupX call A3A_fnc_enemyList;
 _groupX setVariable ["objectivesX",_objectivesX];
 _groupX setVariable ["taskX","Patrol"];
 private _sideX = side _groupX;
 private _friendlies = if ((_sideX == Occupants) or (_sideX == teamPlayer)) then {[_sideX,civilian]} else {[_sideX]};
-_mortarsX = [];
-_mgs = [];
-_movable = [leader _groupX];
-_baseOfFire = [leader _groupX];
-_flankers = [];
+private _mortarsX = [];
+private _mgs = [];
+private _movable = [leader _groupX];
+private _baseOfFire = [leader _groupX];
+private _flankers = [];
 
 {
 if (alive _x) then
 	{
-	_result = _x call A3A_fnc_typeOfSoldier;
+	private _result = _x call A3A_fnc_typeOfSoldier;
 	_x setVariable ["maneuvering",false];
 	if (_result == "Normal") then
 		{
@@ -104,29 +103,29 @@ while {true} do
 			private _air = objNull;
 			private _tank = objNull;
 			{
-				_eny = assignedVehicle (_x select 4);
+				private _eny = assignedVehicle (_x select 4);
 				if (_eny isKindOf "Tank" and canFire _eny and count (weapons _eny) > 1) exitWith { _tank = _eny };
 				if (_eny isKindOf "Air" and canFire _eny and count (weapons _eny) > 1) exitWith { _air = _eny };
 			} forEach _objectivesX;
-			_LeaderX = leader _groupX;
-			_allNearFriends = units side _groupX inAreaArray [getPosATL _LeaderX, distanceSPWN/2, distanceSPWN/2];
+			private _LeaderX = leader _groupX;
+			private _allNearFriends = units side _groupX inAreaArray [getPosATL _LeaderX, distanceSPWN/2, distanceSPWN/2];
 			{
-			_unit = _x;
+			private _unit = _x;
 			{
-			_objectiveX = _x select 4;
+			private _objectiveX = _x select 4;
 			if (_LeaderX knowsAbout _objectiveX >= 1.4) then
 				{
-				_know = _unit knowsAbout _objectiveX;
+				private _know = _unit knowsAbout _objectiveX;
 				if (_know < 1.2) then {_unit reveal [_objectiveX,(_know + 0.2)]};
 				};
 			} forEach _objectivesX;
 			} forEach (_allNearFriends select {_x == leader _x}) - [_LeaderX];
-			_numNearFriends = count _allNearFriends;
-			_numObjectives = count _objectivesX;
-			_taskX = _groupX getVariable ["taskX","Patrol"];
-			_nearX = _groupX call A3A_fnc_nearEnemy;
-			_soldiers = ((units _groupX) select {[_x] call A3A_fnc_canFight}) - [_groupX getVariable ["mortarX",objNull]];
-			_numSoldiers = count _soldiers;
+			private _numNearFriends = count _allNearFriends;
+			private _numObjectives = count _objectivesX;
+			private _taskX = _groupX getVariable ["taskX","Patrol"];
+			private _nearX = _groupX call A3A_fnc_nearEnemy;
+			private _soldiers = ((units _groupX) select {[_x] call A3A_fnc_canFight}) - [_groupX getVariable ["mortarX",objNull]];
+			private _numSoldiers = count _soldiers;
 
 			// Support calls may work here, but disabled for now
 			if !(isNull _air) then
@@ -148,12 +147,12 @@ while {true} do
 				_taskX = "Hide";
 			};
 
-			_transporte = _groupX getVariable ["transporte",objNull];
+			private _transporte = _groupX getVariable ["transporte",objNull];
 			if (isNull(_groupX getVariable ["transporte",objNull])) then
 				{
-				_exit = false;
+				private _exit = false;
 				{
-				_veh = vehicle _x;
+				private _veh = vehicle _x;
 				if (_veh != _x) then
 					{
 					if !(_veh isKindOf "Air") then
@@ -174,7 +173,7 @@ while {true} do
 				{
 				if !(_transporte isKindOf "Tank") then
 					{
-					_driver = driver (_transporte);
+					private _driver = driver (_transporte);
 					if !(isNull _driver) then
 						{
 						[_driver]  allowGetIn false;
@@ -255,8 +254,8 @@ while {true} do
 								} forEach (_baseOfFire select {(_x getVariable ["typeOfSoldier",""] == "Normal")});
 								if ([getPosASL _nearX] call A3A_fnc_isBuildingPosition) then
 									{
-									_engineerX = objNull;
-									_building = nearestBuilding _nearX;
+									private _engineerX = objNull;
+									private _building = nearestBuilding _nearX;
 									if !(_building getVariable ["assaulted",false]) then
 										{
 										{

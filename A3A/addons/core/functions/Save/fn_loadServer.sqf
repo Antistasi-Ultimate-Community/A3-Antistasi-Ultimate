@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("loadServer Starting.");
 if (isServer) then {
     Info("Starting Persistent Load.");
@@ -159,7 +158,7 @@ if (isServer) then {
 	[true] call SCRT_fnc_rivals_calculateActivity;
 
 	{_x setPos getMarkerPos respawnTeamPlayer} forEach ((call A3A_fnc_playableUnits) select {side _x == teamPlayer});
-	_sites = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
+	private _sites = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
 
 	// Move headless client logic objects near HQ so that firedNear EH etc. work more reliably
 	private _hcpos = markerPos respawnTeamPlayer vectorAdd [-100, -100, 0];
@@ -183,7 +182,7 @@ if (isServer) then {
 	};
 
     // Load all player data into A3A_playerSaveData hashmap. Works around issues with game copies
-	_savedPlayers = "savedPlayers" call A3A_fnc_returnSavedStat;
+	private _savedPlayers = "savedPlayers" call A3A_fnc_returnSavedStat;
 	if (isNil "_savedPlayers") then { _savedPlayers = [] };
 	{
 		private _uid = _x;
@@ -202,8 +201,5 @@ if (isServer) then {
 
 	statsLoaded = 0; publicVariable "statsLoaded";
 	petros allowDamage true;
-
-	{specialVarLoads deleteAt _x;} forEach (keys specialVarLoads);
-	specialVarLoads = nil;
 };
 Info("loadServer Completed.");

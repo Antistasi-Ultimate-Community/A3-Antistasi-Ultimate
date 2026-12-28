@@ -9,7 +9,6 @@
 **/
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_className", "_itemType"];
 
@@ -119,10 +118,6 @@ call {
         if (count _muzzles >= 2 && {"gl" == getText (_config >> (_muzzles select 1) >> "cursorAim")}) then {
             _categories pushBack "GrenadeLaunchers";
         };
-    };
-
-    if (_baseCategory isEqualTo "Handguns") exitWith {
-        private _config = configFile >> "CfgWeapons" >> _className;
     };
 
     if (_basecategory isEqualTo "Vests") exitWith {

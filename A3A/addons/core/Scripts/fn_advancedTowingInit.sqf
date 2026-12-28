@@ -10,15 +10,14 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if ((missionNamespace getVariable ["A3U_setting_enableAdvancedTowing", true]) isEqualTo false) exitWith {Info("Skipped loading advanced towing")};
 
 #define SA_Find_Surface_ASL_Under_Position(_object,_positionAGL,_returnSurfaceASL,_canFloat) \
-_objectASL = AGLToASL (_object modelToWorldVisual (getCenterOfMass _object)); \
-_surfaceIntersectStartASL = [_positionAGL select 0, _positionAGL select 1, (_objectASL select 2) + 1]; \
-_surfaceIntersectEndASL = [_positionAGL select 0, _positionAGL select 1, (_objectASL select 2) - 5]; \
-_surfaces = lineIntersectsSurfaces [_surfaceIntersectStartASL, _surfaceIntersectEndASL, _object, objNull, true, 5]; \
+private _objectASL = AGLToASL (_object modelToWorldVisual (getCenterOfMass _object)); \
+private _surfaceIntersectStartASL = [_positionAGL select 0, _positionAGL select 1, (_objectASL select 2) + 1]; \
+private _surfaceIntersectEndASL = [_positionAGL select 0, _positionAGL select 1, (_objectASL select 2) - 5]; \
+private _surfaces = lineIntersectsSurfaces [_surfaceIntersectStartASL, _surfaceIntersectEndASL, _object, objNull, true, 5]; \
 _returnSurfaceASL = AGLToASL _positionAGL; \
 { \
 	scopeName "surfaceLoop"; \
@@ -27,7 +26,7 @@ _returnSurfaceASL = AGLToASL _positionAGL; \
 		breakOut "surfaceLoop"; \
 	} else { \
 		if!((_x select 2) isKindOf "RopeSegment") then { \
-			_objectFileName = str (_x select 2); \
+			private _objectFileName = str (_x select 2); \
 			if((_objectFileName find " t_") == -1 && (_objectFileName find " b_") == -1) then { \
 				_returnSurfaceASL = _x select 0; \
 				breakOut "surfaceLoop"; \
@@ -69,7 +68,7 @@ SA_Simulate_Towing_Speed = {
 
 	_maxVehicleSpeed = getNumber (configOf _vehicle >> "maxSpeed");
 	_vehicleMass = 1000 max (getMass _vehicle);
-	_maxTowedCargo = missionNamespace getVariable ["SA_MAX_TOWED_CARGO",2];
+	private _maxTowedCargo = missionNamespace getVariable ["SA_MAX_TOWED_CARGO",2];
 	_runSimulation = true;
 
 	private ["_currentVehicle","_totalCargoMass","_totalCargoCount","_findNextCargo","_towRopes","_ropeLength"];
@@ -145,10 +144,10 @@ SA_Simulate_Towing = {
 	// Calculate cargo model corner points
 	private ["_cargoCornerPoints"];
 	_cargoCornerPoints = [_cargo] call SA_Get_Corner_Points;
-	_corner1 = _cargoCornerPoints select 0;
-	_corner2 = _cargoCornerPoints select 1;
-	_corner3 = _cargoCornerPoints select 2;
-	_corner4 = _cargoCornerPoints select 3;
+	private _corner1 = _cargoCornerPoints select 0;
+	private _corner2 = _cargoCornerPoints select 1;
+	private _corner3 = _cargoCornerPoints select 2;
+	private _corner4 = _cargoCornerPoints select 3;
 
 
 	// Try to set cargo owner if the towing client doesn't own the cargo
@@ -250,7 +249,7 @@ SA_Simulate_Towing = {
 			_maxDistanceToCargo = _vehicleHitchPosition distance _newCargoHitchPosition;
 			_lastMovedCargoPosition = _cargoPosition;
 
-			_massAdjustedMaxSpeed = _vehicle getVariable ["SA_Max_Tow_Speed",_maxVehicleSpeed];
+			private _massAdjustedMaxSpeed = _vehicle getVariable ["SA_Max_Tow_Speed",_maxVehicleSpeed];
 			if(speed _vehicle^2 > (_massAdjustedMaxSpeed+0.1)^2) then { //square to ensure positive number
 				_vehicle setVelocity ((vectorNormalized (velocity _vehicle)) vectorMultiply (_massAdjustedMaxSpeed/3.6));
 			};
@@ -343,7 +342,7 @@ SA_Get_Hitch_Points = {
 
 SA_Attach_Tow_Ropes = {
 	params ["_cargo","_player"];
-	_vehicle = _player getVariable ["SA_Tow_Ropes_Vehicle", objNull];
+	private _vehicle = _player getVariable ["SA_Tow_Ropes_Vehicle", objNull];
 	if(isNull _vehicle) exitWith {};
 
 	if(local _vehicle) then {
@@ -383,7 +382,7 @@ SA_Attach_Tow_Ropes = {
 					_cargo removeEventHandler ["RopeBreak", _thisEventHandler];
 				}];
 			} else {
-				_helper = "Land_Can_V2_F" createVehicle position _cargo;
+				private _helper = "Land_Can_V2_F" createVehicle position _cargo;
 				
 				_helper attachTo [_cargo, _cargoHitch];
 				_helper setVariable ["SA_Cargo",_cargo,true];

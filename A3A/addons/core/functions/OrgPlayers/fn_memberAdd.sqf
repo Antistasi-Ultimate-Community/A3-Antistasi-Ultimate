@@ -12,12 +12,12 @@ if (isNil "membersX") exitWith {
 	[localize "STR_A3A_OrgPlayers_membership_header", localize "STR_A3A_OrgPlayers_membership_noinit"] call SCRT_fnc_misc_deniedHint;
 };
 
-_target = cursorTarget;
+private _target = cursorTarget;
 
 if (!isPlayer _target) exitWith {
 	[localize "STR_A3A_OrgPlayers_membership_header", localize "STR_A3A_OrgPlayers_membership_notarget"] call SCRT_fnc_misc_deniedHint;
 };
-_uid = getPlayerUID _target;
+private _uid = getPlayerUID _target;
 if ((_action == "add") and {[_target] call A3A_fnc_isMember}) exitWith {
 	[localize "STR_A3A_OrgPlayers_membership_header", localize "STR_A3A_OrgPlayers_membership_alreadymember"] call SCRT_fnc_misc_deniedHint;
 };

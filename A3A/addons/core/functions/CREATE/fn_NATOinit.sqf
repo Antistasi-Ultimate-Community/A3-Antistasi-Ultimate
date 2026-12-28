@@ -10,7 +10,6 @@
 
 params ["_unit", ["_marker", ""], "_isSpawner", "_resPool"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //TODO we may want to rename that file to AIinit or something
 if ((isNil "_unit") || (isNull _unit)) exitWith
@@ -66,7 +65,7 @@ else
         // Assumes that they'll get out if the crew are murdered.
         _unit setVariable ["spawner", false];            // local-only, use to distinguish when spawner status is removed
         _unit addEventHandler ["GetOutMan", {
-            _unit = _this select 0;
+            params["_unit"];
             if (!isNil {_unit getVariable "spawner"}) then {
                 _unit setVariable ["spawner",true,true];
             };

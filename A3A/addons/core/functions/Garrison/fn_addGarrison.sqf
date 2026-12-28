@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_marker", "_units"];
 
 /*  Adds units to a garrison, removes them from the reinforcements

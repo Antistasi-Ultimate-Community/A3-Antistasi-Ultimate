@@ -31,7 +31,6 @@ License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Comm
 */
 params [ ["_unit",objNull,[objNull]], ["_addToAI",false,[false]] ];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (!tkPunish) exitWith {false};
 if (!(_unit isKindOf "Man")) exitWith {
