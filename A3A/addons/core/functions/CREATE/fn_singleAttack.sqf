@@ -13,7 +13,6 @@
         Nothing
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_mrkDest", "_side", "_vehCount", "_reveal"];
 

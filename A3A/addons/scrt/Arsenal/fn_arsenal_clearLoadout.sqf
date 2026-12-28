@@ -1,6 +1,5 @@
 #include "..\UILayouts\ids.inc"
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _loadoutKey = _this;
 
 if (isNil "_loadoutKey" || {_loadoutKey == ""}) exitWith {};

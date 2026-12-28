@@ -39,7 +39,6 @@
         cursorObject enableSimulation true;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_pos", "_azi", "_type", "_group", ["_precise", false], "_unitType"];
 

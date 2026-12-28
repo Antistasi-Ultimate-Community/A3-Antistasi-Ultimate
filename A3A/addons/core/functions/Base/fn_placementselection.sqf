@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 scriptName "fn_placementSelection.sqf";
 private _disabledPlayerDamage = false;
 

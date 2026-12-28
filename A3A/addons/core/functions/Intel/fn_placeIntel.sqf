@@ -9,7 +9,6 @@ params["_marker", "_isLarge"];
 *       Nothing
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _intelSize = ["medium", "large"] select (_isLarge);
 ServerDebug_2("Spawning %2 intel on marker %1",_marker,_intelSize);

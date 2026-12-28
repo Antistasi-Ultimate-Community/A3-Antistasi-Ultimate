@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // If we are the boss, trigger a global save where all players, including
 // theBoss are saved.

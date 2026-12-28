@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params["_vehicle", "_caller", "_actionID"];
 
 if(!isPlayer _caller) exitWith {

@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 

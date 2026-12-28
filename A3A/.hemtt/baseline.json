@@ -1,0 +1,2046 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "code": "FNL",
+      "message": "File `\\addons\\garage\\Public\\fn_initGarage.sqf` is missing a newline at the end",
+      "count": 1
+    },
+    {
+      "code": "FNL",
+      "message": "File `\\addons\\garage\\StatePreservation\\fn_getAmmoCargo.sqf` is missing a newline at the end",
+      "count": 1
+    },
+    {
+      "code": "FNL",
+      "message": "File `\\addons\\garage\\StatePreservation\\fn_setAmmoCargo.sqf` is missing a newline at the end",
+      "count": 1
+    },
+    {
+      "code": "FNL",
+      "message": "File `\\addons\\garage\\Stringtable.xml` is missing a newline at the end",
+      "count": 1
+    },
+    {
+      "code": "L-L01",
+      "message": "Stringtable at `/addons/garage/Stringtable.xml` is not sorted",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define AirIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\helicopter_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define AnimationsIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayArcadeMap\\icon_debug_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define ArmorIcon \"\\A3\\armor_f_gamma\\APC_Wheeled_03\\data\\UI\\APC_Wheeled_03_ca.paa\" //\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\tank_ca.paa",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define BoatIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\naval_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define CarIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\car_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define CargoIcon \"\\a3\\ui_f\\data\\IGUI\\RscIngameUI\\RscUnitInfo\\role_cargo_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define CheckOutIcon \"\\a3\\ui_f\\data\\Map\\Diary\\Icons\\diaryLocateTask_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define CommanderIcon \"\\a3\\ui_f\\data\\IGUI\\RscIngameUI\\RscUnitInfo\\role_commander_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define CrateIcon \"\\a3\\ui_f\\data\\Map\\VehicleIcons\\iconCrateWpns_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define DriverIcon \"\\a3\\ui_f\\data\\IGUI\\RscIngameUI\\RscUnitInfo\\role_driver_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define EngineIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\Actions\\engine_on_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define GRID_NOUISCALE_H (pixelH * pixelGridNoUIScale * pixelScale)",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define GRID_NOUISCALE_W (pixelW * pixelGridNoUIScale * pixelScale)",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define GunnerIcon \"\\a3\\ui_f\\data\\IGUI\\RscIngameUI\\RscUnitInfo\\role_gunner_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_BLOCKAIRINDEX [3,4]",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_BOATINDEX [5]",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_CATIDCS [HR_GRG_IDC_CatUndercoverCar,HR_GRG_IDC_CatCar,HR_GRG_IDC_CatArmor,HR_GRG_IDC_CatHeli, HR_GRG_IDC_CatPlane,HR_GRG_IDC_CatBoat,HR_GRG_IDC_CatSource,HR_GRG_IDC_CatStatic]",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_HELIPADACCESSIBLE [3]",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnAnim 1700172",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnArmor 1700112",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnBoats 1700115",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnCars 1700111",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnHeli 1700113",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnMounts 1700170",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnPlane 1700114",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnPylons 1700173",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnSource 1700116",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnStatics 1700117",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnTexture 1700171",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnUnmanned 1700119",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_BttnVTOL 1700121",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_Cancel 170011",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CapacityCount 170019",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatArmor 1700102",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatBoat 1700105",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatCar 1700101",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatHeli 1700103",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatPlane 1700104",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatSource 1700106",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatStatic 1700107",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatText 170016",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatUndercoverCar 1700100",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatUnmanned 1700118",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_CatVTOL 1700120",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_Confirm 170013",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraAnim 1700152",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraMounts 1700150",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraPylons 1700158 // Controlsgroup containing all the actual pylons",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraPylonsContainer 1700153 // Outer controlsgroup",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraPylonsMirrorCheckbox 1700154",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraPylonsMirrorLabel 1700155",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraPylonsNewSysWarning 1700157",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraPylonsPresetsCombo 1700156",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtraTexture 1700151",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_ExtrasText 170017",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_InfoPanel 170014",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_KeyBindHint 170018",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_OriginsPanel 1700015",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_PylonsFirstIDC 1715300",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_SellVeh 170015",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_SourcePanelAmmo 1700141",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_SourcePanelFuel 1700142",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_SourcePanelRepair 1700143",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDC_tLock 170012",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_IDD_Garage 17001",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_SOURCEINDEX 6",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HR_GRG_STATICINDEX 7",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HeliIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\helicopter_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define HideVicIcon \"\\A3\\soft_f_gamma\\Hatchback_01\\Data\\UI\\car_CA.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define LockIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayMain\\infoDLCs_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define MassIcon \"\\a3\\ui_f\\data\\GUI\\Cfg\\Cursors\\raise_gs.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define PlaneIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\plane_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define PylonsIcon \"\\a3\\ui_f\\data\\GUI\\Cfg\\Hints\\warhead_types_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define RearmIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\Actions\\reload_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define RefuelIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\Actions\\refuel_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define RepairIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\Actions\\repair_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define SCREEN_BOTTOM safeZoneH + safeZoneY",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define SCREEN_LEFT safeZoneX",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define SCREEN_RIGHT safeZoneW + safeZoneX",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define SCREEN_TOP safeZoneY",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define SourceIcon \"\\A3\\soft_f_gamma\\Truck_02\\Data\\UI\\Truck_02_fuel_CA.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define SpeedIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayOptionsVideo\\icon_performance.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define StaticIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\static_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define TEXT_SIZE_HUGE GRID_NOUISCALE_H * 4.5",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define TEXT_SIZE_LARGE GRID_NOUISCALE_H * 3",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define TEXT_SIZE_MEDIUM GRID_NOUISCALE_H * 2.4",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define TEXT_SIZE_SMALL GRID_NOUISCALE_H * 2",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define TexturesIcon \"\\a3\\ui_f\\data\\GUI\\Rsc\\RscDisplayGarage\\textureSources_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define TutorialIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\simpleTasks\\types\\unknown_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define UnmannedIcon \"\\A3\\Drones_F\\soft_f_gamma\\UGV_01\\Data\\UI\\portrait_UGV_01_CA.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define VTOLIcon \"\\A3\\Air_F_Exp\\VTOL_01\\Data\\UI\\VTOL_01_vehicle_CA.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define VehCargoIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\VehicleToggles\\VehicleCargoIconOn2_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cameraIcon \"\\a3\\ui_f\\data\\GUI\\Cfg\\KeyframeAnimation\\IconCamera_CA.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgAceCargo(className) getNumber(configfile >> \"CfgVehicles\" >> className >> \"ace_cargo_space\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgDispName(className) getText(configfile >> \"CfgVehicles\" >> className >> \"displayName\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgEditorCat(className) getText(configfile >> \"CfgVehicles\" >> className >> \"editorSubCategory\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgEnginePower(className) getNumber(configfile >> \"CfgVehicles\" >> className >> \"enginePower\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgIcon(className) getText(configfile >> \"CfgVehicles\" >> className >> \"picture\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgMaxSpeed(className) getNumber(configfile >> \"CfgVehicles\" >> className >> \"maxSpeed\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgPreview(className) getText(configfile >> \"CfgVehicles\" >> className >> \"editorPreview\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define cfgVehClass(className) getText(configfile >> \"CfgVehicles\" >> className >> \"vehicleClass\")",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define checkboxTextures [tolower gettext (configfile >> \"RscCheckBox\" >> \"textureUnchecked\"),tolower gettext (configfile >> \"RscCheckBox\" >> \"textureChecked\")]",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define moveIcon \"\\a3\\ui_f\\data\\GUI\\Cfg\\Cursors\\move_gs.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define pixelScale    0.50",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/CfgDefines.inc",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define zoomIcon \"\\a3\\ui_f\\data\\IGUI\\Cfg\\Actions\\autohover_ca.paa\"",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Core/fn_addUser.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Adding user: %1\", _client);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_confirm.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "private _fnc = if (!isNull _veh) then {\"HR_GRG_fnc_removeFromPool\"} else {\"HR_GRG_fnc_releaseAllVehicles\"};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_confirmPlacement.sqf",
+      "code": "L-S12",
+      "message": "Invalid argument type for `[U:terminate]`",
+      "source": "terminate HR_GRG_keyHint;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_confirmPlacement.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_nearObjects` is not private",
+      "source": "_nearObjects = HR_GRG_dispVehicle nearObjects [\"CAManBase\", _diameter];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_confirmPlacement.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !(HR_GRG_CP_pylons isEqualTo []) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_confirmPlacement.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !(_inArea isEqualTo []) exitWith { true call _hide; HR_GRG_validPlacement = 2 };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_confirmPlacement.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "if (!isNil \"HR_GRG_placing\" && {HR_GRG_placing}) exitWith {Error_1(\"already placing, params: %1\", _this)};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_declairSources.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "case AmmoSource: { HR_GRG_hasAmmoSource = !((HR_GRG_Sources#0) isEqualTo []); publicVariable \"HR_GRG_hasAmmoSource\" };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_declairSources.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "case FuelSource: { HR_GRG_hasFuelSource = !((HR_GRG_Sources#1) isEqualTo []); publicVariable \"HR_GRG_hasFuelSource\" };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_declairSources.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "case RepairSource: { HR_GRG_hasRepairSource = !((HR_GRG_Sources#2) isEqualTo []); publicVariable \"HR_GRG_hasRepairSource\" };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_declairSources.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "default { Info_1(\"Invalid source type: %1\", _source) };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_getCatIndex.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _editorCat = cfgEditorCat(_class);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_getCatIndex.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "if ( !isClass (configFile >> \"CfgVehicles\" >> _class) ) exitWith { Error_1(\"Invalid Input: %1\", _class); -1 };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_onLoad.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_ctrl` is not private",
+      "source": "_ctrl = _disp displayCtrl _x;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_onLoad.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_keyBindCtrl` is not private",
+      "source": "_keyBindCtrl = _disp displayCtrl HR_GRG_IDC_KeyBindHint;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_onLoad.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_keyBindText` is not private",
+      "source": "_keyBindText = composeText [",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_receiveBroadcast.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_2(\"r.Broadcast - Ctrl: %1 | Active: %2\" , _ctrl, ctrlEnabled _ctrl);",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_receiveBroadcast.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_3(\"Setting selected vehicle | Cat: %1 | UID: %2 | Class: %3\", _catIndex, _vehUID, _vehicles#1);",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_releaseAllVehicles.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Releasing all vehicles with UID: %1\", _UID);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_reloadCategory.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, cfgIcon(_class)];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_reloadCategory.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !( _checkedOut isEqualTo \"\" ) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_reloadCategory.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !( _lockedUID isEqualTo \"\" ) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_reloadPreview.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !(_x isEqualTo HR_GRG_previewCam) then {detach _x; deleteVehicle _x};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_reloadPreview.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Preview vehicle State: %1\", _veh#4);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_reloadPreview.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"ReloadPreview - Veh: %1\", _veh);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_removeFromPool.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_veh` is not private",
+      "source": "_veh = _hashMap get _x;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_removeFromPool.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Info_4(\"By: %1 [%2] | Type: %3 | Vehicle ID: %4\", name _player, _UID, _dispName, _x#1);",
+      "count": 4
+    },
+    {
+      "file": "addons/garage/Core/fn_removeFromPool.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Removing vehicles from garage with UID: %1\", _UID);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_removeUser.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Removing user: %1\", _client);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_requestSelectionChange.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_3(\"Vehicle at | Cat: %1 | Vehicle ID: %2 | checked out by UID: %3\", _catIndex, _vehUID, _UID);",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_requestSelectionChange.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_3(\"Vehicle change requested | UID: %1 | Cat: %2 | Vehicle ID: %3\", _UID, _catIndex, _vehUID);",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_sellVehGRG.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !(_lock isEqualTo \"\") exitWith {[\"STR_HR_GRG_Feedback_sellVehicle_locked\"] remoteExecCall [\"HR_GRG_fnc_hint\", _player];};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_sellVehGRG.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Info_4(\"Vehicle UID %1 sold by %2 for %3. Vehicle classname: %4.\", _vehUID, name _player, _refund,_class);",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_sellVehGRG.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_3(\"Attempting to sell vehicle at cat: %1 | Vehicle ID: %2 | Classname: %3\", _catIndex, _vehUID, _class);",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_switchCategory.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_newCtrl` is not private",
+      "source": "_newCtrl = _disp displayCtrl (HR_GRG_IDC_CatUndercoverCar + _index);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_switchCategory.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_textCtrl` is not private",
+      "source": "_textCtrl = _disp displayCtrl HR_GRG_IDC_CatText;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_toggleLock.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_success` is not private",
+      "source": "_success = call {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_toggleLock.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Info_3(\"Lock state toggled for Vehicle ID: %1 | By: %2 | Locked: %3\", _vehUID, name _player, (_UID isNotEqualTo \"\"));",
+      "count": 3
+    },
+    {
+      "file": "addons/garage/Core/fn_toggleLock.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_2(\"Attempting to toggle lock for vehicle at cat: %1 | Vehicle ID: %2\", _catIndex, _vehUID);",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Core/fn_toggleLock.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "if (_player call HR_GRG_canOverrideLock) exitWith { _UID = \"\"; Info_5(\"Commander unlock | Vehicle ID: %1 | Owner: %2 [%3] | Commander: %4 [%5]\", _vehUID, _owner, _lock, name _player, _UID); true };",
+      "count": 5
+    },
+    {
+      "file": "addons/garage/Core/fn_validateGarage.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Info_1(\"Removing invalid class: %1\", _vehicle#1);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_findMount.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_4(\"Finding available mount | UID: %1 | Vehicle ID: %2 | Reserving: %3 | Client: %4\", _UID, _vehUID, _newIconIndex, _owner);",
+      "count": 4
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlExtraAnim lbSetPicture [_index,checkboxTextures#_phase];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlExtraMounts lbsetpicture [_index,checkboxTextures select (_checkedOut isEqualTo HR_GRG_PlayerUID)];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures select ((HR_GRG_curTexture#0) isEqualTo _cfgName)];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures#0];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlSourcePanelAmmo ctrlSetStructuredText composeText [\"   \", image RearmIcon, \" \", image (checkboxTextures select (HR_GRG_hasAmmoSource && !(HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys)))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlSourcePanelFuel ctrlSetStructuredText composeText [\"   \", image RefuelIcon, \" \", image (checkboxTextures select (HR_GRG_hasFuelSource && !HR_GRG_ServiceDisabled_Refuel))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrlSourcePanelRepair ctrlSetStructuredText composeText [\"   \", image RepairIcon, \" \", image (checkboxTextures select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "composeText [lineBreak, \"    \", localize \"STR_HR_GRG_InfoPanel_AceCargo\",\" \", str cfgAceCargo(_class)]",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "image cfgIcon(_class), \" \", cfgDispName(_class)",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _fieldManualTopicAndHint = getarray (configfile >> \"cfgMods\" >> _dlc >> \"fieldManualTopicAndHint\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _horsePower = cfgEnginePower(_class);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _itemCfg = configfile >> \"cfgvehicles\" >> _class;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _mods = configsourcemodlist (configfile >> \"CfgPatches\" >> _addons select 0);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _topSpeed = cfgMaxSpeed(_class);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "} foreach (configProperties [(configfile >> \"CfgVehicles\" >> _class >> \"animationSources\"),\"isclass _x\",true]);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "} foreach (configProperties [(configfile >> \"CfgVehicles\" >> _class >> \"textureSources\"),\"isclass _x\",true]);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configname` does not match the wiki's case",
+      "source": "_configName = configname _x;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configname` does not match the wiki's case",
+      "source": "private _cfgName = configname _x;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configsourceaddonlist` does not match the wiki's case",
+      "source": "private _addons = configsourceaddonlist _itemCfg;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`configsourcemodlist` does not match the wiki's case",
+      "source": "private _mods = configsourcemodlist (configfile >> \"CfgPatches\" >> _addons select 0);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`ctrlseteventhandler` does not match the wiki's case",
+      "source": "_Origins ctrlseteventhandler [\"buttonclick\",format [\"if (count %1 > 0) then {(%1 + [ctrlparent (_this select 0)]) call bis_fnc_openFieldManual;};\",_fieldManualTopicAndHint]];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`ctrlsetfade` does not match the wiki's case",
+      "source": "_Origins ctrlsetfade 0;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`foreach` does not match the wiki's case",
+      "source": "} foreach (configProperties [(configfile >> \"CfgVehicles\" >> _class >> \"animationSources\"),\"isclass _x\",true]);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`foreach` does not match the wiki's case",
+      "source": "} foreach (configProperties [(configfile >> \"CfgVehicles\" >> _class >> \"textureSources\"),\"isclass _x\",true]);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`getarray` does not match the wiki's case",
+      "source": "private _fieldManualTopicAndHint = getarray (configfile >> \"cfgMods\" >> _dlc >> \"fieldManualTopicAndHint\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlExtraAnim lbSetPicture [_index,checkboxTextures#_phase];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlExtraMounts lbsetpicture [_index,checkboxTextures select (_checkedOut isEqualTo HR_GRG_PlayerUID)];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures select ((HR_GRG_curTexture#0) isEqualTo _cfgName)];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures#0];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlSourcePanelAmmo ctrlSetStructuredText composeText [\"   \", image RearmIcon, \" \", image (checkboxTextures select (HR_GRG_hasAmmoSource && !(HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys)))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlSourcePanelFuel ctrlSetStructuredText composeText [\"   \", image RefuelIcon, \" \", image (checkboxTextures select (HR_GRG_hasFuelSource && !HR_GRG_ServiceDisabled_Refuel))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrlSourcePanelRepair ctrlSetStructuredText composeText [\"   \", image RepairIcon, \" \", image (checkboxTextures select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`isclass` does not match the wiki's case",
+      "source": "} foreach (configProperties [(configfile >> \"CfgVehicles\" >> _class >> \"animationSources\"),\"isclass _x\",true]);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`isclass` does not match the wiki's case",
+      "source": "} foreach (configProperties [(configfile >> \"CfgVehicles\" >> _class >> \"textureSources\"),\"isclass _x\",true]);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`lbsetdata` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetdata [_index,_cfgName];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`lbsetpicture` does not match the wiki's case",
+      "source": "_ctrlExtraMounts lbsetpicture [_index,checkboxTextures select (_checkedOut isEqualTo HR_GRG_PlayerUID)];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`lbsetpicture` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures select ((HR_GRG_curTexture#0) isEqualTo _cfgName)];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`lbsetpicture` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures#0];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlExtraAnim lbSetPicture [_index,checkboxTextures#_phase];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlExtraMounts lbsetpicture [_index,checkboxTextures select (_checkedOut isEqualTo HR_GRG_PlayerUID)];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures select ((HR_GRG_curTexture#0) isEqualTo _cfgName)];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlExtraTexture lbsetpicture [_index,checkboxTextures#0];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlSourcePanelAmmo ctrlSetStructuredText composeText [\"   \", image RearmIcon, \" \", image (checkboxTextures select (HR_GRG_hasAmmoSource && !(HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys)))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlSourcePanelFuel ctrlSetStructuredText composeText [\"   \", image RefuelIcon, \" \", image (checkboxTextures select (HR_GRG_hasFuelSource && !HR_GRG_ServiceDisabled_Refuel))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrlSourcePanelRepair ctrlSetStructuredText composeText [\"   \", image RepairIcon, \" \", image (checkboxTextures select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair))];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "] select (if (HR_GRG_ServiceDisabled_Rearm || HR_GRG_useNewRearmSys) then {2} else {HR_GRG_hasAmmoSource}));",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "] select (if (HR_GRG_ServiceDisabled_Refuel) then {2} else {HR_GRG_hasFuelSource}));",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "] select (if (HR_GRG_ServiceDisabled_Repair) then {2} else {HR_GRG_hasRepairSource}));",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "_vehAmmoState setAttributes [\"color\", (if (_hasAmmo) then {_avgAmmo} else {1}) call _selectStateColor]",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "private _maxFuel = getNumber ( configOf HR_GRG_previewVeh / (if (A3A_hasACE) then {\"ace_refuel_fuelCapacity\"} else {\"fuelCapacity\"}) );",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S14",
+      "message": "Unused variable `_horsepower`",
+      "source": "private _horsePower = cfgEnginePower(_class);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_configName` is not private",
+      "source": "_configName = configname _x;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_displayName` is not private",
+      "source": "_displayName = getText (_x >> \"displayName\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_generalInfo` is not private",
+      "source": "_generalInfo = composeText [",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_index` is not private",
+      "source": "_index = _ctrlExtraAnim lbAdd _displayName;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_return` is not private",
+      "source": "_return = call {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_textures` is not private",
+      "source": "_textures = getArray (_x >> \"textures\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "if (count _addons > 0) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "if (count _mods > 0) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "L-S30",
+      "message": "Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`",
+      "source": "private _vehModel = getText (configFile >> \"CfgVehicles\" >> typeOf HR_GRG_previewVeh >> \"model\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadExtras.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_4(\"Mount Added to list | Class: %1 | UID: %2 | Checked: %3 | Size: %4\", _staticClass, _x, (_checkedOut isEqualTo HR_GRG_PlayerUID), _type);",
+      "count": 4
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadMounts.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1 ) then { //and checked",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadMounts.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1 ) then { //and checked",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadMounts.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1 ) then { //and checked",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadMounts.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_loadInfo` is not private",
+      "source": "_loadInfo = [HR_GRG_previewVeh, _static] call A3A_Logistics_fnc_canLoad;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_reloadMounts.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"reloadMounts - Remaining mounts | %1\", HR_GRG_Mounts);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_requestMount.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_requestMount.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_requestMount.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_requestMount.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_nodes` is not private",
+      "source": "_nodes = [HR_GRG_previewVeh, _static] call A3A_Logistics_fnc_canLoad;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_requestMount.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchExtrasMenu.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_textCtrl` is not private",
+      "source": "_textCtrl = _disp displayCtrl HR_GRG_IDC_ExtrasText;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchTexture.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, checkboxTextures#1];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchTexture.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };",
+      "count": 4
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchTexture.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, checkboxTextures#1];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchTexture.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };",
+      "count": 4
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchTexture.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, checkboxTextures#1];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_switchTexture.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "if ( (checkboxTextures find (_ctrl lbPicture _i)) isEqualTo 1) then { _ctrl lbSetPicture [_i, checkboxTextures#0] };",
+      "count": 4
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_anims pushback (checkboxTextures find (_ctrl lbpicture _i));",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_anims pushback (checkboxTextures find (_ctrl lbpicture _i));",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`gettext` does not match the wiki's case",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`lbdata` does not match the wiki's case",
+      "source": "_anims pushback (_ctrl lbdata _i);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`lbpicture` does not match the wiki's case",
+      "source": "_anims pushback (checkboxTextures find (_ctrl lbpicture _i));",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`lbsize` does not match the wiki's case",
+      "source": "for \"_i\" from 0 to (lbsize _ctrl - 1) do {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`pushback` does not match the wiki's case",
+      "source": "_anims pushback (_ctrl lbdata _i);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`pushback` does not match the wiki's case",
+      "source": "_anims pushback (checkboxTextures find (_ctrl lbpicture _i));",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_anims pushback (checkboxTextures find (_ctrl lbpicture _i));",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "_ctrl lbSetPicture [_index, checkboxTextures#_newIconIndex];",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S04",
+      "message": "`tolower` does not match the wiki's case",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Extras/fn_toggleAnim.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "private _newIconIndex = checkboxTextures findIf { !( _x isEqualTo (_ctrl lbPicture _index) ) };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "if (isClass (configfile >> \"CBA_Extended_EventHandlers\")) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
+      "code": "L-S07",
+      "message": "using `select` where `parseNumber` is more appropriate",
+      "source": "[1, 0] select (_class in undercoverVehicles);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "count (airportsX select {(sidesX getVariable [_x,sideUnknown] == teamPlayer)",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "|| count (A3A_buildingsToSave select {typeOf _x isKindOf \"A3AU_RebHelipad_base_F\"",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "|| count (milbases select {(sidesX getVariable [_x,sideUnknown] == teamPlayer)",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "(HR_GRG_Vehicles#_cat) set [_vehUID, [cfgDispName(_class), _class, _lockUID, \"\", _stateData, _lockName, _customisation, _lockTime]];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "Info_6(\"By: %1 [%2] | Type: %3 | Vehicle ID: %4 | Lock: %5 | Source: %6\", name _player, getPlayerUID _player, cfgDispName(_class), _vehUID, _locking, _sourceIndex);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "[\"STR_HR_GRG_Feedback_addVehicle_Success\", [cfgDispName(_class)] ] remoteExec [\"HR_GRG_fnc_Hint\", _client];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S04",
+      "message": "`exitwith` does not match the wiki's case",
+      "source": "if (_vehicle getVariable ['A3A_canGarage', false]) exitwith { [_vehicle] call _utilityRefund };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S04",
+      "message": "`typeof` does not match the wiki's case",
+      "source": "private _flags = (A3A_utilityItemHM get typeof _object) # 4;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced the inverted condition",
+      "source": "private _locking = if (_lockUID isEqualTo \"\") then {false} else {true};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !((_vehicle getVariable [\"SA_Tow_Ropes\",objNull]) isEqualTo objNull) exitWith {[\"STR_HR_GRG_Feedback_addVehicle_SATow\"] remoteExec [\"HR_GRG_fnc_Hint\", _client]; false };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !(HR_GRG_Users isEqualTo []) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "private _isNearHelipad = (count _nearHelipads > 0) && (_vehicle isKindOf \"Helicopter\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S35",
+      "message": "count could be replaced with findIf",
+      "source": "if ( ( {alive _x} count (crew _vehicle) ) > 0) then { _exit = true };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S35",
+      "message": "count could be replaced with findIf",
+      "source": "{ if ( ( {alive _x} count (crew _x) ) > 0) exitWith {_exit = true} } forEach attachedObjects _vehicle;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S49",
+      "message": "code can be replaced with `countType`",
+      "source": "private _countStatics = {_x isKindOf \"StaticWeapon\"} count (attachedObjects _vehicle);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Info_6(\"By: %1 [%2] | Type: %3 | Vehicle ID: %4 | Lock: %5 | Source: %6\", name _player, getPlayerUID _player, cfgDispName(_class), _vehUID, _locking, _sourceIndex);",
+      "count": 6
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehiclesByClass.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "(HR_GRG_Vehicles#_cat) set [_vehUID, [cfgDispName(_x), _x, _lockUID, \"\", [[1,-1,nil],[0,[[],[]],-1],[]], \"\", [false, false]]];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehiclesByClass.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if !(HR_GRG_Users isEqualTo []) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehiclesByClass.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Info_2(\"Vehicle added to garage: %1 | Lock UID: %2\", str _x, str _lockUID);",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehiclesByClass.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "if (!isClass (_cfg >> _x)) then {Info_1(\"Invalid class: %1\", str _x); continue};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehiclesByClass.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "if (_cat < 0) then {Info_1(\"Unsoported category: %1\", str _x); continue};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_loadSaveData.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_newCat` is not private",
+      "source": "_newCat = [_data#1] call HR_GRG_fnc_getCatIndex;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_pylonsChanged.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_2(\"Pylon changed Ctrl: %1 | Index: %2\",_ctrl , _index);",
+      "count": 2
+    },
+    {
+      "file": "addons/garage/Pylons/fn_pylonsPresetChanged.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_selIndex` is not private",
+      "source": "_selIndex = _loudouts findIf { _x isEqualTo _equiped};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_pylonsPresetChanged.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if ( ( { !(_x isEqualTo \"\") } count _equiped ) isEqualTo 0 ) then { _equiped = [] };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_pylonsPresetChanged.sqf",
+      "code": "L-S35",
+      "message": "count could be replaced with findIf",
+      "source": "if ( ( { !(_x isEqualTo \"\") } count _equiped ) isEqualTo 0 ) then { _equiped = [] };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_pylonsTurretToggle.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "if (_switch && !(HR_GRG_Turrets isEqualTo [])) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S04",
+      "message": "`configfile` does not match the wiki's case",
+      "source": "_textCtrl ctrlSetStructuredText composeText [localize \"STR_HR_GRG_Pylons_noPylons\", lineBreak,\"    \", cfgDispName(typeOf HR_GRG_previewVeh)];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S16",
+      "message": "Local variable `_loadoutMags` is not private",
+      "source": "_loadoutMags = _attachement apply { getText (configFile >> \"CfgMagazines\" >> _x >> \"pylonWeapon\") };",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S19",
+      "message": "Unneeded Not",
+      "source": "&& !((_x#3) isEqualTo [])",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S30",
+      "message": "Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`",
+      "source": "_textCtrl ctrlSetStructuredText composeText [localize \"STR_HR_GRG_Pylons_noPylons\", lineBreak,\"    \", cfgDispName(typeOf HR_GRG_previewVeh)];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S30",
+      "message": "Use configOf instead of typeOf with configFile for variable `HR_GRG_previewVeh`",
+      "source": "private _pylonsCfg = (configFile >> \"CfgVehicles\" >> typeOf HR_GRG_previewVeh >> \"Components\" >> \"TransportPylonsComponent\");",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Adding pylon controls for pylon: %1\", configName _x);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_updatePylons.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Pylon Loadout: %1\", HR_GRG_Pylons);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Refuel/fn_prefix.sqf",
+      "code": "L-S04",
+      "message": "`Default` does not match the wiki's case",
+      "source": "Default {str (floor _number) + _baseUnit};",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Refuel/fn_refuelVehicleFromSources.sqf",
+      "code": "L-S05",
+      "message": "assignment to if can be replaced with select",
+      "source": "_fuelData set [if (A3A_hasAce) then {2} else {1}, 0];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Refuel/fn_refuelVehicleFromSources.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Error_1(\"Fuel source vehicle %1 not found in source category\", _sourceUID);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Refuel/fn_refuelVehicleFromSources.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Fuel cargo: %1\", _fuelCargo);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Refuel/fn_refuelVehicleFromSources.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Needed capacity: %1\", _neededCapacity);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Refuel/fn_refuelVehicleFromSources.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"setting vehicle fuel to %1\", 1 - (_neededCapacity/_maxFuel));",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/StatePreservation/fn_getAmmoData.sqf",
+      "code": "L-S25",
+      "message": "Unoptimized `count` array comparison",
+      "source": "if (count _originalMags == 0) then { [] breakOut \"main\" };        // may as well keep this one",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/StatePreservation/fn_getDamage.sqf",
+      "code": "L-S07",
+      "message": "using `select` where `parseNumber` is more appropriate",
+      "source": "private _restoreState = [0,1] select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/StatePreservation/fn_prepPylons.sqf",
+      "code": "PW3",
+      "message": "padding a macro argument",
+      "source": "Trace_1(\"Removing pylon weapons: %1\", _toRemove);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/StatePreservation/fn_setAmmoData.sqf",
+      "code": "L-S04",
+      "message": "`setPylonLoadOut` does not match the wiki's case",
+      "source": "_vehicle setPylonLoadOut [_index, _mag, false, _turret]; //claims effect local, actually global",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/StatePreservation/fn_setDamage.sqf",
+      "code": "L-S07",
+      "message": "using `select` where `parseNumber` is more appropriate",
+      "source": "private _restoreState = [0,1] select (HR_GRG_hasRepairSource && !HR_GRG_ServiceDisabled_Repair);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/script_component.hpp",
+      "code": "PW1",
+      "message": "redefining macro",
+      "source": "#define COMPONENT garage",
+      "count": 2
+    }
+  ]
+}

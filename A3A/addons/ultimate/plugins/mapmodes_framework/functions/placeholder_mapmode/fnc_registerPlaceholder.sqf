@@ -24,6 +24,7 @@
 
 #include "..\..\script_component.hpp"
 
+#ifdef __A3_DEBUG__
 if (!hasInterface) exitWith {};
 private _registered = [
 	QGVAR(placeholder),
@@ -36,3 +37,4 @@ private _registered = [
 if (!_registered) then {
 	Error("Could not register the development provider");
 };
+#endif // __A3_DEBUG__

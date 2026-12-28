@@ -1,6 +1,5 @@
 #include "..\UILayouts\ids.inc"
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 disableSerialization;
 params ["_displayId","_direction"];
