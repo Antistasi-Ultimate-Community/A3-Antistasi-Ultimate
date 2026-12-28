@@ -26,7 +26,6 @@ Return Value:
 #include "..\..\dialogues\defines.hpp"
 #include "..\..\dialogues\textures.inc"
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_mode", "_params"];
 

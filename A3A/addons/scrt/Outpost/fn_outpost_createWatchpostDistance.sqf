@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params["_markerX"];
 

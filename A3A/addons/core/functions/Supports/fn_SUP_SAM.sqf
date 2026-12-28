@@ -16,7 +16,6 @@ Returns:
     <SCALAR> Resource cost of support call, or -1 for failure
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_supportName", "_side", "_resPool", "_maxSpend", "_target", "_targPos", "_reveal", "_delay"];
 

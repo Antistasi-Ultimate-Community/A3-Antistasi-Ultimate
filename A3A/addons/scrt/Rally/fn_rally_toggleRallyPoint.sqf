@@ -1,5 +1,4 @@
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (rallyPointSpawnCount isEqualTo 0) exitWith  
 { 

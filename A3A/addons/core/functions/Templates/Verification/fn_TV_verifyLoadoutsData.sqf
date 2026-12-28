@@ -34,7 +34,6 @@
         
 */
 // #include "..\..\..\script_component.hpp"
-// FIX_LINE_NUMBERS()
 params ["_faction", "_templatePath"];
 private _failedLoadouts = createHashMap;
 private _loadoutsValid = true;

@@ -20,7 +20,6 @@ Return array:
     <ARRAY> Array of cargo groups created
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_base", "_target", "_resPool", "_vehCount", ["_tierMod", 0], ["_troopType", "Police"]];
 private _targpos = if (_target isEqualType []) then { _target } else { markerPos _target };

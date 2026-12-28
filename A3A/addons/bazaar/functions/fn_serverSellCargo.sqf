@@ -82,6 +82,6 @@ switch (true) do {
 if (_taken <= 0) exitWith {
 	[[localize "STR_A3U_Bazaar_Notify_NothingLikeThat", format [localize "STR_A3U_Bazaar_Notify_TraderWontTake", _whyNot]] select (_whyNot != "")] call _fnc_say;
 };
-ServerInfo_6("[ABZ] %1 sells %2x %3 out of %4 (%5) to trader #%6",name _player,_taken,_class,typeOf _box,_box,_id);
+ServerInfo_6("%1 sells %2x %3 out of %4 (%5) to trader #%6",name _player,_taken,_class,typeOf _box,_box,_id);
 // the sale itself - refunds go back into the same cargo
 [_player, _id, _class, _taken, _expJobN, _expReward, _rounds, _box] call ABZ_fnc_serverSell;
