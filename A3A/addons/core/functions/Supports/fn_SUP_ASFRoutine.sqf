@@ -12,7 +12,6 @@ Arguments:
 
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug_1("ASFRoutine called with %1",_this);
 

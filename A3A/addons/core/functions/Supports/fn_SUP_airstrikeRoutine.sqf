@@ -15,7 +15,6 @@ Arguments:
 
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_supportName", "_side", "_sleepTime", "_targetPos", "_airport", "_resPool", "_planeType", "_bombType", "_reveal"];
 

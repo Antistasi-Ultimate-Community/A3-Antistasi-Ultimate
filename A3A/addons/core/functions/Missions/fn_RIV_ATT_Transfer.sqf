@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_marker"];
 //Mission: Prevent transfer of gear and vehicels to Rivals
 if (!isServer and hasInterface) exitWith {};

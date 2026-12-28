@@ -1,6 +1,7 @@
 // SERVER: "Bazaar rumours" - where every trader is, how far, and when they
 // restock; their jobs and smuggling contracts; the asking player's own run
 // and Wanted List; and the latest smuggling news. Sent back as a hint.
+#include "..\script_component.hpp"
 if (!isServer) exitWith {};
 params [["_player", objNull, [objNull]], ["_pins", [], [[]]]];
 if (isNull _player) exitWith {};
@@ -43,7 +44,7 @@ if (_ri > -1) then {
 			_lines pushBack format [localize "STR_A3U_Bazaar_Rumours_Job", _job select 1, [_job select 0] call ABZ_fnc_displayNameOf, _job select 2, _job select 3];
 		};
 		private _o = _x param [13, []];
-		if (_o isNotEqualTo [] && {missionNamespace getVariable ["ABZ_runsEnabled", true]}) then {
+		if (_o isNotEqualTo [] && {missionNamespace getVariable [QGVAR(runsEnabled), true]}) then {
 			private _dd = [_o select 0] call ABZ_fnc_vendorEntry;
 			if (_dd isNotEqualTo [] && {(_dd select 9) == "ok"}) then {
 				_lines pushBack format [localize "STR_A3U_Bazaar_Rumours_Contract", _dd select 1, _o select 3, _o select 1];

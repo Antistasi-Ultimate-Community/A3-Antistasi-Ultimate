@@ -17,7 +17,6 @@ Example:
 License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 #define OccAndInv(VAR) (FactionGetOrDefault(occ,VAR,[]) + FactionGetOrDefault(inv,VAR,[]))
 #define Reb(VAR) FactionGetOrDefault(reb,VAR,[])

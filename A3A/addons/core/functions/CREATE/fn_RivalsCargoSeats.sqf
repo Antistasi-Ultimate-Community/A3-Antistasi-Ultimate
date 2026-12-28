@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _filename = "fn_cargoSeats";
 params ["_veh", "_sideX"];
 

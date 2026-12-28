@@ -11,7 +11,6 @@ Arguments:
     <SCALAR> Optional, delay in seconds before sending vehicles (Default: Auto-calculated)
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _lowCiv = Faction(civilian) getOrDefault ["attributeLowCiv", false];
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];

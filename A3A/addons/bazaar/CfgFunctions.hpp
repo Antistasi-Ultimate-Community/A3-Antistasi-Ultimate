@@ -28,6 +28,7 @@ class CfgFunctions
 
 			// --- stock pool (server) ---
 			PATHTO_FNC(buildPool);
+			PATHTO_FNC(poolFromFactionMods);
 			PATHTO_FNC(poolFromFactions);
 			PATHTO_FNC(poolFromConfigs);
 			PATHTO_FNC(isUnlocked);
@@ -136,7 +137,6 @@ class CfgFunctions
 			PATHTO_FNC(shopSellCargo);
 
 			// --- client ---
-			PATHTO_FNC(applyPlayerActions);
 			PATHTO_FNC(openShop);
 			PATHTO_FNC(shopFill);
 			PATHTO_FNC(shopFillList);

@@ -46,7 +46,11 @@ if (_removeObject) then {
     _newMass = _currentMass + _objectMass;
 };
 
-[_vehicle, _newMass] remoteExec ["setMass", _vehicle];
+if (local _vehicle) then {
+    _vehicle setMass _newMass;
+} else {
+    [_vehicle, _newMass] remoteExec ["setMass", _vehicle];
+};
 if (_dontMsg) exitWith {};
 
 //------------------\\
@@ -97,6 +101,9 @@ private _text = format [
 _text = _text + _msg;
 
 [localize "STR_A3A_Logistics_header", parseText _text] remoteExec ["A3A_fnc_customHint", remoteExecutedOwner];
-[localize "STR_A3A_Logistics_header", parseText _text] remoteExec ["A3A_fnc_customHint", crew _vehicle];
+private _crew = crew _vehicle;
+if (_crew isNotEqualTo []) then {
+    [localize "STR_A3A_Logistics_header", parseText _text] remoteExec ["A3A_fnc_customHint", _crew];
+};
 
 nil;

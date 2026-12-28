@@ -8,7 +8,6 @@
 *
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Debug_1("Updating preferences now, tierWar is %1",tierWar);
 
 //No need to update the preferences

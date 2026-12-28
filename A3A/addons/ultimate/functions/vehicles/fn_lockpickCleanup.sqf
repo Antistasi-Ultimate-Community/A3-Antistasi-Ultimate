@@ -45,7 +45,7 @@ if (_unlockVehicle) then {
             if !([player, _lockpickKit] call A3U_fnc_useMagazineItem) then { throw "Failure to use magazine item" };
         };
 
-        [_vehicle, false] remoteExecCall ["A3U_fnc_setLock", owner _vehicle];
+        [_vehicle, false] remoteExecCall ["A3U_fnc_setLock", _vehicle];
     } catch {
         Error_1("Vehicle won't be unlocked: %1",_exception);
         _removeOk = false;

@@ -17,7 +17,6 @@ Example:
 [_resAdd] call SCRT_fnc_common_rebelSalary;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params ["_resAdd"];
 

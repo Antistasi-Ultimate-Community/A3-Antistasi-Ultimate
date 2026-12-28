@@ -10,7 +10,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 {
     if !(_x isEqualTypeArray ["", 0]) then {
