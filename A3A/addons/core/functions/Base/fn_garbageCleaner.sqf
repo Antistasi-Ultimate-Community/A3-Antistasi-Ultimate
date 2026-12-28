@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // Script wants to sleep a couple of lines further down. When calling garbage
 // cleaner from commander menu, this script is called in unscheduled env, though.

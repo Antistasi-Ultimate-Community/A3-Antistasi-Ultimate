@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 if (!("specialCUP" in A3A_factionEquipFlags) && !("specialRHS" in A3A_factionEquipFlags)) exitWith {};
 

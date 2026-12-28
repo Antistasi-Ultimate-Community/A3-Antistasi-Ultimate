@@ -18,7 +18,6 @@ params ["_varName", "_varValue"];
 if (isNil '_varValue') exitWith {};
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 switch (_varName) do {
     case 'version': {

@@ -1,6 +1,5 @@
 params ["_side", "_airport", "_supportName", "_plane", "_supportObj", "_resPool", "_supportPos", "_pilotType"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 //No runway on this airport, use airport position
 //Not sure if I should go with 150 or 1000 here, players might be only 1001 meters away
 //While technically 1000 meter height is technically visible from a greater distance

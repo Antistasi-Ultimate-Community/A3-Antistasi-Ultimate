@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 private _posBase = getMarkerPos respawnTeamPlayer;
 private _potentials = [];

@@ -20,7 +20,6 @@ Example:
 [60, 15] call SCRT_fnc_rivals_reduceActivity;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params
 [

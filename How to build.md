@@ -14,8 +14,8 @@ possible, but deprecated. Using VS Code as an editor is recommended along with t
 
 * Install HEMTT following the [installation instructions](https://hemtt.dev/installation/).
   On Windows, use `winget install hemtt`.
-* CI uses **HEMTT 1.23.1**. Use the same version to reproduce its diagnostics;
-  versioned downloads are available on the [HEMTT releases page](https://github.com/BrettMayson/HEMTT/releases/tag/v1.23.1).
+* CI uses **HEMTT 1.25.0**. Use the same version to reproduce its diagnostics;
+  versioned downloads are available on the [HEMTT releases page](https://github.com/BrettMayson/HEMTT/releases/).
   Check your installed version with `hemtt --version`.
 * Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
   to use the baseline comparison wrapper (Windows PowerShell 5.1 is not supported).
@@ -38,27 +38,12 @@ From the repository root, run:
 pwsh -File .\Tools\hemtt-check.ps1
 ```
 
-The wrapper runs `hemtt check --no-color` inside `A3A` and compares diagnostics
-against the checked-in `A3A\.hemtt\baseline.txt` baseline from `unstable`. The baseline
-temporarily allows existing HR Garage diagnostics and the existing core L-S29
-warning while upstream licensing and compatibility work is pending. It does
-**not** exclude the garage addon or suppress entire lint codes: new occurrences
-are reported, including new garage warnings.
-
-The comparison ignores ANSI colors, terminal gutter encoding, line-number
-shifts, and diagnostic ordering. It matches severity, code, message, file paths,
-columns, source excerpts, and occurrence counts. Errors and nonzero HEMTT exits
-fail the check; new warnings and lower-severity `help` diagnostics are advisory.
-The complete output and JSON comparison are saved under
-`A3A\.hemttout\baseline-check`.
-
 Pull requests are checked automatically by the `HEMTT check` workflow on
 opening, updating, reopening, and becoming ready for review. It runs the same
 wrapper and posts its output as a review comment, including on pull requests
-from forks. The comment lists any new warnings, or states that no new warnings
-or errors were introduced. Warning-only runs pass; new errors fail the workflow
-and must be fixed before merging. The output is also shown on the workflow
-run's summary page.
+from forks. Warning-only runs pass; errors fail the workflow.
+The output is also shown on the workflow run's summary page. If either copy is
+truncated, the full output is available in the workflow log.
 
 The workflow uses `pull_request_target`, so GitHub runs the version of the
 workflow, wrapper, and baseline on the pull request's **target** branch. Changes
