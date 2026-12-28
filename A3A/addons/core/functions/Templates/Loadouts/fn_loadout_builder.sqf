@@ -262,7 +262,7 @@ private _fnc_addItem = {
 
 	if (_data isEqualTo []) exitWith {};
 
-	private _item =	selectRandom _data;
+	private _item = [_data] call _fnc_parseItemArray;
 	if (_item isEqualType []) then {
 		_item set [1, _amount];
 		_itemSets pushBack [_item];
