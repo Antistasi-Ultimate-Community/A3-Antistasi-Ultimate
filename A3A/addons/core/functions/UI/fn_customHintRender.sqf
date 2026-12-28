@@ -55,7 +55,7 @@ if (A3A_customHint_MSGs isNotEqualTo []) then {
     _previousNotifications pushBack "</t>";
     _previousNotifications = _previousNotifications joinString "";
 
-    _structuredText = composeText [parseText _previousNotifications,A3A_customHint_MSGs#(_topMSGIndex)#1, parseText _keyBind];
+    private _structuredText = composeText [parseText _previousNotifications,A3A_customHint_MSGs#(_topMSGIndex)#1, parseText _keyBind];
     if (A3A_customHint_MSGs#(_topMSGIndex)#2) then {
         hintSilent _structuredText;
     } else {

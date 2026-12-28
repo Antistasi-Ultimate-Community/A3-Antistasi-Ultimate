@@ -20,7 +20,4 @@ _destroyedRadioTower = [antennasDead, _positionX] call BIS_fnc_nearestPosition;
 // If destroyed radio tower is closer to alive radio tower then this position is under influence of no1.
 if (_aliveRadioTower distance _positionX > _destroyedRadioTower distance _positionX) exitWith {sideUnknown};
 
-_outpost = [markersX,_aliveRadioTower] call BIS_fnc_NearestPosition;
-private _sideX = sidesX getVariable [_outpost,sideUnknown];
-
-_sideX
+sidesX getVariable [[markersX, _aliveRadioTower] call BIS_fnc_NearestPosition, sideUnknown];

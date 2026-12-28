@@ -55,7 +55,6 @@ _vehicle flyInHeight 650;
 _vehicle setCollisionLight false;
 if(_vehicle isKindOf "Helicopter") then
 {
-    _entryDistance = 150;
     _vehicle flyInHeight 500;
 } else {
     _vehicle setDir (_originPosition getDir _targetPosition);
@@ -171,12 +170,12 @@ if !(_isReinforcement) then {
 
         sleep 10;       // wait until everyone else has landed
 
-        _wpMove = _groupJumper addWaypoint [_targetPosition, 0];
+        private _wpMove = _groupJumper addWaypoint [_targetPosition, 0];
         _wpMove setWaypointType "MOVE";
         _wpMove setWaypointBehaviour "AWARE";
         _groupJumper setCurrentWaypoint _wpMove;
 
-        _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
+        private _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
         _wpClear setWaypointType "SAD";
         _groupJumper spawn A3A_fnc_attackDrillAI;
     };
@@ -185,21 +184,21 @@ if !(_isReinforcement) then {
 private _wp2 = _groupPilot addWaypoint [_originPosition, 0];
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointSpeed "FULL";
-_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
+_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle vehicle this; deleteVehicle thisList"];
 
 // Waiting here because Arma likes to randomly delete paratrooper waypoints on landing
 waitUntil { sleep 1; isTouchingGround leader _groupJumper };
 
 sleep 10;       // wait until everyone else has landed
 
-_wpMove = _groupJumper addWaypoint [_targetPosition, 0];
+private _wpMove = _groupJumper addWaypoint [_targetPosition, 0];
 _wpMove setWaypointType "MOVE";
 _wpMove setWaypointBehaviour "AWARE";
 _groupJumper setCurrentWaypoint _wpMove;
 
 if !(_isReinforcement) then
 {
-    _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
+    private _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
     _wpClear setWaypointType "SAD";
     _groupJumper spawn A3A_fnc_attackDrillAI;
 };

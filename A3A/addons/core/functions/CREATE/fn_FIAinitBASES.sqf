@@ -37,8 +37,7 @@ if (_typeX isEqualTo FactionGet(reb,"unitSniper")) then {
 _unit selectWeapon (primaryWeapon _unit);
 
 _unit addEventHandler ["Killed", {
-	_victim = _this select 0;
-	_killer = _this select 1;
+	params["_victim", "_killer"];
 	call FUNCMAIN(postmortem);
     [side _killer, -1, 30] remoteExec ["A3A_fnc_addAggression", 2];
 	if (side _killer == Occupants) then

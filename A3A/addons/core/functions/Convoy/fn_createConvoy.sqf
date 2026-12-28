@@ -29,17 +29,17 @@ if (isNil "_destination") exitWith {Error_1("CreateConvoy[%1]: No destination gi
 private _fileName = "createConvoy";
 Debug_1("Input is %1",str _this);
 
-_hasAir = false;
-_hasLand = false;
+private _hasAir = false;
+private _hasLand = false;
 
-_velocity = 999999; //CAUTION this is km/h not m/s!!! So is every speed
+private _velocity = 999999; //CAUTION this is km/h not m/s!!! So is every speed
 {
-    _vehicle = _x select 0;
+    private _vehicle = _x select 0;
     if (!(_vehicle isKindOf "StaticWeapon")) then
     {
       if(!_hasLand && {_vehicle isKindOf "Land"}) then {_hasLand = true;};
       if(!_hasAir && {_vehicle isKindOf "Air"}) then {_hasAir = true;};
-      _vehVelocity = getNumber (configFile >> "cfgVehicles" >> _vehicle >> "maxSpeed");
+      private _vehVelocity = getNumber (configFile >> "cfgVehicles" >> _vehicle >> "maxSpeed");
       if (_vehVelocity < _velocity) then
       {
         _velocity = _vehVelocity;
@@ -56,8 +56,8 @@ if(_velocity == 999999) then
 
 //Convert km/h into m/s
 _velocity = (_velocity / 3.6);
-_route = [];
-_type = "";
+private _route = [];
+private _type = "";
 
 if(_hasAir && {!_hasLand}) then
 {
@@ -76,15 +76,15 @@ if (_route isEqualTo []) exitWith {
     Info_3("CreateConvoy[%1]: Unable to create convoy, no valid path. HasAir: %2, HasLand: %3",_convoyID,_hasAir,_hasLand);
 };
 
-_markerPrefix = ["n", "b"] select (colorTeamPlayer == "colorGUER");
+private _markerPrefix = ["n", "b"] select (colorTeamPlayer == "colorGUER");
 if(_convoySide == Occupants) then {_markerPrefix = ["b", "n"] select (colorInvaders == "colorBLUFOR");};
 if(_convoySide == Invaders) then {_markerPrefix = "o"};
 
-_markerType = "_mech_inf";
+private _markerType = "_mech_inf";
 if(_type == "Air") then {_markerType = "_air"};
 if(_type == "Mixed") then {_markerType = "_armor"};
 
-_convoyMarker = createMarker [format ["convoy%1", _convoyID], _origin];
+private _convoyMarker = createMarker [format ["convoy%1", _convoyID], _origin];
 _convoyMarker setMarkerShapeLocal "ICON";
 _convoyMarker setMarkerTypeLocal format ["%1%2", _markerPrefix, _markerType];
 _convoyMarker setMarkerAlphaLocal 0;

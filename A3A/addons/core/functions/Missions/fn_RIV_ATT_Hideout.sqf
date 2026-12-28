@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 
 params ["_marker"];
 
@@ -191,7 +190,7 @@ if (dateToNumber date < _dateLimitNum) then {
     _vehicles append [_truck, _lootContainer];
 
     if (_isDifficult) then {
-        _truckPosition = position _truck;
+        private _truckPosition = position _truck;
         private _prizeClass = selectRandom ((A3A_faction_riv get "vehiclesRivalsLightArmed") + (A3A_faction_riv get "vehiclesRivalsCars") + (A3A_faction_riv get "vehiclesRivalsAPCs") + (A3A_faction_riv get "vehiclesRivalsTanks") + (A3A_faction_riv get "vehiclesRivalsHelis"));
         private _vehiclePosAndDir = [_truckPosition, _prizeClass, 50, true] call SCRT_fnc_common_findSafePositionForVehicle; 
         private _prizeVehicle = createVehicle [_prizeClass, (_vehiclePosAndDir select 0), [], 0 , "CAN_COLLIDE"];
@@ -283,7 +282,7 @@ if (dateToNumber date < _dateLimitNum) then {
 
     [_patrolVehGroup, _hideoutPosition, 250] call bis_fnc_taskPatrol;
 
-    _nul = [_hideoutPosition, _lootContainer, _isDifficult] spawn {
+    [_hideoutPosition, _lootContainer, _isDifficult] spawn {
         params ["_hideoutPosition", "_lootContainer", "_isDifficult"];
 
         sleep (random [120, 240, 360]);
@@ -301,8 +300,6 @@ if (dateToNumber date < _dateLimitNum) then {
                 };
             };
         }; 
-
-        terminate _thisScript;
     };
 
     sleep 5; 

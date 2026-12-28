@@ -106,7 +106,7 @@ private _fnc_fillcargo = {
 	private _vehdriver = driver _vehObj;
 	private _vehObjgroup = group _vehdriver;
     if (civTraffic isEqualTo 2) then {
-	    _cargoSpace = [_civVehicles, true] call BIS_fnc_crewCount;
+	    private _cargoSpace = [_civVehicles, true] call BIS_fnc_crewCount;
         _cargoSpace = _cargoSpace - 1;
 	    _vehObj setVehicleLock "LOCKED";
 	     while {_cargoSpace != 1} do { ///driver already exists

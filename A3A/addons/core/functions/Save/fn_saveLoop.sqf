@@ -233,7 +233,7 @@ _resourcesBackground = server getVariable "resourcesFIA";
 		if ((alive _friendX) and (!isPlayer _friendX)) then {
 			if (group _friendX in (hcAllGroups theBoss)) then {
 				_resourcesBackground = _resourcesBackground + (server getVariable [(_friendX getVariable "unitType"),0]) / 2;
-				_backpck = backpack _friendX;
+				private _backpck = backpack _friendX;
 				if (_backpck != "") then {
                     private _assemblesTo = getText (configFile/"CfgVehicles"/_backpck/"assembleInfo"/"assembleTo");
                     if (_backpck isNotEqualTo "") then {_resourcesBackground = _resourcesBackground + ([_assemblesTo] call A3A_fnc_vehiclePrice)/2};
@@ -245,7 +245,11 @@ _resourcesBackground = server getVariable "resourcesFIA";
 						if ((_veh isKindOf "StaticWeapon") or (driver _veh == _friendX)) then {
 							if (group _friendX in (hcAllGroups theBoss)) then {
 								_resourcesBackground = _resourcesBackground + ([_typeVehX] call A3A_fnc_vehiclePrice);
-								if (count attachedObjects _veh != 0) then {{_resourcesBackground = _resourcesBackground + ([typeOf _x] call A3A_fnc_vehiclePrice)} forEach attachedObjects _veh};
+								if (attachedObjects _veh isNotEqualTo []) then {
+									attachedObjects _veh apply {
+										_resourcesBackground = _resourcesBackground + ([typeOf _x] call A3A_fnc_vehiclePrice);
+									};
+								};
 							};
 						};
 					};
@@ -332,10 +336,9 @@ reverse _arrayEst;
 
 [] call SCRT_fnc_build_trimConstructions;
 
-_arrayConstructions = [];
+private _arrayConstructions = [];
 {
-	_positionX = position _x;
-	if ((alive _x) and !(surfaceIsWater _positionX) and !(isNull _x)) then {
+	if ((alive _x) and !(surfaceIsWater position _x) and !(isNull _x)) then {
 		_arrayConstructions pushBack [typeOf _x,getPosWorld _x,vectorUp _x, vectorDir _x];
 	};
 } forEach constructionsToSave;
@@ -343,9 +346,7 @@ _arrayConstructions = [];
 
 [] call A3A_fnc_arsenalManage;
 
-_jna_dataList = [];
-_jna_dataList = _jna_dataList + jna_dataList;
-["jna_dataList", _jna_dataList] call A3A_fnc_setStatVariable;
+["jna_dataList", +jna_dataList] call A3A_fnc_setStatVariable;
 
 _prestigeOPFOR = [];
 _prestigeBLUFOR = [];
@@ -362,7 +363,7 @@ _prestigeBLUFOR = [];
 
 _markersX = markersX - controlsX - watchpostsFIA - roadblocksFIA - aapostsFIA - atpostsFIA - hmgpostsFIA;
 _garrison = [];
-_wurzelGarrison = [];
+private _wurzelGarrison = [];
 
 {
 	_garrison pushBack [
@@ -384,14 +385,14 @@ _wurzelGarrison = [];
 ["wurzelGarrison", _wurzelGarrison] call A3A_fnc_setStatVariable;
 ["usesWurzelGarrison", true] call A3A_fnc_setStatVariable;
 
-_arrayMines = [];
+private _arrayMines = [];
 private _mineChance = 500 / (500 max count allMines);
 {
 	// randomly discard mines down to ~500 to avoid ballooning saves
 	if (random 1 > _mineChance) then { continue };
 	_typeMine = typeOf _x;
 	_posMine = getPos _x;
-	_dirMine = getDir _x;
+	private _dirMine = getDir _x;
 	_detected = [];
 	if (_x mineDetectedBy teamPlayer) then {
 		_detected pushBack teamPlayer
@@ -558,11 +559,11 @@ _dataX = [];
 ["killZones",_dataX] call A3A_fnc_setStatVariable;
 
 // Only save state of the hardcoded controls
-_controlsX = controlsX select {(sidesX getVariable [_x,sideUnknown] == teamPlayer) and (controlsX find _x < defaultControlIndex)};
+private _controlsX = controlsX select {(sidesX getVariable [_x,sideUnknown] == teamPlayer) and (controlsX find _x < defaultControlIndex)};
 ["controlsSDK",_controlsX] call A3A_fnc_setStatVariable;
 
 // fuel rework
-_fuelAmountleftArray = [];
+private _fuelAmountleftArray = [];
 {
 	if (A3A_hasACE) then {
 		private _keyPairsFuel = [position _x, [_x] call ace_refuel_fnc_getFuel];
@@ -596,7 +597,7 @@ if (_saveToNewNamespace) then { saveMissionProfileNamespace } else { saveProfile
 [CBA_EVENT_SERVER_GAME_SAVED, [_saveToNewNamespace, _serverID, _campaignID, _worldName, RETNIL(_oldCampaignID)]] call FUNCMAIN(triggerLocalEvent);
 
 savingServer = false;
-_saveHintText = [
+private _saveHintText = [
 	"<t size='1.5'>",FactionGet(reb,"name"),
 	" Assets:<br/><t color='#f0d498'>HR: ",
 	_hrBackground toFixed 0,

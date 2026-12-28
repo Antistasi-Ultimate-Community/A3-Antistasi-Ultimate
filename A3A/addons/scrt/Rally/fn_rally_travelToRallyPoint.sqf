@@ -53,7 +53,7 @@ while {_timePassed < _distanceX} do {
 };
 
 {
-    _unit = _x;
+    private _unit = _x;
     if ((!isPlayer _unit) || {_unit == player}) then {
         _unit allowDamage false;
         if (!(_unit getVariable ["incapacitated",false])) then {

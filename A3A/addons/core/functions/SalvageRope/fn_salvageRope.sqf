@@ -79,7 +79,7 @@ A3A_SR_stowRope = {
 A3A_SR_LoadSalvage = {
     params ["_vehicle", "_cargo"];
     [(localize "STR_antistasi_schat_loading_cargo")] remoteExec ["systemChat"];
-    _return = [_vehicle, _cargo] call A3A_Logistics_fnc_canLoad;
+    private _return = [_vehicle, _cargo] call A3A_Logistics_fnc_canLoad;
     if (_return isEqualType 0) exitWith {
         private _cargoName = getText (configOf _object >> "displayName");
         private _vehicleName = getText (configOf _vehicle >> "displayName");
@@ -90,7 +90,7 @@ A3A_SR_LoadSalvage = {
 
 //Attach action
 A3A_SR_canAttach = { //whitelisted objs (SalvageCrate) thats within 13m (finicky with low distance) and thats under water can be attached while the player has a rope
-    _cargo = cursorTarget;
+    private _cargo = cursorTarget;
     if (isNull _cargo) exitWith {false};
     if !(_cargo getVariable ["SalvageCrate", false]) exitWith {false}; //not whitelisted
     if ((getPosASLW _cargo#2)>0) exitWith {false}; //above water

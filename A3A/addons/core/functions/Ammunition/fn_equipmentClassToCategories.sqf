@@ -121,10 +121,6 @@ call {
         };
     };
 
-    if (_baseCategory isEqualTo "Handguns") exitWith {
-        private _config = configFile >> "CfgWeapons" >> _className;
-    };
-
     if (_basecategory isEqualTo "Vests") exitWith {
         if (getNumber (configFile >> "CfgWeapons" >> _className >> "ItemInfo" >> "HitpointsProtectionInfo" >> "Chest" >> "armor") > 5) then {
             _categories pushBack "ArmoredVests";

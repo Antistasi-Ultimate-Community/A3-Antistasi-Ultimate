@@ -128,8 +128,8 @@ private _ehID = addMissionEventHandler ["EachFrame", {
                 if (_x in _bombMags) then { _ammoCount = _ammoCount + getNumber (configFile >> "CfgMagazines" >> _x >> "count")}; //+ ((driver _plane) ammo _x) + ( gunner _plane ammo _x) ///something wrong with this ammo count
             } forEach (_plane getVariable "loadout");
             private _weaponState = weaponState [_plane, [-1], _x];
-            _weaponState2 = weaponState [_plane, [0], _x];
-            _weaponState3 = weaponState [_plane, [1], _x];
+            private _weaponState2 = weaponState [_plane, [0], _x];
+            private _weaponState3 = weaponState [_plane, [1], _x];
             /* if !(_gunner isEqualTo objNull) then {
             }; */
             for "_i" from 1 to _ammoCount do {
