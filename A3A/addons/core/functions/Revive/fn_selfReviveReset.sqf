@@ -17,7 +17,7 @@ params [["_instant", true]];
 if (!A3A_selfReviveMethods) exitWith {};
 
 if (!isNil "A3A_selfRevivePPHandle") then {
-    _handle = A3A_selfRevivePPHandle;
+    private _handle = A3A_selfRevivePPHandle;
     A3A_selfRevivePPHandle = nil;
     if (!_instant) then {
         _handle ppEffectAdjust [1, 1, 0,

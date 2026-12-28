@@ -63,7 +63,7 @@ private _helperID = addMissionEventHandler ["Draw3D",{
     if (canDraw) then {
         hintSilent str [_selectionsNames, _selectionsCoords, _vehicle];
         {
-            _name = _selectionsNames select _forEachIndex;
+            private _name = _selectionsNames select _forEachIndex;
             drawIcon3D [
                 "a3\ui_f\data\Map\Markers\Military\dot_ca.paa",
                 colour,

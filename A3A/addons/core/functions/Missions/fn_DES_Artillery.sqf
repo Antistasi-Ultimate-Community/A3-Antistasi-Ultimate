@@ -265,7 +265,7 @@ switch (true) do {
             _artilleryVeh removeEventHandler ["Fired", _firedEh];
         };
         [_artilleryVeh] call A3A_fnc_addArtilleryTrailEH;
-        _shellCount = round(random [2,4,7]);
+        private _shellCount = round(random [2,4,7]);
         sleep 1;
         _artilleryVeh doArtilleryFire [_targetPosition, _artilleryShellClass, _shellCount];
         sleep 60; //shelling...

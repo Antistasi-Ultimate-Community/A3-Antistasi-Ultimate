@@ -171,7 +171,7 @@ _mortarGroup setVariable ["Mortar", _mortar, true];
         {
             params ["_unit"];
             private _group = group _unit;
-            if({alive _x} count (units _group) == 0) then
+            if((units _group) findIf {alive _x} == -1) then
             {
                 ["TaskSucceeded", ["", format [localize "STR_notifiers_roving_mortar_crew_killed", A3A_faction_riv get "name"]]] remoteExec ["BIS_fnc_showNotification", teamPlayer];
                 [10, 60] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];

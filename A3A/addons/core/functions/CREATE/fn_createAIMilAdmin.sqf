@@ -143,7 +143,7 @@ if (_powCd == 0) then {
 		private _buildingPosIndex = selectRandom _powPositions;
 		private _buildingPosition = _buildingPositions select _buildingPosIndex;
 
-		_unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
 		_unit allowDamage false;
 		[_unit,true] remoteExec ["setCaptive",0,_unit];
 		_unit setCaptive true;
@@ -281,7 +281,7 @@ switch (true) do {
 
 waitUntil {sleep 1; (spawner getVariable _marker == 2)};
 
-{deleteVehicle _x} forEach (_soldiers select {alive _x});
+deleteVehicle(_soldiers select {alive _x});
 {deleteGroup _x} forEach _groups;
 
 {
@@ -305,8 +305,6 @@ if (count (units _grpPOW) != count _POWs) then {
 	garrison setVariable [_marker + "_powCD", time + 3600, true];
 };
 
-// {deleteVehicle _x} forEach _POWs;
-// deleteGroup _grpPOW;
 if (!isNil "_grpPOW") then {
 	[_grpPOW] spawn A3A_fnc_groupDespawner;
 };

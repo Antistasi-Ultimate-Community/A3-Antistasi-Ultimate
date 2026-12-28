@@ -342,13 +342,13 @@ private _timeOut = time + 1200;
 waitUntil { 
     sleep 5; 
     time > _timeOut || 
-    { {alive _x} count _vehicles == 0 || 
+    { _vehicles findIf {alive _x} == -1 || 
     {(call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D (getPos _crater) < 1400} == -1}
 }};
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
-{deleteVehicle _x} forEach _others;
+deleteVehicle _others;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

@@ -33,7 +33,7 @@ if (!areRivalsEnabled) exitWith {};
 if (!areRivalsDiscovered) exitWith {};
 if (areRivalsDefeated) exitWith {};
 
-_fn_convertMinutesToDecayRate =
+private _fn_convertMinutesToDecayRate =
 {
     params ["_points", "_minutes"];
     if(_minutes == 0) then

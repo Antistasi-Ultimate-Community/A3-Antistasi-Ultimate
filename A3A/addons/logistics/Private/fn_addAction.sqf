@@ -56,7 +56,7 @@ switch (_action) do {
             "(
                 (alive _target) &&
                 {(isNull objectParent _this) && (isNull attachedTo _target)} &&
-                {count nearestObjects[_target,['Air','LandVehicle','Ship'],10] > ([1,0] select(_target isKindOf 'ThingX'))}
+                {count nearestObjects[_target,['Air','LandVehicle','Ship'],10] > (parseNumber !(_target isKindOf 'ThingX'))}
             )",
             5
         ];
@@ -82,11 +82,11 @@ switch (_action) do {
             true,
             true,
             "",
-            "(
-                !((_target getVariable ['Cargo', []]) isEqualTo [])
-                and !(_target getVariable ['LoadingCargo', false])
-                and ((vehicle _this) isEqualTo _this)
-            )",
+            "
+                (isNull objectParent _this) &&
+                (_target getVariable['Cargo', []] isNotEqualTo []) &&
+                !(_target getVariable['LoadingCargo', false])
+            ",
             5
         ];
         _object setUserActionText [

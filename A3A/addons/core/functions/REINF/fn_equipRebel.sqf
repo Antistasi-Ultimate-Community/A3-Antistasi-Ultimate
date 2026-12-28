@@ -157,7 +157,9 @@ private _fnc_addSecondary = {
 
     if !((_typeTag in ["LAT", "AT", "AA"]) || (_typeTag == "Rifleman" && {random 20 < tierWar})) exitWith {}; 
     
-    private _weapon = if (isNil "_overrideClass") then {
+    private _weapon = if !(isNil "_overrideClass") then {
+        _overrideClass;
+    } else {
         private _rLaunchers = A3A_rebelGear get "RocketLaunchers";
         private _dLaunchers = _rLaunchers arrayIntersect AllDisposable;
         private _mLaunchersAT = A3A_rebelGear get "MissileLaunchersAT";
@@ -170,10 +172,8 @@ private _fnc_addSecondary = {
             ["AA", _mLaunchersAA]
         ];
         
-        if (_launcherPool get _typeTag isEqualTo []) exitWith {};
-        selectRandomWeighted (_launcherPool get _typeTag);
-    } else {
-        _overrideClass;
+        if (_launcherPool get _typeTag isEqualTo []) exitWith {[]};
+        selectRandomWeighted(_launcherPool get _typeTag);
     };
 
     if (isNil "_weapon" || {_weapon isEqualTo []}) exitWith {};

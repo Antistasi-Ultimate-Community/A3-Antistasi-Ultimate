@@ -146,7 +146,7 @@ private _fnc_pickRandomFromAProbablyNotInB = {
 //Pick a weapon for the crate. Pick carefully, unless in CHAOS MODE, in which case, we just pick totally at random.
 private _fnc_pickWeapon = {
 	private _category = selectRandomWeighted _weaponLootWeighting;
-	if (isNil "_category") exitWith {};
+	if (isNil "_category") exitWith { nil };
 
 	Verbose_1("Selected Weapon Category: %1",_category);
 	//Category is in format [allX, unlockedX];
@@ -189,8 +189,8 @@ if (_crateWepTypeMax != 0) then {
 			if (_loot in allShotguns) then { _magazines = [_magazines select 0] };		// prevent doomsday
 
 			for "_i" from 0 to _amount do {
-				_magazine = selectRandom _magazines;
-				_magAmount = if ((getText (configFile >> "CfgMagazines" >> _magazine >> "ammo") isKindOf "MissileBase")) then {
+				private _magazine = selectRandom _magazines;
+				private _magAmount = if ((getText (configFile >> "CfgMagazines" >> _magazine >> "ammo") isKindOf "MissileBase")) then {
 					floor random 3;
 				} else {
 					floor random [1,6,1]
@@ -227,6 +227,9 @@ if (_crateItemTypeMax != 0) then {
 		Verbose_2("Spawning %1 of %2",_amount,_loot);
 	};
 };
+
+private["_loot"];
+
 //Ammo Loot
 if (_crateAmmoTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateAmmoTypeMax do {
