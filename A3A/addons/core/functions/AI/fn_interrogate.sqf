@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_unit", "_player", "_actionID"];
 
 /*  The action of interrogating a surrendered unit.

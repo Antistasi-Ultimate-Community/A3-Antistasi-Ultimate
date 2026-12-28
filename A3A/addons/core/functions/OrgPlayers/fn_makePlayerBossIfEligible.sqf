@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_player"];
 
 Info_1("Attempting to make %1 the boss",name _player);

@@ -28,7 +28,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _fnc_endMission = {
     params ["_taskId", "_mrkDest", "_closestAdminMarker", ["_vip", objNull]];

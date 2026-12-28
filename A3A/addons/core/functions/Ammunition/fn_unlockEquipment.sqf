@@ -14,7 +14,6 @@
 		Array of categories for item
 **/
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_className", ["_noPublish", false], ["_dontAddToArsenal", false]];
 
 private _categories = _className call A3A_fnc_equipmentClassToCategories;

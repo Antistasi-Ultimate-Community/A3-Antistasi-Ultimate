@@ -25,7 +25,6 @@ Example:
 [Occupants, 50, 15] call A3A_fnc_addAggression;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params
 [

@@ -24,7 +24,7 @@ if (isNil "ABZ_saveLoop") then {
 	if (_withAU) then {
 		ABZ_saveStampLast = call ABZ_fnc_saveStamp;	// the save just restored
 		ABZ_saveEH = addMissionEventHandler ["EachFrame", { call ABZ_fnc_syncCommit }];
-		Info("[ABZ] Saving together with Antistasi's saves");
+		Info("Saving together with Antistasi's saves");
 	} else {
 		[] spawn {
 			while { true } do {

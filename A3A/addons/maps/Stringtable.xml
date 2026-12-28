@@ -74,6 +74,30 @@
             <Key ID="STR_antistasi_mission_info_Armavir_mapname_text">
                 <Original>Antistasi Ultimate - Armavir</Original>
             </Key>
+            <Key ID="STR_antistasi_mission_info_Bornholm_blurb_text">
+                <Original>A pack of old men in a job where people die young.</Original>
+                <French>Une bande de vieux dans un métier où l'on meurt jeune.</French>
+                <Russian>Там, где молодые умирают, в бой идут старики.</Russian>
+                <Korean>사람들이 젊어서 죽는 직업의 노인들.</Korean>
+                <Chinesesimp>一群老人从事英年早逝的工作。</Chinesesimp>
+                <Turkish>İnsanların genç öldüğü bir işte, bir avuç yaşlı adam.</Turkish>
+            </Key>
+            <Key ID="STR_antistasi_mission_info_Bornholm_mapname_short_text">
+                <Original>Antistasi Ultimate - Danish Delights</Original>
+                <French>Antistasi Ultimate - Délices Danois</French>
+                <Russian>Antistasi Ultimate - Датские деликатесы</Russian>
+                <Korean>안티스타시 얼티밋 - 덴마크의 진미</Korean>
+                <Chinesesimp>Antistasi Ultimate - 丹麦美食</Chinesesimp>
+                <Turkish>Antistasi Ultimate - Danimarka Lezzetleri</Turkish>
+            </Key>
+            <Key ID="STR_antistasi_mission_info_Bornholm_mapname_text">
+                <Original>Antistasi Ultimate - Danish Delights</Original>
+                <French>Antistasi Ultimate - Délices Danois</French>
+                <Russian>Antistasi Ultimate - Датские деликатесы</Russian>
+                <Korean>안티스타시 얼티밋 - 덴마크의 진미</Korean>
+                <Chinesesimp>Antistasi Ultimate - 丹麦美食</Chinesesimp>
+                <Turkish>Antistasi Ultimate - Danimarka Lezzetleri</Turkish>
+            </Key>
             <Key ID="STR_antistasi_mission_info_Greensea_blurb_text">
                 <Original>Whether we wanted it or not, we stepped into a war with occupants and invaders in the Green Sea.</Original>
                 <French>Que nous l'ayons voulu ou non, nous sommes entrés dans une guerre avec les occupants et les envahisseurs de la mer Verte.</French>

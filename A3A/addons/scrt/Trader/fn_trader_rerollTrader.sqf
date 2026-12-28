@@ -9,7 +9,6 @@
 // 	How to use: 
 // 	[] spawn SCRT_fnc_trader_rerollTrader;
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (disableTrader) exitWith {};
 

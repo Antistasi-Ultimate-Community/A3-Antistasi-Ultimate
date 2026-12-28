@@ -24,7 +24,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [
     "_group",
     ["_minimumRadius", 20], 

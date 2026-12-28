@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #define OccAndInv(VEH) (FactionGet(occ,VEH) + FactionGet(inv,VEH))
 
 private _veh = cursorTarget;

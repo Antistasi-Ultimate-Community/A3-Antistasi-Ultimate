@@ -14,8 +14,8 @@ while { true } do {
 	sleep 20;
 	isNil { ABZ_crates = ABZ_crates select { !isNull _x } };	// atomic: a crate bought meanwhile is never dropped
 	isNil { call ABZ_fnc_runCheck };
-	private _on = missionNamespace getVariable ["ABZ_seizure", true];
-	private _ticks = 1 max ceil ((missionNamespace getVariable ["ABZ_seizureSeconds", 60]) / 20);
+	private _on = missionNamespace getVariable [QGVAR(seizure), true];
+	private _ticks = 1 max ceil ((missionNamespace getVariable [QGVAR(seizureSeconds), 60]) / 20);
 
 	{
 		private _c = _x;
@@ -32,7 +32,7 @@ while { true } do {
 				isNil { [_runId, localize "STR_A3U_Bazaar_Runs_LostWithVehicle"] call ABZ_fnc_runFail };
 			} else {
 				["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_RunLostWithVehicle", _n, _name]]] call CBA_fnc_globalEvent;
-				Info_3("[ABZ] Crate of %1x %2 destroyed with vehicle %3",_n,_cls,typeOf _carrier);
+				Info_3("Crate of %1x %2 destroyed with vehicle %3",_n,_cls,typeOf _carrier);
 				isNil { [_c] call ABZ_fnc_crateRemove };
 			};
 			continue;
@@ -75,7 +75,7 @@ while { true } do {
 				isNil { [_runId, format [localize "STR_A3U_Bazaar_Runs_Seized", [_pos] call ABZ_fnc_townName]] call ABZ_fnc_runFail };
 			} else {
 				["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_RunSeized", _n, _name, [_pos] call ABZ_fnc_townName]]] call CBA_fnc_globalEvent;
-				Info_3("[ABZ] Crate of %1x %2 seized at %3",_n,_cls,_pos);
+				Info_3("Crate of %1x %2 seized at %3",_n,_cls,_pos);
 				isNil { [_c] call ABZ_fnc_crateRemove };
 			};
 		};

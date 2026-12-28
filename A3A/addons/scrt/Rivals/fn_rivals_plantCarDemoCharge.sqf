@@ -18,7 +18,6 @@ Example:
 [_vehicle] call SCRT_fnc_rivals_plantCarDemoCharge;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params [["_vehicleToCharge", objNull], ["_proximityChance", 40]];
 

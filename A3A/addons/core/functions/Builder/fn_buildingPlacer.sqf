@@ -22,7 +22,6 @@ Example:
 #endif
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 #include "\a3\ui_f\hpp\definedikcodes.inc"
 #include "placerDefines.hpp"

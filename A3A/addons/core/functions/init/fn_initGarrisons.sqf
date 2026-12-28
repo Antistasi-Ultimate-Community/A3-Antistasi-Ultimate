@@ -1,6 +1,5 @@
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("InitGarrisons started");
 
 // This function is now only called for a new game

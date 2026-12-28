@@ -25,5 +25,5 @@ if (_p > -1) then {
 	["ABZ_notify", [format ["RUN %1: %2.", ["FAILED", "CALLED OFF"] select _quiet, _reason]], _pl] call CBA_fnc_targetEvent;
 	["ABZ_runMark", [[], ""], _pl] call CBA_fnc_targetEvent;
 };
-Info_3("[ABZ] Smuggling run #%1 (%2) ended: %3",_runId,_owner,_reason);
+Info_3("Smuggling run #%1 (%2) ended: %3",_runId,_owner,_reason);
 call ABZ_fnc_queueSave;

@@ -28,7 +28,6 @@ License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Comm
 */
 params ["_UID","_timeTotal"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 _timeTotal = 5*(floor (_timeTotal/5)); // Rounds up so the loop lines up.
 private _sentenceEndTime = (floor serverTime) + _timeTotal;

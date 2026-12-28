@@ -13,7 +13,6 @@ if (!isServer and hasInterface) exitWith{};
 
 private _missionOrigin = _this select 0;
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_missionOrigin"];
 
