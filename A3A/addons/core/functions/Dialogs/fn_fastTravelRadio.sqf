@@ -92,7 +92,7 @@ if (_quickMarker != "") then {
 	onMapSingleClick "positionTel = _pos; true";
 };
 
-waitUntil {sleep 1; (positionTel isNotEqualTo []) or {not visibleMap}};
+waitUntil [{positionTel isNotEqualTo [] || {!visibleMap}}, -1, 1];
 onMapSingleClick "";
 
 private _positionTel = positionTel;
@@ -176,7 +176,6 @@ if (_positionTel distance getMarkerPos _base > 500) exitWith {
 
 private _positionX = [getMarkerPos _base, 10, random 360] call BIS_Fnc_relPos;
 private _distanceX = round (((position _boss) distance _positionX)/200);
-private _forcedX = false;
 
 if (!_esHC) then {
 	disableUserInput true; 
@@ -201,6 +200,18 @@ if (_checkForPlayer and !_isValidTargetLocation) exitWith {
 
 private _movedUnits = units _groupX;
 private _ftUnits = [];
+
+private _destination = +_positionX; // _positionX gets moved by the units on foot
+private _roads = [_destination nearRoads 200, [_destination], {_x distance2D _input0}, "ASCEND"] call BIS_fnc_sortBy;
+private _positions = _roads apply {getPosATL _x};
+
+// fallback positions if no roads; I'm aware it's gross
+for "_distance" from 10 to 150 step 10 do {
+	for "_bearing" from 0 to 330 step 30 do {
+		_positions pushBack (_destination getPos [_distance, _bearing]);
+	};
+};
+
 {
 	private _unit = _x;
 	if (isPlayer _unit && {_unit isNotEqualTo player}) then { continue };
@@ -211,10 +222,14 @@ private _ftUnits = [];
 	private _vehicle = objectParent _unit;
 	if (!isNull _vehicle) then {
 		if (driver _vehicle isEqualTo _unit) then {
-			private _pos = ([_positionX, typeOf _vehicle, 100] call SCRT_fnc_common_findSafePositionForVehicle) select 0;
-			if (isNil "_pos" || {_pos isEqualTo []}) exitWith {
+			private _pos = [];
+			private _posIndex = _positions findIf {!surfaceIsWater _x && { _pos = _x findEmptyPosition [0, 10, typeOf _vehicle]; _pos isNotEqualTo [] }};
+			if (_posIndex isEqualTo -1) exitWith {
 				[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_no_empty_position"] call SCRT_fnc_misc_deniedHint
 			};
+			_positions deleteAt _posIndex;
+			_vehicle allowDamage false;
+			[_vehicle, [0,0,0]] remoteExecCall ["setVelocity", _vehicle];
 			_vehicle setPos _pos;
 		};
 		if ((_vehicle isKindOf "StaticWeapon") and (!isPlayer (leader _unit))) then {
@@ -242,14 +257,14 @@ if (!_esHC) then {
 	[localize "STR_A3A_Dialogs_fast_travel_header", format [localize "STR_A3A_Dialogs_fast_travel_arrived_hc",groupId _groupX]] call A3A_fnc_customHint;
 };
 
-if (_forcedX) then {
-	forcedSpawn deleteAt (forcedSpawn find _base);
-};
-
 if (!_esHC) then { HIDEMAP() };
 
 [{
-	_this apply { _x allowDamage true };
+	_this apply {
+		_x allowDamage true;
+		private _vehicle = objectParent _x;
+		if (!isNull _vehicle) then {_vehicle allowDamage true};
+	};
 	['off'] call SCRT_fnc_ui_toggleMenuBlur;
 }, _ftUnits, 5] call CBA_fnc_waitAndExecute;
 
