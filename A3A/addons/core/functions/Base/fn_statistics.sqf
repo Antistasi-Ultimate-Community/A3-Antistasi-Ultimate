@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!hasInterface) exitWith {};
 #ifdef UseDoomGUI
     if (true) exitWith { ERROR("Disabled due to UseDoomGUI Switch.") };

@@ -6,12 +6,13 @@
 // runInfo = [offer, myRun]:
 //   offer  [destId, destName, destTown, km, payout, minutes, enemy %] or []
 //   myRun  [runId, destId, destName, destTown, secsLeft, payout, srcTown] or []
+#include "..\script_component.hpp"
 params [["_e", [], [[]]], ["_player", objNull, [objNull]]];
 [_e] call ABZ_fnc_entryPad;
 
 private _offer = [];
 private _o = _e select 13;
-if (_o isNotEqualTo [] && {missionNamespace getVariable ["ABZ_runsEnabled", true]} && {call ABZ_fnc_isAntistasi}) then {
+if (_o isNotEqualTo [] && {missionNamespace getVariable [QGVAR(runsEnabled), true]} && {call ABZ_fnc_isAntistasi}) then {
 	_o params ["_destId", "_pay", "_secs", "_km", "_enemy"];
 	private _d = [_destId] call ABZ_fnc_vendorEntry;
 	if (_d isNotEqualTo [] && {(_d select 9) == "ok"}) then {

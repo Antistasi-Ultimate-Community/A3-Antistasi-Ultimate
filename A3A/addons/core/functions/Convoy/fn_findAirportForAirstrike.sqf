@@ -10,7 +10,6 @@ params ["_destination", ["_side", sideUnknown]];
 *   _airport : MARKER; the best suited airport, "" if none found
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _airport = "";
 
 //Assuming _destination is a pos

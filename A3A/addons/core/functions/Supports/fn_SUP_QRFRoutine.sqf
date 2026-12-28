@@ -17,7 +17,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_supportName", "_side", "_resPool", "_sleepTime", "_targPos", "_base", "_qrfType", "_vehCount", "_attackCount", "_estResources"];
 

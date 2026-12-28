@@ -9,7 +9,6 @@ Arguments:
     <SCALAR> Amount of information to reveal to rebels, 0-1
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug_1("CASRoutine called with %1",_this);
 

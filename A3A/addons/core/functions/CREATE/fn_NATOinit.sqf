@@ -10,7 +10,6 @@
 
 params ["_unit", ["_marker", ""], "_isSpawner", "_resPool"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //TODO we may want to rename that file to AIinit or something
 if ((isNil "_unit") || (isNull _unit)) exitWith

@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 #include "placerDefines.hpp"
-FIX_LINE_NUMBERS()
 
 /*
 Author: [Killerswin2]

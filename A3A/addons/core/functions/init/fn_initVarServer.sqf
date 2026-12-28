@@ -5,7 +5,6 @@
  */
 scriptName "initVarServer.sqf";
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("initVarServer started");
 
 params ["_saveData"];
@@ -292,7 +291,6 @@ if (A3A_hasTFAR) then
 	{
 		[] spawn {
             #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 			waitUntil {sleep 1; !isNil "TF_server_addon_version"};
             Info("Initializing TFAR settings");
 			["TF_no_auto_long_range_radio", true, true,"mission"] call CBA_settings_fnc_set;						//set to false and players will spawn with LR radio.
@@ -552,7 +550,7 @@ private _vehicleResourceCosts = createHashMap;
 { _vehicleResourceCosts set [_x, 70] } forEach FactionGet(all,"vehiclesHelisLight") + FactionGet(all,"vehiclesAirPatrol");
 { _vehicleResourceCosts set [_x, 100] } forEach FactionGet(all,"vehiclesHelisTransport");
 { _vehicleResourceCosts set [_x, 130] } forEach FactionGet(all,"vehiclesHelisLightAttack") + FactionGet(all,"vehiclesPlanesTransport");
-{ _vehicleResourceCosts set [_x, 150] } forEach FactionGet(all,"uavsAttack");
+{ _vehicleResourceCosts set [_x, 150] } forEach FactionGet(all,"vehiclesUAVs");
 { _vehicleResourceCosts set [_x, 250] } forEach FactionGet(all,"vehiclesPlanesCAS") + FactionGet(all,"vehiclesPlanesAA");
 { _vehicleResourceCosts set [_x, 250] } forEach FactionGet(all,"vehiclesHelisAttack");
 { _vehicleResourceCosts set [_x, 250] } forEach FactionGet(all,"vehiclesPlanesLargeCAS") + FactionGet(all,"vehiclesPlanesLargeAA");

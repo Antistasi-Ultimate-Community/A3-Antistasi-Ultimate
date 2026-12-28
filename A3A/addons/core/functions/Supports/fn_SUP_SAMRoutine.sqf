@@ -11,7 +11,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_suppData", "_launcher", "_group", "_delay", "_reveal"];
 _suppData params ["_supportName", "_side", "_suppType", "_center", "_radius", "_suppTarget"];

@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #define JAM_RADIUS 1000
 #define JAM_STRENGTH 49
 

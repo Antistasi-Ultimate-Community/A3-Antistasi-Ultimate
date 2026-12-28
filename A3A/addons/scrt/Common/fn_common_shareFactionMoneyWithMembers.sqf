@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 private _resourcesFIA = server getVariable ["resourcesFIA", 0];
 

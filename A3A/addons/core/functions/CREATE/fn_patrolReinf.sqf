@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_mrkDest", "_mrkOrigin", "_numTroops", "_side"];
 private _faction = Faction(_side);

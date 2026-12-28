@@ -9,7 +9,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_plane", "_target", "_supportName"];
 Debug_1("%1 has started gun run",_supportName);

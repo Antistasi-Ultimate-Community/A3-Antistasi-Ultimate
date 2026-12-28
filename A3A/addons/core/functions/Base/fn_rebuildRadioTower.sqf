@@ -1,7 +1,6 @@
 // Repairs a radio tower.
 // Parameter should be present in antennasDead array
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer) exitWith { Error("Server-only function miscalled") };
 
 params ["_antenna"];

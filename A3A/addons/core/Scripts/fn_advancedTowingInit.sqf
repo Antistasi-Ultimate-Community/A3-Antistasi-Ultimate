@@ -10,7 +10,6 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if ((missionNamespace getVariable ["A3U_setting_enableAdvancedTowing", true]) isEqualTo false) exitWith {Info("Skipped loading advanced towing")};
 
@@ -379,8 +378,9 @@ SA_Attach_Tow_Ropes = {
 
 				_vehicle addEventHandler ["RopeBreak", {
 					params ["_vehicle", "_rope", "_cargo"];
+					_vehicle removeEventHandler ["RopeBreak", _thisEventHandler];
+					if (isNull _cargo) exitWith {};
 					[_cargo, false] remoteExec ["lockDriver", _cargo];
-					_cargo removeEventHandler ["RopeBreak", _thisEventHandler];
 				}];
 			} else {
 				private _helper = "Land_Can_V2_F" createVehicle position _cargo;

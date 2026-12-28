@@ -14,7 +14,6 @@
 #include "defineCommon.inc"
 
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 
 #define FADE_DELAY	0.15

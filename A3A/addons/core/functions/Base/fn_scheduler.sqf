@@ -1,7 +1,6 @@
 if (!isServer) exitWith {};
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_params", "_function"];
 Info_2("Scheduled function: %1, Function params: %2",_function,_params);
