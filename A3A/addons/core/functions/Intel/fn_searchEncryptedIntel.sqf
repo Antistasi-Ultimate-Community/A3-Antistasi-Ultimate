@@ -77,9 +77,8 @@ while {_pointSum <= _neededPoints} do {
     if({[_x] call A3A_fnc_canFight} count _playerList == 0) exitWith
     {
         _pointSum = 0;
-        {
-            [petros,"hint",localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec ["A3A_fnc_commsMP",_x]
-        } forEach ([50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits);
+        private _targets = [50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits;
+        [petros, "hint", localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
     };
 
     //action not needed, random chance increasing over time to add a action to do

@@ -161,7 +161,7 @@ if(hasInterface)then{
         [] spawn {
             disableSerialization;
             private _type = uiNamespace getVariable ["jn_type",""];
-            _veh = vehicle player;
+            private _veh = vehicle player;
 
             switch (true) do {
                 case (uiNamespace getVariable ["isLoadoutArsenal", false]): {
@@ -182,7 +182,7 @@ if(hasInterface)then{
 
 	//add close event
     [missionNamespace, "arsenalClosed", {
-        _type = uiNamespace getVariable ["jn_type",""];
+        private _type = uiNamespace getVariable ["jn_type",""];
 
         if(_type isEqualTo "arsenal")then{
             [clientOwner] remoteExecCall ["jn_fnc_arsenal_requestClose",2];

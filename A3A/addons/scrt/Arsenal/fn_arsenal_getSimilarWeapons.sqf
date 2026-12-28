@@ -27,15 +27,15 @@ private _baseInputClassesMap = createHashMap;
 	private _item = _x select 0;
 	private _quantity = _x select 1;
 
-	_baseConfig = inheritsFrom (configFile >> "CfgWeapons" >> _item);
-	_cfgName = configName _baseConfig;
+	private _baseConfig = inheritsFrom (configFile >> "CfgWeapons" >> _item);
+	private _cfgName = configName _baseConfig;
 
 	if (_cfgName in BLACKLISTED_CLASSES) then {
 		continue;
 	};
 
 	private _similarClassnames = _weaponConfigs select {
-		_weaponConfig = inheritsFrom (configFile >> "CfgWeapons" >> _x);
+		private _weaponConfig = inheritsFrom (configFile >> "CfgWeapons" >> _x);
 		configName _weaponConfig == _cfgName
 	};
 
@@ -98,7 +98,7 @@ private _result = [];
 
 //remove duplicates
 {
-	_item = _x select 0;
+	private _item = _x select 0;
 	_weapons deleteAt (_weapons findIf {(_x select 0) == _item});
 } forEach _result;
 

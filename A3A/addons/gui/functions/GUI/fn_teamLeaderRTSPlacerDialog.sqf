@@ -66,7 +66,7 @@ switch (_mode) do
                 ["_price", 0, [0]],
                 ["_editorPreview", nil, [""]],
                 ["_model", nil, [""]]
-            ]) exitWith {};
+            ]) exitWith {[controlNull]};
             private _subMenuItems = param[5, nil, [[]]];
     
             private _itemXpos = (4 + (4 + _itemWidth) * (_itemIndex % _itemsPerRow)) * GRID_W;
@@ -124,7 +124,7 @@ switch (_mode) do
         if (_createBackButton) then {
             _itemIndex = _itemIndex + 1;
             ([format["<<< %1", localize "STR_antistasi_dialogs_build_button_no_text"], "", 0, "#(rgb,8,8,3)color(0,0,0,1)", "", []] call _buildMeATile) params["_button"];
-            _button ctrlAddEventHandler ["ButtonClick", {
+            _button ctrlAddEventHandler["ButtonClick", {
                 params["_control"];
 
                 // Stack underflow

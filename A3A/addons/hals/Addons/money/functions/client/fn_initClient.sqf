@@ -34,7 +34,7 @@ player addEventHandler ["Take", {
 
 // Display money in the player's inventory
 player addEventHandler ["InventoryOpened", {
-	_h = [] spawn {
+	[] spawn {
 		disableSerialization;
 		waitUntil {!isNull findDisplay 602};
 		
@@ -42,10 +42,10 @@ player addEventHandler ["InventoryOpened", {
 			uiNamespace setVariable ["HALs_InventoryMoneyInfo", (findDisplay 602) ctrlCreate ["RscStructuredText", 12365]];
 		};
 		
-		_ctrl = uiNamespace getVariable ["HALs_InventoryMoneyInfo", controlNull];
+		private _ctrl = uiNamespace getVariable ["HALs_InventoryMoneyInfo", controlNull];
 		if (!isNull _ctrl) then {
 			ctrlPosition (findDisplay 602 displayCtrl 2) params ["_x", "_y", "", "_h"];
-			_w = ctrlPosition (findDisplay 602 displayCtrl 111) param [2, 0];
+			private _w = ctrlPosition (findDisplay 602 displayCtrl 111) param [2, 0];
 			_ctrl ctrlSetPosition [_x - _w, _y, _w, _h];
 			_ctrl ctrlCommit 0;
 			_ctrl ctrlShow true;

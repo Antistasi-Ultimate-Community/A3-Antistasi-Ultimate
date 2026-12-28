@@ -37,12 +37,12 @@ if(_releasePaycheck > 0) then {
     [_playerX,_releasePaycheck] spawn {
         params ["_playerX", "_releasePaycheck"];
 
-        _timeOut = time + 120;
+        private _timeOut = time + 120;
         waitUntil { time > _timeOut; };
 
         _playerX setVariable ["moneyX", ((_playerX getVariable ["moneyX", 0]) + _releasePaycheck) max 0, true];
-        _nickname = name _playerX;
-        _textX = format [
+        private _nickname = name _playerX;
+        private _textX = format [
             localize "STR_comms_mp_prisoner_release",
             _nickname,  
             _releasePaycheck,
