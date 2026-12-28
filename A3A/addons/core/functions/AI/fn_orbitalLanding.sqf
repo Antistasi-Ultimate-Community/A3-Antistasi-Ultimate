@@ -11,8 +11,8 @@ params ["_pod", "_groupX", "_positionX", "_posOrigin"/* , "_crew" */];
 ///After landing, reg. behaviour for the troops.
 ///Maybe add a check if units in the groop somehow managed to land far apart, split the group(to avoid stupid behaviour like running towards one enother), after some time check if they are near each other, if so rejoin group.
 
-_dist = 1 + random 100;
-_landpos = _positionX getPos [_dist,random 360];
+private _dist = 1 + random 100;
+private _landpos = _positionX getPos [_dist,random 360];
 {
 	_x allowDamage false;
 
@@ -50,8 +50,8 @@ if (_podseats != 1) then {
 	[_pod] call SCRT_fnc_effect_orbitalDropEffect;
 	_pod setVelocity [0,0,-1];
 
-	_bomb = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
-	_bomb setPosWorld (position _pod); 
+	private _bomb = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
+	_bomb setPosWorld getPosASL _pod; 
 	_bomb setDamage 1;
 
 	sleep 0.2;

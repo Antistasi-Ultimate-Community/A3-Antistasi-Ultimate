@@ -25,7 +25,7 @@ private _laser = objNull;
 private _spawnPos = markerPos _airport vectorAdd [0,0,300];
 private _uav = createVehicle [_planeType, _spawnPos, [], 0, "FLY"];
 [_side, _uav] call A3A_fnc_createVehicleCrew;
-_groupVeh = group driver _uav;
+private _groupVeh = group driver _uav;
 { [_x, nil, false, _resPool] call A3A_fnc_NATOinit } forEach (crew _uav);           // arguable
 [-10 * count units _groupVeh, _side, _resPool] call A3A_fnc_addEnemyResources;
 [_uav, _side, _resPool] call A3A_fnc_AIVEHinit;
@@ -57,7 +57,7 @@ _uav addEventHandler ["Fired", {
 		};
 #endif
 
-_wp = _groupVeh addWaypoint [_suppCenter, 0];
+private _wp = _groupVeh addWaypoint [_suppCenter, 0];
 _wp setWaypointBehaviour "AWARE";
 _wp setWaypointType "LOITER";
 _wp setWaypointLoiterType "CIRCLE_L";
@@ -115,7 +115,7 @@ while {time < _timeout && canMove _uav} do
     private _allEnemies = (units teamPlayer + units _enemySide) inAreaArray [_suppCenter, 500, 500];
     private _spottedEnemies = [];
     for "_i" from 0 to 3 do {
-        if (count _allEnemies == 0) exitWith {};
+        if (_allEnemies isEqualTo []) exitWith {};
         private _index = floor random (count _allEnemies);
         _spottedEnemies pushBack (_allEnemies # _index);
         _allEnemies deleteAt _index;
@@ -184,6 +184,6 @@ if (canMove _uav) then
     private _timeout = time + (_uav distance2D _spawnPos) / 20;
     waitUntil { sleep 2; (currentWaypoint _groupVeh != 0) or (time > _timeout) };
     if (time > _timeout) exitWith {};
-    { deleteVehicle _x } forEach (units _groupVeh);
+    deleteVehicle(units _groupVeh);
     deleteVehicle _uav;
 };

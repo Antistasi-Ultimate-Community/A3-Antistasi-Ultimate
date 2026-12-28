@@ -29,11 +29,8 @@ private _planeType = selectRandom (Faction(_side) get "uavsAttack");
 private _aggro = [aggressionInvaders, aggressionOccupants] select (_side == Occupants);
 if (_delay < 0) then { _delay = (0.5 + random 1) * (300 - 15*tierWar - 1*_aggro) };
 
-// Well, it does actually hit
-private _targArray = [];
 if (_target isEqualType objNull and {!isNull _target}) then {
     A3A_supportStrikes pushBack [_side, "TARGET", _target, time + 1200, 1200, 200];
-    _targArray = [_target, _targPos];
 };
 
 // name, side, suppType, center, radius, targets

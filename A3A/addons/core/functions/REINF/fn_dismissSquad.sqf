@@ -18,7 +18,7 @@ private _leave = false;
 
 if (_leave) exitWith {[localize "STR_generic_dismiss_squads", localize "STR_A3A_reinf_dismiss_squad_no_special_squads"] call A3A_fnc_customHint;};
 
-_pos = getMarkerPos respawnTeamPlayer;
+private _pos = getMarkerPos respawnTeamPlayer;
 
 {
 	theBoss sideChat format [localize "STR_chats_send_back_to_base", _x,name petros];
@@ -43,7 +43,7 @@ private _assignedVehicles =	[];
 			{
 				_assignedVehicles pushBackUnique (assignedVehicle _x);
 			};
-			_backpck = backpack _x;
+			private _backpck = backpack _x;
 			if (_backpck != "") then
 			{
                 private _assemblesTo = getText (configFile/"CfgVehicles"/_backpck/"assembleInfo"/"assembleTo");
@@ -79,4 +79,4 @@ private _assignedVehicles =	[];
 	};
 } forEach _assignedVehicles;
 
-_nul = [_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
+[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];

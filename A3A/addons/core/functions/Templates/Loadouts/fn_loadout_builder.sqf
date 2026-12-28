@@ -1,3 +1,4 @@
+#pragma hemtt ignore_variables ["_primaryPrimaryMags","_primarySecondaryMags","_handgunPrimaryMags","_handgunSecondaryMags","_launcherPrimaryMags","_launcherSecondaryMags"]
 /*
     File: fn_loadout_build.sqf
     Author: Spoffy

@@ -18,8 +18,7 @@ params [
 ];
 
 private _scriptName = if (isNil "_fnc_scriptName") then {""} else {_fnc_scriptName};
-private _log = profileName + "/" + _scriptName;
-_log = if (_line > -1) then {format ["%1(%2)", _scriptName, _line]} else {_scriptName};
+private _log = if (_line > -1) then {format ["%1(%2)", _scriptName, _line]} else {_scriptName};
 
 if (count _log > 0) then {
 	diag_log format ["[%1]: %2", _log, _msg];

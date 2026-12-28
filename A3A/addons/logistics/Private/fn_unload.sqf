@@ -171,7 +171,7 @@ if (isNull _cargo || isNull _vehicle) exitWith {};//vehicle or cargo deleted
 [_vehicle, false, [_seats, _turrets]] remoteExec ["A3A_Logistics_fnc_toggleLock", 0, "A3A_Logistics_toggleLock" + _objStringVehicle];
 
 if (_isLootcrate) then {
-    [{ alive _this && { _this allowDamage true } }, _cargo, 10] call CBA_fnc_waitAndExecute;
+    [{ _this allowDamage true }, _cargo, 10] call CBA_fnc_waitAndExecute;
 };
 
 //update list

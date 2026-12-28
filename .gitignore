@@ -1,3 +1,4 @@
+# dot-files, backups
 .vscode/
 .exclude/
 .github/*
@@ -12,6 +13,9 @@ A3A/addons/a3ovg/
 *.png
 *.blend1
 AntistasiBuilder.cfg
+
+# HEMTT local build flag
+A3A/.local
 
 #Ignore mission files that have been copied to A3-Antistasi
 A3-Antistasi/description.ext

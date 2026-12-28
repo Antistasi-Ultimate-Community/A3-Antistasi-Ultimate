@@ -14,6 +14,6 @@
 if(!isServer)exitWith{};
 params ["_clientOwner"];
 
-_temp = server getVariable ["jna_playersInArsenal",[]];
+private _temp = server getVariable ["jna_playersInArsenal",[]];
 _temp = _temp - [_clientOwner];
 server setVariable ["jna_playersInArsenal",_temp,true];

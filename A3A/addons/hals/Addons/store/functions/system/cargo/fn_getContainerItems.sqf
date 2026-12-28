@@ -39,11 +39,11 @@ if (_weapons isNotEqualTo []) then {
 };
 
 private _items = getItemCargo _container;
-if (count _items > 0) then {
+if (_items isNotEqualTo []) then {
     {
         private _amt  = (_items select 1) select _forEachIndex;
 
-        for [{private _i = 0}, {_i < _amt}, {_i = _i + 1}] do {
+        for "_i" from 0 to (_amt - 1) do {
             _containerItems pushBack _x;
         };
     } forEach (_items select 0);
