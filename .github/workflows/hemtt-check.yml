@@ -14,7 +14,6 @@ jobs:
   check:
     if: |
       github.event.pull_request.draft == false &&
-      contains(github.event.pull_request.labels.*.name, 'infrastructure') == false &&
       contains(github.event.pull_request.labels.*.name, 'documentation') == false &&
       contains(github.event.pull_request.labels.*.name, 'skip-checks') == false &&
       contains(github.event.pull_request.labels.*.name, 'not-now') == false
@@ -23,7 +22,6 @@ jobs:
     permissions:
       contents: read
     outputs:
-      exit_code: ${{ steps.hemtt.outputs.exit_code }}
       output: ${{ steps.hemtt.outputs.output }}
     steps:
       - name: Checkout wrapper and baseline from target branch # So they can't be changed by the PR itself to mask errors
@@ -59,7 +57,7 @@ jobs:
       - name: Setup HEMTT
         uses: arma-actions/hemtt@v1
         with:
-          version: 'v1.24.0'
+          version: 'v1.25.0'
           annotate: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -68,20 +66,19 @@ jobs:
         id: hemtt
         shell: pwsh
         run: |
-          .\base\Tools\hemtt-check.ps1 -ProjectPath .\pr\A3A -BaselinePath .\base\A3A\.hemtt\baseline.txt *>&1 |
-            Tee-Object -FilePath "$env:RUNNER_TEMP\hemtt-check.txt"
-          "exit_code=$LASTEXITCODE" >> $env:GITHUB_OUTPUT
-          $output = Get-Content "$env:RUNNER_TEMP\hemtt-check.txt" -Raw
-          if ($output.Length -gt 60000) { $output = $output.Substring(0, 60000) + "`n... output truncated, see the workflow log." }
+          $reportDirectory = Join-Path $env:RUNNER_TEMP 'hemtt-check'
+          .\base\Tools\hemtt-check.ps1 -Exclude @() -ProjectPath .\pr\A3A -BaselinePath .\base\A3A\.hemtt\baseline.json `
+            -ReportDirectory $reportDirectory
+          $exitCode = $LASTEXITCODE
+          $output = Get-Content -LiteralPath (Join-Path $reportDirectory 'hemtt-output.txt') -Raw
+          # Keep the encoded job output small enough to pass as an environment variable.
+          if ($output.Length -gt 250) { $output = $output.Substring(0, 250) + "`n... output truncated, see the workflow log." }
           # Base64 keeps PR-controlled text from injecting extra step outputs.
           "output=$([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($output)))" >> $env:GITHUB_OUTPUT
-          "## HEMTT check`n`n" + '````text' + "`n$output`n" + '````' >> $env:GITHUB_STEP_SUMMARY
-          exit 0
-
-      - name: Fail on HEMTT errors
-        if: steps.hemtt.outputs.exit_code != '0'
-        shell: pwsh
-        run: exit 1
+          $longest = ([regex]::Matches($output, '`+') | Measure-Object -Property Length -Maximum).Maximum
+          $fence = '`' * [Math]::Max(3, ($longest + 1))
+          "## HEMTT check (exit code $exitCode)`n`n${fence}text`n$output`n$fence" >> $env:GITHUB_STEP_SUMMARY
+          exit $exitCode
 
   comment:
     needs: check
