@@ -27,7 +27,6 @@ for "_i" from 1 to 1000 do {
 
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params [
     ["_player",objNull,[objNull]],

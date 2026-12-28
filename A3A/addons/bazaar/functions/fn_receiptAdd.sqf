@@ -3,8 +3,9 @@
 // full price paid. Receipt: [trader id, class, qty left, unit price,
 // expires (server time), paid by the war chest, already unlimited when bought]
 // [player, trader id, class, qty, unit price]
+#include "..\script_component.hpp"
 params [["_player", objNull, [objNull]], ["_id", -1, [0]], ["_class", "", [""]], ["_qty", 0, [0]], ["_price", 0, [0]]];
-private _win = missionNamespace getVariable ["ABZ_buyBackSeconds", 60];
+private _win = missionNamespace getVariable [QGVAR(buyBackSeconds), 60];
 if (isNull _player || {_class == ""} || {_qty <= 0} || {_price <= 0} || {!(_win isEqualType 0)} || {_win <= 0}) exitWith {};
 private _uid = getPlayerUID _player;
 if (_uid == "") exitWith {};

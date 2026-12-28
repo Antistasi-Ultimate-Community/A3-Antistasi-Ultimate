@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Trace_1(QFUNCMAIN(fastTravelRadio),_this);
 #define HIDEMAP() (if (visibleMap) then {openMap false})

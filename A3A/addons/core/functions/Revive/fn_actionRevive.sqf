@@ -1,3 +1,5 @@
+#include "..\..\script_component.hpp"
+
 params ["_cured", "_medic"];
 
 private _player = isPlayer _medic;
@@ -163,5 +165,9 @@ if ((_sideX != side (group _medic)) and ((_sideX == Occupants) or (_sideX == Inv
     sleep 2;
 };
 _cured setVariable ["incapacitated",false,true];        // why is this applied later? check
+
+if (isPlayer _cured) then {
+    [CBA_EVENT_CLIENT_PLAYER_REVIVED, [_medic, _cured], _cured] call FUNCMAIN(triggerTargetEvent);
+};
 
 true;

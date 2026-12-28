@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 /*
     A3A_fnc_selfRevive
     Attempt to self-revive the local player (needs FAK, 5min timeout) 
@@ -54,3 +53,5 @@ _timeout spawn {
     sleep _this;
     [false] call A3A_fnc_selfReviveReset;
 };
+
+[CBA_EVENT_CLIENT_PLAYER_REVIVED, [player, player]] call FUNCMAIN(triggerLocalEvent);

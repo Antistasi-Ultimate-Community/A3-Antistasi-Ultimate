@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_markerArray", "_type", ["_lose", [0, 0, 0]]];
 
 /*  Creates the initial garrison for a set a marker of a specific type

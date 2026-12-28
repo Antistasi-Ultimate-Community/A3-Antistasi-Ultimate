@@ -33,7 +33,6 @@ Example:
     [] call A3A_fnc_goUndercover;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _result = [] call A3A_fnc_canGoUndercover;
 

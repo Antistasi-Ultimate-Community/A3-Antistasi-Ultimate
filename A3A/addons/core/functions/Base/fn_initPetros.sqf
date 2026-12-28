@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 
-FIX_LINE_NUMBERS()
 Info("initPetros started");
 scriptName "fn_initPetros";
 
