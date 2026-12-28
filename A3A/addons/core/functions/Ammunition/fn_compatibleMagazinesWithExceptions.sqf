@@ -36,10 +36,10 @@ if (isClass _weaponCfg) then
 
 	// Go through all available muzzles
 	{
-		_muzzle = if (_x == "this") then {_weaponCfg} else {_weaponCfg >> _x};
+		private _muzzle = if (_x == "this") then {_weaponCfg} else {_weaponCfg >> _x};
 
 		// Get magazines from "magazines" array
-		_magazinesList = getArray (_muzzle >> "magazines");
+		private _magazinesList = getArray (_muzzle >> "magazines");
 
 		// Add magazines from magazine wells
 		{

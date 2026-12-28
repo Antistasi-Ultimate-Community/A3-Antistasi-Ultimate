@@ -64,7 +64,7 @@ _para setVectorUp [0,0,1];
 		|| 
 		isNull _para 
 		|| 
-		(count (lineIntersectsWith [getPosASL _obj, (getPosASL _obj) vectorAdd [0, 0, -0.5], _obj, _para])) > 0
+		lineIntersectsWith[getPosASL _obj, getPosASL _obj vectorAdd[0,0,-0.5], _obj, _para] isNotEqualTo []
 		|| 
         (time - _startTime) > 30
 	};
@@ -80,11 +80,10 @@ _para setVectorUp [0,0,1];
 	detach _obj;
 	
 	//mark landing with smoke
-	_smokeShell = (selectRandom _smokeShellVariants) createVehicle (position _obj);
+	selectRandom _smokeShellVariants createVehicle position _obj;
 
 	if(sunOrMoon < 1) then {
-		private _chemlightVariants = ["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"];
-		_chemLight = (selectRandom _chemlightVariants) createVehicle (position _obj);
+		(selectRandom["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"]) createVehicle position _obj;
 	};
 	
 	if (!isNull _para) then {deleteVehicle _para};

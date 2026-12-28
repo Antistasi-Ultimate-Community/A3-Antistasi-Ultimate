@@ -146,15 +146,15 @@ switch (_mode) do {
 				_ctrlList ctrlAddEventHandler ["LBSelChanged", {
 					params ["_ctrl", "_idx"];
 			
-					_data = _ctrl lbData _idx;
+					private _data = _ctrl lbData _idx;
 					_data = if (_data isEqualTo "") then {
 						[]
 					} else {
 						parseSimpleArray _data;
 					};
 					
-					_value = _ctrl lbValue _idx;
-					_amt = CTRLT(IDC_EDIT) getVariable ["amt", 1];
+					private _value = _ctrl lbValue _idx;
+					private _amt = CTRLT(IDC_EDIT) getVariable ["amt", 1];
 
 					_ctrl setVariable ["idx", _idx];
 					_ctrl setVariable ["data", _data];
@@ -183,7 +183,7 @@ switch (_mode) do {
 					_checkAvaliable cbSetChecked false;
 					_checkCompatible cbSetChecked false;
 
-					_container = CTRLT(IDC_BUY_ITEM_COMBO) getVariable "container";
+					private _container = CTRLT(IDC_BUY_ITEM_COMBO) getVariable "container";
 					_sellableItems = [_container] call HALs_store_fnc_getContainerItems;
 					
 					// Hacky af but basically allows base weapons
@@ -194,7 +194,7 @@ switch (_mode) do {
 					_items = _items arrayIntersect _items;
 				} else {
 					if (cbChecked _checkCompatible) then { // Compatible items only (wont run if sale checkbox is checked)
-						_filterItems = [];
+						private _filterItems = [];
 						{_filterItems append (_x call HALs_store_fnc_getCompatibleItems)} forEach [primaryWeapon player, handgunWeapon player, secondaryWeapon player];
 						_items = _items arrayIntersect _filterItems;
 					};
@@ -202,17 +202,17 @@ switch (_mode) do {
 				
 				if (_items isEqualTo []) exitWith {_ctrlList lbSetCurSel -1};
 
-				_showAvaliable = cbChecked _checkAvaliable;
+				private _showAvaliable = cbChecked _checkAvaliable;
 				private _money = [player] call HALs_money_fnc_getFunds;
 				private _sellFactor = HALs_store_sellFactor min 1 max 0;
 				{
-					_classname = _x;
-					_price = [HALs_store_item_price, _x, 0] call HALs_store_fnc_hashGetOrDefault;
-					_priceAdjusted = _price;
-					_stock = 0;
+					private _classname = _x;
+					private _price = [HALs_store_item_price, _x, 0] call HALs_store_fnc_hashGetOrDefault;
+					private _priceAdjusted = _price;
+					private _stock = 0;
 					
 					if (_sell) then {
-						_parent = _classname call HALs_store_fnc_getParentClassname;		
+						private _parent = _classname call HALs_store_fnc_getParentClassname;		
 						_stock = {_x isEqualTo _className || _x isEqualTo _parent} count _sellableItems;
 				
 						if (_price isEqualTo 0) then {_price = [HALs_store_item_price, _parent, 0] call HALs_store_fnc_hashGetOrDefault};
@@ -222,8 +222,8 @@ switch (_mode) do {
 					};
 
 					if (_stock > 0 && !(_showAvaliable && {_price > _money})) then {
-						_cfg = _classname call HALs_fnc_getConfigClass;
-						_idx = _ctrlList lbAdd getText (_cfg >> "displayName");
+						private _cfg = _classname call HALs_fnc_getConfigClass;
+						private _idx = _ctrlList lbAdd getText (_cfg >> "displayName");
 						
 						_ctrlList lbSetData [_idx, str [_classname, _stock]];
 						_ctrlList lbSetPicture [_idx, getText (_cfg >> "picture")];
@@ -284,7 +284,7 @@ switch (_mode) do {
 				_ctrlCategory lbAdd localize "STR_HALS_STORE_ALL";
 				_ctrlCategory lbSetData [0, "all"];
 				{
-					_idx = _ctrlCategory lbAdd (getText (_cfg >> "categories" >> _x >> "displayName"));
+					private _idx = _ctrlCategory lbAdd (getText (_cfg >> "categories" >> _x >> "displayName"));
 					_ctrlCategory lbSetData [_idx, _x];
 				} forEach _categories;
 				_ctrlCategory lbSetCurSel 0;
@@ -294,7 +294,7 @@ switch (_mode) do {
 				_ctrlPurchase ctrlAddEventHandler ["LBSelChanged", {
 					params ["_ctrl", "_idx"];
 
-					_data = (_ctrl lbData _idx) call BIS_fnc_objectFromNetId;
+					private _data = (_ctrl lbData _idx) call BIS_fnc_objectFromNetId;
 					_ctrl setVariable ["idx", _idx];
 					_ctrl setVariable ["container", _data];
 					_ctrl setVariable ["text", _ctrl lbText _idx];
@@ -330,7 +330,7 @@ switch (_mode) do {
 					_x params ["_classname", "_displayName", "_picture", "_object"];
 
 					if (count _x > 0 && {!isNull _object && {_classname != ""}}) then {
-						_idx = _ctrlPurchase lbAdd _displayName;
+						private _idx = _ctrlPurchase lbAdd _displayName;
 						_ctrlPurchase lbSetPicture [_idx, _picture];
 						_ctrlPurchase lbSetData [_idx, _object call BIS_fnc_netId];
 					};
@@ -352,11 +352,11 @@ switch (_mode) do {
 				_ctrlEdit setVariable ["amt", 1];
 
 				_ctrlEdit ctrlAddEventHandler ["KeyUp", {
-					_ctrl = _this select 0;
-					_amt = 1 max (floor parseNumber ctrlText _ctrl);
+					private _ctrl = _this select 0;
+					private _amt = 1 max (floor parseNumber ctrlText _ctrl);
 					_ctrl setVariable ["amt", _amt];
 
-					_listbox = CTRL(IDC_LISTBOX);
+					private _listbox = CTRL(IDC_LISTBOX);
 					["progressLoad", [CTRLT(IDC_BUY_ITEM_COMBO) getVariable "container", _listbox getVariable "data", _amt]] call HALs_store_fnc_main;
 					["text", ["update", ["buy", [_listbox getVariable "value", _amt]]]] call HALs_store_fnc_main;
 					["button", ["enabled", []]] call HALs_store_fnc_main;
@@ -404,7 +404,7 @@ switch (_mode) do {
 				];
 
 				// Insufficient stock check
-				_amount = CTRLT(IDC_EDIT) getVariable ["amt", 1];
+				private _amount = CTRLT(IDC_EDIT) getVariable ["amt", 1];
 				if (_stock < 1 ||  _amount < 1 || _amount > _stock) exitWith {
 					_ctrlButton ctrlEnable false;
 				};
@@ -415,17 +415,17 @@ switch (_mode) do {
 				};
 
 				// Insufficient Funds check
-				_price = _ctrlList lbValue _idx;
-				_sale = (1 - (_trader getVariable ["HALs_store_trader_sale", 0])) min 1 max 0;
-				_money = [player] call HALs_money_fnc_getFunds;
+				private _price = _ctrlList lbValue _idx;
+				private _sale = (1 - (_trader getVariable ["HALs_store_trader_sale", 0])) min 1 max 0;
+				private _money = [player] call HALs_money_fnc_getFunds;
 
 				if (_price * _amount * _sale > _money) exitWith {
 					_ctrlButton ctrlEnable false;
 				};
 
 				// Fetch container and check if items can be added
-				_container = CTRLT(IDC_BUY_ITEM_COMBO) getVariable "container";
-				_canAdd = !isNull _container && {_container canAdd [_classname, _amount]};
+				private _container = CTRLT(IDC_BUY_ITEM_COMBO) getVariable "container";
+				private _canAdd = !isNull _container && {_container canAdd [_classname, _amount]};
 
 				// The item should not be equipped
 				if (!cbChecked CTRLT(IDC_CHECKBOX_BUY)) exitWith {
@@ -433,15 +433,15 @@ switch (_mode) do {
 				};
 
 				// Check if the item can be equipped
-				_canEquipPlayer = [player, _classname] call HALs_store_fnc_canEquipItem;
+				private _canEquipPlayer = [player, _classname] call HALs_store_fnc_canEquipItem;
 
 				// Can't equip item
 				if (!_canEquipPlayer) exitWith {
 					_ctrlButton ctrlEnable _canAdd;
 				};
 
-				_canEquip = !isNull _container && {_container canAdd [_classname, _amount - 1]};
-				_canEquipEmpty = _amount isEqualTo 1;
+				private _canEquip = !isNull _container && {_container canAdd [_classname, _amount - 1]};
+				private _canEquipEmpty = _amount isEqualTo 1;
 
 				_ctrlButton ctrlEnable (_canEquip || _canEquipEmpty);
 			};
@@ -497,7 +497,7 @@ switch (_mode) do {
 						private _sale = (_trader getVariable ["HALs_store_trader_sale", 0]) min 1 max 0;
 						private _sell = cbChecked CTRL(IDC_CHECKBOX + 3);
 						_price = _price * ([1, HALs_store_sellFactor min 1 max 0] select _sell);
-						_total = _amount * _price * ([1 - _sale, 1] select _sell);
+						private _total = _amount * _price * ([1 - _sale, 1] select _sell);
 
 						private _ctrlText = CTRLT(IDC_ITEM);
 						_ctrlText ctrlSetStructuredText parseText format [
@@ -512,14 +512,14 @@ switch (_mode) do {
 						_ctrlText ctrlSetPositionH ctrlTextHeight _ctrlText;
 						_ctrlText ctrlCommit 0;
 
-						_ctrlEdit = CTRLT(IDC_EDIT);
+						private _ctrlEdit = CTRLT(IDC_EDIT);
 						private _y = ((ctrlPosition _ctrlText) select 1) + ((ctrlPosition _ctrlText) select 3) + 3 * pixelH;
 
 						_ctrlEdit ctrlSetPositionY _y;
 						_ctrlEdit ctrlCommit 0;
 
-						_ctrlButton = CTRLT(IDC_BUTTON_BUY);
-						_ctrlCheckbox = CTRLT(IDC_CHECKBOX_BUY);
+						private _ctrlButton = CTRLT(IDC_BUTTON_BUY);
+						private _ctrlCheckbox = CTRLT(IDC_CHECKBOX_BUY);
 						_y = _y + ((ctrlPosition _ctrlEdit) select 3) + 3 * pixelH;
 
 						_ctrlButton ctrlSetPositionY _y;
@@ -527,7 +527,7 @@ switch (_mode) do {
 						_ctrlButton ctrlCommit 0;
 						_ctrlCheckbox ctrlCommit 0;
 
-						_ctrlButtonSell = CTRLT(IDC_BUTTON_SELL);
+						private _ctrlButtonSell = CTRLT(IDC_BUTTON_SELL);
 						_y = _y + ((ctrlPosition _ctrlEdit) select 3) + 3 * pixelH;
 
 						_ctrlButtonSell ctrlSetPositionY _y;
@@ -537,7 +537,7 @@ switch (_mode) do {
 					case ("cargo"): {
 						private _classname = typeOf (CTRLT(IDC_BUY_ITEM_COMBO) getVariable "container");
 						if (_classname find "Supply" isEqualTo 0) then {
-							_text = CTRLT(IDC_BUY_ITEM_COMBO) getVariable ["text", ""];
+							private _text = CTRLT(IDC_BUY_ITEM_COMBO) getVariable ["text", ""];
 							_classname = [uniform player, vest player, backpack player] select (["Uniform", "Vest", "Backpack"] find _text);
 						};
 
@@ -567,7 +567,7 @@ switch (_mode) do {
 						];
 						
 						private _ctrlText = CTRLS(IDC_ITEM_TEXT_DES);
-						_config = _classname call HALs_fnc_getConfigClass;
+						private _config = _classname call HALs_fnc_getConfigClass;
 						_ctrlText ctrlSetStructuredText parseText ([
 							getText (configFile >> "cfgHALsAddons" >> "cfgHALsStore" >> "categories" >>  CTRL(IDC_COMBO_CATEGORY) getVariable "data" >> _classname >> "description"),
 							[_config >> "Library" >> "libTextDesc", ""] call HALs_fnc_getConfigValue,
@@ -575,17 +575,17 @@ switch (_mode) do {
 						] select {_x != ""} param [0, ""]); // Description
 
 
-						_sell = cbChecked CTRL(IDC_CHECKBOX + 3);
-						_stockText = format [
+						private _sell = cbChecked CTRL(IDC_CHECKBOX + 3);
+						private _stockText = format [
 							"<t shadow='2' font ='PuristaMedium' color='%1'>%2</t>%3",
 							["#DD2626", "#A0DF3B"] select (_stock > 0),
 							[[localize "STR_HALS_STORE_TEXT_NOSTOCK", localize "STR_HALS_STORE_TEXT_INSTOCK"] select (_stock > 0), "AVAILABLE"] select _sell,
 							["", ":  " + (_stock call HALs_fnc_numberToString)] select (_stock > 0)
 						];
-						_price = (_ctrlList lbValue _idx) * ([1, HALs_store_sellFactor min 1 max 0] select _sell);
+						private _price = (_ctrlList lbValue _idx) * ([1, HALs_store_sellFactor min 1 max 0] select _sell);
 						
 						CTRLS(IDC_ITEM_PICTURE) ctrlSetText (_ctrlList lbPicture _idx);
-						_ctrlTitle = CTRLS(IDC_ITEM_TEXT);
+						private _ctrlTitle = CTRLS(IDC_ITEM_TEXT);
 						_ctrlTitle ctrlSetStructuredText parseText format [
 							"<t size='1.3' shadow='2' font ='PuristaMedium'>%1</t><br/><t shadow='2' font ='PuristaMedium'>%3</t>:  <t color='#aaffaa'>%2</t><br/>%4",
 							_ctrlList lbText _idx, (_price call HALs_fnc_numberToString) call HALs_store_fnc_formatMoney, toUpper localize "STR_HALS_STORE_TEXT_PRICE", _stockText
@@ -629,13 +629,13 @@ switch (_mode) do {
 			CTRLT(IDC_PROGRESS_NEWLOAD) progressSetPosition 0;
 		};
 		
-		_bar = CTRLT(IDC_PROGRESS_LOAD);
-		_barNew = CTRLT(IDC_PROGRESS_NEWLOAD);
+		private _bar = CTRLT(IDC_PROGRESS_LOAD);
+		private _barNew = CTRLT(IDC_PROGRESS_NEWLOAD);
 		
 
 		private _classname = _data param [0, ""];
-		_currentLoad = [_container] call HALs_store_fnc_getCargoMass;
-		_maxLoad = 1 max getNumber (configOf _container >> "maximumLoad");
+		private _currentLoad = [_container] call HALs_store_fnc_getCargoMass;
+		private _maxLoad = 1 max getNumber (configOf _container >> "maximumLoad");
 	
 		if (_classname isEqualTo "" || cbChecked CTRL(IDC_CHECKBOX + 3)) exitWith {
 			_bar progressSetPosition (_currentLoad / _maxLoad);
@@ -643,9 +643,9 @@ switch (_mode) do {
 		};
 	
 		// Check if it's a backpack with items
-		_load = _classname call HALs_store_fnc_getItemMass;
+		private _load = _classname call HALs_store_fnc_getItemMass;
 		if ([_classname] call HALs_store_fnc_getItemType isEqualTo 3) then {
-			_arrayCargo = [];
+			private _arrayCargo = [];
 			
 			{
 				_arrayCargo append (("true" configClasses _x) apply {
@@ -662,7 +662,7 @@ switch (_mode) do {
 			//_bar progressSetPosition linearConversion [0, _maxLoad, _currentLoad + (_load * _amount * -1), 0, 1, true];
 			//_bar ctrlSetTextColor [0, 0.9, 0, 0.6];
 		} else {
-			_colour = [[0.9, 0, 0, 0.6], [0, 0.9, 0, 0.6]] select (_container canAdd [_classname, _amount]);
+			private _colour = [[0.9, 0, 0, 0.6], [0, 0.9, 0, 0.6]] select (_container canAdd [_classname, _amount]);
 			_bar ctrlSetTextColor [0.9, 0.9, 0.9, 0.9];
 			_bar progressSetPosition (_currentLoad / _maxLoad);
 			_barNew progressSetPosition linearConversion [0, _maxLoad, _currentLoad + (_load * _amount), 0, 1, true];
@@ -681,7 +681,7 @@ switch (_mode) do {
 		{
 			_x params ["_ctrlBar", "_ctrlText"];
 		
-			_stat = _stats select _forEachIndex;
+			private _stat = _stats select _forEachIndex;
 			if (count _stat > 0) then {
 				_ctrlBar progressSetPosition (_stat select 0);
 				_ctrlBar ctrlSetFade 0;

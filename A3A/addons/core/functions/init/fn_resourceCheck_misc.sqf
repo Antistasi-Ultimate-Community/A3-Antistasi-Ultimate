@@ -41,7 +41,7 @@ A3A_oldHQInfoInv = A3A_oldHQInfoInv select { _x set [2, _x#2 - 0.1]; _x#2 > 0 };
 [] spawn A3A_fnc_reinforcementsAI;
 {
     private _veh = _x;
-    if ((_veh isKindOf "StaticWeapon") and {{isPlayer _x} count crew _veh == 0 and {alive _veh}}) then {
+    if (_veh isKindOf "StaticWeapon" and {alive _veh && {crew _veh findIf {isPlayer _x} == -1}}) then {
         _veh setDamage 0;
         [_veh,1] remoteExec ["setVehicleAmmo",_veh];
     };

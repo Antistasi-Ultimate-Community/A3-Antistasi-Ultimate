@@ -359,7 +359,7 @@ else
 	[_staticWeapons, _markerX] spawn {
 		params ["_statics", "_markerX"];
 		waitUntil { sleep 1; spawner getVariable _markerX == 2 };
-		{ deleteVehicle _x } forEach (_statics - staticsToSave);
+		deleteVehicle(_statics - staticsToSave);
 	};
 
 	if (!isNull _flagX) then

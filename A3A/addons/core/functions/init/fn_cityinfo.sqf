@@ -66,7 +66,7 @@ while {visibleMap} do {
 		_textX = localize "STR_A3A_cityinfo_zone_click";
 		private _side = sidesX getVariable [_siteX,sideUnknown];
         private _faction = Faction(_side);
-		_nameFaction = _faction get "name";
+		private _nameFaction = _faction get "name";
 		if (_siteX == "Synd_HQ") then {
 			_textX = format ["%2 HQ%1",[_siteX] call A3A_fnc_garrisonInfo,FactionGet(reb,"name")];
 		};
@@ -78,8 +78,8 @@ while {visibleMap} do {
 			_prestigeBLUFOR = round (_dataX select 3);
 			_power = [_siteX] call A3A_fnc_getSideRadioTowerInfluence;
 			_textX = format [localize "STR_A3A_cityinfo_text_1",_siteX,_numCiv,_prestigeOPFOR,_prestigeBLUFOR,"%",FactionGet(occ,"name"),FactionGet(reb,"name")];
-			_positionX = getMarkerPos _siteX;
-			_result = switch (_power) do {
+			private _positionX = getMarkerPos _siteX;
+			private _result = switch (_power) do {
 				case teamPlayer: {FactionGet(reb,"name")};
 				case Occupants: {FactionGet(occ,"name")};
 				case Invaders: {FactionGet(inv,"name")};

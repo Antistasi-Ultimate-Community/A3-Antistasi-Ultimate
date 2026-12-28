@@ -21,14 +21,12 @@ if(typeName _remove isEqualTo "STRING")then{_remove = [_remove,1];};
 if(typeName (_remove select 0) isEqualTo "STRING")then{_remove = [_remove]};
 
 {
-    private _index = _forEachIndex;
     private _name = _x select 0;
     private _amount = _x select 1;
 
     if(_name isNotEqualTo "")then{//skip items with no nam
         {
 			if(_x isNotEqualTo -1)then{
-				private _index2 = _forEachIndex;
 				private _name2 = _x select 0;
 				private _amount2 = _x select 1;
 

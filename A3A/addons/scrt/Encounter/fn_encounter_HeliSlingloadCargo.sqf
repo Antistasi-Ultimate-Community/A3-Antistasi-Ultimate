@@ -119,7 +119,7 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		};
 		if (_lootcrateType == "Land_Pod_Heli_Transport_04_covered_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_bench_F") then {
-			_heliInfGroup = [_actualspawnPosition, _side, _specOpsArray] call A3A_fnc_spawnGroup;
+			private _heliInfGroup = [_actualspawnPosition, _side, _specOpsArray] call A3A_fnc_spawnGroup;
 			_groups pushBack _heliInfGroup;
 			{
     			_x assignAsCargo _lootCrate; 
@@ -136,8 +136,8 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 		};
 		if !(_lootcrateType in _csatPods) then {
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
-			_unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
-			_group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
+			private _unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
+			private _group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
 		};
 	} else {
 		_lootCrate = [_ammoBoxType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
@@ -161,9 +161,7 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 		sleep 0.08;
 	};
 	deleteVehicle _lootCrate;
-	{
-		_heliVehicle deleteVehicleCrew _x;
-	} forEach crew _heliVehicle;
+	deleteVehicleCrew _heliVehicle;
 	deleteVehicle _heliVehicle;
 	if (_HeliClass canSlingLoad _lootcrateType) then {
 		if (_lootcrateType == "B_Slingload_01_Cargo_F" || _lootcrateType == "B_Slingload_01_Ammo_F") then {
@@ -177,8 +175,8 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
 		};
 		if !(_lootcrateType in _regPods) then {
-			_unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
-			_group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
+			private _unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
+			private _group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
 		};
 	} else {
 		_lootCrate = [_ammoBoxType, _actualspawnPosition, 15, 5, true] call A3A_fnc_safeVehicleSpawn;
@@ -241,7 +239,7 @@ sleep 4;
 private _InfGroup = grpNull;
 
 if (_outpost in _potentialControl) then {
-	_SlingloadPositionActuall = [_outpostPosition, 40, 100, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+	private _SlingloadPositionActuall = [_outpostPosition, 40, 100, 10, 0, 5, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
 	_InfGroup = [_SlingloadPositionActuall, _side, _specOpsArray] call A3A_fnc_spawnGroup;
 	{[_x] call A3A_fnc_NATOinit} forEach units _InfGroup;
 	_InfGroup setBehaviourStrong "SAFE";

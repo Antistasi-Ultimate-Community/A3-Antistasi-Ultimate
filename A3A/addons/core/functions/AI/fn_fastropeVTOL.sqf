@@ -72,7 +72,7 @@ while {_interval < 0.7777} do
     if(_angleDiff < -_angleStep) then {_angleDiff = -_angleStep;};
 
     //Calculating the height and back value needed
-    _backFactor = -tan (_angleDiff);
+    private _backFactor = -tan (_angleDiff);
     _vectorUp = _vectorUp vectorAdd (_vectorDir vectorMultiply _backFactor);
 
     _heightDiff = (sin (_angleIs + _angleDiff)) - (_vectorDir select 2);
@@ -205,5 +205,5 @@ private _wp3 = _heli addWaypoint [_posOrigin, 1];
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointSpeed "NORMAL";
 _wp3 setWaypointBehaviour "CARELESS";
-_wp3 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
+_wp3 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); deleteVehicle thisList"];
 {_x setBehaviour "CARELESS";} forEach units _heli;
