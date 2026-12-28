@@ -27,6 +27,34 @@
       "count": 1
     },
     {
+      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "OBSOLETE_SYS(ABZ_fnc_load,{});",
+      "count": 1
+    },
+    {
+      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "OBSOLETE_SYS(ABZ_fnc_queueSave,{});",
+      "count": 1
+    },
+    {
+      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "OBSOLETE_SYS(ABZ_fnc_save,{});",
+      "count": 1
+    },
+    {
+      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "OBSOLETE_SYS(ABZ_fnc_syncCommit,{});",
+      "count": 1
+    },
+    {
       "file": "addons/garage/CfgDefines.inc",
       "code": "PW1",
       "message": "redefining macro",
@@ -871,6 +899,13 @@
       "code": "L-S16",
       "message": "Local variable `_keyBindText` is not private",
       "source": "_keyBindText = composeText [",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Core/fn_onLoad.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "_disp displayAddEventHandler [\"MouseMoving\", \"if (HR_GRG_RMouseBtnDown) then {_this call HR_GRG_fnc_updateCamPos};\"];",
       "count": 1
     },
     {
@@ -1722,6 +1757,20 @@
     },
     {
       "file": "addons/garage/Public/config.inc",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "[HR_GRG_LockLimit_Guest, HR_GRG_LockLimit_Member] select (_this call A3A_fnc_isMember);",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "|| {_this isEqualTo theBoss && _this call A3A_fnc_isMember } //member-commander",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/config.inc",
       "code": "L-S25",
       "message": "Unoptimized `count` array comparison",
       "source": "count (airportsX select {(sidesX getVariable [_x,sideUnknown] == teamPlayer)",
@@ -1795,6 +1844,20 @@
       "code": "L-S19",
       "message": "Unneeded Not",
       "source": "if !(HR_GRG_Users isEqualTo []) then {",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "_this call _deleteFromReportedVehsAndStaticsToSave;",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Public/fn_addVehicle.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "_this call _transferToArsenal;",
       "count": 1
     },
     {
@@ -1928,6 +1991,20 @@
       "code": "L-S19",
       "message": "Unneeded Not",
       "source": "&& !((_x#3) isEqualTo [])",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "_comboCtrl ctrlAddEventHandler [\"LBSelChanged\", {_this call HR_GRG_fnc_PylonsChanged}];",
+      "count": 1
+    },
+    {
+      "file": "addons/garage/Pylons/fn_reloadPylons.sqf",
+      "code": "L-S22",
+      "message": "Unnecessary `_this` in `call`",
+      "source": "_presetComboCtrl ctrlAddEventHandler [\"LBSelChanged\", {_this call HR_GRG_fnc_PylonsPresetChanged}];",
       "count": 1
     },
     {
