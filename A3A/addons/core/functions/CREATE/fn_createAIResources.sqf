@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer and hasInterface) exitWith{};
 
 params ["_markerX"];
@@ -26,7 +25,7 @@ private _faction = Faction(_sideX);
 private _isFIA = random 10 > (tierWar + difficultyCoef) and {!(_frontierX)};
 
 if (_frontierX) then {
-	_roads = _positionX nearRoads _size;
+	private _roads = _positionX nearRoads _size;
 	if (_roads isNotEqualTo []) then
 	{
 		private _dist = 0;
@@ -167,8 +166,8 @@ _spawnsUsed call A3A_fnc_freeSpawnPositions;
 deleteMarker _mrk;
 
 { if (alive _x) then { deleteVehicle _x } } forEach _soldiers;
-{ deleteVehicle _x } forEach _civs;
-{ deleteVehicle _x } forEach _dogs;
+deleteVehicle _civs;
+deleteVehicle _dogs;
 { deleteGroup _x } forEach _groups;
 
 {

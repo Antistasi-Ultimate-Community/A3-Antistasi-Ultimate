@@ -12,7 +12,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_mrkDest", "_mrkOrigin", "_maxWaves"];
 

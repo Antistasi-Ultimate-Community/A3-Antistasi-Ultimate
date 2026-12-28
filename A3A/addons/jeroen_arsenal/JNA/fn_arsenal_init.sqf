@@ -2,7 +2,6 @@
 #include "\a3\ui_f\hpp\definedikcodes.inc"
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 ///////////////////////////////////////////////////////////////////////////////////////////
 scriptName "fn_arsenal_init.sqf";
 private _fileName = "fn_arsenal_init.sqf";
@@ -161,7 +160,7 @@ if(hasInterface)then{
         [] spawn {
             disableSerialization;
             private _type = uiNamespace getVariable ["jn_type",""];
-            _veh = vehicle player;
+            private _veh = vehicle player;
 
             switch (true) do {
                 case (uiNamespace getVariable ["isLoadoutArsenal", false]): {
@@ -182,7 +181,7 @@ if(hasInterface)then{
 
 	//add close event
     [missionNamespace, "arsenalClosed", {
-        _type = uiNamespace getVariable ["jn_type",""];
+        private _type = uiNamespace getVariable ["jn_type",""];
 
         if(_type isEqualTo "arsenal")then{
             [clientOwner] remoteExecCall ["jn_fnc_arsenal_requestClose",2];

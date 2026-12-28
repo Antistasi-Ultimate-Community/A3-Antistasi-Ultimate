@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 
@@ -42,7 +41,7 @@ Debug("Getting possible magazine with arsenal check.");
 
     private _primaryMagazines = getArray(configFile >> "CfgWeapons" >> primaryWeapon _unit >> "magazines");
     if(_primaryMagazines isNotEqualTo []) then {
-        _mag = _primaryMagazines select 0;
+        private _mag = _primaryMagazines select 0;
         if(_mag in _unlockedMagazines) then {
             _possibleMagazines pushBack _mag;
         };
@@ -50,7 +49,7 @@ Debug("Getting possible magazine with arsenal check.");
 
     private _secondaryMagazines = getArray(configFile >> "CfgWeapons" >> secondaryWeapon _unit >> "magazines");
     if(_secondaryMagazines isNotEqualTo []) then {
-        _mag = _secondaryMagazines select 0;
+        private _mag = _secondaryMagazines select 0;
         if(_mag in _unlockedMagazines) then {
             _possibleMagazines pushBack _mag;
         };
@@ -58,7 +57,7 @@ Debug("Getting possible magazine with arsenal check.");
 
     private _handgunMagazines = getArray(configFile >> "CfgWeapons" >> handgunWeapon _unit >> "magazines");
     if(_handgunMagazines isNotEqualTo []) then {
-        _mag = _handgunMagazines select 0;
+        private _mag = _handgunMagazines select 0;
         if(_mag in _unlockedMagazines) then {
             _possibleMagazines pushBack _mag;
         };
@@ -68,18 +67,18 @@ Debug("Getting possible magazine with arsenal check.");
 Debug("Filling supply crate with ammo, grenades and first aid kits.");
 
 {
-    _magCount = round random [4,7,10];
+    private _magCount = round random [4,7,10];
    _box addMagazineCargoGlobal [_x, _magCount];
 } forEach _possibleMagazines;
 
-_firstAidCount = round random [6,10,16];
+private _firstAidCount = round random [6,10,16];
 _box addItemCargoGlobal ["FirstAidKit", _firstAidCount];
 
 if(_unlockedThrowables isNotEqualTo []) then {
     private _randomThrowables = [selectRandom _unlockedThrowables, selectRandom _unlockedThrowables, selectRandom _unlockedThrowables];
     {
-        _throwable = _x;
-        _throwableCount = round random [4,6,8];
+        private _throwable = _x;
+        private _throwableCount = round random [4,6,8];
         _box addMagazineCargoGlobal [_throwable, _throwableCount];
     } forEach _randomThrowables;
 };

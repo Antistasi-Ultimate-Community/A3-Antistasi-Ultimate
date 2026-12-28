@@ -24,7 +24,6 @@
     License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_group", "_position", "_waypointType", "_waypointName", ["_radius", -1], ["_distance", 50]];
 

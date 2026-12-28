@@ -24,7 +24,7 @@ private _date = date;
 private _sunOrMoon = sunOrMoon;
 private _dayState = "";
 
-_hour = (_date#3);
+private _hour = (_date#3);
 
 if ((_hour > 5) && (_hour < 7)) then {
     _dayState = "MORNING";	

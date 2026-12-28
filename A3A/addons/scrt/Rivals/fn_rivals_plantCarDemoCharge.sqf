@@ -18,7 +18,6 @@ Example:
 [_vehicle] call SCRT_fnc_rivals_plantCarDemoCharge;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params [["_vehicleToCharge", objNull], ["_proximityChance", 40]];
 
@@ -60,16 +59,15 @@ private _engineEhId = _vehicleToCharge addEventHandler
                     _charge = _vehicleToCharge;
                 };
 
-                { 
-					[
-                        "RivalsActivityDetected", 
-                        [
-                            format [localize "STR_rivals_activity_header",  A3A_faction_riv get "name"], 
-                            format [localize "STR_rivals_activity_demo_car_description", A3A_faction_riv get "nameLeader"]
-                        ]
-                    ] remoteExec ["BIS_fnc_showNotification", _x];
-                } forEach ((call SCRT_fnc_misc_getRebelPlayers) select {(position _x) distance _vehicleToCharge < 100});
-				
+                private _targets = (call SCRT_fnc_misc_getRebelPlayers) select {(position _x) distance _vehicleToCharge < 100};
+                [
+                    "RivalsActivityDetected", 
+                    [
+                        format[localize "STR_rivals_activity_header", A3A_faction_riv get "name"], 
+                        format[localize "STR_rivals_activity_demo_car_description", A3A_faction_riv get "nameLeader"]
+                    ]
+                ] remoteExec["BIS_fnc_showNotification", _targets];
+            
 				private _timeOut = time + 1;
 	            waitUntil {_timeOut < time};
 
@@ -108,15 +106,14 @@ private _engineEhId = _vehicleToCharge addEventHandler
     };
     if ((random 100) > _proximityChance) exitWith {};
 
-    { 
+    private _targets = (call SCRT_fnc_misc_getRebelPlayers) select {(position _x) distance _vehicleToCharge < 100};
+    [
+        "RivalsActivityDetected", 
         [
-            "RivalsActivityDetected", 
-            [
-                format [localize "STR_rivals_activity_header",  A3A_faction_riv get "name"], 
-                format [localize "STR_rivals_activity_demo_car_description", A3A_faction_riv get "nameLeader"]
-            ]
-        ] remoteExec ["BIS_fnc_showNotification", _x];
-    } forEach ((call SCRT_fnc_misc_getRebelPlayers) select {(position _x) distance _vehicleToCharge < 100});
+            format[localize "STR_rivals_activity_header", A3A_faction_riv get "name"], 
+            format[localize "STR_rivals_activity_demo_car_description", A3A_faction_riv get "nameLeader"]
+        ]
+    ] remoteExec["BIS_fnc_showNotification", _targets];
 
     private _timeOut = time + 1;
 	waitUntil {_timeOut < time};
@@ -129,7 +126,7 @@ private _engineEhId = _vehicleToCharge addEventHandler
 
     private _chargePos = getPosWorld _charge;
     deleteVehicle _charge;
-    _chargeScripted = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
+    private _chargeScripted = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
     _chargeScripted setPosWorld _chargePos;
     _chargeScripted setDamage 1;
     

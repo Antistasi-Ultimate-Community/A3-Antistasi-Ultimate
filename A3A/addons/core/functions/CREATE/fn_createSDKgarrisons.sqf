@@ -1,6 +1,5 @@
 if (!isServer and hasInterface) exitWith{};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
@@ -17,7 +16,7 @@ private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", f
 if (_markerX != "Synd_HQ" && {!(_markerX in milAdministrationsX)}) then {  ///maaaaaaybe we should save vehicles near ANY friendly marker?
 	if (!(_markerX in citiesX)) then {
 		private _veh = nil;
-		_spawnParameter = [_markerX, "flag"] call A3A_fnc_findSpawnPosition;
+		private _spawnParameter = [_markerX, "flag"] call A3A_fnc_findSpawnPosition;
 		if (_spawnParameter isEqualType []) then {
 			_veh = createVehicle [FactionGet(reb,"flag"), (_spawnParameter select 0), [], 0, "NONE"];
 			_veh setDir (_spawnParameter select 1); // this probably doesn't matter, but eh why not?
@@ -183,7 +182,7 @@ for "_i" from 0 to (count _groups) - 1 do {
 waitUntil {sleep 1; (spawner getVariable _markerX == 2)};
 
 { if (alive _x) then { deleteVehicle _x }; } forEach _soldiers;
-{ deleteVehicle _x } forEach _civs;
+deleteVehicle _civs;
 { deleteGroup _x } forEach _groups;
 
 deleteGroup _groupStatics;

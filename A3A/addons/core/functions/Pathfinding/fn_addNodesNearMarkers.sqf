@@ -13,10 +13,9 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // Generate additional nav nodes near markers
-_straddlePoints = [];
+private _straddlePoints = [];
 {
     private _spawnPoint = server getVariable ["spawn_"+_x, _x];
     private _mpos = markerPos _spawnPoint;

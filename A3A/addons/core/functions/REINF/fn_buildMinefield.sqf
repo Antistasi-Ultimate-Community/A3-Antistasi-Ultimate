@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 #include "\a3\ui_f\hpp\defineresincldesign.inc"
 
@@ -13,7 +12,7 @@ private _typeTruck = FactionGet(reb,"vehiclesTruck") # 0;
 private _costs = 2*(server getVariable _typeExp) + ([_typeTruck] call A3A_fnc_vehiclePrice);
 [-2,(-1*_costs)] remoteExec ["A3A_fnc_resourcesFIA",2];
 
-_index = _mine call jn_fnc_arsenal_itemType;
+private _index = _mine call jn_fnc_arsenal_itemType;
 [_index,_mine,_quantity] call jn_fnc_arsenal_removeItem;
 
 private _mrk = createMarker [format ["Minefield%1", random 1000], _positionTel];
@@ -48,13 +47,13 @@ leader _groupX setBehaviour "SAFE";
 theBoss hcSetGroup [_groupX];
 _truckX allowCrewInImmobile true;
 
-waitUntil {sleep 1; (!alive _truckX) or ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0))};
+waitUntil {sleep 1; (!alive _truckX) or ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} != -1))};
 
-if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0)) then
+if ((_truckX distance _positionTel < 50) and (units _groupX findIf {alive _x} != -1)) then
 	{
 	if (isPlayer leader _groupX) then
 		{
-		_owner = (leader _groupX) getVariable ["owner",leader _groupX];
+		private _owner = (leader _groupX) getVariable ["owner",leader _groupX];
 		(leader _groupX) remoteExec ["removeAllActions",leader _groupX];
 		_owner remoteExec ["selectPlayer",leader _groupX];
 		// (leader _groupX) setVariable ["owner",_owner,true];
@@ -70,9 +69,9 @@ if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0
 	[_groupX, "Patrol_Area", 25, 50, 100, true, _positionTel, true] call A3A_fnc_patrolLoop;
 	
 	sleep 30;
-	if ((alive _truckX) and ({alive _x} count units _groupX > 0)) then
+	if ((alive _truckX) and (units _groupX findIf {alive _x} != -1)) then
 		{
-		{deleteVehicle _x} forEach units _groupX;
+		deleteVehicle units _groupX;
 		deleteGroup _groupX;
 		deleteVehicle _truckX;
 		for "_i" from 1 to _quantity do {
@@ -90,7 +89,7 @@ if ((_truckX distance _positionTel < 50) and ({alive _x} count units _groupX > 0
 		sleep 15;
 		theBoss hcRemoveGroup _groupX;
 		[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
-		{deleteVehicle _x} forEach units _groupX;
+		deleteVehicle units _groupX;
 		deleteGroup _groupX;
 		deleteVehicle _truckX;
 		deleteMarker _mrk;
@@ -102,7 +101,7 @@ else
 	sleep 15;
 	theBoss hcRemoveGroup _groupX;
 	[_taskId, "Mines", 0] spawn A3A_fnc_taskDelete;
-	{deleteVehicle _x} forEach units _groupX;
+	deleteVehicle units _groupX;
 	deleteGroup _groupX;
 	deleteVehicle _truckX;
 	deleteMarker _mrk;

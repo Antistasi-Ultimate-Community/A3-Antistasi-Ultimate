@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Trace_1(QFUNCMAIN(fastTravelRadio),_this);
 #define HIDEMAP() (if (visibleMap) then {openMap false})
@@ -193,12 +192,6 @@ if (!_esHC) then {
 		sleep 1;
 		_timePassed = _timePassed + 1;
 	};
-};
-private _exit = false;
-if (limitedFT == 1 or limitedFT == 2) then {
-	_vehicles = [];
-	{if (!isNull objectParent _x) then {_vehicles pushBackUnique (vehicle _x)}} forEach units _groupX;
-	{if ((vehicle _x) in _vehicles) exitWith {_checkForPlayer = true}} forEach (call A3A_fnc_playableUnits);
 };
 
 if (_checkForPlayer and !_isValidTargetLocation) exitWith {

@@ -18,7 +18,7 @@ if(!isServer && {(call BIS_fnc_admin <= 0)}) exitWith {["Convoy Debug", "Only se
 player setVariable ["convoyDebug", true];
 sleep 1;
 
-_stop = player addAction ["Deactivate convoy debug", {(_this select 0) setVariable ["convoyDebug", false]; (_this select 0) removeAction (_this select 2);}, nil, 0, false, false, "", "_originalTarget == _this"];
+private _stop = player addAction ["Deactivate convoy debug", {(_this select 0) setVariable ["convoyDebug", false]; (_this select 0) removeAction (_this select 2);}, nil, 0, false, false, "", "_originalTarget == _this"];
 
 private _allConvoyMarker = [];
 while {player getVariable ["convoyDebug", false]} do

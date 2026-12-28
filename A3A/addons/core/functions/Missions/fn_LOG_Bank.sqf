@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 //Mission: Logistics bank mission
 
 params ["_bank"];
@@ -33,7 +32,7 @@ private _truckX = _bankVehicleClass createVehicle _pos;
 _truckX setVariable ["destinationX", _nameDest, true];
 _truckX addEventHandler ["GetIn", {
 	if (_this select 1 == "driver") then {
-		_textX = format [localize "STR_hints_LOG_objective",(_this select 0) getVariable "destinationX"];
+		private _textX = format [localize "STR_hints_LOG_objective",(_this select 0) getVariable "destinationX"];
 		[localize "STR_hints_LOG_Bank_header", _textX] remoteExecCall ["A3A_fnc_customHint", _this select 2];
 	};
 }];

@@ -9,7 +9,6 @@ Environment:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // Send current version of rebelGear from server if we're out of date
 if (!isNil "A3A_rebelGear" and { A3A_rebelGear get "Version" == A3A_rebelGearVersion}) exitWith {};

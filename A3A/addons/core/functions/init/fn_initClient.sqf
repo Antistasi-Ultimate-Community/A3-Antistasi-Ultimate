@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Make sure logLevel is always initialised.
 //This should be overridden by the server, as appropriate. Hence the nil check.
@@ -205,17 +204,17 @@ if (isNil "ace_noradio_enabled" or {!ace_noradio_enabled}) then {
 
 player setVariable ["compromised",0];
 player addEventHandler ["FiredMan", {
-    _player = _this select 0;
+    params["_player"];
     if (captive _player) then {
         //if ({((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout player > 1.4)} count allUnits > 0) then
-        if ({if (((side _x == Occupants) or (side _x == Invaders)) and (_x distance player < 300)) exitWith {1}} count allUnits > 0) then {
+        if (allUnits findIf { side _x in[Invader, Occupants] && {_x distance player < 300} } != -1) then {
             [_player,false] remoteExec ["setCaptive",0,_player];
             _player setCaptive false;
         }
         else {
-            _city = [citiesX,_player] call BIS_fnc_nearestPosition;
-            _size = [_city] call A3A_fnc_sizeMarker;
-            _dataX = A3A_townData get _city;
+            private _city = [citiesX,_player] call BIS_fnc_nearestPosition;
+            private _size = [_city] call A3A_fnc_sizeMarker;
+            private _dataX = A3A_townData get _city;
             if (random 100 < _dataX select 2) then {
                 if (_player distance getMarkerPos _city < _size * 1.5) then {
                     [_player,false] remoteExec ["setCaptive",0,_player];
@@ -231,20 +230,20 @@ player addEventHandler ["FiredMan", {
 
 player addEventHandler ["InventoryOpened", {
     private ["_playerX","_containerX","_typeX"];
-    _control = false;
+    private _control = false;
     _playerX = _this select 0;
     if (captive _playerX) then {
         _containerX = _this select 1;
         _typeX = typeOf _containerX;
         if (((_containerX isKindOf "Man") and (!alive _containerX)) or (_typeX in [A3A_faction_occ get "ammobox", A3A_faction_inv get "ammobox", A3A_faction_riv get "ammobox"])) then {
-            if ({if (((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout _playerX > 1.4)) exitWith {1}} count allUnits > 0) then{
+            if (allUnits findIf { side _x in[Invader, Occupants] && {_x knowsAbout _playerX > 1.4} } != -1) then {
                 [_playerX,false] remoteExec ["setCaptive",0,_playerX];
                 _playerX setCaptive false;
             }
             else {
-                _city = [citiesX,_playerX] call BIS_fnc_nearestPosition;
-                _size = [_city] call A3A_fnc_sizeMarker;
-                _dataX = A3A_townData get _city;
+                private _city = [citiesX,_playerX] call BIS_fnc_nearestPosition;
+                private _size = [_city] call A3A_fnc_sizeMarker;
+                private _dataX = A3A_townData get _city;
                 if (random 100 < _dataX select 2) then {
                     if (_playerX distance getMarkerPos _city < _size * 1.5) then {
                         [_playerX,false] remoteExec ["setCaptive",0,_playerX];
@@ -258,16 +257,16 @@ player addEventHandler ["InventoryOpened", {
 }];
 
 player addEventHandler ["HandleHeal", {
-    _player = _this select 0;
+    params["_player"];
     if (captive _player) then {
-        if ({((side _x== Invaders) or (side _x== Occupants)) and (_x knowsAbout player > 1.4)} count allUnits > 0) then {
+        if (allUnits findIf {side _x in[Invader, Occupants] && {_x knowsAbout player > 1.4}} != -1) then {
             [_player,false] remoteExec ["setCaptive",0,_player];
             _player setCaptive false;
         }
         else {
-            _city = [citiesX,_player] call BIS_fnc_nearestPosition;
-            _size = [_city] call A3A_fnc_sizeMarker;
-            _dataX = A3A_townData get _city;
+            private _city = [citiesX,_player] call BIS_fnc_nearestPosition;
+            private _size = [_city] call A3A_fnc_sizeMarker;
+            private _dataX = A3A_townData get _city;
             if (random 100 < _dataX select 2) then {
                 if (_player distance getMarkerPos _city < _size * 1.5) then {
                     [_player,false] remoteExec ["setCaptive",0,_player];
@@ -285,12 +284,12 @@ player addEventHandler ["HandleHeal", {
 // Can use objectParent to identify backpack of static weapon
 
 player addEventHandler ["WeaponAssembled", {
-    private _veh = _this select 1;
+    params["","_veh"];
     [_veh, teamPlayer] call A3A_fnc_AIVEHinit;		// will flip/capture if already initialized
     if (_veh isKindOf "StaticWeapon") then {
         [_veh] call A3A_fnc_addToStaticsToSave;
-        _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
-        _pos = position _veh;
+        private _markersX = markersX select {sidesX getVariable [_x,sideUnknown] == teamPlayer};
+        private _pos = position _veh;
         [_veh] call A3A_Logistics_fnc_addLoadAction;
         if (_markersX findIf {_pos inArea _x} != -1) then {[localize "STR_antistasi_actions_move_assets_static_deployed_header", localize "STR_antistasi_actions_move_assets_static_deployed_hint"] call A3A_fnc_customHint;};
     };
@@ -312,13 +311,12 @@ if (areRivalsDiscovered) then {
 };
 
 player addEventHandler ["GetInMan", {
-    private _unit = _this select 0;
-    private _veh = _this select 2;
+    params["_unit","","_veh"];
     private _exit = false;
     if !([player] call A3A_fnc_isMember) then {
         if (!isNil {_veh getVariable "A3A_locked"}) then {
-            _owner = _veh getVariable "ownerX";
-            if ({getPlayerUID _x == _owner} count (units group player) == 0) then {
+            private _owner = _veh getVariable "ownerX";
+            if ((units group player) findIf {getPlayerUID _x == _owner} == -1) then {
                 [localize "STR_A3A_initClient_GetInMan_header", localize "STR_A3A_initClient_GetInMan_desc"] call A3A_fnc_customHint;
                 moveOut _unit;
                 _exit = true;
@@ -515,6 +513,7 @@ if(playerRecruitAI isEqualTo 1) then
     flagX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\meet_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_recruit_units"], {if ([getPosATL player] call A3A_fnc_enemyNearCheck) then {["Recruit Unit", "You cannot recruit units while there are enemies near you."] call A3A_fnc_customHint;} else { [] spawn A3A_fnc_unit_recruit; }},nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull]) and (side (group _this) == teamPlayer)"];
 };
 flagX addAction [format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\run_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_rally_point_travel"], {[] spawn SCRT_fnc_rally_travelToRallyPoint},nil,0,false,true,"","(isPlayer _this) && (_this == _this getVariable ['owner',objNull]) && (side (group _this) == teamPlayer) && (!isNil 'isRallyPointPlaced' && {isRallyPointPlaced})",4];
+[flagX, QEGVAR(bazaar,unpackEveryCrate)] call FUNCMAIN(flagAction);
 
 //Adds a light to the flag
 private _flagLight = "#lightpoint" createVehicle (getPos flagX);
@@ -594,7 +593,7 @@ call A3A_fnc_initBuildableObjects;
 
 disableSerialization;
 //1 cutRsc ["H8erHUD","PLAIN",0,false];
-_layer = ["statisticsX"] call bis_fnc_rscLayer;
+private _layer = ["statisticsX"] call bis_fnc_rscLayer;
 #ifdef UseDoomGUI
     ERROR("Disabled due to UseDoomGUI Switch.")
 #else

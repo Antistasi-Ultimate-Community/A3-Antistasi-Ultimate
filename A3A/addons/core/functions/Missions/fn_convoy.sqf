@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Mission: Capture/destroy the convoy
 if (!isServer and hasInterface) exitWith {};
@@ -406,7 +405,7 @@ private _fnc_applyResults =
     [_sideX, _aggroMod, _aggroTime] remoteExec ["A3A_fnc_addAggression", 2];
 
     if !(_success1) then {
-        _killZones = killZones getVariable [_mrkOrigin,[]];
+        private _killZones = killZones getVariable [_mrkOrigin,[]];
         _killZones append [_mrkDest,_mrkDest];
         killZones setVariable [_mrkOrigin,_killZones,true];
     };
@@ -497,17 +496,17 @@ if (_convoyType isEqualTo "Armor") then
 
 if (_convoyType isEqualTo "Prisoners") then
 {
-    waitUntil {sleep 1; (time > _timeout) or (_vehObj distance _posDest < _arrivalDist) or (side group driver _vehObj != _sideX) or ({alive _x} count _POWs == 0)};
-    if ((_vehObj distance _posDest < _arrivalDist) or ({alive _x} count _POWs == 0) or (time > _timeout)) then
+    waitUntil {sleep 1; (time > _timeout) or (_vehObj distance _posDest < _arrivalDist) or (side group driver _vehObj != _sideX) or (_POWs findIf {alive _x} == -1)};
+    if ((_vehObj distance _posDest < _arrivalDist) or (_POWs findIf {alive _x} == -1) or (time > _timeout)) then
     {
         [false, true, -200, -10, 0, 0, "prisoner"] call _fnc_applyResults;
     };
     if (side group driver _vehObj != _sideX) then
     {
         {_x enableAI "MOVE"; [_x] orderGetIn false} forEach _POWs;
-        waitUntil {sleep 2; ({alive _x} count _POWs == 0) or ({(alive _x) and (_x distance _posHQ < 50)} count _POWs > 0) or (time > _timeout)};
+        waitUntil {sleep 2; (_POWs findIf {alive _x} == -1) or (_POWs findIf {(alive _x) and (_x distance _posHQ < 50)} != -1) or (time > _timeout)};
 
-        if (({alive _x} count _POWs == 0) or (time > _timeout)) then
+        if ((_POWs findIf {alive _x} == -1) or (time > _timeout)) then
         {
             [false, false, 0, -10, 20, 120, "prisoner"] call _fnc_applyResults;
         }
@@ -545,7 +544,7 @@ if (_convoyType isEqualTo "Reinforcements") then
         if (_countX <= 8) then {_taskState1 = "FAILED"};
         if (sidesX getVariable [_mrkDest,sideUnknown] == _sideX) then
         {
-            _typesX = [];
+            private _typesX = [];
             {_typesX pushBack (_x getVariable "unitType")} forEach (_reinforcementsX select {alive _x});
             [_typesX,_sideX,_mrkDest,0] remoteExec ["A3A_fnc_garrisonUpdate",2];
         };
@@ -661,7 +660,7 @@ if (_objectiveIsCargo) then {
 
 // Cleanup
 
-{ deleteVehicle _x } forEach _POWs;
+deleteVehicle _POWs;
 
 [_taskId, "CONVOY", 600, true] spawn A3A_fnc_taskDelete;
 

@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
@@ -225,8 +224,8 @@ if (!alive _traitor) then {
 	[_taskId, "AS", "FAILED", true] call A3A_fnc_taskSetState;
 	if (_isDifficult) then {[-20,theBoss] call A3A_fnc_addScorePlayer} else {[-10,theBoss] call A3A_fnc_addScorePlayer};
 	if (dateToNumber date > _dateLimitNum) then {
-		_hrT = server getVariable "hr";
-		_resourcesFIAT = server getVariable "resourcesFIA";
+		private _hrT = server getVariable "hr";
+		private _resourcesFIAT = server getVariable "resourcesFIA";
 		[-1*(round(_hrT/3)),-1*(round(_resourcesFIAT/3))] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[-10*_factor, 90] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
 		{ A3A_curHQInfoInv = A3A_curHQInfoInv + 0.25 + random 0.5 } remoteExecCall ["call", 2];

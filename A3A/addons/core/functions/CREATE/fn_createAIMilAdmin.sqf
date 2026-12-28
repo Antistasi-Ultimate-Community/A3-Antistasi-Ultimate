@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params["_marker"];
 
@@ -143,7 +142,7 @@ if (_powCd == 0) then {
 		private _buildingPosIndex = selectRandom _powPositions;
 		private _buildingPosition = _buildingPositions select _buildingPosIndex;
 
-		_unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), _buildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
 		_unit allowDamage false;
 		[_unit,true] remoteExec ["setCaptive",0,_unit];
 		_unit setCaptive true;
@@ -238,14 +237,7 @@ private _ammoBox = if (garrison getVariable [_marker + "_lootCD", 0] == 0) then 
 	// Otherwise when destroyed, ammoboxes sink 100m underground and are never cleared up
 	_ammoBox addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
 
-	private _playerCount = count (allPlayers - entities "HeadlessClient_F");
-	private _crateContents = selectRandom [
-		[_ammoBox, 2, _playerCount, 0, 0, 1, (round random [6,8,9]), 0, 0, 0, 0, 0, 0, 0, 0, 1, _playerCount, 0, 0],
-		[_ammoBox, 3, _playerCount, 0, 0, 1, (round random [4,5,7]), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-		[_ammoBox, 4, _playerCount, 0, 0, 1, (round random [6,8,9]), 1, 1, 0, 0, 0, 0, 1, 0, 0, _playerCount, 0, 0]
-	];
-
-	_crateContents call A3A_fnc_fillLootCrate;
+	[_ammoBox] call A3A_fnc_fillLootCrate;
 	[_ammoBox, nil, true] call A3A_Logistics_fnc_addLoadAction;
 	[_ammoBox] remoteExec ["SCRT_fnc_common_addActionMove", [teamPlayer, civilian], _ammoBox];
 
@@ -281,7 +273,7 @@ switch (true) do {
 
 waitUntil {sleep 1; (spawner getVariable _marker == 2)};
 
-{deleteVehicle _x} forEach (_soldiers select {alive _x});
+deleteVehicle(_soldiers select {alive _x});
 {deleteGroup _x} forEach _groups;
 
 {
@@ -305,8 +297,6 @@ if (count (units _grpPOW) != count _POWs) then {
 	garrison setVariable [_marker + "_powCD", time + 3600, true];
 };
 
-// {deleteVehicle _x} forEach _POWs;
-// deleteGroup _grpPOW;
 if (!isNil "_grpPOW") then {
 	[_grpPOW] spawn A3A_fnc_groupDespawner;
 };

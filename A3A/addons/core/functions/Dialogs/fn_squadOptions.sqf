@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (!([player] call A3A_fnc_hasRadio)) exitWith {
 	[localize "STR_A3A_Dialogs_squadOptions_header", localize "STR_A3A_reinf_addFIASquadHC_error_radio"] call SCRT_fnc_misc_deniedHint;
@@ -7,7 +6,7 @@ if (!([player] call A3A_fnc_hasRadio)) exitWith {
 #ifdef UseDoomGUI
 	ERROR("Disabled due to UseDoomGUI Switch.")
 #else
-	_nul = createDialog "squadOptions";
+	createDialog "squadOptions";
 #endif
 
 sleep 1;

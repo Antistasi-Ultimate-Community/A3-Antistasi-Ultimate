@@ -30,6 +30,7 @@ class CfgFunctions
 
 			// --- stock pool (server) ---
 			class buildPool {};
+			class poolFromFactionMods {};
 			class poolFromFactions {};
 			class poolFromConfigs {};
 			class isUnlocked {};
@@ -138,7 +139,6 @@ class CfgFunctions
 			class shopSellCargo {};
 
 			// --- client ---
-			class applyPlayerActions {};
 			class openShop {};
 			class shopFill {};
 			class shopFillList {};

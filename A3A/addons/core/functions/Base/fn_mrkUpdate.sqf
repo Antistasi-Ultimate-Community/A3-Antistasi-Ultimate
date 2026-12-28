@@ -31,7 +31,6 @@ Author:
     ?
     Maxx
 ---------------------------------------------------------------------------- */
-FIX_LINE_NUMBERS()
 
 params [["_markerName", "", [""]]];
 if (_markerName == "") exitWith {};

@@ -11,13 +11,12 @@ Return value:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_target", "_side", "_maxSpend", "_availTypes"];
 
 if (_target isKindOf "Air") exitWith { 0 };     // can't hit air
 
-if ({sidesX getVariable [_x, sideUnknown] == _side} count (airportsX + milbases) == 0) exitWith { 0 }; //howitzers are stationed at big outposts
+if ((airportsX + milbases) findIf {sidesX getVariable [_x, sideUnknown] == _side} == -1) exitWith { 0 }; //howitzers are stationed at big outposts
 
 // balance this one against artillery
 if (tierWar < 4) exitWith { 0 };

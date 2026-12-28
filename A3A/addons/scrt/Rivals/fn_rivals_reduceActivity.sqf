@@ -20,7 +20,6 @@ Example:
 [60, 15] call SCRT_fnc_rivals_reduceActivity;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params
 [
@@ -33,7 +32,7 @@ if (!areRivalsEnabled) exitWith {};
 if (!areRivalsDiscovered) exitWith {};
 if (areRivalsDefeated) exitWith {};
 
-_fn_convertMinutesToDecayRate =
+private _fn_convertMinutesToDecayRate =
 {
     params ["_points", "_minutes"];
     if(_minutes == 0) then

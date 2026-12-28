@@ -17,7 +17,7 @@ if (_smokeMags isNotEqualTo []) then
         // Is eyePos _helped really the best thing to use here? 
         if (behaviour _unit == "COMBAT" or isPlayer _helped or {([objNull, "VIEW"] checkVisibility [eyePos _enemy, eyePos _helped]) > 0}) then
         {
-            _muzzle = A3A_smokeMuzzleHM get selectRandom _smokeMags;
+            private _muzzle = A3A_smokeMuzzleHM get selectRandom _smokeMags;
             _unit disableAI "PATH";
             _unit doWatch getPosATL _enemy;				// required for non-visible enemies
             _unit doTarget _enemy;						// less glitchy if enemy is visible

@@ -1,6 +1,5 @@
 if (!isServer and hasInterface) exitWith{};
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private ["_pos","_veh","_roads","_conquered","_dirVeh","_markerX","_positionX","_vehiclesX","_soldiers","_radiusX","_bunker","_groupE","_unit","_typeGroup","_groupX","_timeLimit","_dateLimit","_dateLimitNum","_base","_dog","_sideX","_cfg","_isFIA","_leave","_isControl","_radiusX","_typeVehX","_typeUnit","_markersX","_frontierX","_uav","_groupUAV","_allUnits","_closest","_winner","_timeLimit","_dateLimit","_dateLimitNum","_size","_base","_mineX","_loser","_sideX"];
 
@@ -12,12 +11,12 @@ private _faction = Faction(_sideX);
 ServerInfo_1("Spawning Control Point %1",_markerX);
 
 if ((_sideX == teamPlayer) or (_sideX == sideUnknown)) exitWith {};
-if ({if ((sidesX getVariable [_x,sideUnknown] != _sideX) and (_positionX inArea _x)) exitWith {1}} count markersX >1) exitWith {};
+if (markersX findIf { (sidesX getVariable[_x, sideUnknown] != _sideX) && {_positionX inArea _x} } != -1) exitWith {};
 _vehiclesX = [];
 _soldiers = [];
 private _dogs = [];
 private _groups = [];
-_pilots = [];
+private _pilots = [];
 _conquered = false;
 _groupX = grpNull;
 private _useVehicle = false;
@@ -213,7 +212,7 @@ else
             _sideX = Occupants;
         };
         _size = [_markerX] call A3A_fnc_sizeMarker;
-        if ({if (_x inArea _markerX) exitWith {1}} count allMines == 0) then
+        if (allMines findIf { _x inArea _markerX } == -1) then
         {
             Debug_1("Creating a Minefield at %1",_markerX);
             private _mines = (_faction get "minefieldAPERS");
@@ -259,7 +258,7 @@ if (_leave) exitWith {};
 
 { _x setVariable ["originalPos", getPos _x] } forEach _vehiclesX;
 
-_spawnStatus = 0;
+private _spawnStatus = 0;
 while {(spawner getVariable _markerX != 2) and ({[_x,_markerX] call A3A_fnc_canConquer} count _soldiers > 0)} do
 {
     if ((spawner getVariable _markerX == 1) and (_spawnStatus != spawner getVariable _markerX)) then
@@ -315,7 +314,7 @@ if (spawner getVariable _markerX != 2) then
     {
         if (_winner == Invaders) then
         {
-            _nul = [-5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [-5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
             sidesX setVariable [_markerX,Invaders,true];
         }
         else
@@ -329,12 +328,12 @@ if (spawner getVariable _markerX != 2) then
         if (_winner == Occupants) then
         {
             sidesX setVariable [_markerX,Occupants,true];
-            _nul = [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
         }
         else
         {
             sidesX setVariable [_markerX,teamPlayer,true];
-            _nul = [0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+            [0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
         };
     };
 };
@@ -343,7 +342,7 @@ waitUntil {sleep 1;(spawner getVariable _markerX == 2)};
 
 
 { if (alive _x) then { deleteVehicle _x } } forEach (_soldiers + _pilots);
-{ deleteVehicle _x } forEach _dogs;
+deleteVehicle _dogs;
 
 { deleteGroup _x } forEach _groups;
 
@@ -358,7 +357,7 @@ waitUntil {sleep 1;(spawner getVariable _markerX == 2)};
 
 if (_conquered) then
 {
-    _indexX = controlsX find _markerX;
+    private _indexX = controlsX find _markerX;
     if (_indexX > defaultControlIndex) then
     {
         _timeLimit = 120;//120

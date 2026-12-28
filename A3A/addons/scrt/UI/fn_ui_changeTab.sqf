@@ -1,6 +1,5 @@
 #include "..\UILayouts\ids.inc"
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 disableSerialization;
 params ["_displayId","_direction"];
@@ -11,9 +10,9 @@ if (str (_display) == "no display") exitWith {
     Error("Commander Menu Display is not Detected");
 };
 
-_currentMenu = menuSliderArray select menuSliderCurrent;	
-_selectedMenu = [];
-_menuSliderTarget = 0;
+private _currentMenu = menuSliderArray select menuSliderCurrent;	
+private _selectedMenu = [];
+private _menuSliderTarget = 0;
 switch (_direction) do {
     case "LEFT": {
         _menuSliderTarget = if (menuSliderCurrent isEqualTo 0) then {((count menuSliderArray) - 1)} else {menuSliderCurrent - 1};
@@ -28,7 +27,7 @@ switch (_direction) do {
 // Slide current menu out to the left
 {
     if (_forEachIndex != 0) then {
-        _thisCtrl = (_display displayCtrl _x);				
+        private _thisCtrl = (_display displayCtrl _x);				
         _thisCtrl ctrlSetPosition [-0.4 * safeZoneW + safeZoneX, (ctrlPosition _thisCtrl) select 1, (ctrlPosition _thisCtrl) select 2, (ctrlPosition _thisCtrl) select 3];
         _thisCtrl ctrlCommit 0.1;
     };
@@ -36,12 +35,12 @@ switch (_direction) do {
 sleep 0.1;
 
 // Slide next menu in from the left
-_leftPos = 0 * pixelGridNoUIScale * pixelW;
+private _leftPos = 0 * pixelGridNoUIScale * pixelW;
 {
     if (_forEachIndex == 0) then {
         ctrlSetText [A3A_IDC_MENU_TAB_SELECTOR_TITLE, _x];
     } else {
-        _thisCtrl = (_display displayCtrl _x);				
+        private _thisCtrl = (_display displayCtrl _x);				
         _thisCtrl ctrlSetPosition [safeZoneX, (ctrlPosition _thisCtrl) select 1, (ctrlPosition _thisCtrl) select 2, (ctrlPosition _thisCtrl) select 3];
         _thisCtrl ctrlCommit 0.2;
     };
