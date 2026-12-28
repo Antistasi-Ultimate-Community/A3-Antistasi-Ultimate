@@ -117,8 +117,11 @@ fnc_sortPlacementMarker =
     };
 } forEach (airportsX + resourcesX + factories + outposts + seaports + milbases);
 
-//TEMPORARY FIX TO DETECT SPAWN MARKERS
-{
-  private _nearestMarker = [spawnPoints, getMarkerPos _x] call BIS_fnc_nearestPosition;
-  server setVariable [format ["spawn_%1", _x], _nearestMarker, true];
-} forEach airportsX;
+if (spawnPoints isEqualTo []) then {
+    Warning("No spawnPoint markers found, airports will use their own marker position as spawn point.");
+} else {
+    airportsX apply {
+        private _nearestMarker = [spawnPoints, getMarkerPos _x] call BIS_fnc_nearestPosition;
+        server setVariable [format ["spawn_%1", _x], _nearestMarker, true];
+    };
+};
