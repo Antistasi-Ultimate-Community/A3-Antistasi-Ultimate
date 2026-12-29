@@ -102,6 +102,6 @@ if (_autoDiscovered) then {
     [localize "STR_A3A_ammunition_transfer_header", format[localize "STR_A3A_ammunition_transfer_success", _displayName]] call A3A_fnc_customHint;
 };
 
-[_object, boxX, _deleteAfter] remoteExecCall["A3A_fnc_ammunitionTransfer", 2];
+[_object, boxX, _deleteAfter, RETNIL(_object getVariable "A3A_itemPrice")] remoteExecCall["A3A_fnc_ammunitionTransfer", 2];
 
 nil;
