@@ -18,8 +18,8 @@ Environment:
     Server, Scheduled
 
 Author:
-    Adapted from ABZ XEH_postInit and ABZ_fnc_load by FirewalkDev,
-    modified to use AU server init done event by Creep'nCrunch / jwoodruff40 
+    Creep'nCrunch / jwoodruff40
+    Adapted from ABZ XEH_postInit and ABZ_fnc_load by FirewalkDev
 ---------------------------------------------------------------------------- */
 TRACE_1(QFUNC(onEventServerGameLoad),_this);
 
