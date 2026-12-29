@@ -33,6 +33,9 @@ if !assert(!isNull _target) exitWith { false };
 
 private _forDisplayOnly = param[2, false, [true]];
 
+// Unit is actively lockpicking
+if (_unit getVariable[QGVAR(isLockpicking), false]) exitWith { false };
+
 // Vehicle is missing required variable
 if (_target getVariable[QGVAR(lockpickAction), false] isEqualTo false) exitWith { false };
 
