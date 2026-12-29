@@ -199,8 +199,6 @@ class A3A {
 
 #include "keybinds.hpp"
 
-#include "Scripts\MagRepack\MagRepack_Config.hpp"
-
 class CfgMPGameTypes 
 {
     class ANTI 
