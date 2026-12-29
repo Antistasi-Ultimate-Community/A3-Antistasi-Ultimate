@@ -24,9 +24,28 @@ TRACE_1(QFUNC(vehicleStateUnserialize),_this);
 
 if !assert(params[
     ["_vehicle", nil, [objNull]],
-    ["_serialized", nil, [createHashMap]]
+    ["_serialized", nil, [createHashMap, []]]
 ]) exitWith {[]};
 if !assert(!isNull _vehicle) exitWith {[]};
+
+// unserialize saved HR_GRG vehicle state when A3OVG is loaded, if HR_GRG functions are still available
+// done this way because unserialization is done during server load (fn_loadStat), before garage data migration to a3ovg runs
+if (_serialized isEqualType []) exitWith {
+    if !assert(_serialized params [
+        ["_fuelState", [], [[],0]],
+        ["_damageState", [], [[],0]],
+        ["_ammoData", [], [[],0]],
+        ["_ammoCargo", [], [[]]]
+    ]) exitWith {
+        Error_2("Failed to unserialize saved vehicle state for %1; invalid state data: %2",_vehicle,_serialized);
+        nil;
+    };
+    if (isNil "HR_GRG_fnc_setState") exitWith {
+        Error_1("Failed to unserialize saved vehicle state for %1; HR_GRG format, but HR_GRG is not available.",_vehicle);
+        nil;
+    };
+    [_vehicle, _serialized] call HR_GRG_fnc_setState;
+};
 
 // Restore ammo cargo
 _serialized get "ammo" params["_ammoCargo", "_aceRearmSupplyCount"];
