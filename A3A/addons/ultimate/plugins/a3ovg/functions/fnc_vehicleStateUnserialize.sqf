@@ -7,7 +7,7 @@ Description:
 
 Parameters:
     0: _vehicle - the vehicle to unserialize <OBJECT>
-    1: _serialized - the serialized state to apply <HASHMAP>
+    1: _serialized - the serialized state to apply <HASHMAP,ARRAY>
 
 Optional:
 
