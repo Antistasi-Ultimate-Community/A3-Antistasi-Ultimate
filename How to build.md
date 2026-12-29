@@ -18,7 +18,7 @@ possible, but deprecated. Using VS Code as an editor is recommended along with t
   versioned downloads are available on the [HEMTT releases page](https://github.com/BrettMayson/HEMTT/releases/tag/v1.23.1).
   Check your installed version with `hemtt --version`.
 * Install [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
-  to use the baseline comparison wrapper (Windows PowerShell 5.1 is not supported).
+  to use the check and release wrappers (Windows PowerShell 5.1 is not supported).
 * Run HEMTT commands from the repository's `A3A` directory, which contains
   `.hemtt/project.toml`, not the repository root.
 * The BI headers must be available in `A3A\include\a3\ui_f\hpp`:
@@ -77,16 +77,36 @@ For live editing and launching, see [hemtt dev](https://hemtt.dev/commands/dev.h
 and [hemtt launch](https://hemtt.dev/commands/launch.html).
 On Windows, install Arma 3 Tools for builds that require BI binarization tools.
 
-To produce a release, run from `A3A`:
+To produce a release, run from the repository root with HEMTT 1.25.0:
 
 ```powershell
-hemtt release
+pwsh -File .\Tools\hemtt-release.ps1
 ```
 
-HEMTT creates the release build in `A3A\.hemttout\release`, signs the PBOs and
-creates a key, and writes ZIP archives in `A3A\releases`. Public releases should
-remain signed. See [hemtt release](https://hemtt.dev/commands/release.html) for
-release options.
+The release includes the repository's `README.md`, `LICENSE`, and
+`ChangelogUltimate.md` at the root of the packaged mod, alongside `mod.cpp`.
+
+By default the wrapper bundles the latest Open Vehicle Garage (A3OVG) release
+on upstream GitLab at build time. It checks the release's binary ZIP against
+the matching package file's SHA-256 before extracting it. The `pre_release`
+hook copies the upstream PBOs, signatures, public key, and `LICENSE-A3OVG`
+into the release output without modifying the addon sources.
+A3OVG is maintained separately by
+[UnseenKill/gor3Splatter](https://gitlab.perfect-co.de/arma3/a3a-open-vehicle-garage).
+
+From PowerShell, pin an upstream tag with `-A3OVGVersion` or
+skip bundling and all A3OVG network requests with `-A3OVG:$false`:
+
+```powershell
+.\Tools\hemtt-release.ps1 -A3OVGVersion 1.5.1
+.\Tools\hemtt-release.ps1 -A3OVG $false
+.\Tools\hemtt-release.ps1 -Help
+```
+
+Run the wrapper instead of calling `hemtt release` directly: the hook fails
+without staged files. The wrapper forwards arguments to
+`hemtt release`; for example, append
+`-ReleaseArguments --no-bin` for a test release. Public releases should remain signed.
 
 ## With VS Code Arma Dev Extension (deprecated)
 ### First time setup
