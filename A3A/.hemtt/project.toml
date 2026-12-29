@@ -4,11 +4,6 @@ prefix = "a3a"
 mainprefix = "x"
 
 [files]
-include = [
-    "LICENSE",
-    "README.md",
-    "mod.cpp"
-]
 exclude = [
     "*.psd",
     "*.xcf"
