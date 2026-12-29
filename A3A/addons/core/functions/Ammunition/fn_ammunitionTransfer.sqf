@@ -1,156 +1,152 @@
 #include "..\..\script_component.hpp"
-if (!isServer) exitWith {};
-private ["_subObject","_ammunition","_originX","_destinationX"];
-_originX = _this select 0;
-if (isNull _originX) exitWith {};
-_destinationX = _this select 1;
+/* ----------------------------------------------------------------------------
+Function: A3A_fnc_ammunitionTransfer
 
-if (_originX getVariable["A3A_JNA_ammunitionTransfer_busy", false]) exitWith {};
-_originX setVariable["A3A_JNA_ammunitionTransfer_busy", true];
+Description:
+    Transfer ammunition, items, and weapons from one container/vehicle to another.
 
-_ammunition= [];
-private _items = [];
-_ammunition = magazineCargo _originX;
-_items = itemCargo _originX;
-private _weaponsX = [];
-private _weaponsItemsCargo = weaponsItemsCargo _originX;
-private _backpcks = [];
+Parameters:
+    0: _source - origin container/vehicle <OBJECT>
+    1: _destination - destination container/vehicle <OBJECT>
 
-if (backpackCargo _originX isNotEqualTo []) then {
-	{
-		_backpcks pushBack (_x call A3A_fnc_basicBackpack);
-	} forEach backpackCargo _originX;
-};
-private _containers = everyContainer _originX;
-if (_containers isNotEqualTo []) then {
-	for "_i" from 0 to (count _containers) - 1 do {
-		_subObject = magazineCargo ((_containers select _i) select 1);
-		if (!isNil "_subObject") then {_ammunition = _ammunition + _subObject} else {Error_1("Error from %1",magazineCargo (_containers select _i))};
-		//_ammunition = _ammunition + (magazineCargo ((_containers select _i) select 1));
-		_items = _items + (itemCargo ((_containers select _i) select 1));
-		_weaponsItemsCargo = _weaponsItemsCargo + weaponsItemsCargo ((_containers select _i) select 1);
-	};
-};
+Optional:
+    2: _deleteSource - whether to delete the source after transfer <BOOL> (default: false)
 
-if (!isNil "_weaponsItemsCargo") then {
-	if (_weaponsItemsCargo isNotEqualTo []) then {
-		{
-			_weaponsX pushBack ([(_x select 0)] call BIS_fnc_baseWeapon);
-			for "_i" from 1 to (count _x) - 1 do {
-				private _thingX = _x select _i;
-				if (_thingX isEqualType "") then {
-					if (_thingX != "") then {_items pushBack _thingX};
-				}
-				else {
-					if (_thingX isEqualType []) then {
-					if (_thingX isNotEqualTo []) then {
-						_ammunition pushBack (_thingX select 0);
-						};
-					};
-				};
-			};
-		} forEach _weaponsItemsCargo;
-	};
+Returns:
+    Nothing
+
+Environment:
+    Server, Unscheduled
+---------------------------------------------------------------------------- */
+TRACE_1(QFUNCMAIN(ammunitionTransfer),_this);
+
+if !assert(isServer) exitWith {};
+
+if !assert(params[
+    ["_source", nil, [objNull]],
+    ["_destination", nil, [objNull]]
+]) exitWith {};
+if !assert(!isNull _source) exitWith {};
+if !assert(!isNull _destination) exitWith {};
+
+private _deleteSource = param[2, false, [true]];
+
+if (_source getVariable[QGVAR(ammunitionTransferBusy), false]) exitWith {};
+_source setVariable[QGVAR(ammunitionTransferBusy), true];
+
+private _ammunition = magazineCargo _source;
+private _items = itemCargo _source;
+private _weapons = [];
+private _weaponsItemsCargo = weaponsItemsCargo _source;
+
+private _backpacks = backpackCargo _source apply {
+    _x call A3A_fnc_basicBackpack;
 };
 
-// if (A3A_hasCup) then {
-// 	_weaponsX = _weaponsX select {
-// 		(!(["_loaded", _x] call BIS_fnc_inString) && {!(["_used", _x] call BIS_fnc_inString)})
-// 	};
-// };
+everyContainer _source apply {
+    _x params["", "_container"];
 
-private _weaponsFinal = [];
-private _weaponsFinalCount = [];
-{
-	private _weaponX = _x;
-	if ((!(_weaponX in _weaponsFinal)) && (!(_weaponX in unlockedWeapons))) then {
-		_weaponsFinal pushBack _weaponX;
-		_weaponsFinalCount pushBack ({_x == _weaponX} count _weaponsX);
-	};
-} forEach _weaponsX;
-
-if (_weaponsFinal isNotEqualTo []) then {
-	for "_i" from 0 to (count _weaponsFinal) - 1 do {
-		_destinationX addWeaponCargoGlobal [_weaponsFinal select _i,_weaponsFinalCount select _i];
-	};
+    _ammunition append magazineCargo _container;
+    _items append itemCargo _container;
+    _weaponsItemsCargo append weaponsItemsCargo _container;
 };
 
-private _ammunitionFinal = [];
-private _ammunitionFinalCount = [];
-if (isNil "_ammunition") then {
-	Error_4("Ammunition transmission error. I had this: %1 and these containers: %2, the originX was a %3 and the objectX is defined as: %4",magazineCargo _originX,everyContainer _originX,typeOf _originX,_originX);
+_weaponsItemsCargo apply {
+    _weapons pushBack ([(_x select 0)] call BIS_fnc_baseWeapon);
+    for "_i" from 1 to (count _x) - 1 do {
+        private _thingX = _x select _i;
+        if (_thingX isEqualType "") then {
+            if (_thingX != "") then {_items pushBack _thingX};
+        }
+        else {
+            if (_thingX isEqualType []) then {
+                if (_thingX isNotEqualTo []) then {
+                    _ammunition pushBack (_thingX select 0);
+                };
+            };
+        };
+    };
+};
+
+// Condense non-unlocked weapons into [class, count] map and put into dest
+private _weaponsFinal = createHashMap;
+_weapons apply {
+    private _weapon = _x;
+    if (!(_weapon in _weaponsFinal) && !(_weapon in unlockedWeapons)) then {
+        _weaponsFinal set[_weapon, {_x == _weapon} count _weapons];
+    };
+};
+
+_weaponsFinal apply {
+    _destination addWeaponCargoGlobal[_x, _y];
+};
+
+// Condense non-unlocked ammunition into [class, count] map and put into dest
+private _ammunitionFinal = createHashMap;
+_ammunition apply {
+    private _ammo = _x;
+    if (!(_ammo in _ammunitionFinal) && !(_ammo in unlockedMagazines)) then {
+        _ammunitionFinal set[_ammo, {_x == _ammo} count _ammunition];
+    };
+};
+
+_ammunitionFinal apply {
+    _destination addMagazineCargoGlobal[_x, _y];
+};
+
+// Condense non-unlocked items into [class, count] map and put into dest
+private _itemsFinal = createHashMap;
+_items apply {
+    private _item = _x;
+    if (!(_item in _itemsFinal) && !(_item in unlockedItems)) then {
+        _itemsFinal set[_item, {_x == _item} count _items];
+    };
+};
+
+_itemsFinal apply {
+    _destination addItemCargoGlobal[_x, _y];
+};
+
+// Condense non-unlocked backpacks into [class, count] map and put into dest
+private _backpacksFinal = createHashMap;
+_backpacks apply {
+    private _backpack = _x;
+    if (!(_backpack in _backpacksFinal) && !(_backpack in unlockedBackpacks)) then {
+        _backpacksFinal set[_backpack, {_x == _backpack} count _backpacks];
+    };
+};
+
+_backpacksFinal apply {
+    _destination addBackpackCargoGlobal[_x, _y];
+};
+
+// Wrap up
+if (_deleteSource) then {
+    deleteVehicle _source;
 } else {
-	{
-		private _weaponX = _x;
-		if ((not(_weaponX in _ammunitionFinal)) and (not(_weaponX in unlockedMagazines))) then {
-			_ammunitionFinal pushBack _weaponX;
-			_ammunitionFinalCount pushBack ({_x == _weaponX} count _ammunition);
-		};
-	} forEach  _ammunition;
+    clearBackpackCargoGlobal _source;
+    clearItemCargoGlobal _source;
+    clearMagazineCargoGlobal _source;
+    clearWeaponCargoGlobal _source;
 };
 
-
-if (_ammunitionFinal isNotEqualTo []) then {
-	for "_i" from 0 to (count _ammunitionFinal) - 1 do {
-		_destinationX addMagazineCargoGlobal [_ammunitionFinal select _i,_ammunitionFinalCount select _i];
-	};
-};
-
-private _itemsFinal = [];
-private _itemsFinalCount = [];
-{
-	private _weaponX = _x;
-	if ((not(_weaponX in _itemsFinal)) and (not(_weaponX in unlockedItems))) then {
-		_itemsFinal pushBack _weaponX;
-		_itemsFinalCount pushBack ({_x == _weaponX} count _items);
-	};
-} forEach _items;
-
-if (_itemsFinal isNotEqualTo []) then {
-	for "_i" from 0 to (count _itemsFinal) - 1 do {
-		_destinationX addItemCargoGlobal [_itemsFinal select _i,_itemsFinalCount select _i];
-	};
-};
-
-private _backpcksFinal = [];
-private _backpcksFinalCount = [];
-{
-	private _weaponX = _x;
-	if ((not(_weaponX in _backpcksFinal)) and (not(_weaponX in unlockedBackpacks))) then {
-		_backpcksFinal pushBack _weaponX;
-		_backpcksFinalCount pushBack ({_x == _weaponX} count _backpcks);
-	};
-} forEach _backpcks;
-
-if (_backpcksFinal isNotEqualTo []) then {
-	for "_i" from 0 to (count _backpcksFinal) - 1 do {
-		_destinationX addBackpackCargoGlobal [_backpcksFinal select _i,_backpcksFinalCount select _i];
-	};
-};
-
-if (count _this == 3) then {
-	deleteVehicle _originX;
-}
-else {
-	clearMagazineCargoGlobal _originX;
-	clearWeaponCargoGlobal _originX;
-	clearItemCargoGlobal _originX;
-	clearBackpackCargoGlobal _originX;
-};
-
-if (_destinationX == boxX) then {
-	if ((_originX isKindOf "ReammoBox_F") && {_originX != vehicleBox}) then {deleteVehicle _originX};
-	private _updated = [] call A3A_fnc_arsenalManage;
-	if (_updated != "") then {
-		_updated = format [localize "STR_hints_arsenal_transfer_updated", _updated];
-		[petros,"income",_updated] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-	};
+if (_destination isNotEqualTo boxX) then {
+    if !(isNull driver _destination) then {
+        [petros, "hint", localize "STR_hints_arsenal_transfer_success", localize "STR_hints_arsenal_transfer_header"] remoteExec["A3A_fnc_commsMP", driver _destination];
+    };
 } else {
-	if (!isNull driver _destinationX) then {
-		[petros,"hint",localize "STR_hints_arsenal_transfer_success", localize "STR_hints_arsenal_transfer_header"] remoteExec ["A3A_fnc_commsMP",driver _destinationX];
-	};
+    if (_source != vehicleBox && (_source isKindOf "ReammoBox_F")) then {
+        deleteVehicle _source;
+    };
+
+    private _updated = [] call A3A_fnc_arsenalManage;
+
+    if (_updated != "") then {
+        _updated = format[localize "STR_hints_arsenal_transfer_updated", _updated];
+        [petros, "income", _updated] remoteExec["A3A_fnc_commsMP", [teamPlayer, civilian]];
+    };
 };
 
-if (!isNull _originX) then {
-	_originX setVariable ["A3A_JNA_ammunitionTransfer_busy",false];
-};
+_source setVariable[QGVAR(ammunitionTransferBusy), false];
+
+nil;
