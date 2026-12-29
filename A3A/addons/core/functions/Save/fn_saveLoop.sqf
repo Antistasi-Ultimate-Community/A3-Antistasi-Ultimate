@@ -275,7 +275,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
 
 ["HR_Garage", [] call HR_GRG_fnc_getSaveData] call A3A_fnc_setStatVariable;
 
-[QEGVAR(DOUBLES(ultimate,a3ovg),migrated), EGVAR(DOUBLES(ultimate,a3ovg),migrated), false] call A3A_fnc_setStatVariable;
+[QEGVAR(DOUBLES(ultimate,a3ovg),migrated), RETDEF(EGVAR(DOUBLES(ultimate,a3ovg),migrated),false), false] call A3A_fnc_setStatVariable;
 
 _arrayEst = [];
 
