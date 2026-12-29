@@ -5,15 +5,8 @@ _originX = _this select 0;
 if (isNull _originX) exitWith {};
 _destinationX = _this select 1;
 
-if (isNil {	// Run in unschedule scope.
-	if (_originX getVariable ["A3A_JNA_ammunitionTransfer_busy",false]) then {
-		nil;  // will lead to exit.
-	} else {
-		_originX setVariable ["A3A_JNA_ammunitionTransfer_busy",true];
-		0;  // not nil, will allow script to continue.
-	};
-}) exitWith {};  // Silent exit, likely due to spamming
-
+if (_originX getVariable["A3A_JNA_ammunitionTransfer_busy", false]) exitWith {};
+_originX setVariable["A3A_JNA_ammunitionTransfer_busy", true];
 
 _ammunition= [];
 private _items = [];
