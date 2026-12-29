@@ -28,7 +28,7 @@
 
 #include "..\script_component.hpp"
 if (!isServer) exitWith {};
-if (EGVAR(bazaar,disableBazaar)) exitWith {};
+if (GVAR(disableBazaar)) exitWith {};
 
 private _fnc_load = {
     // SERVER: restores traders and sealed crates from the profile save.
