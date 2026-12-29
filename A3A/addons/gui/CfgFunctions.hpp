@@ -2,42 +2,38 @@
 class CfgFunctions {
     class A3A {
         class GUI {
-            file = QPATHTOFOLDER(functions\GUI);
-            class arsenalLimitsDialog {};
-            class buyVehicleDialog {};
-            class buyVehicleTabs {};
-            class blackMarketDialog {};
-            class blackMarketTabs {};
-            class getVehicleCrewCount {};
-            class setUpPlacerHints {};
-            class teamLeaderRTSPlacerDialog {};
+            SPATHTO_FNC(GUI,arsenalLimitsDialog);
+            SPATHTO_FNC(GUI,buyVehicleDialog);
+            SPATHTO_FNC(GUI,buyVehicleTabs);
+            SPATHTO_FNC(GUI,blackMarketDialog);
+            SPATHTO_FNC(GUI,blackMarketTabs);
+            SPATHTO_FNC(GUI,getVehicleCrewCount);
+            SPATHTO_FNC(GUI,setUpPlacerHints);
+            SPATHTO_FNC(GUI,teamLeaderRTSPlacerDialog);
         };
         class SetupGUI {
-            file = QPATHTOFOLDER(functions\SetupGUI);
-            class onExtendersWarningDialogLoad {};
-            class onExtendersWarningDialogUnload {};
-            class setupCheckExtenders {};
-            class setupDialog {};
-            class setupFactionsTab {};
-            class setupLoadgameTab {};
-            class setupParamsTab {};
-            class setupConfirmDialog {};
-            class setupEditZonesDialog {};
-            class setupHQPosDialog {};
-            class setupImportExportDialog {};
+            SPATHTO_FNC(SetupGUI,onExtendersWarningDialogLoad);
+            SPATHTO_FNC(SetupGUI,onExtendersWarningDialogUnload);
+            SPATHTO_FNC(SetupGUI,setupCheckExtenders);
+            SPATHTO_FNC(SetupGUI,setupDialog);
+            SPATHTO_FNC(SetupGUI,setupFactionsTab);
+            SPATHTO_FNC(SetupGUI,setupLoadgameTab);
+            SPATHTO_FNC(SetupGUI,setupParamsTab);
+            SPATHTO_FNC(SetupGUI,setupConfirmDialog);
+            SPATHTO_FNC(SetupGUI,setupEditZonesDialog);
+            SPATHTO_FNC(SetupGUI,setupHQPosDialog);
+            SPATHTO_FNC(SetupGUI,setupImportExportDialog);
         };
     };
     class ADDON {
         class controlsHelpers {
-            file = QPATHTOFOLDER(functions\controlsHelpers);
-            class directChildCtrls {};
-            class emplaceControl {};
-            class sortCGList {};
+            SPATHTO_FNC(controlsHelpers,directChildCtrls);
+            SPATHTO_FNC(controlsHelpers,emplaceControl);
+            SPATHTO_FNC(controlsHelpers,sortCGList);
         };
 
         class ObjectHelpers {
-            file = QPATHTOFOLDER(functions\ObjectHelpers);
-            class sizeOf {};
+            SPATHTO_FNC(ObjectHelpers,sizeOf);
         };
     };
 };
