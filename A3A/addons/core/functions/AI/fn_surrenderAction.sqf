@@ -1,6 +1,5 @@
 params ["_unit"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if !(local _unit) exitWith {
     Error("Function miscalled with non-local unit");

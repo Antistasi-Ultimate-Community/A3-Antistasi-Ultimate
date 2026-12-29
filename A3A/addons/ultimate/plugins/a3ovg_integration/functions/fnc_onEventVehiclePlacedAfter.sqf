@@ -10,6 +10,8 @@ Description:
 
     Crew unmanned vehicles / statics with rebel AI.
 
+    Add logistics load action to loadable objects (e.g. static weapons).
+
 Parameters:
     0: _request - Placement request <HASHMAP>
     1: _object - Placed vehicle <OBJECT>
@@ -46,6 +48,10 @@ private _garage = [] call a3ovg_fnc_getGarage;
 if(unitIsUAV _object) then {
     [teamPlayer, _object] remoteExec [QFUNCMAIN(createVehicleCrew), _object];
     LOG_2("UAV-type vehicle (%1) placed by %2; vehicle auto-crewed with rebel AI",typeOf _object,name _player);
+};
+
+if ([typeOf _object] call EFUNC(logistics,isLoadable)) then {
+    [_object] call EFUNC(logistics,addLoadAction);
 };
 
 nil;

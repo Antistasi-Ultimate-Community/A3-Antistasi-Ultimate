@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("loadServer Starting.");
 if (isServer) then {
     Info("Starting Persistent Load.");

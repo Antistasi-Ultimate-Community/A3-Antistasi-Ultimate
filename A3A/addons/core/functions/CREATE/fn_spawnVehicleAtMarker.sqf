@@ -19,7 +19,6 @@ params
         If it was a land vehicle, the spawnPlace variable on it is set to the spawn place used
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if(_vehicle == "" || _marker == "") exitWith
 {

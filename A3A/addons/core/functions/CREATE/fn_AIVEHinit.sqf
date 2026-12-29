@@ -9,7 +9,6 @@
 	3. String: (Optional) Resource pool for vehicle
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_veh", "_side", "_resPool", ["_excludeTrails", false]];
 

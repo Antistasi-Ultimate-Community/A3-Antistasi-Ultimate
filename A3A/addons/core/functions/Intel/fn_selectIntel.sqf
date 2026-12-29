@@ -37,7 +37,6 @@ params ["_intelType", "_side"];
 *       _text : STRING : The text of the selected intel
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if(isNil "_intelType") exitWith
 {
     Error("No intel type given!");

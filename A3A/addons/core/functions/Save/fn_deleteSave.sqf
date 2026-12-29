@@ -1,6 +1,5 @@
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_serverID", "_campaignID", "_worldname", ["_gametype", "Greenfor"]];
 

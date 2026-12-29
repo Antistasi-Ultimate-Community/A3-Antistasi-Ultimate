@@ -23,7 +23,6 @@ Authors: Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _filename = "fn_customHintRender.sqf";
 

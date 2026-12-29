@@ -6,12 +6,13 @@
 //   Bazaar can't be bought out and sold on to the dealer at a profit. A
 //   preset weapon adds the price of every part it comes with.
 // [class] -> number (0 = free on this server)
+#include "..\script_component.hpp"
 params [["_class", "", [""]]];
 ([_class] call ABZ_fnc_itemKind) params ["_kind", "_sub"];
 if (_kind == "") exitWith { 0 };
 private _base = [_class, _kind, _sub] call ABZ_fnc_itemPrice;
 private _markup = ([[_base] call ABZ_fnc_tierOf] call ABZ_fnc_rarityInfo) select 3;
-private _mult = missionNamespace getVariable ["ABZ_priceMultiplier", 1];
+private _mult = missionNamespace getVariable [QGVAR(priceMultiplier), 1];
 private _p = 5 * round ((_base * _markup * _mult) / 5);
 private _dealer = [_class] call ABZ_fnc_dealerPrice;
 // (kept at "Price multiplier" 0 too: free stock he buys back would be free money)

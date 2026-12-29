@@ -49,6 +49,7 @@ _cargoLoaded apply {
         _vehicle call["delete", []];
 
         (_canLoad + [true]) call EFUNC(logistics,load);
+        [_cargo] call EFUNC(logistics,addLoadAction);
     };
 };
 

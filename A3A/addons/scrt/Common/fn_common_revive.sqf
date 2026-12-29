@@ -17,6 +17,7 @@ Dependencies:
 Example:
 [player, _unit] call SCRT_fnc_common_revive;
 */
+#include "..\script_component.hpp"
 
 params [
 	["_reviver", objNull, [objNull]],
@@ -30,3 +31,7 @@ _revivee setDamage 0.25;
 
 [localize "STR_A3AP_items_crrk_name", localize "STR_antistasi_actions_crk_used"] call A3A_fnc_customHint;
 playSound "A3AP_UiSuccess";
+
+if (isPlayer _revivee) then {
+    [CBA_EVENT_CLIENT_PLAYER_REVIVED, [_reviver, _revivee], _revivee] call FUNCMAIN(triggerTargetEvent);
+};

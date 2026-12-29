@@ -13,7 +13,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // Generate additional nav nodes near markers
 private _straddlePoints = [];
