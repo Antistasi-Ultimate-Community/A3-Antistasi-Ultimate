@@ -41,7 +41,7 @@ if !(isNil "_object") then {
         // Prevent trolling by hiding UAVs near the arsenal
         { getNumber(configOf _x >> "isUAV") == 0 } &&
         // Prevent objects explicitly not allowed to be emptied
-        { getNumber(configOf _x >> QGVAR(canEmptyIntoArsenal)) != 0 }
+        { getNumber(configOf _x >> QGVAR(denyEmptyIntoArsenal)) == 0 }
     };
 
     _objects = _objects - [boxX, vehicleBox];
