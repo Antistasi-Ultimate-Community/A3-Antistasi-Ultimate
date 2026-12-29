@@ -1,1 +1,1 @@
-_this spawn A3A_fnc_initClient;
+call A3A_fnc_initClient;

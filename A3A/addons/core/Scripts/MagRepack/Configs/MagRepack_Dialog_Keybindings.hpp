@@ -6,8 +6,8 @@ class MagRepack_Dialog_Keybindings
 	idd = -1;
 	onLoad = "uiNamespace setVariable ['outlw_MR_Dialog_Keybindings', (_this select 0)]";
 	onUnload = "outlw_MR_keybindingMenuActive = false;";
-	onKeyDown = "_this call outlw_KB_keyDown;";
-	onKeyUp = "_this call outlw_KB_keyUp;";
+	onKeyDown = "call outlw_KB_keyDown;";
+	onKeyUp = "call outlw_KB_keyUp;";
 	
 	class Controls
 	{
