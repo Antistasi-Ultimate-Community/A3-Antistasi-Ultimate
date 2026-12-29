@@ -1,43 +1,41 @@
-/*
-    Author:
-        Adapted from ABZ XEH_postInit and ABZ_fnc_load by FirewalkDev,
-        modified to use AU server init done event by Creep'nCrunch / jwoodruff40        
-
-    Description:
-        Boots Antistasi Bazaar systems;
-        Loads the state of vendors, crates, and smuggling runs from AU campaign save data hashmap.
-    
-    Params:
-        None
-    
-    Dependencies:
-        N/A
-    
-    Scope:
-        Server
-    
-    Environment:
-        Scheduled
-    
-    Usage:
-        [] spawn ABZ_fnc_onEventServerInitDone;
-    
-    Return:
-        None
-*/
-
 #include "..\script_component.hpp"
-if (!isServer) exitWith {};
+/* ----------------------------------------------------------------------------
+Function: A3A_bazaar_fnc_onEventServerGameLoad
+
+Description:
+    Boots Antistasi Bazaar systems;
+    Loads the state of vendors, crates, and smuggling runs from saved plugin data.
+
+Parameters:
+    0: _saveData - Plugins save data hashmap <HASHMAP>
+
+Optional:
+
+Returns:
+    Nothing
+
+Environment:
+    Server, Scheduled
+
+Author:
+    Adapted from ABZ XEH_postInit and ABZ_fnc_load by FirewalkDev,
+    modified to use AU server init done event by Creep'nCrunch / jwoodruff40 
+---------------------------------------------------------------------------- */
+TRACE_1(QFUNC(onEventServerGameLoad),_this);
+
+if !assert(params[
+    ["_saveData", nil, [createHashMap]]
+]) exitWith {};
+
+if (GVAR(disableBazaar)) exitWith {};
 
 private _fnc_load = {
     // SERVER: restores traders and sealed crates from the profile save.
     if (ABZ_loaded) exitWith {};
     ABZ_loaded = true;
 
-    A3A_saveTarget params ["_serverID", "_campaignID", ""];
-    private _namespace = [profileNamespace, missionProfileNamespace] select (_serverID isEqualTo false);
-    private _campaignSaveData = _namespace getVariable [format ["A3A_saveData_%1", _campaignID], createHashMap];
-    private _bazaarData = (_campaignSaveData getOrDefault [QEGVAR(core,saveDataPlugins), createHashMap]) getOrDefault ["A3A_bazaar", createHashMap];
+    GVARMAIN(saveTarget) params ["", "_campaignID", ""];
+    private _bazaarData = _saveData getOrDefault [QADDON, createHashMap];
 
     private _v = _bazaarData getOrDefault ["ABZ_vendors", []];
     private _n = 0;
@@ -145,19 +143,12 @@ private _fnc_load = {
     };
 };
 
-sleep 5;	// let Antistasi finish stamping its factions/arsenal
-
-// we (may) need these regardless of whether bazaar traders are disabled, for loot crates and the legacy arms dealer
 call ABZ_fnc_buildPool;
 call ABZ_fnc_buildVehPool;
-
-if (GVAR(disableBazaar)) exitWith {};
-
-// we don't need the rest of these, if bazaar traders are disabled
-call ABZ_fnc_dealerReach;	// build the Arms Dealer lookup here, scheduled, not mid-restock
+call ABZ_fnc_dealerReach;
 call _fnc_load;
 call ABZ_fnc_publishStalls;
-[] spawn ABZ_fnc_vendorLoop;
-[] spawn ABZ_fnc_seizureLoop;
+call ABZ_fnc_vendorLoop;
+call ABZ_fnc_seizureLoop;
 
 nil;

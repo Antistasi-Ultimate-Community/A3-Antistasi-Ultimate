@@ -177,8 +177,9 @@ class CfgFunctions
 			class rumours {};
 
 			// --- Event Handlers ---
+			class onEventServerGameLoad {};
+			class onEventServerGameNew {};
 			class onEventServerGameSave {};
-			class onEventServerInitDone {};
 		};
 	};
 };
