@@ -37,11 +37,11 @@ if (_serialized isEqualType []) exitWith {
         ["_ammoData", [], [[],0]],
         ["_ammoCargo", [], [[]]]
     ]) exitWith {
-        Error_2("Failed to unserialize saved vehicle state for %1; invalid state data: %2",_vehicle,_serialized);
+        ERROR_2("Failed to unserialize saved vehicle state for %1; invalid state data: %2",_vehicle,_serialized);
         nil;
     };
     if (isNil "HR_GRG_fnc_setState") exitWith {
-        Error_1("Failed to unserialize saved vehicle state for %1; HR_GRG format, but HR_GRG is not available.",_vehicle);
+        ERROR_1("Failed to unserialize saved vehicle state for %1; HR_GRG format, but HR_GRG is not available.",_vehicle);
         nil;
     };
     [_vehicle, _serialized] call HR_GRG_fnc_setState;
