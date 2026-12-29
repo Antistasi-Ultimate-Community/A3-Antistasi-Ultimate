@@ -11,4 +11,6 @@
 
 #include "..\plugin.hpp"
 #include "RscDefine.hpp"
+#include "\z\a3ovg\addons\api\macros.hpp"
+#include "\z\a3ovg\addons\main\cba_events.hpp"
 #include "\z\a3ovg\addons\ui\cba_events.hpp"

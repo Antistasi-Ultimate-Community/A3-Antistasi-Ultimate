@@ -37,7 +37,6 @@ private _cargoLoadables = _dialog getVariable QGVAR(cargoLoadables);
 if !assert(_uuid in _cargoLoadables) exitWith {};
 if !assert(_uuid in _cargoLoaded) exitWith {};
 
-private _unloaded = objNull;
 private _target = uiNamespace getVariable[QUOTE(a3ovg_ui_customize_previewVehicle), objNull];
 
 [_target, true, [{
@@ -46,14 +45,10 @@ private _target = uiNamespace getVariable[QUOTE(a3ovg_ui_customize_previewVehicl
 
     _node params["_cargo"];
 
-    if (_cargo getVariable[QGVAR(uuid), ""] isNotEqualTo _uuid) then {
-        false;
-    } else {
-        _unloaded = _cargo;
-        true;
-    };
+    _cargo getVariable[QGVAR(uuid), ""] isEqualTo _uuid;
 }, _uuid]] call EFUNC(logistics,unload);
 
+private _unloaded = _target getVariable [QGVAR(cargo), objNull];
 if !assert(!isNull _unloaded) exitWith {};
 
 deleteVehicle _unloaded;
