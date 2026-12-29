@@ -11,6 +11,8 @@ Parameters:
 
 Optional:
     2: _deleteSource - whether to delete the source after transfer <BOOL> (default: false)
+    3: _refundPrice - funds to add after deleting the source <NUMBER>
+        (default: 0, requires `_deleteSource` to be true)
 
 Returns:
     Nothing
@@ -30,6 +32,7 @@ if !assert(!isNull _source) exitWith {};
 if !assert(!isNull _destination) exitWith {};
 
 private _deleteSource = param[2, false, [true]];
+private _refundPrice = param[3, nil, [0]];
 
 if (_source getVariable[QGVAR(ammunitionTransferBusy), false]) exitWith {};
 _source setVariable[QGVAR(ammunitionTransferBusy), true];
@@ -123,6 +126,10 @@ _backpacksFinal apply {
 // Wrap up
 if (_deleteSource) then {
     deleteVehicle _source;
+
+    if !(isNil "_refundPrice") then {
+        [0, _refundPrice] spawn A3A_fnc_resourcesFIA;
+    };
 } else {
     clearBackpackCargoGlobal _source;
     clearItemCargoGlobal _source;
