@@ -30,13 +30,13 @@
 ["vehiclesRepairTrucks", ["442_argon_repair"]] call _fnc_saveToTemplate; 	
 ["vehiclesFuelTrucks", ["442_argon_fuel"]] call _fnc_saveToTemplate;	
 ["vehiclesMedical", ["WM_ITT_Medical","3AS_ITT_Medical"]] call _fnc_saveToTemplate;
-["vehiclesLightAPCs", ["WM_ITT_Imperial", "3AS_ITT", "3AS_PX10_IMP_F"]] call _fnc_saveToTemplate;
-["vehiclesAPCs", ["WM_ITT_Imperial", "3AS_ITT", "3AS_Saber_M1_Imperial", "3AS_Saber_M1Recon_Imperial", "3AS_PX10_IMP_UP"]] call _fnc_saveToTemplate;
+["vehiclesLightAPCs", ["WM_ITT_Imperial", "3AS_ITT", "3AS_PX10_IMP_F", "3AS_Imp_Cutlass_Unarmed_F"]] call _fnc_saveToTemplate;
+["vehiclesAPCs", ["WM_ITT_Imperial", "3AS_ITT", "3AS_Saber_M1_Imperial", "3AS_Saber_M1Recon_Imperial", "3AS_PX10_IMP_UP", "3AS_Imp_Cutlass_F"]] call _fnc_saveToTemplate;
 ["vehiclesAirborne", ["3AS_PX10_IMP_F", "3AS_ISP", "3AS_Saber_M1_Imperial", "WM_ITT_Imperial", "3AS_ITT"]] call _fnc_saveToTemplate;
-["vehiclesIFVs", ["3AS_Saber_Super_Imperial", "3AS_Saber_M1G_Imperial"]] call _fnc_saveToTemplate;
+["vehiclesIFVs", ["3AS_Saber_Super_Imperial", "3AS_Saber_M1G_Imperial", "3AS_Imp_Cutlass_IFV_F"]] call _fnc_saveToTemplate;
 ["vehiclesLightTanks",  ["3AS_Saber_Super_Imperial", "3AS_Saber_M1G_Imperial"]] call _fnc_saveToTemplate;
 ["vehiclesTanks", ["3AS_ATTE_Imperial","WM_ATST"]] call _fnc_saveToTemplate;
-["vehiclesAA", ["3AS_RX200_Base"]] call _fnc_saveToTemplate;
+["vehiclesAA", ["3AS_RX200_Base", "3AS_Imp_Cutlass_AA_F"]] call _fnc_saveToTemplate;
 
 ["vehiclesTransportBoats", ["I_Boat_Transport_01_F"]] call _fnc_saveToTemplate; 
 ["vehiclesGunBoats", ["442_boat_armed"]] call _fnc_saveToTemplate; 
