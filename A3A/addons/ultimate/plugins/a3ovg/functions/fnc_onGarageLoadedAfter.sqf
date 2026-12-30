@@ -174,6 +174,12 @@ _categories apply {
     };
 };
 
+if (_migrated > 0) then {
+    private _garage = [] call a3ovg_fnc_getGarage;
+    _garage call["load", []];
+    _garage call["syncAndNotify", []];
+};
+
 // mark garage migration as complete
 GVAR(migrated) = true;
 
