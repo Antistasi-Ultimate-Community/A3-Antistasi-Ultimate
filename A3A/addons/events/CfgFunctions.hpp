@@ -1,11 +1,10 @@
 class CfgFunctions {
 	class ADDON {
 		class functions {
-			file = QPATHTOFOLDER(functions);
-			class addEventListener {};
-			class removeAllEventListeners {};
-			class removeEventListener {};
-			class triggerEvent {};
+			PATHTO_FNC(addEventListener);
+			PATHTO_FNC(removeAllEventListeners);
+			PATHTO_FNC(removeEventListener);
+			PATHTO_FNC(triggerEvent);
 		};
 	};
 };
