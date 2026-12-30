@@ -8,7 +8,7 @@ class EditorData
 	toggles=1537;
 	class ItemIDProvider
 	{
-		nextID=6904;
+		nextID=6932;
 	};
 	class MarkerIDProvider
 	{
@@ -16,14 +16,14 @@ class EditorData
 	};
 	class LayerIndexProvider
 	{
-		nextID=241;
+		nextID=341;
 	};
 	class Camera
 	{
-		pos[]={4400.6572,565.24481,7912.1909};
-		dir[]={0.32772371,-0.4955366,-0.8044005};
-		up[]={0.18698063,0.86856836,-0.45894381};
-		aside[]={-0.9260999,5.7232683e-07,-0.37730581};
+		pos[]={5391.0332,62.095135,9811.8271};
+		dir[]={0.081742413,-0.60839111,0.78941756};
+		up[]={0.062662534,0.79363739,0.60515589};
+		aside[]={0.99468261,4.3655746e-10,-0.10299712};
 	};
 };
 binarizationWanted=0;
@@ -51,6 +51,8 @@ addons[]=
 	"CUP_Misc3_Config",
 	"A3_Structures_F_Argo_Military_Fortifications",
 	"A3_Structures_F_Mil_TentHangar",
+	"CUP_CAStructures_E_Misc",
+	"CUP_Buildings_Config",
 	"A3_Structures_F_Enoch_Civilian_Accessories",
 	"A3_Structures_F_Enoch_Industrial_Agriculture",
 	"A3_Structures_F_EPB_Civ_Accessories",
@@ -72,14 +74,13 @@ addons[]=
 	"A3_Modules_F_Curator_Curator",
 	"A3_Modules_F_Hc",
 	"A3_Structures_F_Enoch_Civilian_Police",
-	"A3_Structures_F_Mil_Barracks",
-	"CUP_Buildings_Config"
+	"A3_Structures_F_Mil_Barracks"
 };
 class AddonsMetaData
 {
 	class List
 	{
-		items=24;
+		items=25;
 		class Item0
 		{
 			className="A3_Boat_F_Gamma";
@@ -174,70 +175,75 @@ class AddonsMetaData
 		};
 		class Item14
 		{
+			className="CUP_CAStructures_E_Misc";
+			name="CUP_CAStructures_E_Misc";
+		};
+		class Item15
+		{
+			className="CUP_Buildings_Config";
+			name="CUP_Buildings_Config";
+		};
+		class Item16
+		{
 			className="A3_Structures_F_Enoch_Civilian";
 			name="Arma 3 Contact Platform - Civilian Buildings";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item15
+		class Item17
 		{
 			className="A3_Structures_F_Enoch_Industrial";
 			name="Arma 3 Contact Platform - Industrial Structures";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item16
+		class Item18
 		{
 			className="A3_Structures_F_EPB";
 			name="Arma 3 Adapt Episode - Buildings and Structures";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item17
+		class Item19
 		{
 			className="CUP_Terrains_Winter_Plants_Trees";
 			name="CUP_Terrains_Winter_Plants_Trees";
 			author="CUP Terrains - CypeRevenge, Raunhofer";
 		};
-		class Item18
+		class Item20
 		{
 			className="A3_Structures_F_EPA";
 			name="Arma 3 Survive Episode - Buildings and Structures";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item19
+		class Item21
 		{
 			className="A3_Characters_F";
 			name="Arma 3 Alpha - Characters and Clothing";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item20
+		class Item22
 		{
 			className="A3_Weapons_F";
 			name="Arma 3 Alpha - Weapons and Accessories";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item21
+		class Item23
 		{
 			className="A3_Structures_F_EPC";
 			name="Arma 3 Win Episode - Buildings and Structures";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
-		class Item22
+		class Item24
 		{
 			className="A3_Modules_F_Curator";
 			name="Arma 3 Zeus Update - Scripted Modules";
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
-		};
-		class Item23
-		{
-			className="CUP_Buildings_Config";
-			name="CUP_Buildings_Config";
 		};
 	};
 };
@@ -313,7 +319,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=18;
+		items=16;
 		class Item0
 		{
 			dataType="Object";
@@ -858,7 +864,7 @@ class Mission
 					name="Outpost 1";
 					class Entities
 					{
-						items=28;
+						items=29;
 						class Item0
 						{
 							dataType="Marker";
@@ -1753,9 +1759,19 @@ class Mission
 							id=111;
 							atlOffset=-14.131952;
 						};
+						class Item28
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={9860.1494,20.629999,9258.9697};
+							};
+							title="Radio";
+							id=6916;
+						};
 					};
 					id=3308;
-					atlOffset=-6.01684;
+					atlOffset=-3.0084209;
 				};
 				class Item2
 				{
@@ -2320,7 +2336,7 @@ class Mission
 					name="Outpost 4";
 					class Entities
 					{
-						items=5;
+						items=6;
 						class Item0
 						{
 							dataType="Object";
@@ -2357,7 +2373,7 @@ class Mission
 						class Item2
 						{
 							dataType="Marker";
-							position[]={223.94397,256.68701,9290.5918};
+							position[]={223.94397,11.63614,9290.5918};
 							name="outp_4_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -2366,12 +2382,11 @@ class Mission
 							b=13.195313;
 							angle=250.07687;
 							id=123;
-							atlOffset=245.05087;
 						};
 						class Item3
 						{
 							dataType="Marker";
-							position[]={234.11407,186.77441,9272.0898};
+							position[]={234.11407,11.642114,9272.0898};
 							name="outpost_4";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -2380,7 +2395,7 @@ class Mission
 							b=50.031025;
 							angle=338.6723;
 							id=122;
-							atlOffset=175.13229;
+							atlOffset=-9.5367432e-07;
 						};
 						class Item4
 						{
@@ -2416,9 +2431,20 @@ class Mission
 								nAttributes=1;
 							};
 						};
+						class Item5
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={265.121,12.136,9241.9365};
+							};
+							title="Radio";
+							id=6918;
+							atlOffset=4.2915344e-05;
+						};
 					};
 					id=3312;
-					atlOffset=74.564835;
+					atlOffset=-0.16300869;
 				};
 				class Item6
 				{
@@ -3012,7 +3038,7 @@ class Mission
 						class Item34
 						{
 							dataType="Marker";
-							position[]={6008.418,118.222,8483.9316};
+							position[]={6008.418,74.466331,8483.9316};
 							name="outp_6_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -3021,7 +3047,6 @@ class Mission
 							b=8.5559998;
 							angle=333.45792;
 							id=573;
-							atlOffset=43.755669;
 						};
 						class Item35
 						{
@@ -3042,7 +3067,7 @@ class Mission
 						};
 					};
 					id=3313;
-					atlOffset=9.3926849;
+					atlOffset=-1.5462265;
 				};
 				class Item7
 				{
@@ -3054,7 +3079,7 @@ class Mission
 						class Item0
 						{
 							dataType="Marker";
-							position[]={9882.2998,190.92101,2509.22};
+							position[]={9882.2998,21.65,2509.22};
 							name="outp_7_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -3063,12 +3088,11 @@ class Mission
 							b=9.8170004;
 							angle=347.51114;
 							id=2075;
-							atlOffset=169.27101;
 						};
 						class Item1
 						{
 							dataType="Marker";
-							position[]={9857.5996,195.79196,2509.7817};
+							position[]={9857.5996,26.52095,2509.7817};
 							name="outpost_7";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -3076,7 +3100,7 @@ class Mission
 							a=50.72683;
 							b=34.283783;
 							id=2074;
-							atlOffset=174.14197;
+							atlOffset=4.8709507;
 						};
 						class Item2
 						{
@@ -3096,7 +3120,7 @@ class Mission
 						};
 					};
 					id=3314;
-					atlOffset=85.853233;
+					atlOffset=1.2177372;
 				};
 				class Item8
 				{
@@ -3104,7 +3128,7 @@ class Mission
 					name="Outpost 8";
 					class Entities
 					{
-						items=6;
+						items=7;
 						class Item0
 						{
 							dataType="Object";
@@ -3156,7 +3180,7 @@ class Mission
 						class Item3
 						{
 							dataType="Marker";
-							position[]={8946.333,281.021,1559.9797};
+							position[]={8946.333,111.73,1559.9797};
 							name="outp_8_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -3165,12 +3189,11 @@ class Mission
 							b=9.8170004;
 							angle=240.22195;
 							id=2095;
-							atlOffset=169.29099;
 						};
 						class Item4
 						{
 							dataType="Marker";
-							position[]={8937.4102,286.17227,1578.3851};
+							position[]={8937.4102,112.03031,1578.3851};
 							name="outpost_8";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -3179,7 +3202,7 @@ class Mission
 							b=34.283783;
 							angle=239.30763;
 							id=2094;
-							atlOffset=174.14197;
+							atlOffset=7.6293945e-06;
 						};
 						class Item5
 						{
@@ -3197,9 +3220,19 @@ class Mission
 							id=2085;
 							type="Land_GuardTower_01_F";
 						};
+						class Item6
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={8949.6631,111.73,1546.947};
+							};
+							title="Radio";
+							id=6919;
+						};
 					};
 					id=3315;
-					atlOffset=64.651047;
+					atlOffset=0.18644714;
 				};
 				class Item9
 				{
@@ -3207,7 +3240,7 @@ class Mission
 					name="Outpost 2";
 					class Entities
 					{
-						items=97;
+						items=98;
 						class Item0
 						{
 							dataType="Object";
@@ -5112,9 +5145,20 @@ class Mission
 							id=1253;
 							type="Land_HBarrier_5_F";
 						};
+						class Item97
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={4876.5869,77.358002,8738.4141};
+							};
+							title="Radio";
+							id=6917;
+							atlOffset=0.00019073486;
+						};
 					};
 					id=3316;
-					atlOffset=77.939751;
+					atlOffset=38.952019;
 				};
 				class Item10
 				{
@@ -6232,7 +6276,7 @@ class Mission
 						class Item63
 						{
 							dataType="Marker";
-							position[]={5204.3364,186.2661,6155.4624};
+							position[]={5204.3364,5.5915375,6155.4624};
 							name="outp_3_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -6241,12 +6285,12 @@ class Mission
 							b=12.243799;
 							angle=187.47887;
 							id=119;
-							atlOffset=180.67456;
+							atlOffset=4.2915344e-06;
 						};
 						class Item64
 						{
 							dataType="Marker";
-							position[]={5187.9414,179.80499,6184.4893};
+							position[]={5187.9414,5.6341729,6184.4893};
 							name="outpost_3";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -6255,7 +6299,6 @@ class Mission
 							b=47.694244;
 							angle=96.595764;
 							id=118;
-							atlOffset=174.17082;
 						};
 						class Item65
 						{
@@ -6295,7 +6338,7 @@ class Mission
 						};
 					};
 					id=3317;
-					atlOffset=33.52784;
+					atlOffset=0.46432543;
 				};
 				class Item11
 				{
@@ -6377,7 +6420,7 @@ class Mission
 							colorName="ColorGUER";
 							a=37.293159;
 							b=42.35524;
-							angle=7.8674331;
+							angle=7.8674326;
 							id=3343;
 							atlOffset=-0.019866943;
 						};
@@ -8157,7 +8200,7 @@ class Mission
 							colorName="ColorGUER";
 							a=30.190617;
 							b=50.499046;
-							angle=348.94202;
+							angle=348.94196;
 							id=6719;
 							atlOffset=-0.0079956055;
 						};
@@ -8362,7 +8405,7 @@ class Mission
 				};
 			};
 			id=2449;
-			atlOffset=-74.800095;
+			atlOffset=-75.478439;
 		};
 		class Item5
 		{
@@ -8377,11 +8420,11 @@ class Mission
 					name="Airbase 1";
 					class Entities
 					{
-						items=26;
+						items=28;
 						class Item0
 						{
 							dataType="Marker";
-							position[]={7224.793,181.49762,8512.167};
+							position[]={7224.793,41.982048,8512.167};
 							name="airp_1_vehicle_5";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8390,15 +8433,15 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2287;
-							atlOffset=139.51558;
+							atlOffset=1.1444092e-05;
 						};
 						class Item1
 						{
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={7141.604,42.516277,8350.2441};
-								angles[]={0.0039968039,0,0.0039968039};
+								position[]={7141.604,42.524143,8350.2441};
+								angles[]={0.0039967569,0,0.0039967569};
 							};
 							side="Empty";
 							flags=4;
@@ -8408,14 +8451,13 @@ class Mission
 							};
 							id=852;
 							type="Land_CzechHedgehog_01_old_F";
-							atlOffset=-0.0078659058;
 						};
 						class Item2
 						{
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={7148.3647,42.550434,8354.6035};
+								position[]={7148.3647,42.550446,8354.6035};
 								angles[]={0.011995304,0,0.0080009829};
 							};
 							side="Empty";
@@ -8426,14 +8468,13 @@ class Mission
 							};
 							id=855;
 							type="Land_CzechHedgehog_01_old_F";
-							atlOffset=-1.1444092e-05;
 						};
 						class Item3
 						{
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={7152.8379,43.185535,8347.6514};
+								position[]={7152.8379,43.190189,8347.6514};
 								angles[]={0.13713318,0,0.083803542};
 							};
 							side="Empty";
@@ -8444,7 +8485,6 @@ class Mission
 							};
 							id=856;
 							type="Land_CzechHedgehog_01_old_F";
-							atlOffset=-0.0046539307;
 						};
 						class Item4
 						{
@@ -8502,7 +8542,7 @@ class Mission
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={7229.9531,43.128876,8495.791};
+								position[]={7229.9531,43.128872,8495.791};
 								angles[]={0.013995145,4.6281185,0.011995304};
 							};
 							side="Empty";
@@ -8513,6 +8553,7 @@ class Mission
 							};
 							id=851;
 							type="Land_HBarrier_5_F";
+							atlOffset=-3.8146973e-06;
 						};
 						class Item8
 						{
@@ -8568,7 +8609,7 @@ class Mission
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={7159.3638,45.391804,8399.9111};
+								position[]={7159.3638,45.391808,8399.9111};
 								angles[]={0,0.045031328,0};
 							};
 							side="Empty";
@@ -8578,6 +8619,7 @@ class Mission
 							};
 							id=586;
 							type="Land_Cargo_HQ_V1_F";
+							atlOffset=3.8146973e-06;
 						};
 						class Item12
 						{
@@ -8633,7 +8675,7 @@ class Mission
 							dataType="Object";
 							class PositionInfo
 							{
-								position[]={7180.9829,45.762257,8488.5029};
+								position[]={7180.9829,45.719967,8488.5029};
 								angles[]={0,3.1482725,0};
 							};
 							side="Empty";
@@ -8643,12 +8685,11 @@ class Mission
 							};
 							id=2003;
 							type="Land_TentHangar_V1_F";
-							atlOffset=0.042289734;
 						};
 						class Item16
 						{
 							dataType="Marker";
-							position[]={7065.4707,170.94147,8477.5029};
+							position[]={7065.4707,41.990002,8477.5029};
 							name="airp_1_mortar";
 							markerType="ELLIPSE";
 							type="ellipse";
@@ -8657,7 +8698,6 @@ class Mission
 							b=6.3582029;
 							angle=345.65701;
 							id=80;
-							atlOffset=128.95146;
 						};
 						class Item17
 						{
@@ -8690,7 +8730,7 @@ class Mission
 						class Item19
 						{
 							dataType="Marker";
-							position[]={7214.2637,184.57593,8542.7051};
+							position[]={7214.2637,45.060356,8542.7051};
 							name="airp_1_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8699,12 +8739,12 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=84;
-							atlOffset=139.51558;
+							atlOffset=7.6293945e-06;
 						};
 						class Item20
 						{
 							dataType="Marker";
-							position[]={7227.769,184.34093,8541.7891};
+							position[]={7227.769,44.825356,8541.7891};
 							name="airp_1_vehicle_1";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8713,12 +8753,12 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2283;
-							atlOffset=139.51558;
+							atlOffset=7.6293945e-06;
 						};
 						class Item21
 						{
 							dataType="Marker";
-							position[]={7214.5122,183.15207,8528.2627};
+							position[]={7214.5122,43.636497,8528.2627};
 							name="airp_1_vehicle_2";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8727,12 +8767,12 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2284;
-							atlOffset=139.51558;
+							atlOffset=1.1444092e-05;
 						};
 						class Item22
 						{
 							dataType="Marker";
-							position[]={7228.1743,183.20781,8526.2344};
+							position[]={7228.1743,43.692238,8526.2344};
 							name="airp_1_vehicle_3";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8741,12 +8781,12 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2285;
-							atlOffset=139.51558;
+							atlOffset=7.6293945e-06;
 						};
 						class Item23
 						{
 							dataType="Marker";
-							position[]={7211.9429,181.13788,8511.625};
+							position[]={7211.9429,41.622307,8511.625};
 							name="airp_1_vehicle_4";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8755,7 +8795,6 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2286;
-							atlOffset=139.51556;
 						};
 						class Item24
 						{
@@ -8780,9 +8819,36 @@ class Mission
 							id=310;
 							atlOffset=134.10272;
 						};
+						class Item26
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={7058.3252,41.742001,8405.8906};
+							};
+							title="Radio";
+							id=6907;
+							atlOffset=-0.00012969971;
+						};
+						class Item27
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={7051.2695,56.979725,8404.5107};
+								angles[]={0,2.8345625,0};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6906;
+							type="Land_Com_tower_ep1";
+						};
 					};
 					id=3336;
-					atlOffset=109.33135;
+					atlOffset=18.503784;
 				};
 				class Item1
 				{
@@ -8790,7 +8856,7 @@ class Mission
 					name="Airbase 3";
 					class Entities
 					{
-						items=15;
+						items=17;
 						class Item0
 						{
 							dataType="Object";
@@ -8858,7 +8924,7 @@ class Mission
 						class Item4
 						{
 							dataType="Marker";
-							position[]={7142.3638,182.755,547.065};
+							position[]={7142.3638,17.32,547.065};
 							name="airp_3_mortar";
 							markerType="ELLIPSE";
 							type="ellipse";
@@ -8867,7 +8933,6 @@ class Mission
 							b=6.3579998;
 							angle=345.65701;
 							id=2114;
-							atlOffset=165.435;
 						};
 						class Item5
 						{
@@ -8885,7 +8950,7 @@ class Mission
 						class Item6
 						{
 							dataType="Marker";
-							position[]={7193.0151,193.806,563.74896};
+							position[]={7193.0151,17.320007,563.74896};
 							name="airp_3_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8894,12 +8959,12 @@ class Mission
 							b=5;
 							angle=2.5169985;
 							id=2115;
-							atlOffset=176.48599;
+							atlOffset=7.6293945e-06;
 						};
 						class Item7
 						{
 							dataType="Marker";
-							position[]={7180.5088,193.806,563.81226};
+							position[]={7180.5088,17.320007,563.81226};
 							name="airp_3_vehicle_1";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8908,12 +8973,12 @@ class Mission
 							b=5;
 							angle=2.5169985;
 							id=2293;
-							atlOffset=176.48599;
+							atlOffset=7.6293945e-06;
 						};
 						class Item8
 						{
 							dataType="Marker";
-							position[]={7167.9629,193.806,564.47998};
+							position[]={7167.9629,17.320007,564.47998};
 							name="airp_3_vehicle_2";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8922,12 +8987,12 @@ class Mission
 							b=5;
 							angle=2.5169985;
 							id=2294;
-							atlOffset=176.48599;
+							atlOffset=7.6293945e-06;
 						};
 						class Item9
 						{
 							dataType="Marker";
-							position[]={7154.749,193.806,565.29724};
+							position[]={7154.749,17.320007,565.29724};
 							name="airp_3_vehicle_3";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8936,12 +9001,12 @@ class Mission
 							b=5;
 							angle=2.5169985;
 							id=2295;
-							atlOffset=176.48599;
+							atlOffset=7.6293945e-06;
 						};
 						class Item10
 						{
 							dataType="Marker";
-							position[]={7142.1523,193.806,565.9259};
+							position[]={7142.1523,17.320007,565.9259};
 							name="airp_3_vehicle_4";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8950,12 +9015,12 @@ class Mission
 							b=5;
 							angle=2.5169985;
 							id=2296;
-							atlOffset=176.48599;
+							atlOffset=7.6293945e-06;
 						};
 						class Item11
 						{
 							dataType="Marker";
-							position[]={7142.1528,193.806,582.099};
+							position[]={7142.1528,17.320007,582.099};
 							name="airp_3_vehicle_5";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -8964,7 +9029,7 @@ class Mission
 							b=5;
 							angle=2.5169985;
 							id=2297;
-							atlOffset=176.48599;
+							atlOffset=7.6293945e-06;
 						};
 						class Item12
 						{
@@ -9006,9 +9071,35 @@ class Mission
 							id=2116;
 							atlOffset=170.21414;
 						};
+						class Item15
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={7254.7192,17.32,526.90198};
+							};
+							title="Radio";
+							id=6915;
+						};
+						class Item16
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={7258.1626,32.746395,532.20935};
+								angles[]={0,2.2830415,0};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6914;
+							type="Land_Telek1";
+						};
 					};
 					id=3337;
-					atlOffset=148.78867;
+					atlOffset=31.747967;
 				};
 				class Item2
 				{
@@ -9016,7 +9107,7 @@ class Mission
 					name="Airbase 4";
 					class Entities
 					{
-						items=19;
+						items=22;
 						class Item0
 						{
 							dataType="Object";
@@ -9304,9 +9395,80 @@ class Mission
 							type="Land_Cargo_Tower_V1_F";
 							atlOffset=9.5367432e-07;
 						};
+						class Item19
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={4434.7979,12.863,3133.6389};
+							};
+							title="Radio";
+							id=6913;
+							atlOffset=0.00033378601;
+						};
+						class Item20
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={4439.9995,28.085388,3136.9067};
+								angles[]={0,2.4597335,0};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6912;
+							type="Land_Com_tower_ep1";
+							atlOffset=9.5367432e-07;
+						};
+						class Item21
+						{
+							dataType="Logic";
+							class PositionInfo
+							{
+								position[]={4439.3228,12.686945,3136.4565};
+							};
+							areaSize[]={5,-1,5};
+							flags=1;
+							id=6911;
+							type="ModuleHideTerrainObjects_F";
+							atlOffset=1.1444092e-05;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="#filter";
+									expression="_this setVariable [""#filter"",_value]";
+									class Value
+									{
+										class data
+										{
+											singleType="SCALAR";
+											value=15;
+										};
+									};
+								};
+								class Attribute1
+								{
+									property="#hideLocally";
+									expression="_this setVariable [""#hideLocally"",_value]";
+									class Value
+									{
+										class data
+										{
+											singleType="BOOL";
+											value=0;
+										};
+									};
+								};
+								nAttributes=2;
+							};
+						};
 					};
 					id=3338;
-					atlOffset=4.8398657;
+					atlOffset=-3.2765093;
 				};
 				class Item3
 				{
@@ -9314,7 +9476,7 @@ class Mission
 					name="Airbase 2";
 					class Entities
 					{
-						items=31;
+						items=33;
 						class Item0
 						{
 							dataType="Object";
@@ -9702,7 +9864,7 @@ class Mission
 						class Item22
 						{
 							dataType="Marker";
-							position[]={9035.6523,194.32201,6339.3262};
+							position[]={9035.6523,54.330002,6339.3262};
 							name="airp_2_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -9711,12 +9873,11 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=1966;
-							atlOffset=139.992;
 						};
 						class Item23
 						{
 							dataType="Marker";
-							position[]={9061.6611,194.32201,6339.7324};
+							position[]={9061.6611,54.330002,6339.7324};
 							name="airp_2_vehicle_1";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -9725,12 +9886,11 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2288;
-							atlOffset=139.992;
 						};
 						class Item24
 						{
 							dataType="Marker";
-							position[]={9085.8379,194.32201,6338.3438};
+							position[]={9085.8379,54.330002,6338.3438};
 							name="airp_2_vehicle_2";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -9739,12 +9899,11 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2289;
-							atlOffset=139.992;
 						};
 						class Item25
 						{
 							dataType="Marker";
-							position[]={9015.252,194.32201,6338.3438};
+							position[]={9015.252,54.330002,6338.3438};
 							name="airp_2_vehicle_3";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -9753,12 +9912,11 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2290;
-							atlOffset=139.992;
 						};
 						class Item26
 						{
 							dataType="Marker";
-							position[]={8991.9082,194.32201,6335.8423};
+							position[]={8996.2549,54.330002,6338.4624};
 							name="airp_2_vehicle_4";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -9767,12 +9925,11 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2291;
-							atlOffset=139.992;
 						};
 						class Item27
 						{
 							dataType="Marker";
-							position[]={8969.3984,194.32201,6335.5645};
+							position[]={8963.1719,54.330002,6338.2114};
 							name="airp_2_vehicle_5";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -9781,7 +9938,6 @@ class Mission
 							b=5;
 							angle=179.38698;
 							id=2292;
-							atlOffset=139.992;
 						};
 						class Item28
 						{
@@ -9824,9 +9980,36 @@ class Mission
 							id=2013;
 							type="Land_Garbage_square5_F";
 						};
+						class Item31
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={8939.8389,69.746399,6332.7148};
+								angles[]={0,6.2679157,0};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6904;
+							type="Land_Com_tower_ep1";
+							atlOffset=3.8146973e-06;
+						};
+						class Item32
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={8940.4326,54.32,6327.519};
+							};
+							title="Radio ";
+							id=6905;
+						};
 					};
 					id=3339;
-					atlOffset=53.750854;
+					atlOffset=12.953125;
 				};
 				class Item4
 				{
@@ -9834,7 +10017,7 @@ class Mission
 					name="Airbase 5";
 					class Entities
 					{
-						items=25;
+						items=28;
 						class Item0
 						{
 							dataType="Object";
@@ -10073,7 +10256,7 @@ class Mission
 						class Item14
 						{
 							dataType="Marker";
-							position[]={744.11102,256.034,6223.125};
+							position[]={744.11102,85.963562,6223.125};
 							name="airp_5_mortar";
 							markerType="ELLIPSE";
 							type="ellipse";
@@ -10082,7 +10265,7 @@ class Mission
 							b=6.3579998;
 							angle=345.65701;
 							id=2254;
-							atlOffset=170.07043;
+							atlOffset=7.6293945e-06;
 						};
 						class Item15
 						{
@@ -10101,7 +10284,7 @@ class Mission
 						class Item16
 						{
 							dataType="Marker";
-							position[]={970.61279,264.57901,6187.0752};
+							position[]={970.61279,85.75,6187.0752};
 							name="airp_5_vehicle";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -10110,12 +10293,11 @@ class Mission
 							b=5;
 							angle=179.25397;
 							id=2247;
-							atlOffset=178.82901;
 						};
 						class Item17
 						{
 							dataType="Marker";
-							position[]={951.39868,264.57901,6184.8999};
+							position[]={951.39868,85.75,6184.8999};
 							name="airp_5_vehicle_1";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -10124,12 +10306,11 @@ class Mission
 							b=5;
 							angle=179.25397;
 							id=2303;
-							atlOffset=178.82901;
 						};
 						class Item18
 						{
 							dataType="Marker";
-							position[]={950.98016,264.48206,6168.3276};
+							position[]={950.98016,85.653053,6168.3276};
 							name="airp_5_vehicle_2";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -10138,12 +10319,11 @@ class Mission
 							b=5;
 							angle=179.25397;
 							id=2304;
-							atlOffset=178.82901;
 						};
 						class Item19
 						{
 							dataType="Marker";
-							position[]={969.22699,264.57901,6170.001};
+							position[]={969.22699,85.75,6170.001};
 							name="airp_5_vehicle_3";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -10152,12 +10332,11 @@ class Mission
 							b=5;
 							angle=179.25397;
 							id=2305;
-							atlOffset=178.82901;
 						};
 						class Item20
 						{
 							dataType="Marker";
-							position[]={929.66382,264.63672,6220.3096};
+							position[]={929.66382,85.807724,6220.3096};
 							name="airp_5_vehicle_4";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -10166,12 +10345,11 @@ class Mission
 							b=5;
 							angle=179.25397;
 							id=2306;
-							atlOffset=178.82899;
 						};
 						class Item21
 						{
 							dataType="Marker";
-							position[]={929.94696,264.60016,6201.5288};
+							position[]={929.94696,85.771164,6201.5288};
 							name="airp_5_vehicle_5";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -10180,7 +10358,6 @@ class Mission
 							b=5;
 							angle=179.25397;
 							id=2307;
-							atlOffset=178.82899;
 						};
 						class Item22
 						{
@@ -10199,12 +10376,11 @@ class Mission
 						class Item23
 						{
 							dataType="Marker";
-							position[]={977.63281,251.63199,6149.7729};
+							position[]={977.63281,84.988403,6149.7729};
 							name="spawnPoint_5";
 							type="hd_start";
 							angle=345.65701;
 							id=2282;
-							atlOffset=166.64359;
 						};
 						class Item24
 						{
@@ -10223,13 +10399,81 @@ class Mission
 							id=2252;
 							type="Land_HBarrier_Big_F";
 						};
+						class Item25
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={726.396,86,6256.1812};
+							};
+							title="Radio";
+							id=6910;
+						};
+						class Item26
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={722.10333,101.4264,6253.0933};
+								angles[]={0,0.76012331,0};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6908;
+							type="Land_Com_tower_ep1";
+						};
+						class Item27
+						{
+							dataType="Logic";
+							class PositionInfo
+							{
+								position[]={721.15051,86,6254.1626};
+							};
+							areaSize[]={5,-1,5};
+							flags=1;
+							id=6909;
+							type="ModuleHideTerrainObjects_F";
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="#filter";
+									expression="_this setVariable [""#filter"",_value]";
+									class Value
+									{
+										class data
+										{
+											singleType="SCALAR";
+											value=15;
+										};
+									};
+								};
+								class Attribute1
+								{
+									property="#hideLocally";
+									expression="_this setVariable [""#hideLocally"",_value]";
+									class Value
+									{
+										class data
+										{
+											singleType="BOOL";
+											value=0;
+										};
+									};
+								};
+								nAttributes=2;
+							};
+						};
 					};
 					id=3348;
-					atlOffset=89.515953;
+					atlOffset=3.2687988;
 				};
 			};
 			id=3304;
-			atlOffset=101.07812;
+			atlOffset=29.25275;
 		};
 		class Item6
 		{
@@ -10424,7 +10668,7 @@ class Mission
 							colorName="ColorOrange";
 							a=41.494476;
 							b=43.059483;
-							angle=5.6202335;
+							angle=5.6202326;
 							id=3377;
 							atlOffset=-0.0032730103;
 						};
@@ -10438,7 +10682,7 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=8.2910004;
-							angle=308.0509;
+							angle=308.05087;
 							id=3378;
 							atlOffset=0.99909973;
 						};
@@ -12123,7 +12367,7 @@ class Mission
 					name="Milbase 1";
 					class Entities
 					{
-						items=35;
+						items=37;
 						class Item0
 						{
 							dataType="Object";
@@ -13025,7 +13269,7 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=5;
-							angle=56.694946;
+							angle=56.694935;
 							id=667;
 							atlOffset=15.615387;
 						};
@@ -13039,7 +13283,7 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=5;
-							angle=56.694942;
+							angle=56.694931;
 							id=2308;
 							atlOffset=15.615387;
 						};
@@ -13053,7 +13297,7 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=5;
-							angle=56.694942;
+							angle=56.694931;
 							id=2309;
 							atlOffset=15.615387;
 						};
@@ -13067,7 +13311,7 @@ class Mission
 							colorName="ColorGreen";
 							a=5;
 							b=5;
-							angle=56.694942;
+							angle=56.694931;
 							id=2310;
 							atlOffset=15.615387;
 						};
@@ -13085,9 +13329,36 @@ class Mission
 							id=665;
 							atlOffset=151.46515;
 						};
+						class Item35
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={3989.958,260.96201,7414.1328};
+							};
+							title="Radio";
+							id=6926;
+							atlOffset=3.0517578e-05;
+						};
+						class Item36
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={3993.2632,276.48175,7416.0044};
+								angles[]={6.2631865,5.6323447,0.019999012};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6924;
+							type="Land_Com_tower_ep1";
+						};
 					};
 					id=3329;
-					atlOffset=84.740112;
+					atlOffset=21.204712;
 				};
 				class Item1
 				{
@@ -13095,7 +13366,7 @@ class Mission
 					name="Milbase 2";
 					class Entities
 					{
-						items=13;
+						items=15;
 						class Item0
 						{
 							dataType="Object";
@@ -13131,7 +13402,7 @@ class Mission
 						class Item2
 						{
 							dataType="Marker";
-							position[]={5343.5771,213.063,1427.537};
+							position[]={5343.5771,61.597992,1427.537};
 							name="milb_2_mortar";
 							markerType="ELLIPSE";
 							type="ellipse";
@@ -13140,12 +13411,12 @@ class Mission
 							b=5.434;
 							angle=337.10901;
 							id=2140;
-							atlOffset=156.55307;
+							atlOffset=5.0880661;
 						};
 						class Item3
 						{
 							dataType="Marker";
-							position[]={5531.082,128.30099,1478.438};
+							position[]={5531.082,57.275669,1478.438};
 							name="milb_2_mortar_1";
 							markerType="ELLIPSE";
 							type="ellipse";
@@ -13154,12 +13425,11 @@ class Mission
 							b=5.434;
 							angle=146.789;
 							id=2138;
-							atlOffset=71.02533;
 						};
 						class Item4
 						{
 							dataType="Marker";
-							position[]={5487.6382,101.156,1473.2111};
+							position[]={5487.6382,57.279999,1473.2111};
 							name="milb_2_sam";
 							markerType="RECTANGLE";
 							type="ellipse";
@@ -13168,7 +13438,6 @@ class Mission
 							b=16.875999;
 							angle=249.83397;
 							id=2141;
-							atlOffset=43.875999;
 						};
 						class Item5
 						{
@@ -13257,7 +13526,7 @@ class Mission
 						class Item11
 						{
 							dataType="Marker";
-							position[]={5438.4883,208.745,1442.4246};
+							position[]={5438.4883,57.279999,1442.4246};
 							name="milbase_2";
 							markerType="RECTANGLE";
 							type="rectangle";
@@ -13266,7 +13535,6 @@ class Mission
 							b=126.79419;
 							angle=250.827;
 							id=2137;
-							atlOffset=151.465;
 						};
 						class Item12
 						{
@@ -13284,13 +13552,40 @@ class Mission
 							id=2168;
 							type="Land_Cargo_HQ_V1_F";
 						};
+						class Item13
+						{
+							dataType="Comment";
+							class PositionInfo
+							{
+								position[]={5468.1929,57.279999,1388.032};
+							};
+							title="Radio";
+							id=6928;
+						};
+						class Item14
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={5469.9634,72.706398,1383.5642};
+								angles[]={0,1.231324,0};
+							};
+							side="Empty";
+							flags=4;
+							class Attributes
+							{
+							};
+							id=6927;
+							type="Land_Com_tower_ep1";
+							atlOffset=3.8146973e-06;
+						};
 					};
 					id=3330;
-					atlOffset=41.704445;
+					atlOffset=0.88729858;
 				};
 			};
 			id=3306;
-			atlOffset=-157.10817;
+			atlOffset=-223.51566;
 		};
 		class Item8
 		{
@@ -13503,7 +13798,7 @@ class Mission
 					name="Factory 5";
 					class Entities
 					{
-						items=2;
+						items=5;
 						class Item0
 						{
 							dataType="Marker";
@@ -13531,13 +13826,90 @@ class Mission
 							id=6745;
 							atlOffset=0.00038719177;
 						};
+						class Item2
+						{
+							dataType="Logic";
+							class PositionInfo
+							{
+								position[]={9630.1289,11.148495,9821.0742};
+							};
+							areaSize[]={1.7592773,0,18.875488};
+							areaIsRectangle=1;
+							flags=1;
+							id=6740;
+							type="ModuleHideTerrainObjects_F";
+							atlOffset=0.066346169;
+							class CustomAttributes
+							{
+								class Attribute0
+								{
+									property="#filter";
+									expression="_this setVariable [""#filter"",_value]";
+									class Value
+									{
+										class data
+										{
+											singleType="SCALAR";
+											value=15;
+										};
+									};
+								};
+								class Attribute1
+								{
+									property="#hideLocally";
+									expression="_this setVariable [""#hideLocally"",_value]";
+									class Value
+									{
+										class data
+										{
+											singleType="BOOL";
+											value=0;
+										};
+									};
+								};
+								nAttributes=2;
+							};
+						};
+						class Item3
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={9637.9482,11.291311,9818.5752};
+								angles[]={0,5.7727513,0};
+							};
+							side="Empty";
+							flags=5;
+							class Attributes
+							{
+							};
+							id=6741;
+							type="Land_Trough_01_F";
+						};
+						class Item4
+						{
+							dataType="Object";
+							class PositionInfo
+							{
+								position[]={9628.5771,18.380848,9825.2129};
+								angles[]={0,1.5504704,0};
+							};
+							side="Empty";
+							flags=1;
+							class Attributes
+							{
+							};
+							id=6739;
+							type="Land_Tovarna2";
+							atlOffset=1.3637199;
+						};
 					};
 					id=6743;
-					atlOffset=0.65619659;
+					atlOffset=0.9464426;
 				};
 			};
 			id=3307;
-			atlOffset=-75.731224;
+			atlOffset=-74.956787;
 		};
 		class Item9
 		{
@@ -13563,7 +13935,7 @@ class Mission
 							colorName="ColorBlue";
 							a=47.112;
 							b=65.605003;
-							angle=107.49886;
+							angle=107.49884;
 							id=320;
 							atlOffset=162.47258;
 						};
@@ -16269,7 +16641,7 @@ class Mission
 			name="Control Points";
 			class Entities
 			{
-				items=55;
+				items=58;
 				class Item0
 				{
 					dataType="Marker";
@@ -16971,9 +17343,47 @@ class Mission
 					id=2244;
 					atlOffset=40.93462;
 				};
+				class Item55
+				{
+					dataType="Marker";
+					position[]={7498.0034,73.526749,1151.1493};
+					name="control_56";
+					markerType="RECTANGLE";
+					type="rectangle";
+					a=7.8160324;
+					b=3.2501068;
+					angle=96.837929;
+					id=6929;
+					atlOffset=56.347237;
+				};
+				class Item56
+				{
+					dataType="Marker";
+					position[]={8340.6426,73.343246,3843.0518};
+					name="control_57";
+					markerType="RECTANGLE";
+					type="rectangle";
+					a=7.8160324;
+					b=3.2501068;
+					angle=96.837929;
+					id=6930;
+					atlOffset=56.34724;
+				};
+				class Item57
+				{
+					dataType="Marker";
+					position[]={8956.1689,112.50764,1786.0896};
+					name="control_58";
+					markerType="RECTANGLE";
+					type="rectangle";
+					a=7.8160324;
+					b=3.2501068;
+					angle=96.837929;
+					id=6931;
+				};
 			};
 			id=3347;
-			atlOffset=-82.440781;
+			atlOffset=108.47396;
 		};
 		class Item13
 		{
@@ -25850,34 +26260,15 @@ class Mission
 		};
 		class Item15
 		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={9628.5771,18.380848,9825.2129};
-				angles[]={0,1.5504704,0};
-			};
-			side="Empty";
-			flags=1;
-			class Attributes
-			{
-			};
-			id=6739;
-			type="Land_Tovarna2";
-			atlOffset=1.3637199;
-		};
-		class Item16
-		{
 			dataType="Logic";
 			class PositionInfo
 			{
-				position[]={9630.1289,11.148495,9821.0742};
+				position[]={3992.876,261.0293,7415.0889};
 			};
-			areaSize[]={1.7592773,0,18.875488};
-			areaIsRectangle=1;
+			areaSize[]={5,-1,5};
 			flags=1;
-			id=6740;
+			id=6925;
 			type="ModuleHideTerrainObjects_F";
-			atlOffset=0.066346169;
 			class CustomAttributes
 			{
 				class Attribute0
@@ -25908,22 +26299,6 @@ class Mission
 				};
 				nAttributes=2;
 			};
-		};
-		class Item17
-		{
-			dataType="Object";
-			class PositionInfo
-			{
-				position[]={9637.9482,11.291311,9818.5752};
-				angles[]={0,5.7727513,0};
-			};
-			side="Empty";
-			flags=5;
-			class Attributes
-			{
-			};
-			id=6741;
-			type="Land_Trough_01_F";
 		};
 	};
 	class Connections
