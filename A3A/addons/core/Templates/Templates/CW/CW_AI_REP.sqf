@@ -28,13 +28,13 @@
 ["vehiclesRepairTrucks", ["442_argon_repair"]] call _fnc_saveToTemplate; 	
 ["vehiclesFuelTrucks", ["442_argon_fuel"]] call _fnc_saveToTemplate;	
 ["vehiclesMedical", ["442_argon_medical"]] call _fnc_saveToTemplate;
-["vehiclesLightAPCs", ["3AS_RTT", "3AS_RTT_Wheeled", "3AS_PX10_REP_F"]] call _fnc_saveToTemplate;
-["vehiclesAPCs", ["3AS_PX10_REP_UP", "3AS_Saber_M1", "3AS_Saber_M1Recon"]] call _fnc_saveToTemplate;
+["vehiclesLightAPCs", ["3AS_RTT", "3AS_RTT_Wheeled", "3AS_PX10_REP_F", "3AS_Rep_Cutlass_Unarmed_F"]] call _fnc_saveToTemplate;
+["vehiclesAPCs", ["3AS_PX10_REP_UP", "3AS_Saber_M1", "3AS_Saber_M1Recon", "3AS_Rep_Cutlass_F"]] call _fnc_saveToTemplate;
 ["vehiclesAirborne", ["3AS_PX10_REP_F", "3AS_Saber_M1"]] call _fnc_saveToTemplate;
-["vehiclesIFVs", ["3AS_Saber_Super", "3AS_Saber_M1G"]] call _fnc_saveToTemplate;
+["vehiclesIFVs", ["3AS_Saber_Super", "3AS_Saber_M1G", "3AS_Rep_Cutlass_IFV_F"]] call _fnc_saveToTemplate;
 ["vehiclesLightTanks",  ["3AS_Saber_Super", "3AS_Saber_M1G"]] call _fnc_saveToTemplate;
 ["vehiclesTanks", ["3AS_ATAP_Base","3AS_ATTE_Base","3AS_ATTE_TCW"]] call _fnc_saveToTemplate;
-["vehiclesAA", ["3AS_RX200_Base"]] call _fnc_saveToTemplate;
+["vehiclesAA", ["3AS_RX200_Base", "3AS_Rep_Cutlass_AA_F"]] call _fnc_saveToTemplate;
 
 ["vehiclesTransportBoats", ["I_Boat_Transport_01_F"]] call _fnc_saveToTemplate; 
 ["vehiclesGunBoats", ["442_boat_armed"]] call _fnc_saveToTemplate; 
