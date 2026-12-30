@@ -6,8 +6,10 @@ if (isServer) then {
 
 	// Tell third party mods we're loading the game. Do this very early in case
 	// they attempt to overwrite stuff we're loading later below.
-	[QGVAR(saveDataPlugins)] call A3A_fnc_getStatVariable;
-	private _saveDataPlugins = RETNIL(GVAR(saveDataPlugins));
+	// Attempt to retrieve old (non-prefixed) and new name for backwards compat
+	["saveDataPlugins"] call FUNCMAIN(getStatVariable);
+	[QGVAR(saveDataPlugins)] call FUNCMAIN(getStatVariable);
+	private _saveDataPlugins = RETNIL(RETDEF(GVAR(saveDataPlugins),saveDataPlugins));
 
 	if (isNil "_saveDataPlugins") then {
 		_saveDataPlugins = createHashMap;
@@ -23,6 +25,7 @@ if (isServer) then {
 		_saveDataPlugins = createHashMap;
 	};
 
+	saveDataPlugins = nil;
 	GVAR(saveDataPlugins) = _saveDataPlugins;
 
 	// Set all main markers to occupant control by default, overridden by mrkSDK & mrkCSAT
