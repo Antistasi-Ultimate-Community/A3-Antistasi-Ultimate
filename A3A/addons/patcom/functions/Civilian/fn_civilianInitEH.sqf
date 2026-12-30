@@ -53,10 +53,7 @@ if (_civNotHuman) exitWith
     [CBA_EVENT_SERVER_INIT_CIVILIAN_UNIT, [_unit]] call FUNCMAIN(triggerServerEvent);
 };
 
-_unit addEventHandler["FiredNear", {
-    params ["_unit"];
-    [_unit, _thisEvent, _thisEventHandler] call A3A_fnc_civilianFiredNearEH;
-}];
+_unit addEventHandler["FiredNear", LINKFUNCMAIN(civilianFiredNearEH)];
 
 _unit addEventHandler ["Killed", {
     params ["_victim", "_killer"];
