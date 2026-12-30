@@ -27,28 +27,28 @@
       "count": 1
     },
     {
-      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "file": "addons/bazaar/XEH_preInitServer.sqf",
       "code": "L-S22",
       "message": "Unnecessary `_this` in `call`",
       "source": "OBSOLETE_SYS(ABZ_fnc_load,{});",
       "count": 1
     },
     {
-      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "file": "addons/bazaar/XEH_preInitServer.sqf",
       "code": "L-S22",
       "message": "Unnecessary `_this` in `call`",
       "source": "OBSOLETE_SYS(ABZ_fnc_queueSave,{});",
       "count": 1
     },
     {
-      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "file": "addons/bazaar/XEH_preInitServer.sqf",
       "code": "L-S22",
       "message": "Unnecessary `_this` in `call`",
       "source": "OBSOLETE_SYS(ABZ_fnc_save,{});",
       "count": 1
     },
     {
-      "file": "addons/bazaar/XEH_postInitServer.sqf",
+      "file": "addons/bazaar/XEH_preInitServer.sqf",
       "code": "L-S22",
       "message": "Unnecessary `_this` in `call`",
       "source": "OBSOLETE_SYS(ABZ_fnc_syncCommit,{});",
