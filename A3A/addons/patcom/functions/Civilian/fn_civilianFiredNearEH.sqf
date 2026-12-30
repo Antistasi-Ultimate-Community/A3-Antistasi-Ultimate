@@ -4,9 +4,14 @@
         Civilian Event Handler Actions.
 
     Arguments:
-        <Object> Unit this action is called on.
-        <Magic Variables> The Event Handler type of the addEventHandler.
-        <Magic Variables> The Event Handler position of the index
+        0: _unit - The unit this action is called on <OBJECT>
+        1: _firer - The unit that fired near <OBJECT>
+        2: _distance - The distance from the firer to the unit <SCALAR>
+        3: _weapon - The weapon used by the firer <STRING>
+        4: _muzzle - muzzle that was used <STRING>
+        5: _mode - current mode of the fired weapon <STRING>
+        6: _ammo - The type of ammo used <STRING>
+        7: _gunner - The gunner of the weapon, if applicable <OBJECT>
 
     Return Value:
         N/A
@@ -16,18 +21,20 @@
     Public: No
 
     Example: 
-        _unit addEventHandler["FiredNear", {
-            params ["_unit"];
-            [_unit, _thisEvent, _thisEventHandler] call A3A_fnc_civilianFiredNearEH;
-        }];
+        _unit addEventHandler["FiredNear", A3A_fnc_civilianFiredNearEH];
 
     License: MIT License
 */
 
 #include "..\..\script_component.hpp"
-params ["_unit", "_type", "_index"];
+params["_unit", "_firer", "_distance", "_weapon", "_muzzle", "_mode", "_ammo", "_gunner"];
 
-_unit removeEventHandler [_type, _index];
+// Don't flinch if the shot was further away and suppressed
+_firer weaponAccessories _muzzle params["_silencer"];
+if (_distance > 30 && _silencer isNotEqualTo "" &&
+    { getNumber(configFile >> "CfgWeapons" >> _silencer >> "ItemInfo" >> "soundTypeIndex") != 0 }) exitWith {};
+
+_unit removeEventHandler[_thisEvent, _thisEventHandler];
 private _anim = "ApanPercMstpSnonWnonDnon_ApanPknlMstpSnonWnonDnon";
 [_unit, _anim] remoteExec ["switchMove"];
 
@@ -46,10 +53,7 @@ private _anim = "ApanPercMstpSnonWnonDnon_ApanPknlMstpSnonWnonDnon";
     [_unit, ""] remoteExec ["switchMove"];
     _unit setSpeedMode "LIMITED";
     _unit forceWalk true;
-    _unit addEventHandler["FiredNear", {
-        params ["_unit"];
-        [_unit, _thisEvent, _thisEventHandler] call A3A_fnc_civilianFiredNearEH;
-    }];
+    _unit addEventHandler["FiredNear", LINKFUNCMAIN(civilianFiredNearEH)];
 };
 
 // Set random chance to play scream/panic sound.
