@@ -11,7 +11,7 @@ if (_constructionType isEqualTo "") exitWith {
     [localize "STR_A3A_reinf_buildCvc_header", localize "STR_A3A_reinf_build_error_empty_type"] call SCRT_fnc_misc_deniedHint;
 };
 
-if (!(isNil "HR_GRG_placing") && {HR_GRG_placing}) exitWith {
+if ([] call EFUNC(core,garageIsPlacing)) exitWith {
     [localize "STR_A3A_reinf_buildCvc_header", localize "STR_A3AP_error_already_placing_generic"] call SCRT_fnc_misc_deniedHint;
 };
 
@@ -172,4 +172,4 @@ private _fnc_placed = {
     [_type, _pos, _dir] spawn A3A_fnc_buildCreateVehicleCallback;
 };
 
-[_constructionClass, _fnc_placed, {false}, [construction_cost], nil, nil, nil, _extraMessage] call HR_GRG_fnc_confirmPlacement;
+[_constructionClass, _fnc_placed, nil, [construction_cost], nil, nil, nil, _extraMessage] call EFUNC(core,garageConfirmPlacement);

@@ -40,7 +40,7 @@
 #endif
 
 #if __A3_DEBUG__
-    #define DEBUG_MODE_FULL
+    #define DEBUG_SYNCHRONOUS
     #define DISABLE_COMPILE_CACHE
     #define RECOMPILE // [Disable for release]
 #else // __A3_DEBUG__

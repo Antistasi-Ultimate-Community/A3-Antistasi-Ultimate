@@ -1,10 +1,10 @@
 private _veh = cursorObject;
 
 if (isNull _veh) exitWith {
-    [localize "STR_A3A_Base_unlockVehicle_header", localize "STR_HR_GRG_Feedback_addVehicle_Null"] call SCRT_fnc_misc_deniedHint;
+    [localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_novehicle"] call SCRT_fnc_misc_deniedHint;
 };
 
-if (!alive _veh) exitWith {[localize "STR_A3A_Base_unlockVehicle_header", "You cannot unlock/lock destroyed."] call SCRT_fnc_misc_deniedHint;};
+if (!alive _veh) exitWith {[localize "STR_A3A_Base_unlockVehicle_header", localize "STR_A3A_Base_unlockVehicle_noalive"] call SCRT_fnc_misc_deniedHint;};
 
 if (_veh isKindOf "Man") exitWith {[localize "STR_A3A_Base_unlockVehicle_header", format [localize "STR_A3A_Base_unlockVehicle_cantunlock",name _veh]] call SCRT_fnc_misc_deniedHint;};
 

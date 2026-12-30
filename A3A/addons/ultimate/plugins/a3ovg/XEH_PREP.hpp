@@ -1,0 +1,9 @@
+PREP(checkResupply);
+PREP(confirmPlacement);
+PREP(garageVehicle);
+PREP(garageVehicles);
+PREP(onGarageLoadedAfter);
+PREP(vehicleIsRepairSource);
+PREP(vehicleRefuel);
+PREP(vehicleStateSerialize);
+PREP(vehicleStateUnserialize);

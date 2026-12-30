@@ -1,0 +1,13 @@
+PREP(isCargoLoadable);
+PREP(onDialogDataLoaded);
+PREP(onDialogListDblClick);
+PREP(onDialogLoad);
+PREP(onDialogUpdateCargoLoadingList);
+PREP(onDialogUpdateTOC);
+PREP(onEventUuidLoad);
+PREP(onEventUuidUnload);
+PREP(onEventVehiclePlacedAfter);
+PREP(onEventVehiclePlacementAbort);
+PREP(onEventVehiclePlacementStart);
+PREP(onEventVehicleSelectedPlacement);
+PREP(onEventVehicleSelectionChanged);
