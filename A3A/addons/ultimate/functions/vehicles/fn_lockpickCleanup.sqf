@@ -33,10 +33,14 @@ private _unlockVehicle = param[1, false, [true]];
 
 if (_unlockVehicle) then {
     try {
-        if !([player] call A3A_fnc_isEngineer) then {
-            if !GVAR(allowLockpickKits) then { throw "Lockpick kits are disabled" };
+        private _lockpickKit = [player] call A3U_fnc_lockpickGetPlayerItem;
 
-            private _lockpickKit = [player] call A3U_fnc_lockpickGetPlayerItem;
+        if ([player] call A3A_fnc_isEngineer) then {
+            if (_lockpickKit isNotEqualTo "") then {
+                if !([player, _lockpickKit] call A3U_fnc_useMagazineItem) then { throw "Failure to use magazine item" };
+            };
+        } else {
+            if !GVAR(allowLockpickKits) then { throw "Lockpick kits are disabled" };
 
             // Should not happen, still check, though
             if !assert(_lockpickKit isNotEqualTo "") then { throw "No lockpick kit found" };
