@@ -447,6 +447,14 @@
                 <Chinesesimp>祝好运已被锁</Chinesesimp>
                 <Turkish>Araç kilitlendi.</Turkish>
             </Key>
+            <Key ID="STR_A3A_Base_unlockVehicle_noalive">
+                <Original>Cannot unlock destroyed vehicle.</Original>
+                <French>Impossible de déverrouiller un véhicule détruit.</French>
+                <Russian>Невозможно разблокировать уничтоженное транспортное средство.</Russian>
+                <Korean>파괴된 차량은 잠금 해제할 수 없습니다.</Korean>
+                <Chinesesimp>无法解锁已损坏的载具。</Chinesesimp>
+                <Turkish>Yıkılmış araç kilidi açılamaz.</Turkish>
+            </Key>
             <Key ID="STR_A3A_Base_unlockVehicle_noallveh">
                 <Original>The vehicle you are looking at can't be used.</Original>
                 <French>Le véhicule que vous recherchez ne peut pas être utilisé.</French>
@@ -462,6 +470,14 @@
                 <Korean>당신이 보고 있는 차량은 누구의 것도 아닙니다.</Korean>
                 <Chinesesimp>您正在查看的载具不属于任何人。</Chinesesimp>
                 <Turkish>Baktığınız araç hiç kimseye ait değil.</Turkish>
+            </Key>
+            <Key ID="STR_A3A_Base_unlockVehicle_novehicle">
+                <Original>You are not looking at vehicle.</Original>
+                <French>Vous ne regardez pas le véhicule.</French>
+                <Russian>Вы не смотрите на какую-либо технику.</Russian>
+                <Korean>차량을 보고 있지 않습니다.</Korean>
+                <Chinesesimp>你不是在看载具</Chinesesimp>
+                <Turkish>Bir araca bakmıyorsunuz.</Turkish>
             </Key>
             <Key ID="STR_A3A_Base_unlockVehicle_unlock_success">
                 <Original>Vehicle has been unlocked.</Original>

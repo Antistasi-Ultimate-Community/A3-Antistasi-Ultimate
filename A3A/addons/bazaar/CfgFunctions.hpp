@@ -175,8 +175,9 @@ class CfgFunctions
 			PATHTO_FNC(rumours);
 
 			// --- Event Handlers ---
+			PATHTO_FNC(onEventServerGameLoad);
+			PATHTO_FNC(onEventServerGameNew);
 			PATHTO_FNC(onEventServerGameSave);
-			PATHTO_FNC(onEventServerInitDone);
 		};
 	};
 };

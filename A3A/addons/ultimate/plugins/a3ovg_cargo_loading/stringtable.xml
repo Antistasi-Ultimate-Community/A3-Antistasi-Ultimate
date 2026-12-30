@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="A3A_Ultimate">
+    <Package name="A3A_Ultimate_A3OVG_Cargo_Loading">
+        <Key ID="STR_A3A_Ultimate_A3OVG_Cargo_Loading_Group_Label">
+            <Original>Cargo Loading</Original>
+            <German>Frachtladung</German>
+        </Key>
+    </Package>
+</Project>

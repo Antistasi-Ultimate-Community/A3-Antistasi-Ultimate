@@ -811,6 +811,9 @@ class CfgFunctions
             SPATHTO_FNC(Utility,attachLightFromConfig);
             SPATHTO_FNC(Utility,basicBackpack);
             SPATHTO_FNC(Utility,classNameToModel);
+            SPATHTO_FNC(Utility,confirmDialog);
+            SPATHTO_FNC(Utility,confirmOkCancel);
+            SPATHTO_FNC(Utility,confirmYesNo);
             SPATHTO_FNC(Utility,countAttachedObjects);
             SPATHTO_FNC(Utility,createDataObject);
             SPATHTO_FNC(Utility,createNamespace);
@@ -818,6 +821,7 @@ class CfgFunctions
             SPATHTO_FNC(Utility,deleteNamespace);
             SPATHTO_FNC(Utility,findAiSpawnPosition);
             SPATHTO_FNC(Utility,findSpawnHelperPosition);
+            SPATHTO_FNC(Utility,formatCurrency);
             SPATHTO_FNC(Utility,getAdmin);
             SPATHTO_FNC(Utility,isDayTime);
             SPATHTO_FNC(Utility,isEmplacementMarker);

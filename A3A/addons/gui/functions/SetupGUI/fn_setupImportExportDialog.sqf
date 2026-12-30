@@ -234,7 +234,7 @@ switch (_mode) do
             ["revealedZones", [[]], true],
             ["rivalsLocationsMap", [createHashMap], true],
             ["roadblocksFIA", [[]], true],
-            ["saveDataPlugins", [createHashMap], true],
+            [QEGVAR(core,saveDataPlugins), [createHashMap], true],
             ["skillFIA", [0], true],
             ["staticsX", [[]], true],
             ["supportPoints", [0], true],
