@@ -42,7 +42,7 @@ if (_countX > 0) then {
 		_countX = _countX -1;
 		sleep 1;
 		if (_countX == 0) then {
-			[_boxX,_truckX] remoteExec ["A3A_fnc_ammunitionTransfer",2];
+			[_boxX, _truckX] remoteExecCall["A3A_fnc_ammunitionTransfer", 2];
 			_proceed = true;
 		};
 		if ((_truckX != vehicle player) or (speed _truckX != 0)) then {

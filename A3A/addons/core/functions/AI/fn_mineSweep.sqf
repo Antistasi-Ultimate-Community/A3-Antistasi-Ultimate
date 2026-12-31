@@ -40,7 +40,7 @@ while {alive _unit} do
 			{
 			if ((magazineCargo _truckX isNotEqualTo []) and (_unit distance (getMarkerPos respawnTeamPlayer) < 50)) then
 				{
-				[_truckX,boxX] remoteExec ["A3A_fnc_ammunitionTransfer",2];
+				[_truckX, boxX] remoteExecCall["A3A_fnc_ammunitionTransfer", 2];
 				sleep 30;
 				};
 			};

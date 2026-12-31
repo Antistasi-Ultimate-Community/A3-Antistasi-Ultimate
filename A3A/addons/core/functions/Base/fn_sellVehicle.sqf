@@ -140,9 +140,10 @@ _costs = round (_costs * (1-damage _veh));
 
 if (_veh in staticsToSave) then {staticsToSave = staticsToSave - [_veh]; publicVariable "staticsToSave"};
 
-[_veh,true] call A3A_fnc_empty;
+[_veh, true] call A3A_fnc_empty;
 
 if (_veh isKindOf "StaticWeapon") then {deleteVehicle _veh};
 
 [localize "STR_A3A_Base_sellVehicle_header", localize "STR_A3A_Base_sellVehicle_success"] remoteExecCall ["A3A_fnc_customHint",_player];
+
 nil;
