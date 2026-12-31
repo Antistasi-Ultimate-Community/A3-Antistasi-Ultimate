@@ -70,9 +70,20 @@ jobs:
           .\base\Tools\hemtt-check.ps1 -Exclude @() -ProjectPath .\pr\A3A -BaselinePath .\base\A3A\.hemtt\baseline.json `
             -ReportDirectory $reportDirectory
           $exitCode = $LASTEXITCODE
-          $output = Get-Content -LiteralPath (Join-Path $reportDirectory 'hemtt-output.txt') -Raw
-          # Keep the encoded job output small enough to pass as an environment variable.
-          if ($output.Length -gt 250) { $output = $output.Substring(0, 250) + "`n... output truncated, see the workflow log." }
+          # Keep the output to at most 250 lines (including the truncation notice); read one extra line to detect truncation.
+          # Also keep the base64-encoded output within the 32,767 character environment variable limit on Windows.
+          $notice = '... output truncated, see the workflow log.'
+          $maxBytes = [Math]::Floor(32767 / 4) * 3 - [Text.Encoding]::UTF8.GetByteCount("`n$notice")
+          $lines = @(Get-Content -LiteralPath (Join-Path $reportDirectory 'hemtt-output.txt') -TotalCount 251)
+          $kept = @()
+          $bytes = 0
+          foreach ($line in $lines) {
+            $bytes += [Text.Encoding]::UTF8.GetByteCount($line) + 1
+            if (($lines.Count -gt 250 -and $kept.Count -eq 249) -or $bytes -gt $maxBytes) { break }
+            $kept += $line
+          }
+          if ($kept.Count -lt $lines.Count) { $kept += $notice }
+          $output = $kept -join "`n"
           # Base64 keeps PR-controlled text from injecting extra step outputs.
           "output=$([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($output)))" >> $env:GITHUB_OUTPUT
           $longest = ([regex]::Matches($output, '`+') | Measure-Object -Property Length -Maximum).Maximum
@@ -97,15 +108,25 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         with:
           script: |
-            let output = Buffer.from(process.env.HEMTT_OUTPUT || '', 'base64').toString('utf8').trim();
-            if (!output) output = 'HEMTT check did not produce any output. See the workflow log.';
+            const output = Buffer.from(process.env.HEMTT_OUTPUT || '', 'base64').toString('utf8').trim();
             // Use a fence longer than any backtick run in the output so it can't escape the code block.
             const longest = Math.max(0, ...(output.match(/`+/g) || []).map(run => run.length));
             const fence = '`'.repeat(Math.max(3, longest + 1));
+            const codeBlock = text => `${fence}text\n${text}\n${fence}`;
+
+            // Keep the baseline summary visible and collapse everything else (the error / warning / help messages).
+            const lines = output.split('\n');
+            const isBaselineLine = line => /^INFO \d+ of \d+ reports are in the baseline/.test(line);
+            const visible = output ? lines.filter(isBaselineLine).join('\n') : 'HEMTT check did not produce any output. See the workflow log.';
+            const details = lines.filter(line => !isBaselineLine(line)).join('\n').trim();
+            const sections = [];
+            if (visible) sections.push(codeBlock(visible));
+            if (details) sections.push(`<details>\n<summary>Details</summary>\n\n${codeBlock(details)}\n\n</details>`);
+
             await github.rest.pulls.createReview({
               ...context.repo,
               pull_number: Number(process.env.PR_NUMBER),
               commit_id: process.env.HEAD_SHA,
               event: 'COMMENT',
-              body: `## HEMTT check\n\n${fence}text\n${output}\n${fence}\n\n[Workflow run](${process.env.RUN_URL})`
+              body: `## HEMTT check\n\n${sections.join('\n\n')}\n\n[Workflow run](${process.env.RUN_URL})`
             });
