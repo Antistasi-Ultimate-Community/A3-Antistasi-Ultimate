@@ -184,7 +184,7 @@ if (_localOnly) then {
 };
 
 if (_isLootcrate) then {
-    [{ alive _this && { _this allowDamage true } }, _cargo, 10] call CBA_fnc_waitAndExecute;
+    [{ _this allowDamage true }, _cargo, 10] call CBA_fnc_waitAndExecute;
 };
 
 //update list
