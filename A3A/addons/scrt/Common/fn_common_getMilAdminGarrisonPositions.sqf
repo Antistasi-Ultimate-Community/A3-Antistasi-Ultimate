@@ -49,11 +49,19 @@ switch(_buildingType) do {
         _soldierPositions = [0,1,2,3,4,5,6,14,17,18,19,24,32,33,34,35,36,37];
         _collaborantPositions = [10,13,20,27,28,30];
     };
-    case "land_gm_euro_office_02": {
+    case "land_gm_euro_office_02";
+    case "land_gm_euro_office_02_win": {
         _powPositions = [1,2,3,4];
         _itemPositions = [12,49,50];
         _soldierPositions = [13,9,19,20,21,22,23,6,10,33,26,36,37,38,57,34,35,36,37,38,39,40,41,42,43,44,45,52,53,47];
         _collaborantPositions = [58,62,48,54];
+    };
+    case "land_gm_euro_office_03";
+    case "land_gm_euro_office_03_win": {
+        _powPositions = [9,10,11,12,33,34];
+        _itemPositions = [8,26];
+        _soldierPositions = [1,2,5,6,13,14,15,16,17,18,19,20,21,36,37,38,39,40,41];
+        _collaborantPositions = [23,24,25];
     };
     default {
         //better fill arrays with at least something than throwing script error

@@ -281,7 +281,10 @@ private _milAdministrationTypes = [
     "Land_vn_barracks_01_grey_f",
     "Land_vn_barracks_01_camo_f",
     "Land_vn_i_barracks_v2_f",
-    "land_gm_euro_office_02"
+    "land_gm_euro_office_02",
+    "land_gm_euro_office_02_win",
+    "land_gm_euro_office_03",
+    "land_gm_euro_office_03_win"
 ];
 private _milAdminPositions = getArray (_mapInfo/"milAdministrations");
 private _milAdminMarkersToUpdate = [];
