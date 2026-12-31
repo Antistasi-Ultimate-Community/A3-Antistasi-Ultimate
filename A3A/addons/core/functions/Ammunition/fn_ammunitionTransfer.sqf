@@ -149,8 +149,10 @@ if (_destination isNotEqualTo boxX) then {
     private _updated = [] call A3A_fnc_arsenalManage;
 
     if (_updated != "") then {
-        _updated = format[localize "STR_hints_arsenal_transfer_updated", _updated];
-        [petros, "income", _updated] remoteExec["A3A_fnc_commsMP", [teamPlayer, civilian]];
+        // If we're also refunded, messages will conflict, so delay this one
+        [{
+            [petros, "income", _this] remoteExec["A3A_fnc_commsMP", [teamPlayer, civilian]];
+        }, format[localize "STR_hints_arsenal_transfer_updated", _updated], 2] call CBA_fnc_waitAndExecute;
     };
 };
 
