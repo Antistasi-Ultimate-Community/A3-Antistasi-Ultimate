@@ -70,9 +70,12 @@ jobs:
           .\base\Tools\hemtt-check.ps1 -Exclude @() -ProjectPath .\pr\A3A -BaselinePath .\base\A3A\.hemtt\baseline.json `
             -ReportDirectory $reportDirectory
           $exitCode = $LASTEXITCODE
-          $output = Get-Content -LiteralPath (Join-Path $reportDirectory 'hemtt-output.txt') -Raw
-          # Keep the encoded job output small enough to pass as an environment variable.
-          if ($output.Length -gt 250) { $output = $output.Substring(0, 250) + "`n... output truncated, see the workflow log." }
+          # Keep the output to at most 250 lines (including the truncation notice); read one extra line to detect truncation.
+          $lines = @(Get-Content -LiteralPath (Join-Path $reportDirectory 'hemtt-output.txt') -TotalCount 251)
+          if ($lines.Count -gt 250) {
+            $lines = $lines[0..248] + '... output truncated, see the workflow log.'
+          }
+          $output = $lines -join "`n"
           # Base64 keeps PR-controlled text from injecting extra step outputs.
           "output=$([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($output)))" >> $env:GITHUB_OUTPUT
           $longest = ([regex]::Matches($output, '`+') | Measure-Object -Property Length -Maximum).Maximum
