@@ -4,11 +4,7 @@ private ["_childControl","_costs","_costHR"];
 if (!([player] call A3A_fnc_hasRadio)) exitWith {
 	[localize "STR_antistasi_dialogs_squad_recruitment_menu_frame_text", localize "STR_A3A_reinf_addFIASquadHC_error_radio"] call SCRT_fnc_misc_deniedHint;
 };
-#ifdef UseDoomGUI
-	ERROR("Disabled due to UseDoomGUI Switch.")
-#else
-	createDialog "squadRecruit";
-#endif
+createDialog "squadRecruit";
 
 sleep 1;
 disableSerialization;

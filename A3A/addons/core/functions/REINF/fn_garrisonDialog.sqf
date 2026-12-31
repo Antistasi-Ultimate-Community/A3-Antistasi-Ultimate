@@ -14,37 +14,21 @@ private ["_garrison","_costs","_hr","_size"];
 
 // if (getMarkerPos _nearX distance _positionTel > 40) exitWith {
 // 	["Garrison", "You must click near a marked zone."] call A3A_fnc_customHint;
-// #ifdef UseDoomGUI
-// 	ERROR("Disabled due to UseDoomGUI Switch.")
-// #else
 // 	_nul=CreateDialog "build_menu";
-// #endif
 // };
 
 // if (not(sidesX getVariable [_nearX,sideUnknown] == teamPlayer)) exitWith {
 // 	["Garrison", format ["That zone does not belong to %1.",FactionGet(reb,"name")]] call A3A_fnc_customHint;
-// #ifdef UseDoomGUI
-// 	ERROR("Disabled due to UseDoomGUI Switch.")
-// #else
 // 	_nul=CreateDialog "build_menu";
-// #endif
 // };
 // if ([_positionX] call A3A_fnc_enemyNearCheck) exitWith {
 // 	["Garrison", "You cannot manage this garrison while there are enemies nearby."] call A3A_fnc_customHint;
-// #ifdef UseDoomGUI
-// 	ERROR("Disabled due to UseDoomGUI Switch.")
-// #else
 // _nul=CreateDialog "build_menu";
-// #endif
 // };
 
 // if (_nearX in forcedSpawn) exitWith {
 // 	["Garrison", "You cannot manage this garrison when there's a major attack incoming."] call A3A_fnc_customHint;
-// #ifdef UseDoomGUI
-// 	ERROR("Disabled due to UseDoomGUI Switch.")
-// #else
 // _nul=CreateDialog "build_menu";
-// #endif
 // };
 
 

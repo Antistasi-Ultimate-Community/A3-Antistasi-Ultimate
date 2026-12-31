@@ -192,10 +192,8 @@ class A3A {
 #include "\A3AMembers.hpp"
 #endif
 
-#ifndef UseDoomGUI
-    #include "defines.hpp"
-    #include "dialogs.hpp"
-#endif
+#include "defines.hpp"
+#include "dialogs.hpp"
 
 #include "keybinds.hpp"
 

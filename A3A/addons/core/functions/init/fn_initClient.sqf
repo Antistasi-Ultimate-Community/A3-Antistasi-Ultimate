@@ -594,11 +594,7 @@ call A3A_fnc_initBuildableObjects;
 disableSerialization;
 //1 cutRsc ["H8erHUD","PLAIN",0,false];
 private _layer = ["statisticsX"] call bis_fnc_rscLayer;
-#ifdef UseDoomGUI
-    ERROR("Disabled due to UseDoomGUI Switch.")
-#else
-    _layer cutRsc ["H8erHUD","PLAIN",0,false];
-#endif
+_layer cutRsc ["H8erHUD","PLAIN",0,false];
 [] spawn A3A_fnc_statistics;
 
 //Load the player's personal save.

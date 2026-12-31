@@ -1,8 +1,5 @@
 #include "..\..\script_component.hpp"
 if (!hasInterface) exitWith {};
-#ifdef UseDoomGUI
-    if (true) exitWith { ERROR("Disabled due to UseDoomGUI Switch.") };
-#endif
 disableSerialization;
 
 if (isNull (uiNamespace getVariable "H8erHUD")) exitWith {};
