@@ -6,7 +6,6 @@ Arguments:
     None
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 while {true} do
 {
     A3A_activePlayerCount = count ((allPlayers - entities "HeadlessClient_F") select { !(_x getVariable ["isAFK", false]) });

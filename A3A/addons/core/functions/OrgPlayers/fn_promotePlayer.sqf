@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Debug("Working on player ranks");
 
 private _textX = "Promoted Players:<br/><br/>";

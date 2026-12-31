@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_hr", "_resourcesFIA"];
 
@@ -49,6 +48,6 @@ switch (true) do {
 	};
 };
 
-if (_textX isEqualTo "") exitWith {};
+if (_textX isEqualTo "" || {isNull theBoss}) exitWith {};
  
 [petros,"income",_textX] remoteExec ["A3A_fnc_commsMP",theBoss];

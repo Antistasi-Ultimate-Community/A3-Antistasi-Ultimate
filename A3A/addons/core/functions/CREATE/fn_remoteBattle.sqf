@@ -12,10 +12,10 @@ while {true} do
 	sleep 10;//poner 10
 	_soldiers = _soldiers select {[_x] call A3A_fnc_canFight};
 	if (_soldiers isEqualTo []) exitWith {};
-	_exit = false;
-	_enemiesX = [];
+	private _exit = false;
+	private _enemiesX = [];
 	{
-	_soldierX = _x;
+	private _soldierX = _x;
 	{
 	if ((_x distance _soldierX < (2*distanceSPWN)) and (isPlayer _x)) then
 		{
@@ -33,7 +33,7 @@ while {true} do
 	if (_exit) exitWith {};
 	if (_enemiesX isNotEqualTo []) then
 		{
-		_chanceToKill = 50 * ((count _soldiers) / (count _enemiesX));
+		private _chanceToKill = 50 * ((count _soldiers) / (count _enemiesX));
 		if (random 100 <= _chanceToKill) then
 			{
 			(selectRandom _enemiesX) setDamage 1;

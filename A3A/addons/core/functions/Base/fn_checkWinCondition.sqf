@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _factionMoney = server getVariable ["resourcesFIA",0];
 private _hr = server getVariable ["hr",0];

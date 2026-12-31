@@ -10,11 +10,12 @@
 // qty, isBulk, kind, ...]; a single-item row of this class caps the payout
 // at that row's price x the payout too, so a row priced before a restart
 // or a settings change can never be bought cheap and sold straight back.
+#include "..\script_component.hpp"
 params [["_class", "", [""]], ["_rows", [], [[]]]];
 _class = [_class] call ABZ_fnc_sellClass;
 if (_class == "") exitWith { 0 };
 
-private _frac = missionNamespace getVariable ["ABZ_sellFraction", 0.3];
+private _frac = (missionNamespace getVariable [QGVAR(sellFraction), 3]) / 10;
 if (_frac <= 0) exitWith { 0 };
 private _buy = [_class] call ABZ_fnc_unitPrice;
 if (_buy <= 0) exitWith { 0 };
@@ -30,9 +31,9 @@ if (_dealer isNotEqualTo []) then {
 // crate pricing this server uses (volume discount when unlocks are off,
 // the bulk multiplier when they're on) - no buy-a-crate-sell-it-back loop
 private _bulk = if (call ABZ_fnc_unlocksEnabled) then {
-	missionNamespace getVariable ["ABZ_bulkMultiplier", 1.5]
+	(missionNamespace getVariable [QGVAR(bulkMultiplier), 15]) / 10
 } else {
-	missionNamespace getVariable ["ABZ_bulkDiscount", 0.6]
+	(missionNamespace getVariable [QGVAR(bulkDiscount), 6]) / 10
 };
 if (_bulk isEqualType 0 && {_bulk > 0}) then {
 	_p = _p min (floor (0.9 * _buy * _bulk));

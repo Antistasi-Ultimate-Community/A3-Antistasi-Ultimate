@@ -15,7 +15,6 @@ Example:
 [] spawn SCRT_fnc_rivals_activityUpdateLoop;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 
 if (!areRivalsEnabled) exitWith {

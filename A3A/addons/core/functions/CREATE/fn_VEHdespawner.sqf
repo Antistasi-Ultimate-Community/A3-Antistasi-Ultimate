@@ -1,5 +1,4 @@
 #pragma hemtt ignore_variables ["_thisScript"]
-_filename = "fn_VEHdespawner";
 params ["_veh", ["_checkNonRebel", false]];
 
 if (_veh getVariable ["ownerSide", teamPlayer] == teamPlayer) exitWith {};			// don't use this for rebel vehicles
@@ -13,7 +12,7 @@ while {alive _veh} do
 	if !(alive _veh) exitWith {};
 
 	private _despawn = call {
-		if ({ alive _x } count crew _veh > 0) exitWith {false};
+		if (crew _veh findIf { alive _x } != -1) exitWith {false};
 		if !(isNull attachedTo _veh) exitWith {false};		// don't despawn attached objects
 		if ([distanceSPWN,1,_veh,teamPlayer] call A3A_fnc_distanceUnits) exitWith {false};
 		if !(_checkNonRebel) exitWith {true};

@@ -16,7 +16,6 @@ Example:
 [_marker] call SCRT_fnc_rivals_destroyLocation;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 
 params ["_location", "_source"];

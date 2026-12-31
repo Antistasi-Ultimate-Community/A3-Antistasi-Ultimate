@@ -1,9 +1,8 @@
 #include "..\UILayouts\ids.inc"
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_table", "_idc"];
-_return = [];	
+private _return = [];	
 switch (_table) do {
     case "MAIN": {
         switch (_idc) do {

@@ -3,7 +3,7 @@ private _membersText = "";
 if (membershipEnabled) then {
 	private _countN = 0;
 	{
-		_playerX = _x getVariable ["owner",objNull];
+		private _playerX = _x getVariable ["owner",objNull];
 		if (!isNull _playerX) then {
 			if (_playerX call A3A_fnc_isMember) then {
 				_membersText = format ["%1%2, ", _membersText, name _playerX]

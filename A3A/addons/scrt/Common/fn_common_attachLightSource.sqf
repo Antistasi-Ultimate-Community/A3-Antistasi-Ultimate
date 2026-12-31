@@ -12,7 +12,7 @@
 
 params ["_object", "_lightPos", ["_luminosity", 0.4]];
 
-_light = "#lightpoint" createVehicleLocal (position _object);
+private _light = "#lightpoint" createVehicleLocal (position _object);
 _light lightAttachObject [_object, _lightPos];
 
 _light setLightBrightness _luminosity;

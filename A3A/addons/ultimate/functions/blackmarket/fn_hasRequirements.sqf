@@ -9,7 +9,7 @@ if (_requirements isEqualType []) then {
     _requirement = _requirements#0;
     _requirementAmount = _requirements#1;
 } else {
-    _requirementsSplit = _requirements splitString "_";
+    private _requirementsSplit = _requirements splitString "_";
     _requirement = _requirementsSplit select 0; // select the required type
     _requirementAmount = parseNumber (_requirementsSplit select 1); // select the required amount
 };

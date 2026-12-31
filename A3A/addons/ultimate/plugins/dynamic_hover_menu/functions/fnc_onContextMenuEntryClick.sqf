@@ -1,5 +1,4 @@
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 /* ----------------------------------------------------------------------------
 Function: A3A_ultimate_dynamic_hover_menu_fnc_onContextMenuEntryClick
 

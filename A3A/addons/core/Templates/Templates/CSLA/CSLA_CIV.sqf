@@ -72,7 +72,7 @@ private _vipUniforms = [
 
 ["uniforms", _civUniforms + _pressUniforms + _workerUniforms + _vipUniforms] call _fnc_saveToTemplate;
 
-_civhats = ["FIA_Hairs_Brown", "FIA_Hairs_Silver", "FIA_Budajka", "CSLA_BudajkaGy", "CSLA_BudajkaBk", "FIA_Radiovka", "CSLA_RadiovkaGy", "CSLA_RadiovkaBk", "FIA_Usanka"];
+private _civhats = ["FIA_Hairs_Brown", "FIA_Hairs_Silver", "FIA_Budajka", "CSLA_BudajkaGy", "CSLA_BudajkaBk", "FIA_Radiovka", "CSLA_RadiovkaGy", "CSLA_RadiovkaBk", "FIA_Usanka"];
 
 ["headgear", _civHats] call _fnc_saveToTemplate;
 

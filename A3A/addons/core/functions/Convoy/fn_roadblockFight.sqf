@@ -1,15 +1,14 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_units", "_roadblockMarker"];
 
-_nightTimeBonus = [0, 0.25] select (dayTime < 6 || {dayTime > 22});
+private _nightTimeBonus = [0, 0.25] select (dayTime < 6 || {dayTime > 22});
 
-_defenderBonus = 1 + _nightTimeBonus + (random 0.5);
-_attackerBonus = 1;
+private _defenderBonus = 1 + _nightTimeBonus + (random 0.5);
+private _attackerBonus = 1;
 
-_garrison = garrison getVariable [_roadblockMarker, []];
+private _garrison = garrison getVariable [_roadblockMarker, []];
 
-_roadblockCount = 0;
+private _roadblockCount = 0;
 {
     if(_x == FactionGet(reb,"unitCrew")) then
     {
@@ -20,10 +19,10 @@ _roadblockCount = 0;
 _roadblockCount = _roadblockCount * _defenderBonus;
 // Defender calculated
 
-_attackerCount = 0;
+private _attackerCount = 0;
 {
   _attackerCount = _attackerCount + (count (_x select 1)) + (count (_x select 2));
-  _vehicle = _x select 0;
+  private _vehicle = _x select 0;
   //Debug_2("Units: %1, Veh: %2", str _units, str _vehicle);
   switch (true) do
   {
@@ -42,7 +41,7 @@ _attackerCount = 0;
   };
 } forEach _units;
 
-_result = false;
+private _result = false;
 if(_attackerCount == 0) then
 {
   //Attacker lost
@@ -51,7 +50,7 @@ if(_attackerCount == 0) then
 }
 else
 {
-  _ratio = _roadblockCount/_attackerCount;
+  private _ratio = _roadblockCount/_attackerCount;
   if(_roadblockCount == 0 || {_ratio < 0.9}) then
   {
       Debug_2("Defender at %1 lost against attacker with ratio %2",_roadblockMarker,_ratio);

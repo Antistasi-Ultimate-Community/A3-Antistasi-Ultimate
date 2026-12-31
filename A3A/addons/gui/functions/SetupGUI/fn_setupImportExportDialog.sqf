@@ -30,7 +30,6 @@
 #include "..\..\dialogues\ids.inc"
 #include "..\..\dialogues\defines.hpp"
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_mode", "_params"];
 

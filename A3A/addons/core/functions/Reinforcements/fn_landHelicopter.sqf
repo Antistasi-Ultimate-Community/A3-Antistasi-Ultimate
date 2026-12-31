@@ -1,22 +1,21 @@
 //params ["_helicopter", "_helipad"];
 
-_pos = (getPosASL pad);
-_dir = getDir pad;
-_dirVector = vectorDir pad;
-_dirVector2D = +_dirVector;
+private _pos = (getPosASL pad);
+private _dirVector = vectorDir pad;
+private _dirVector2D = +_dirVector;
 _dirVector2D set [2, 0];
-_upVector = vectorUp pad;
+private _upVector = vectorUp pad;
 
-_heliPos = getPosASL heli;
-_heliSpeed = velocity heli;
+private _heliPos = getPosASL heli;
+private _heliSpeed = velocity heli;
 
-_heliHeigth = (_heliPos select 2) - (_pos select 2);
+private _heliHeigth = (_heliPos select 2) - (_pos select 2);
 
 //That has to be based on the velocity
-_prePos = _pos vectorAdd (([0,0,1] vectorMultiply (_heliHeigth + 5)) vectorAdd (_dirVector2D vectorMultiply -15));
-_secPos = _pos vectorAdd (([0,0,1] vectorMultiply _heliHeigth) vectorAdd (_dirVector2D vectorMultiply - 5));
-_midDir = [0,0,1] vectorAdd (_dirVector2D vectorMultiply 2);
-_midUp = _dirVector2D vectorAdd ([0,0,1] vectorMultiply 2);
+private _prePos = _pos vectorAdd (([0,0,1] vectorMultiply (_heliHeigth + 5)) vectorAdd (_dirVector2D vectorMultiply -15));
+private _secPos = _pos vectorAdd (([0,0,1] vectorMultiply _heliHeigth) vectorAdd (_dirVector2D vectorMultiply - 5));
+private _midDir = [0,0,1] vectorAdd (_dirVector2D vectorMultiply 2);
+private _midUp = _dirVector2D vectorAdd ([0,0,1] vectorMultiply 2);
 
 //Needs to be based on velocity
 tArray = [time, time + 3, time + 5, time + 20];
@@ -34,21 +33,21 @@ counter = 1;
 
 onEachFrame
 {
-  _t1 = tArray select (counter - 1);
-  _t2 = tArray select counter;
-  _interval = linearConversion [_t1, _t2, time, 0, 1];
+  private _t1 = tArray select (counter - 1);
+  private _t2 = tArray select counter;
+  private _interval = linearConversion [_t1, _t2, time, 0, 1];
 
-  _curPos = posArray select (counter - 1);
-  _nextPos = posArray select counter;
+  private _curPos = posArray select (counter - 1);
+  private _nextPos = posArray select counter;
 
-  _curSpeed = speedArray select (counter - 1);
-  _nextSpeed = speedArray select counter;
+  private _curSpeed = speedArray select (counter - 1);
+  private _nextSpeed = speedArray select counter;
 
-  _curDir = dirArray select (counter - 1);
-  _nextDir = dirArray select counter;
+  private _curDir = dirArray select (counter - 1);
+  private _nextDir = dirArray select counter;
 
-  _curUp = upArray select (counter - 1);
-  _nextUp = upArray select counter;
+  private _curUp = upArray select (counter - 1);
+  private _nextUp = upArray select counter;
 
   heli setVelocityTransformation
   [

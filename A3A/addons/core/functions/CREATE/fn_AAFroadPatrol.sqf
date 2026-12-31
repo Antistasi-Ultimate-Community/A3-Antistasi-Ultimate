@@ -1,6 +1,5 @@
 //ToDo: this function needs a refactor bad
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug("Spawning AAF Road Patrol");
 
@@ -100,7 +99,7 @@ switch (true) do {
 	case (_typePatrol isNotEqualTo "AIR"): {
 		private _indexX = airportsX find _base;
 		if (_indexX != -1) then {
-			private _spawnPoint = server getVariable (format ["spawn_%1", _base]);
+			private _spawnPoint = server getVariable [format ["spawn_%1", _base], _base];
 			_posBase = getMarkerPos _spawnPoint;
 		} else {
 			_posbase = position ([_posbase] call A3A_fnc_findNearestGoodRoad);

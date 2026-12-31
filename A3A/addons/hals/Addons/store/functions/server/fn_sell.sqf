@@ -57,7 +57,7 @@ try {
 	private _stock = [_trader, _classname] call HALs_store_fnc_getTraderStock;
 	if (_stock isEqualTo -1) then { // && {_is_forbiddenItem isEqualTo false}
 		// Try parent
-		_parent = _classname call HALs_store_fnc_getParentClassname;
+		private _parent = _classname call HALs_store_fnc_getParentClassname;
 		_stock = [_trader, _parent] call HALs_store_fnc_getTraderStock;
 		if (_stock isEqualTo -1) then {
 			throw ["The trader will not buy this item."]

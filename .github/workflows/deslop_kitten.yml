@@ -8,7 +8,9 @@ permissions:
   checks: read
 jobs:
   check:
-    if: github.event.pull_request.draft == false
+    if: |
+      github.event.pull_request.draft == false &&
+      contains(github.event.pull_request.labels.*.name, 'skip-checks') == false
     runs-on: ubuntu-latest
     steps:
       - uses: dorcha-inc/deslop-kitten@v1

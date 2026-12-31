@@ -16,7 +16,6 @@
         Name of support created, or empty string if failed
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_type", "_side", "_caller", "_maxSpend", "_target", "_targPos", "_reveal", ["_delay", -1]];
 private _resPool = ["defence", _caller] select (_caller isEqualType "");

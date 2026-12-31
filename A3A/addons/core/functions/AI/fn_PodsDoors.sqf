@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_pod", "_state"];
 
 private _pod = _this#0;

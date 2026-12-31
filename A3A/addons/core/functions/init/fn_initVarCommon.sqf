@@ -5,7 +5,6 @@
 
 scriptName "initVarCommon.sqf";
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("initVarCommon started");
 
 ////////////////////////////////////
@@ -99,6 +98,8 @@ A3A_loadedTemplateInfoXML = [];
 //Radio Detection
 A3A_hasTFAR = isClass (configFile >> "CfgPatches" >> "task_force_radio");
 A3A_hasACRE = isClass (configFile >> "cfgPatches" >> "acre_main");
+// TRE also registers acre_main and uses the ACRE radio API.
+A3A_hasTRE = isClass (configFile >> "CfgPatches" >> "tre_main");
 A3A_hasTFARBeta = isClass (configFile >> "CfgPatches" >> "tfar_static_radios");
 if (A3A_hasTFARBeta) then {A3A_hasTFAR = false};
 //ACE Detection

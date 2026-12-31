@@ -35,13 +35,6 @@
     ""
 ] call CBA_fnc_addKeybind;
 
-// scroll-wheel actions follow the player through respawns / unit changes
-["unit", {
-    params ["_new"];
-    if (isNull _new) exitWith {};
-    [_new] call ABZ_fnc_applyPlayerActions;
-}, true] call CBA_fnc_addPlayerEventHandler;
-
 // ACE interaction on the trader (ACE groups interact with people through
 // the ACE menu, not the scroll wheel)
 if (!isNil "ace_interact_menu_fnc_createAction") then {
@@ -84,18 +77,6 @@ if (!isNil "ace_interact_menu_fnc_createAction") then {
                 ];
             };
         };
-        {
-            if (alive _x) then {
-                drawIcon3D [
-                    "\A3\ui_f\data\map\markers\military\dot_CA.paa",
-                    [1, 0.75, 0.3, 0.9],
-                    (ASLToAGL getPosASL _x) vectorAdd [0, 0, 2.2],
-                    0.6, 0.6, 0,
-                    format ["BAZAAR - %1", _x getVariable ["ABZ_vendorName", "trader"]],
-                    2, 0.03, "PuristaMedium"
-                ];
-            };
-        } forEach ABZ_nearTraders;
     }];
 }] call CBA_fnc_addEventHandler;
 

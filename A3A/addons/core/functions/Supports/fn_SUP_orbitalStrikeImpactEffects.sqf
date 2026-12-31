@@ -26,7 +26,7 @@ _shockWaveParticle spawn
 	deleteVehicle _this;
 };
 
-_fn_playSoundTillDead =
+private _fn_playSoundTillDead =
 {
 	params ["_sound", "_strikeObject", "_earthquakeStrength"];
 	while {!(isNull _strikeObject)} do

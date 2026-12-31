@@ -30,7 +30,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (!isServer) exitWith {}; // ! on dedicated, code is run on the server and all clients, (re)creating the actual vehicle for every client and blowing them all up
 

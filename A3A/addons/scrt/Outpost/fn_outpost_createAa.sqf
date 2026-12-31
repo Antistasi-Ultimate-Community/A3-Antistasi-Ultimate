@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params ["_position", "_direction", "_moneyCost", "_hrCost", "_commanderNetworkId"];
 
@@ -58,7 +57,7 @@ switch (true) do {
 	};
 	case (units _groupX findIf {[_x] call A3A_fnc_canFight && {_x distance _position < 35}} != -1): {
 		if (isPlayer leader _groupX) then {
-			_owner = (leader _groupX) getVariable ["owner",leader _groupX];
+			private _owner = (leader _groupX) getVariable ["owner",leader _groupX];
 			(leader _groupX) remoteExec ["removeAllActions",leader _groupX];
 			_owner remoteExec ["selectPlayer",leader _groupX];
 			// (leader _groupX) setVariable ["owner",_owner,true];
@@ -74,11 +73,11 @@ switch (true) do {
 		markersX pushBack _marker;
 		publicVariable "markersX";
 		spawner setVariable [_marker,2,true];
-		_nul = [0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
+		[0,5,_position] remoteExec ["A3A_fnc_citySupportChange",2];
 		_marker setMarkerTypeLocal "A3AU_antiair_mrk";
 		_marker setMarkerColorLocal colorTeamPlayer;
 		_marker setMarkerText "";
-		_garrison = A3A_faction_reb get "groupAaEmpl";
+		private _garrison = A3A_faction_reb get "groupAaEmpl";
 		garrison setVariable [_marker,_garrison,true];
 		staticPositions setVariable [_marker, [_position, _direction], true];
 		[_taskId, "outpostTask", "SUCCEEDED"] call A3A_fnc_taskSetState;
@@ -98,8 +97,6 @@ estabNetworkId = nil;
 _commanderNetworkId publicVariableClient "estabNetworkId";
 
 theBoss hcRemoveGroup _groupX;
-{
-    deleteVehicle _x
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteVehicle _truckX;
 deleteGroup _groupX;

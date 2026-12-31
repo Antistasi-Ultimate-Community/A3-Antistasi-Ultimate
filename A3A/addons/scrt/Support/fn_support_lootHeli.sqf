@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 private _isGatherSuccessful = false;
 
@@ -54,7 +53,7 @@ _wp1 setWaypointType "MOVE";
 _wp1 setWaypointSpeed "NORMAL";
 _wp1 setWaypointBehaviour "CARELESS";
 
-_wp2 = group _heli addWaypoint [_intermediatePosition, 1];
+private _wp2 = group _heli addWaypoint [_intermediatePosition, 1];
 _wp2 setWaypointSpeed "LIMITED";
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointStatements ["true", "(vehicle this) flyInHeight 40;"];
@@ -72,7 +71,7 @@ if (!alive _heli || !(canMove _heli) || {!([(driver _heli)] call A3A_fnc_canFigh
 	};
 };
 
-_wp3 = group _heli addWaypoint [_positionDestination, 2];
+private _wp3 = group _heli addWaypoint [_positionDestination, 2];
 _wp3 setWaypointSpeed "NORMAL";
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointStatements ["true", "isSupportMarkerPlacingLocked=false;publicVariable 'isSupportMarkerPlacingLocked'"];
@@ -102,9 +101,8 @@ waitUntil {time > _timeOut};
 deleteMarker _areaMarker;
 deleteMarker "LootHeliAreaGlobalMarker";
 
-{
-    [petros, "support", format [localize "STR_comms_mp_loot_heli", A3A_faction_reb get "name"]] remoteExec ["A3A_fnc_commsMP", _x];
-} forEach ([250, _positionDestination] call SCRT_fnc_common_getNearPlayers);
+private _targets = [250, _positionDestination] call SCRT_fnc_common_getNearPlayers;
+[petros, "support", format[localize "STR_comms_mp_loot_heli", A3A_faction_reb get "name"]] remoteExec["A3A_fnc_commsMP", _targets];
 
 private _para = createVehicle ["B_parachute_02_F", [0,0,0], [], 0, "NONE"];
 _para setDir getDir _lootCrate;
@@ -124,7 +122,7 @@ _lootCrate attachTo [_para, [0, 0, -1.2]];
 		|| 
 		isNull _para 
 		|| 
-		(count (lineIntersectsWith [getPosASL _obj, (getPosASL _obj) vectorAdd [0, 0, -0.5], _obj, _para])) > 0
+		lineIntersectsWith[getPosASL _obj, getPosASL _obj vectorAdd[0,0,-0.5], _obj, _para] isNotEqualTo []
 		|| 
         (time - _startTime) > 30
 	};
@@ -140,17 +138,16 @@ _lootCrate attachTo [_para, [0, 0, -1.2]];
 	detach _obj;
 	
 	//mark landing with smoke
-	_smokeShell = (selectRandom _smokeShellVariants) createVehicle (position _obj);
+	selectRandom _smokeShellVariants createVehicle position _obj;
 
 	if(sunOrMoon < 1) then {
-		private _chemlightVariants = ["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"];
-		_chemLight = (selectRandom _chemlightVariants) createVehicle (position _obj);
+		selectRandom["Chemlight_green", "Chemlight_red", "Chemlight_yellow", "Chemlight_blue"] createVehicle position _obj;
 	};
 	
 	if (!isNull _para) then {deleteVehicle _para};
 };
 
-_wp4 = group _heli addWaypoint [_finPosition, 4];
+private _wp4 = group _heli addWaypoint [_finPosition, 4];
 _wp4 setWaypointType "MOVE";
 _wp4 setWaypointSpeed "FULL";
 _wp4 setWaypointStatements ["true", "(vehicle this) flyInHeight 100;"];
@@ -171,5 +168,5 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove _heli) then { sleep A3A_GCThreshold };
 deleteVehicle _heli;
-{deleteVehicle _x} forEach _heliCrew;
+deleteVehicle _heliCrew;
 deleteGroup _groupHeli;

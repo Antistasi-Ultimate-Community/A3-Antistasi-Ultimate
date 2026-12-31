@@ -3,8 +3,9 @@
 // Returns "" when yes, otherwise the reason to show the player.
 // Rule (setting ABZ_undercoverMode): 0 never required, 1 always required,
 // 2 waived in towns the rebels hold. Antistasi only.
+#include "..\script_component.hpp"
 params [["_unit", objNull, [objNull]], ["_pos", [0, 0, 0], [[]]]];
-private _mode = missionNamespace getVariable ["ABZ_undercoverMode", 1];
+private _mode = missionNamespace getVariable [QGVAR(undercoverMode), 1];
 if (_mode == 0 || {!(call ABZ_fnc_isAntistasi)} || {captive _unit}) exitWith { "" };
 
 private _held = false;

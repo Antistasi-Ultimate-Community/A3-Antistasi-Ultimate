@@ -12,8 +12,7 @@ if(_mode isEqualTo "ADD") then {
 
             if (isNil "supportMarkerOrigin") then {
                 if (supportType == "PARADROP") then {
-                    private _nearMarker = [forbiddenParadropZones, _pos] call BIS_fnc_nearestPosition;
-                    if ((getMarkerPos _nearMarker) distance2D _pos < 500) then {
+                    if ((missionNamespace getVariable ["forbiddenParadropZones", []]) findIf {(getMarkerPos _x) distance2D _pos < 500} isNotEqualTo -1) then {
                         [
                             localize "STR_notifiers_fail_type",
                             localize "STR_notifiers_paradrop_header",  
@@ -65,8 +64,7 @@ if(_mode isEqualTo "ADD") then {
             } else {
                 if !(supportType in ["SMOKE", "FLARE"]) then {
                     if (supportType == "PARADROP") then {
-                        private _nearMarker = [forbiddenParadropZones, _pos] call BIS_fnc_nearestPosition;
-                        if ((getMarkerPos _nearMarker) distance2D _pos < 500) then {
+                        if ((missionNamespace getVariable ["forbiddenParadropZones", []]) findIf {(getMarkerPos _x) distance2D _pos < 500} isNotEqualTo -1) then {
                             [
                                 localize "STR_notifiers_fail_type",
                                 localize "STR_notifiers_paradrop_header",  

@@ -44,7 +44,6 @@ params [
     ["_customMessage","", [""], [] ]
 ];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 ///////////Checks if is Collision///////////
 private _isCollision = false;
 if (_instigator isEqualType []) then {

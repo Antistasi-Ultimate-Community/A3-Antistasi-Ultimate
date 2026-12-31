@@ -22,7 +22,6 @@ Example:
 #endif
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 #include "\a3\ui_f\hpp\definedikcodes.inc"
 #include "placerDefines.hpp"
@@ -121,7 +120,7 @@ private _userActions = [
             if ((A3A_building_EHDB get BUILD_OBJECT_SELECTED_STRING) isEqualTo "Land_Can_V2_F") exitWith {};	// temp objects not built.
 
             if (_tempObject distance (A3A_building_EHDB get BUILD_RADIUS_OBJECT_CENTER) > (A3A_building_EHDB get BUILD_RADIUS)) exitWith {};
-            //if (isOnRoad getPosATL _tempObject) exitwith {};	// can't build on roads
+            //if (isOnRoad getPosATL _tempObject) exitWith {};	// can't build on roads
 
             private _price = (A3A_building_EHDB get OBJECT_PRICE);
             private _supply = (A3A_building_EHDB get AVAILABLE_MONEY);

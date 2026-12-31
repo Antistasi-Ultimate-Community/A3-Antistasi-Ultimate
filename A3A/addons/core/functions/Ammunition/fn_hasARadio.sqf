@@ -2,9 +2,7 @@
 Author: Håkon
 Description:
     checks if passed unit has a radio or backpack radio.
-    compatible with vanilla, TFAR, and vn
-
-    (ACRE have radios as generic items, will have to do some digging to adde support for them)
+    compatible with vanilla, TFAR, vn, ACRE and TRE (ACRE and TRE radios are inventory items marked acre_isRadio)
 
 Argument: <Object> Unit to check if has a radio
 
@@ -20,4 +18,5 @@ Example: _unit call A3A_fnc_hasRadio;
 
 License: MIT License
 */
-(_this getSlotItemName 611 isNotEqualTo "") || { backpack _this in allBackpacksRadio };
+(_this getSlotItemName 611 isNotEqualTo "") || { backpack _this in allBackpacksRadio }
+|| { A3A_hasACRE && { (items _this) findIf { getNumber (configFile >> "CfgWeapons" >> _x >> "acre_isRadio") == 1 } > -1 } };

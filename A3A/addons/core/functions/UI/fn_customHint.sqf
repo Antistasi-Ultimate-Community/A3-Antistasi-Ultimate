@@ -42,7 +42,6 @@ Authors: Michael Phillips(original customHint), Caleb Serafin
 License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Community
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [
     ["_headerText", "headermissingno", [""]],
     ["_bodyText", "bodymissingno", ["",parseText ""]],

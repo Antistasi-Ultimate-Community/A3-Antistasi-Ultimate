@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 /* ----------------------------------------------------------------------------
 Function: A3A_fnc_despawnQueueEntity
 
@@ -53,7 +52,7 @@ _this spawn {
     waitUntil { isNil QGVAR(despawnerRunning) };
 
     private _alwaysDespawn = param[1, false, [true]];
-    private _ttl = param[2, A3A_GCThreshold, [0]];
+    private _ttl = param[2, RETDEF(A3A_GCThreshold,-1), [0]];
 
     // Garbage cleaner disabled, don't queue entity for despawn
     if (_ttl isEqualTo -1) exitWith {};

@@ -23,7 +23,7 @@
 // probably should move to script_version.hpp?
 #define MINIMUM_MISSION_VERSION_AR 10,0,0
 
-#define REQUIRED_VERSION 2.20
+#define REQUIRED_VERSION 2.22
 
 #ifdef COMPONENT_BEAUTIFIED
     #define COMPONENT_NAME QUOTE(PREFIX - COMPONENT_BEAUTIFIED)

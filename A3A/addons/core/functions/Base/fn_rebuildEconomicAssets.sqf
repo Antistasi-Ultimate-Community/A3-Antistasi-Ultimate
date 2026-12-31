@@ -1,7 +1,6 @@
 // Repairs the destroyed factory or resource site.
 // Parameter should be a factory or resource site marker that is present in destroyedSites array
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer) exitWith { Error("Server-only function miscalled") };
 
 params ["_economicSite"];

@@ -8,8 +8,9 @@
 // Job layout: [class, wanted, delivered, rewardEach]
 // _alsoRows: rows that were on this trader's table until a moment ago (the
 // table a restock just replaced) - they count as "on sale" too
+#include "..\script_component.hpp"
 params [["_entry", [], [[]]], ["_alsoRows", [], [[]]]];
-if !(missionNamespace getVariable ["ABZ_jobs", true]) exitWith { [] };
+if !(missionNamespace getVariable [QGVAR(jobs), true]) exitWith { [] };
 private _pool = ABZ_pool;
 if (_pool isEqualTo []) exitWith { [] };
 
@@ -56,7 +57,7 @@ private _wanted = switch (_kind) do {
 };
 
 private _buy = [_class] call ABZ_fnc_unitPrice;
-private _reward = 5 * round ((_buy * (missionNamespace getVariable ["ABZ_jobReward", 1.5])) / 5);
+private _reward = 5 * round ((_buy * (missionNamespace getVariable [QGVAR(jobReward), 15])) / 50);
 if (_reward <= 0) exitWith { [] };
 
 [_class, _wanted, 0, _reward]

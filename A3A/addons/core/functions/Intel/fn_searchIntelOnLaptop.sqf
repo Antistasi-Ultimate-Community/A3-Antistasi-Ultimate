@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _intel = _this select 0;
 private _searchAction = _this select 2;
@@ -22,9 +21,9 @@ if(_isTrap) exitWith
 {
     _intel remoteExecCall ["removeAllActions", 0];
     _intel setObjectTextureGlobal [0, QPATHTOFOLDER(Pictures\Intel\laptop_die.paa)];
-    {
-        [petros,"hint",(localize "STR_intel_laptop_prepare_to_die_hint_description"), (localize "STR_intel_search_intel_header")] remoteExec ["A3A_fnc_commsMP",_x];
-    } forEach ([50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits);
+
+    private _targets = [50, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
+    [petros, "hint", localize "STR_intel_laptop_prepare_to_die_hint_description", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
 
     private _timeOut = time + 2 + (random 3);
 	waitUntil {_timeOut < time};
@@ -123,9 +122,8 @@ while {_pointSum <= _neededPoints} do
     if({[_x] call A3A_fnc_canFight} count _playerList == 0) exitWith
     {
         _pointSum = 0;
-        {
-            [petros,"hint", (localize "STR_intel_laptop_no_range_description"), (localize "STR_intel_search_intel_header")] remoteExec ["A3A_fnc_commsMP",_x]
-        } forEach ([50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits);
+        private _targets = [50, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
+        [petros, "hint", localize "STR_intel_laptop_no_range_description", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
     };
 
     //Checking if the terminal should throw some error
@@ -224,13 +222,11 @@ while {_pointSum <= _neededPoints} do
 
     if(_actionNeeded) then
     {
-        {
-            [petros,"intelError", _errorText] remoteExec ["A3A_fnc_commsMP",_x]
-        } forEach _playerList;
+        [petros, "intelError", _errorText] remoteExec["A3A_fnc_commsMP", _playerList]
     }
     else
     {
-        _UAVHacker = (_playerList findIf {_x getUnitTrait "UAVHacker"} != -1);
+        private _UAVHacker = (_playerList findIf {_x getUnitTrait "UAVHacker"} != -1);
         if(_UAVHacker) then
         {
             _pointSum = _pointSum + ((_pointsPerSecond * 2) * _timeDiff);
@@ -239,9 +235,8 @@ while {_pointSum <= _neededPoints} do
         {
             _pointSum = _pointSum + (_pointsPerSecond * _timeDiff);
         };
-        {
-            [petros,"hintS", format [(localize "STR_intel_laptop_download_progress"),((round ((_pointSum/_neededPoints) * 10000))/ 100), "%"], (localize "STR_intel_search_intel_header")] remoteExec ["A3A_fnc_commsMP",_x]
-        } forEach _playerList;
+
+        [petros, "hintS", format[localize "STR_intel_laptop_download_progress", (round ((_pointSum/_neededPoints) * 10000))/ 100, "%"], localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _playerList];
     };
 };
 
@@ -251,11 +246,16 @@ if(_pointSum >= _neededPoints) then
 {
     _intel setObjectTextureGlobal [0,  QPATHTOFOLDER(Pictures\Intel\laptop_complete.paa)];
     ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
-    {
-        [petros,"hint",(localize "STR_intel_laptop_success"), (localize "STR_intel_search_intel_header")] remoteExec ["A3A_fnc_commsMP",_x];
+
+    private _targets = [50, 0, _intel, teamPlayer] call A3A_fnc_distanceUnits;
+
+    [petros, "hint", localize "STR_intel_laptop_success", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
+
+    _targets apply {
         [10,_x] call A3A_fnc_addScorePlayer;
         [250,_x] call A3A_fnc_addMoneyPlayer;
-    } forEach ([50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits);
+    };
+
     [5, theBoss] call A3A_fnc_addScorePlayer;
     [100,theBoss, true] call A3A_fnc_addMoneyPlayer;
 }

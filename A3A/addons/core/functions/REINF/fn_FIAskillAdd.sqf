@@ -1,7 +1,6 @@
 #define SKILL_CAP 40
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (player != theBoss) exitWith {
     [

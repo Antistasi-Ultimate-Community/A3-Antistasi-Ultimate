@@ -47,7 +47,7 @@ private _relativePositions = [];
     };
 } forEach _relativePositions;
 
-_wp3 = group _plane addWaypoint [_finPosition, 3];
+private _wp3 = group _plane addWaypoint [_finPosition, 3];
 _wp3 setWaypointType "MOVE";
 _wp3 setWaypointSpeed "FULL";
 
@@ -63,5 +63,5 @@ if (A3A_GCThreshold isEqualTo -1) exitWith {};
 
 if !(canMove _plane) then { sleep A3A_GCThreshold };
 deleteVehicle _plane;
-{deleteVehicle _x} forEach _planeCrew;
+deleteVehicle _planeCrew;
 deleteGroup _groupPlane;

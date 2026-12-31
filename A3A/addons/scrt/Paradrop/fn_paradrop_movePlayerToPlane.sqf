@@ -6,13 +6,12 @@ closeDialog 0;
 2 fadeSound 0;
 isMoveToPlaneCancelled = false;
 moveMenu = (findDisplay 46) displayAddEventHandler ["KeyDown", {
-    _handled = false;
     if (_this select 1 == KEY_ESCAPE) then {
         isMoveToPlaneCancelled = true;
         (findDisplay 46) displayRemoveEventHandler ["KeyDown", moveMenu];
     };
 
-    _handled;
+    false;
 }];
 
 private _inputTimeout = time + TIME_WINDOW;

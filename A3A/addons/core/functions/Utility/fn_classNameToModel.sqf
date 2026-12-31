@@ -20,7 +20,6 @@
     License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [["_className", "", [""]]];
 if !(isClass (configFile/"CfgVehicles"/_className)) exitWith { Error("Invalid classname: " + _classname); "N/A" };
 getText (configFile >> "CfgVehicles" >> _className >> "model");

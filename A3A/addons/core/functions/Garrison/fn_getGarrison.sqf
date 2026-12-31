@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_marker"];
 
 /*  Returns the garrison of a marker in the format it is needed

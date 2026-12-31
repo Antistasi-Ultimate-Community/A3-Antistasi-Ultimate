@@ -162,7 +162,7 @@ private _vipUniforms = [
 
 ["uniforms", _civUniforms + _civUniformsAI + _pressUniforms + _workerUniforms + _vipUniforms] call _fnc_saveToTemplate;          //Uniforms given to the Arsenal, Allowed for Undercover and given to Rebel Ai that go Undercover
 
-_civHats = [
+private _civHats = [
     "H_Bandanna_gry",
     "H_Bandanna_blu",
     "H_Bandanna_cbr",

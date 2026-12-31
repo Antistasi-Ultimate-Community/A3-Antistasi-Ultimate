@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _vehicle = param [0];
 if (isNil "_vehicle" or isNull _vehicle) exitWith {};
 private _boundingSphereDiameter = ((boundingBox _vehicle) select 2) + 1;

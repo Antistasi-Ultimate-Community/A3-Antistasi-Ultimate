@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (!isServer) exitWith {};
 
 //ModeX: -1 to remove 1 unbit (killed EHs etc). 1 add 1 single classname / object. 2 adds a hole array and admits classnames or objects
@@ -22,7 +21,7 @@ if !(_markerX isEqualType "") exitWith {
 	Error_1("Failed to update Garrison at Position:%1",_this);
 };
 
-_exit = false;
+private _exit = false;
 {
     if (isNil _x) exitWith {_exit = true}
 } forEach ["_typeX","_sideX","_markerX","_modeX"];

@@ -7,7 +7,6 @@ Arguments: None
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Info("Petros death monitor started");
 

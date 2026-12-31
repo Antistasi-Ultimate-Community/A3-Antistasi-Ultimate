@@ -1,6 +1,5 @@
 params [["_message", ""]];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _countGroups = 0;
 private _countRebels = 0;
 private _countInvaders = 0;

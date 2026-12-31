@@ -25,5 +25,7 @@ if (_stockAdded) then {
 	// Fetch all players using the store
 	private _players = allPlayers select {(_x getVariable ["HALs_store_trader_current", objNull]) isEqualTo _trader} apply {owner _x};
 
-	[] remoteExecCall ["HALs_store_fnc_update", _players, false];
+	if (_players isNotEqualTo []) then {
+		[] remoteExecCall ["HALs_store_fnc_update", _players, false];
+	};
 };

@@ -25,7 +25,6 @@ Example:
 [Occupants, 50, 15] call A3A_fnc_addAggression;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params
 [
@@ -35,7 +34,7 @@ params
     ["_doNotAdjust", false, [false]]
 ];
 
-_fn_convertMinutesToDecayRate =
+private _fn_convertMinutesToDecayRate =
 {
     params ["_points", "_minutes"];
     if(_minutes == 0) then

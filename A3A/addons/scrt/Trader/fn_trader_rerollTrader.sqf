@@ -9,7 +9,6 @@
 // 	How to use: 
 // 	[] spawn SCRT_fnc_trader_rerollTrader;
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (disableTrader) exitWith {};
 
@@ -56,9 +55,7 @@ publicVariable "traderX";
 
 Debug("Deleting trader objects.");
 
-{
-    deleteVehicle _x;
-} forEach traderObjects;
+deleteVehicle traderObjects;
 
 sleep 1.5;
 

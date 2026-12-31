@@ -7,6 +7,7 @@
 
 .NOTES
     Maintainers: jwoodruff40, UnseenKill
+    Baseline check requires HEMTT v1.25.0 or newer. If using an older version of HEMTT (with -Hemtt), you should also pass -NoBaseline
 
 .PARAMETER ProjectPath
     The HEMTT basepath (where .hemtt configuration is located).
@@ -15,11 +16,11 @@
 .PARAMETER Hemtt
     The path to the HEMTT executable.
 .PARAMETER ReportDirectory
-    The directory where the HEMTT check report will be saved.
+    The directory where hemtt-output.txt is saved.
 .PARAMETER Exclude
     An array of addon names to exclude from the HEMTT check (default: "garage").
 .PARAMETER NoBaseline
-    Skips baseline analysis and only reports current diagnostics.
+    Skips baseline filtering and reports all current diagnostics.
 .PARAMETER Pedantic
     Enables pedantic mode for the HEMTT check.
 .PARAMETER Restore
@@ -29,10 +30,10 @@
 #>
 
 #Requires -Version 7.0
+[CmdletBinding()]
 param (
-    [Parameter(HelpMessage="I'm just here to enable PWSH ""common variables"" support")]
     [string]$ProjectPath = (Join-Path $PSScriptRoot '..\A3A'),
-    [string]$BaselinePath = (Join-Path $PSScriptRoot '..\A3A\.hemtt\baseline.txt'),
+    [string]$BaselinePath = (Join-Path $PSScriptRoot '..\A3A\.hemtt\baseline.json'),
     [string]$Hemtt = 'hemtt',
     [string]$ReportDirectory = (Join-Path $PSScriptRoot '..\A3A\.hemttout\baseline-check'),
     [string[]]$Exclude = @("garage"),
@@ -44,113 +45,11 @@ param (
 
 if ($Help) {
     Get-Help $PSCommandPath -Detailed
-    Exit
+    Exit 0
 }
 
 function Verbose($message) {
-    if ($VerbosePreference) {
-        Write-Host $message -ForegroundColor Cyan
-    }
-}
-
-function Get-HemttDiagnostics {
-    param ([AllowEmptyString()][string]$Text)
-
-    $text = $Text -replace '\x1b\[[0-?]*[ -/]*[@-~]', '' -replace '\r', ''
-    $headers = [regex]::Matches(
-        $text,
-        '(?m)^(?<severity>error|warning|help|note)(?:\[(?<code>[^\]]+)\])?:\s*(?<message>[^\n]*)|^\s*(?<logSeverity>ERROR|WARN)\s+(?<logMessage>[^\n]+)'
-    )
-    for ($i = 0; $i -lt $headers.Count; $i++) {
-        $header = $headers[$i]
-        $end = if ($i + 1 -lt $headers.Count) { $headers[$i + 1].Index } else { $text.Length }
-        $body = $text.Substring($header.Index, $end - $header.Index).Trim()
-        $severity = $header.Groups['severity'].Value
-        $message = $header.Groups['message'].Value
-        if ($header.Groups['logSeverity'].Success) {
-            $severity = if ($header.Groups['logSeverity'].Value -eq 'ERROR') { 'error' } else { 'warning' }
-            $message = $header.Groups['logMessage'].Value
-        }
-        $locations = @(
-            [regex]::Matches($body, '(?m)(?<path>/?(?:addons|include)[\\/][^\n]*?):(?<line>\d+):(?<column>\d+)\s*$') |
-                ForEach-Object {
-                    [ordered]@{
-                        path = $_.Groups['path'].Value.Replace('\', '/').TrimStart('/')
-                        column = [int]$_.Groups['column'].Value
-                    }
-                }
-        )
-        $source = @(
-            [regex]::Matches($body, '(?m)^\s*\d+\s+(?:\u2502|\u0393\u00f6\u00e9|\|)\s?(?<source>[^\n]*)') |
-                ForEach-Object {
-                    $_.Groups['source'].Value.Trim() -replace '^(?:[\u2500-\u257f]|\u0393[\u00f2\u00f6].)\s*', ''
-                }
-        )
-        # Ignore shifting line numbers and terminal gutters, but retain macro locations
-        # and columns so separate arguments on the same line remain separate findings.
-        $key = [ordered]@{
-            severity = $severity
-            code = $header.Groups['code'].Value
-            message = $message.Replace('\', '/').Replace('`/addons/', '`addons/')
-            locations = $locations
-            source = $source
-        } | ConvertTo-Json -Depth 6 -Compress
-        [pscustomobject]@{
-            Severity = $severity
-            Key = $key
-            Text = $body
-        }
-    }
-}
-
-function Compare-HemttDiagnostics {
-    param (
-        [object[]]$Baseline,
-        [object[]]$Current
-    )
-
-    $remaining = [System.Collections.Generic.Dictionary[string, int]]::new([System.StringComparer]::Ordinal)
-    foreach ($diagnostic in $Baseline) {
-        if (-not $remaining.ContainsKey($diagnostic.Key)) { $remaining[$diagnostic.Key] = 0 }
-        $remaining[$diagnostic.Key]++
-    }
-    foreach ($diagnostic in $Current) {
-        if ($remaining.ContainsKey($diagnostic.Key) -and $remaining[$diagnostic.Key] -gt 0) {
-            $remaining[$diagnostic.Key]--
-        } else {
-            $diagnostic
-        }
-    }
-}
-
-function New-HemttCheckResult {
-    param (
-        [AllowEmptyString()][string]$BaselineText,
-        [AllowEmptyString()][string]$CurrentText,
-        [int]$ExitCode
-    )
-
-    $baseline = @(Get-HemttDiagnostics $BaselineText)
-    if ($BaselineText -notmatch '\bChecked \d+ stringtables\b') {
-        throw 'The HEMTT baseline does not contain a completed check.'
-    }
-    if (@($baseline | Where-Object Severity -eq 'error').Count -gt 0) {
-        throw 'The HEMTT baseline must not contain errors.'
-    }
-    $current = @(Get-HemttDiagnostics $CurrentText)
-    $new = @(Compare-HemttDiagnostics $baseline $current)
-    $errors = @($current | Where-Object Severity -eq 'error')
-    $completed = $CurrentText -match '\bChecked \d+ stringtables\b'
-    [pscustomobject]@{
-        schemaVersion = 1
-        hemttExitCode = $ExitCode
-        failed = ($ExitCode -ne 0 -or $errors.Count -gt 0 -or -not $completed)
-        checkCompleted = $completed
-        baselineCount = $baseline.Count
-        newWarnings = @($new | Where-Object Severity -eq 'warning' | ForEach-Object Text)
-        newHelp = @($new | Where-Object { $_.Severity -in 'help', 'note' } | ForEach-Object Text)
-        newErrors = @($new | Where-Object Severity -eq 'error' | ForEach-Object Text)
-    }
+    Write-Verbose $message
 }
 
 function Restore-Addons {
@@ -160,12 +59,11 @@ function Restore-Addons {
     )
 
     Verbose "Restoring excluded addons ..."
-
     foreach ($addon in $Exclude) {
-        $addonPath = "$ProjectPath\\..\\.exclude\\$addon"
-        if (Test-Path -Path $addonPath) {
+        $addonPath = Join-Path $ProjectPath "..\.exclude\$addon"
+        if (Test-Path -LiteralPath $addonPath) {
             Verbose "Restoring addon '$addon' ..."
-            Move-Item -Path $addonPath -Destination "$ProjectPath\\addons\\$addon" -Force
+            Move-Item -LiteralPath $addonPath -Destination (Join-Path $ProjectPath "addons\$addon") -Force
         }
     }
 }
@@ -177,23 +75,18 @@ function Move-Addons {
     )
 
     Verbose "Moving excluded addons ..."
-
-    $DestinationPath = "$ProjectPath\\..\\.exclude"
-
-    if (!(Test-Path -Path $DestinationPath)) {
-        New-Item -Path $DestinationPath -ItemType Directory -Force | Out-Null
-    }
-
     foreach ($addon in $Exclude) {
-        $addonPath = "$ProjectPath\\addons\\$addon"
-        if (Test-Path -Path $addonPath) {
+        $addonPath = Join-Path $ProjectPath "addons\$addon"
+        if (Test-Path -LiteralPath $addonPath) {
+            $destination = Join-Path $ProjectPath '..\.exclude'
+            New-Item -ItemType Directory -Path $destination -Force | Out-Null
             Verbose "Moving addon '$addon' to .exclude ..."
-            Move-Item -Path $addonPath -Destination "$DestinationPath\\$addon" -Force
+            Move-Item -LiteralPath $addonPath -Destination $destination -Force
         }
     }
 }
 
-function Invoke-HemttBaselineCheck {
+function Invoke-HemttCheck {
     param (
         [string]$ProjectPath,
         [string]$BaselinePath,
@@ -204,74 +97,54 @@ function Invoke-HemttBaselineCheck {
 
     Verbose "Running for project in $ProjectPath ..."
 
-    Move-Addons -ProjectPath $ProjectPath -Exclude $Exclude
-
-    $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $false
-    $baselineText = Get-Content -LiteralPath $BaselinePath -Raw -Encoding utf8
     $project = (Resolve-Path -LiteralPath $ProjectPath).Path
-    $reportPath = [System.IO.Path]::GetFullPath($ReportDirectory)
-    $command = (Get-Command $Hemtt -CommandType Application -ErrorAction Stop).Source
+    $command = (Get-Command $Hemtt -CommandType Application).Source
+    $arguments = @('check', '--no-color')
+    if (-not $NoBaseline) {
+        $baseline = (Resolve-Path -LiteralPath $BaselinePath).Path
+        $arguments += @('--baseline-file', $baseline)
+    }
+    if ($Pedantic) { $arguments += '--pedantic' }
+
+    $reportPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReportDirectory)
     New-Item -ItemType Directory -Path $reportPath -Force | Out-Null
+
     Push-Location $project
     try {
-        $FullCommand = [System.Collections.ArrayList]@($command, "check", $(If ($Pedantic) { '-p' }))
-        Verbose "Running HEMTT check with command: $FullCommand"
+        Move-Addons -ProjectPath $project -Exclude $Exclude
 
-        if ($NoBaseline) {
-            Invoke-Expression ($FullCommand -join ' ')
-        } else {
-            $FullCommand.Add("--no-color") | Out-Null
-            $exe,$args = $FullCommand
-            $output = @(& $exe @args 2>&1 | ForEach-Object { $_.ToString() })
-        }
-
+        Verbose "Running HEMTT check with command: $command $($arguments -join ' ')"
+        $output = @(& $command @arguments 2>&1 | ForEach-Object { $_.ToString() })
         $exitCode = $LASTEXITCODE
         Verbose "HEMTT check completed with exit code $exitCode"
+
+        $start = 0
+        if (-not $NoBaseline) {
+            for ($i = 0; $i -lt $output.Count; $i++) {
+                if ($output[$i] -match '^\s*INFO\s+\d+ of \d+ reports are in the baseline\s*$') {
+                    $start = $i
+                    break
+                }
+            }
+        }
+        $output | Select-Object -Skip $start |
+            Tee-Object -LiteralPath (Join-Path $reportPath 'hemtt-output.txt')
     } finally {
         Pop-Location
-        Restore-Addons -ProjectPath $ProjectPath -Exclude $Exclude
+        Restore-Addons -ProjectPath $project -Exclude $Exclude
     }
 
-    if ($NoBaseline) {
-        Exit $exitCode
-    }
-    
-    $currentText = $output -join "`n"
-    $currentText | Set-Content -LiteralPath (Join-Path $reportPath 'hemtt-output.txt') -Encoding utf8
-    $result = New-HemttCheckResult $baselineText $currentText $exitCode
-    $result | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $reportPath 'result.json') -Encoding utf8
-    $newCount = $result.newWarnings.Count + $result.newHelp.Count + $result.newErrors.Count
-    if ($result.failed) {
-        Write-Host 'HEMTT check FAILED. Fix the errors below before merging.'
-    } elseif ($newCount -eq 0) {
-        Write-Host 'HEMTT check passed. No new warnings or errors were introduced.'
-    } else {
-        Write-Host 'HEMTT check passed with new warnings. Please review them below.'
-    }
-    Write-Host "HEMTT exit code: $exitCode; new warnings: $($result.newWarnings.Count); new help: $($result.newHelp.Count); new errors: $($result.newErrors.Count)"
-    if (-not $result.checkCompleted) { Write-Host 'HEMTT did not complete all expected checks.' }
-    foreach ($diagnostic in @($result.newErrors) + @($result.newWarnings) + @($result.newHelp)) {
-        Write-Host "`n$diagnostic"
-    }
-    if ($result.failed -and $result.newErrors.Count -eq 0) {
-        Write-Host "`nLast lines of HEMTT output:"
-        $output | Select-Object -Last 40 | ForEach-Object { Write-Host $_ }
-    }
-    # Write-Host "`nFull output and comparison: $reportPath"
-
-    if ($result.failed) {
-        Exit 1
-    }
+    Exit $exitCode
 }
 
+$ErrorActionPreference = 'Stop'
 if ($Restore) {
     Restore-Addons -ProjectPath $ProjectPath -Exclude $Exclude
     Exit 0
 }
 
-$ErrorActionPreference = 'Stop'
-Invoke-HemttBaselineCheck `
+Invoke-HemttCheck `
     -ProjectPath $ProjectPath `
     -BaselinePath $BaselinePath `
     -Hemtt $Hemtt `

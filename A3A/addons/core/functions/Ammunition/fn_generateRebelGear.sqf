@@ -26,7 +26,6 @@
 
 #include "..\..\script_component.hpp"
 #include "\a3\ui_f\hpp\defineresincldesign.inc"     // jna_datalist indices
-FIX_LINE_NUMBERS()
 if (!isServer) exitWith { Error("Server-only function miscalled") };
 Info("Started updating A3A_rebelGear");
 
@@ -136,27 +135,27 @@ private _opticsMidCount = 0;
             case "Shotguns";
             case "PrimaryWeaponsCatchAll" : {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
-                _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
-                _array = _rebelGear getOrDefault [[_mainCategory, "GrenadeLaunchers"] select ("GrenadeLaunchers" in _categories), [], true];
+                private _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
+                private _array = _rebelGear getOrDefault [[_mainCategory, "GrenadeLaunchers"] select ("GrenadeLaunchers" in _categories), [], true];
                 [_array, _class, _amount, _arrayWeight] call _fnc_addItem;
             };
             
             // Secondary Weapons
             case "RocketLaunchers": {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
-                _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
-                _array = _rebelGear getOrDefault ["RocketLaunchers", [], true]; 
+                private _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
+                private _array = _rebelGear getOrDefault ["RocketLaunchers", [], true]; 
                 [_array, _class, _amount, _arrayWeight] call _fnc_addItem;
             };
             case "MissileLaunchers": {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
                 switch true do {
                     case ("AA" in _categories): {
-                        _array = _rebelGear getOrDefault ["MissileLaunchersAA", [], true];
+                        private _array = _rebelGear getOrDefault ["MissileLaunchersAA", [], true];
                         [_array, _class, _amount] call _fnc_addGuidedLauncher;
                     };
                     case ("AT" in _categories): {
-                        _array = _rebelGear getOrDefault ["MissileLaunchersAT", [], true];
+                        private _array = _rebelGear getOrDefault ["MissileLaunchersAT", [], true];
                         [_array, _class, _amount] call _fnc_addGuidedLauncher;
                     };
                 };
@@ -165,23 +164,23 @@ private _opticsMidCount = 0;
             // Handguns
             case "Handguns": {
                 if !([_class, _categories] call _fnc_getAvailableMagazines) exitWith {}; // * Don't add weapon to hashmap if we don't have mags for it
-                _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
-                _array = _rebelGear getOrDefault ["Handguns", [], true];
+                private _arrayWeight = [_class, _categories] call A3A_fnc_itemArrayWeight;
+                private _array = _rebelGear getOrDefault ["Handguns", [], true];
                 [_array, _class, _amount, _arrayWeight] call _fnc_addItem;
             };
 
             // Gear
             case "Vests": {
-                _array = _rebelGear getOrDefault [["CivilianVests", "ArmoredVests"] select ("ArmoredVests" in _categories), ["", [1.5,0.5] select (minWeaps < 0)], true];
+                private _array = _rebelGear getOrDefault [["CivilianVests", "ArmoredVests"] select ("ArmoredVests" in _categories), ["", [1.5,0.5] select (minWeaps < 0)], true];
                 [_array, _class, _amount] call _fnc_addItem;
             };
             case "Headgear": {
                 //_array = _rebelGear getOrDefault [["CosmeticHeadgear", "ArmoredHeadgear"] select ("ArmoredHeadgear" in _categories), ["", [1.5,0.5] select (minWeaps < 0)], true];    // not used, rebels have template-defined basic headgear
-                _array = _rebelGear getOrDefault ["ArmoredHeadgear", [], true];
+                private _array = _rebelGear getOrDefault ["ArmoredHeadgear", [], true];
                 if ("ArmoredHeadgear" in _categories) then { [_array, _class, _amount] call _fnc_addItem };
             };
             case "Backpacks": {
-                _array = _rebelGear getOrDefault ["BackpacksCargo", [], true];
+                private _array = _rebelGear getOrDefault ["BackpacksCargo", [], true];
                 if ("BackpacksCargo" in _categories) then { [_array, _class, _amount] call _fnc_addItem };
             };
 
@@ -189,16 +188,16 @@ private _opticsMidCount = 0;
             case "Optics": {
                 switch true do {
                     case ("OpticsMid" in _categories): {                      // most common first
-                        _array = _rebelGear getOrDefault ["OpticsMid", [], true];
+                        private _array = _rebelGear getOrDefault ["OpticsMid", [], true];
                         [_array, _class, _amount] call _fnc_addItem;
                         _opticsMidCount = [_opticsMidCount + _amount, 1e6] select (_amount < 0);
                     };
                     case ("OpticsClose" in _categories): {
-                        _array = _rebelGear getOrDefault ["OpticsClose", [], true];
+                        private _array = _rebelGear getOrDefault ["OpticsClose", [], true];
                         [_array, _class, _amount] call _fnc_addItem;
                     };
                     case ("OpticsLong" in _categories): {
-                        _array = _rebelGear getOrDefault ["OpticsLong", [], true];
+                        private _array = _rebelGear getOrDefault ["OpticsLong", [], true];
                         [_array, _class, _amount] call _fnc_addItem;
                     };
                 };
@@ -206,27 +205,27 @@ private _opticsMidCount = 0;
             case "PointerAttachments": {
                 switch true do {
                     case ("LightAttachments" in _categories): {
-                        _array = _rebelGear getOrDefault ["LightAttachments", [], true];
+                        private _array = _rebelGear getOrDefault ["LightAttachments", [], true];
                         [_array, _class, _amount] call _fnc_addItem;
                     };
                     case ("LaserAttachments" in _categories): {
-                        _array = _rebelGear getOrDefault ["LaserAttachments", [], true];
+                        private _array = _rebelGear getOrDefault ["LaserAttachments", [], true];
                         [_array, _class, _amount] call _fnc_addItem;
                     };
                 };
             };
             case "MuzzleAttachments": {
-                _array = _rebelGear getOrDefault ["MuzzleAttachments", [], true];
+                private _array = _rebelGear getOrDefault ["MuzzleAttachments", [], true];
                 [_array, _class, _amount] call _fnc_addItem;
             };
             case "Bipods": {
-                _array = _rebelGear getOrDefault ["Bipods", [], true];
+                private _array = _rebelGear getOrDefault ["Bipods", [], true];
                 [_array, _class, _amount] call _fnc_addItem;
             };
 
             // Items
             case "NVGs": {
-                _array = _rebelGear getOrDefault ["NVGs", ["", 0.5], true];
+                private _array = _rebelGear getOrDefault ["NVGs", ["", 0.5], true];
                 if !("NVGThermal" in _categories) then { [_array, _class, _amount] call _fnc_addItem };
             };
             case "Radios";
@@ -234,7 +233,7 @@ private _opticsMidCount = 0;
             case "Toolkits";
             case "Medikits";
             case "CargoMiscCatchAll": {
-                _array = _rebelGear getOrDefault [_mainCategory, [], true];
+                private _array = _rebelGear getOrDefault [_mainCategory, [], true];
                 [_array, _class, _amount] call _fnc_addItem;
             };
 
@@ -242,15 +241,15 @@ private _opticsMidCount = 0;
                 // Grenades / Explosives
                 switch true do {
                     case ("SmokeGrenades" in _categories): {
-                        _array = _rebelGear getOrDefault ["SmokeGrenades", [], true];
+                        private _array = _rebelGear getOrDefault ["SmokeGrenades", [], true];
                         [_array, _class, _amount] call _fnc_addItem
                     };
                     case ("Grenades" in _categories): {
-                        _array = _rebelGear getOrDefault ["Grenades", [], true];
+                        private _array = _rebelGear getOrDefault ["Grenades", [], true];
                         [_array, _class, _amount] call _fnc_addItem
                     };
                     case ("ExplosiveCharges" in _categories): {
-                        _array = _rebelGear getOrDefault ["ExplosiveCharges", [], true];
+                        private _array = _rebelGear getOrDefault ["ExplosiveCharges", [], true];
                         [_array, _class, _amount] call _fnc_addExplosiveCharge;
                     };
                 };

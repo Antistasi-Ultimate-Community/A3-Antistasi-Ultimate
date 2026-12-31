@@ -9,9 +9,9 @@ _unit setDir (random 360);
 
 _unit setDamage 1;
 
-private _bloodSplat = createVehicle [
-	(selectRandom ["BloodPool_01_Large_New_F", "BloodSplatter_01_Large_New_F", "BloodSplatter_01_Medium_New_F", "BloodPool_01_Medium_New_F"]),
-	(getPosATL _unit),
+createVehicle [
+	selectRandom["BloodPool_01_Large_New_F", "BloodSplatter_01_Large_New_F", "BloodSplatter_01_Medium_New_F", "BloodPool_01_Medium_New_F"],
+	getPosATL _unit,
 	[], 
 	0,
 	"CAN_COLLIDE"

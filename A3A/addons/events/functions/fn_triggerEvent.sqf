@@ -19,7 +19,6 @@ Example: ["AIVehInit", [_veh, _side]] call A3A_Events_fnc_triggerEvent;
 License: MIT License
 */
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [
       ["_event", "", [""]]
     , ["_arguments", [], [[]]]

@@ -4,16 +4,16 @@
 	Author: Jeroen Notenbomer
 
 	Description:
-	Gets array of seats with there index and a propper name 
+	Gets array of seats with their index and a proper name
 
 	Parameter(s):
 		Object - vehicle with seats
 
 	Returns:
 		Array - array of turretId and names [[-1],["Driver"]]
-		
+
 	Usage: object call JN_fnc_common_vehicle_getSeatNames;
-	
+
 */
 
 params["_vehicle"];
@@ -31,8 +31,7 @@ private _names = [];
 	}else{
 		_name = getText(_cfgTurret >>  "gunnerName");
 	};
-	private _magazineArray = getArray (_cfgTurret >> "magazines");
-	
+
 	_turrets pushBack _arrayName;
 	_names pushBack _name;
 } forEach _turretCfgs;

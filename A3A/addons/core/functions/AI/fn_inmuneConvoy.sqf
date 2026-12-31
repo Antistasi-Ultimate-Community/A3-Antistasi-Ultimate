@@ -32,7 +32,7 @@ while {alive _veh} do
 	sleep 60;
 	_newPos = getPosATL _veh;
 
-	_driverX = driver _veh;
+	private _driverX = driver _veh;
 	if (_stuckHacks and {(_newPos distance _pos < 5) and (_text != (localize "STR_marker_supply_box")) and !(isNull _driverX)}) then
 		{
 		if (_veh isKindOf "Air") then
@@ -54,14 +54,14 @@ while {alive _veh} do
 					// Stop running this shit once we reached the destination
 					_stuckHacks = false;
 				};
-				if ({_x distance _newPos < 500} count (allPlayers - (entities "HeadlessClient_F")) == 0) then
+				if ((allPlayers - (entities "HeadlessClient_F")) findIf {_x distance _newPos < 500} == -1) then
 					{
-					_bridges = nearestObjects [_newPos, ["Land_Bridge_01_PathLod_F","Land_Bridge_Asphalt_PathLod_F","Land_Bridge_Concrete_PathLod_F","Land_Bridge_HighWay_PathLod_F","Land_BridgeSea_01_pillar_F","Land_BridgeWooden_01_pillar_F"], 50];
+					private _bridges = nearestObjects [_newPos, ["Land_Bridge_01_PathLod_F","Land_Bridge_Asphalt_PathLod_F","Land_Bridge_Concrete_PathLod_F","Land_Bridge_HighWay_PathLod_F","Land_BridgeSea_01_pillar_F","Land_BridgeWooden_01_pillar_F"], 50];
 					if (_bridges isNotEqualTo []) then
 						{
-						_nextWaypoint = currentWaypoint (group _driverX);
-						_wpPos = waypointPosition ((waypoints (group _driverX)) select _nextWaypoint);
-						_ang = [_newPos, _wpPos] call BIS_fnc_DirTo;
+						private _nextWaypoint = currentWaypoint (group _driverX);
+						private _wpPos = waypointPosition ((waypoints (group _driverX)) select _nextWaypoint);
+						private _ang = [_newPos, _wpPos] call BIS_fnc_DirTo;
 						_newPos = _newPos getPos [100,_ang];
 						};
 					_road = [_newPos,100] call BIS_fnc_nearestRoad;

@@ -275,9 +275,9 @@ _sfLoadoutData set ["backpacks", ["B_AssaultPack_wdl_F", 6, "AFR_B_Molle_sturm_O
 _sfLoadoutData set ["helmets", ["rhsusf_mich_bare_norotos_arc", 5, "rhsusf_mich_bare_norotos_arc_alt", 1, "rhsusf_mich_bare_norotos_arc_alt_headset", 3, "rhsusf_mich_bare_norotos_arc_headset", 3]];
 _sfLoadoutData set ["binoculars", ["Rangefinder"]];
 
-_sfRifleOpticsWest = ["rhsusf_acc_su230_c", 6, "rhsusf_acc_ACOG", 2, "rhsusf_acc_eotech_xps3", 3, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 4, "", 8];
-_sfSlRifleOpticsWest = ["rhsusf_acc_su230_c", 8, "rhsusf_acc_ACOG", 4, "rhsusf_acc_eotech_xps3", 2, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 2];
-_sfAttachmentsWest = ["rhsusf_acc_wmx_bk", 2, "rhsusf_acc_anpeq15_bk_top", 2, "", 4];
+private _sfRifleOpticsWest = ["rhsusf_acc_su230_c", 6, "rhsusf_acc_ACOG", 2, "rhsusf_acc_eotech_xps3", 3, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 4, "", 8];
+private _sfSlRifleOpticsWest = ["rhsusf_acc_su230_c", 8, "rhsusf_acc_ACOG", 4, "rhsusf_acc_eotech_xps3", 2, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 2];
+private _sfAttachmentsWest = ["rhsusf_acc_wmx_bk", 2, "rhsusf_acc_anpeq15_bk_top", 2, "", 4];
 
 _sfLoadoutData set ["slRifles", [
     ["rhs_weap_g36kv", "rhsgref_sdn6_suppressor", _sfAttachmentsWest, _sfSlRifleOpticsWest, ["rhssaf_30rnd_556x45_EPR_G36", "rhssaf_30rnd_556x45_Tracers_G36"], [], ""], 3.5,
@@ -306,14 +306,14 @@ _sfLoadoutData set ["grenadeLaunchers", [
     ["rhs_weap_vhsd2_bg_ct15x", "rhsgref_sdn6_suppressor", _sfAttachmentsWest, _sfRifleOpticsWest, ["rhsgref_30rnd_556x45_vhs2", "rhsgref_30rnd_556x45_vhs2_t"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell"], ""], 3
 ]];
 
-_sfMGOptics = ["rhsusf_acc_ELCAN", 7.5, "", 2.5];
+private _sfMGOptics = ["rhsusf_acc_ELCAN", 7.5, "", 2.5];
 _sfLoadoutData set ["machineGuns", [
     ["rhs_weap_m249", "", _sfAttachmentsWest, _sfMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7,
     ["rhs_weap_m249_pip", "", _sfAttachmentsWest, _sfMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7,
     ["rhs_weap_m249_pip_L_para", "", _sfAttachmentsWest, _sfMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7
 ]];
 
-_sfMarksmanOptics = ["rhsusf_acc_nxs_3515x50_md", 10, "rhsusf_acc_su230a", 5];
+private _sfMarksmanOptics = ["rhsusf_acc_nxs_3515x50_md", 10, "rhsusf_acc_su230a", 5];
 _sfLoadoutData set ["marksmanRifles", [
     ["rhs_weap_m14ebrri", "rhsusf_acc_aac_762sdn6_silencer", _sfAttachmentsWest, _sfMarksmanOptics, ["rhsusf_20Rnd_762x51_m80_Mag"], [], "rhsusf_acc_harris_bipod"], 10
 ]];
@@ -338,9 +338,9 @@ _eliteLoadoutData set ["backpacks", ["B_AssaultPack_wdl_F", 6, "AFR_B_Molle_stur
 _eliteLoadoutData set ["helmets", ["rhsusf_mich_bare_norotos_arc", 5, "rhsusf_mich_bare_norotos_arc_alt", 1, "rhsusf_mich_bare_norotos_arc_alt_headset", 3, "rhsusf_mich_bare_norotos_arc_headset", 3]];
 _eliteLoadoutData set ["binoculars", ["Rangefinder"]];
 
-_eliteRifleOpticsWest = ["rhsusf_acc_su230_c", 6, "rhsusf_acc_ACOG", 2, "rhsusf_acc_eotech_xps3", 3, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 4, "", 8];
-_eliteSlRifleOpticsWest = ["rhsusf_acc_su230_c", 8, "rhsusf_acc_ACOG", 4, "rhsusf_acc_eotech_xps3", 2, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 2];
-_eliteAttachmentsWest = ["rhsusf_acc_wmx_bk", 2, "rhsusf_acc_anpeq15_bk_top", 2, "", 4];
+private _eliteRifleOpticsWest = ["rhsusf_acc_su230_c", 6, "rhsusf_acc_ACOG", 2, "rhsusf_acc_eotech_xps3", 3, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 4, "", 8];
+private _eliteSlRifleOpticsWest = ["rhsusf_acc_su230_c", 8, "rhsusf_acc_ACOG", 4, "rhsusf_acc_eotech_xps3", 2, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 2];
+private _eliteAttachmentsWest = ["rhsusf_acc_wmx_bk", 2, "rhsusf_acc_anpeq15_bk_top", 2, "", 4];
 
 _eliteLoadoutData set ["slRifles", [
     ["rhs_weap_g36kv", "", _eliteAttachmentsWest, _eliteSlRifleOpticsWest, ["rhssaf_30rnd_556x45_EPR_G36", "rhssaf_30rnd_556x45_Tracers_G36"], [], ""], 3.5,
@@ -369,14 +369,14 @@ _eliteLoadoutData set ["grenadeLaunchers", [
     ["rhs_weap_vhsd2_bg_ct15x", "", _eliteAttachmentsWest, _eliteRifleOpticsWest, ["rhsgref_30rnd_556x45_vhs2", "rhsgref_30rnd_556x45_vhs2_t"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell"], ""], 3
 ]];
 
-_eliteMGOptics = ["rhsusf_acc_ELCAN", 7.5, "", 2.5];
+private _eliteMGOptics = ["rhsusf_acc_ELCAN", 7.5, "", 2.5];
 _eliteLoadoutData set ["machineGuns", [
     ["rhs_weap_m249", "", _eliteAttachmentsWest, _eliteMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7,
     ["rhs_weap_m249_pip", "", _eliteAttachmentsWest, _eliteMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7,
     ["rhs_weap_m249_pip_L_para", "", _eliteAttachmentsWest, _eliteMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7
 ]];
 
-_eliteMarksmanOptics = ["rhsusf_acc_nxs_3515x50_md", 10, "rhsusf_acc_su230a", 5];
+private _eliteMarksmanOptics = ["rhsusf_acc_nxs_3515x50_md", 10, "rhsusf_acc_su230a", 5];
 _eliteLoadoutData set ["marksmanRifles", [
     ["rhs_weap_m14ebrri", "", _eliteAttachmentsWest, _eliteMarksmanOptics, ["rhsusf_20Rnd_762x51_m80_Mag"], [], "rhsusf_acc_harris_bipod"], 10
 ]];
@@ -401,13 +401,13 @@ _militaryLoadoutData set ["backpacks", ["AFR_aaf_pack_ass", 4, "AFR_B_Molle_stur
 _militaryLoadoutData set ["helmets", ["rhs_6b7_1m", 5, "rhs_6b7_1m_ess", 5, "rhs_6b7_1m_olive", 3, "rhs_6b47", 3, "rhs_6b47_bare", 3]];
 _militaryLoadoutData set ["binoculars", ["Rangefinder"]];
 
-_militaryRifleOpticsWest = ["rhsusf_acc_ACOG", 2, "rhsusf_acc_eotech_xps3", 3, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 4, "", 8];
-_militarySlRifleOpticsWest = ["rhsusf_acc_ACOG", 4, "rhsusf_acc_eotech_xps3", 2, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 2];
-_militaryAttachmentsWest = ["rhsusf_acc_wmx_bk", 2, "rhsusf_acc_anpeq15_bk_top", 2, "", 4];
+private _militaryRifleOpticsWest = ["rhsusf_acc_ACOG", 2, "rhsusf_acc_eotech_xps3", 3, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 4, "", 8];
+private _militarySlRifleOpticsWest = ["rhsusf_acc_ACOG", 4, "rhsusf_acc_eotech_xps3", 2, "rhsusf_acc_eotech_552", 4, "rhsusf_acc_compm4", 2];
+private _militaryAttachmentsWest = ["rhsusf_acc_wmx_bk", 2, "rhsusf_acc_anpeq15_bk_top", 2, "", 4];
 
-_militaryRifleOpticsEast = ["rhs_acc_ekp8_02", 4, "rhs_acc_okp7_dovetail", 3, "rhs_acc_pkas", 2, "", 8];
-_militarySlRifleOpticsEast = ["rhs_acc_1p63", 10];
-_militaryAttachmentsEast = ["rhs_acc_2dpZenit", 2, "", 8];
+private _militaryRifleOpticsEast = ["rhs_acc_ekp8_02", 4, "rhs_acc_okp7_dovetail", 3, "rhs_acc_pkas", 2, "", 8];
+private _militarySlRifleOpticsEast = ["rhs_acc_1p63", 10];
+private _militaryAttachmentsEast = ["rhs_acc_2dpZenit", 2, "", 8];
 
 _militaryLoadoutData set ["slRifles", [
     ["rhs_weap_ak74m_gp25", "rhs_acc_dtk", _militaryAttachmentsEast, _militarySlRifleOpticsEast, ["rhs_30Rnd_545x39_7N22_AK", "rhs_30Rnd_545x39_7N10_AK", "rhs_30Rnd_545x39_7N6M_AK"], ["rhs_VOG25", "rhs_VG40OP_green", "rhs_GRD40_Green"], ""], 3.5,
@@ -430,14 +430,14 @@ _militaryLoadoutData set ["grenadeLaunchers", [
     ["rhs_weap_m16a4_carryhandle_M203", "", _militaryAttachmentsWest, _militaryRifleOpticsWest, ["rhs_mag_30Rnd_556x45_M855A1_Stanag", "rhs_mag_30Rnd_556x45_M855_Stanag"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell"], ""], 3
 ]];
 
-_militaryMGOptics = ["rhs_acc_pkas", 3.5, "", 8.5];
+private _militaryMGOptics = ["rhs_acc_pkas", 3.5, "", 8.5];
 _militaryLoadoutData set ["machineGuns", [
     ["rhs_weap_rpk74m", "rhs_acc_dtkrpk", _militaryAttachmentsEast, _militaryMGOptics, ["rhs_45Rnd_545X39_7N6M_AK", "rhs_45Rnd_545X39_7N6_AK", "rhs_45Rnd_545X39_7N22_AK"], [], ""], 5,
     ["rhs_weap_pkm", "", _militaryAttachmentsEast, _militaryMGOptics, ["rhs_100Rnd_762x54mmR", "rhs_100Rnd_762x54mmR_7BZ3", "rhs_100Rnd_762x54mmR_7N13"], [], ""], 5,
     ["rhs_weap_m249", "", _militaryAttachmentsWest, _militaryMGOptics, ["rhsusf_200rnd_556x45_M855_box"], [], ""], 7
 ]];
 
-_militaryMarksmanOptics = ["", 10];
+private _militaryMarksmanOptics = ["", 10];
 _militaryLoadoutData set ["marksmanRifles", [
     ["rhs_weap_m14ebrri", "", _militaryAttachmentsWest, _militaryMarksmanOptics, ["rhsusf_20Rnd_762x51_m80_Mag"], [], "rhsusf_acc_harris_bipod"], 10,
     ["rhs_weap_svdp", "", "", "", ["rhs_10Rnd_762x54mmR_7N1","rhs_10Rnd_762x54mmR_7N14"], [], ""], 5
@@ -477,9 +477,9 @@ _militiaLoadoutData set ["Hvests", ["V_CarrierRigKBT_01_light_EAF_F", 10]];
 _militiaLoadoutData set ["backpacks", ["AFR_aaf_pack_ass", 4, "AFR_B_Molle_sturm_Olive", 2, "AFR_LDF_Splinter_assault_umbts_Flag", 3, "AFR_LDF_Splinter_assault_umbts", 2]];
 _militiaLoadoutData set ["helmets", ["H_Booniehat_eaf", 5, "H_Simc_Boon_green_5", 4, "H_Simc_Boon_green_6", 3, "rhs_6b7_1m", 2, "rhs_6b7_1m_olive", 2]];
 
-_militiaRifleOptics = ["", 8];
-_militiaSlRifleOptics = ["", 2];
-_militiaAttachments = ["", 6];
+private _militiaRifleOptics = ["", 8];
+private _militiaSlRifleOptics = ["", 2];
+private _militiaAttachments = ["", 6];
 
 _militiaLoadoutData set ["slRifles", [
     ["rhs_weap_ak74m", "rhs_acc_dtk", _militiaAttachments, _militiaSlRifleOptics, ["rhs_30Rnd_545x39_7N22_AK", "rhs_30Rnd_545x39_7N10_AK", "rhs_30Rnd_545x39_7N6M_AK"], [], ""], 6,
@@ -508,14 +508,14 @@ _militiaLoadoutData set ["grenadeLaunchers", [
     ["rhs_weap_m16a4_carryhandle_M203", "", _militiaAttachments, _militiaRifleOptics, ["rhs_mag_30Rnd_556x45_M855A1_Stanag", "rhs_mag_30Rnd_556x45_M855_Stanag"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell"], ""], 3
 ]];
 
-_militiaMGOptics = ["rhs_acc_pkas", 3.5, "", 8.5];
+private _militiaMGOptics = ["rhs_acc_pkas", 3.5, "", 8.5];
 _militiaLoadoutData set ["machineGuns", [
     ["rhs_weap_rpk74m", "rhs_acc_dtkrpk", _militiaAttachments, _militiaMGOptics, ["rhs_45Rnd_545X39_7N6M_AK", "rhs_45Rnd_545X39_7N6_AK", "rhs_45Rnd_545X39_7N22_AK"], [], ""], 10,
     ["rhs_weap_pkm", "", _militiaAttachments, _militiaMGOptics, ["rhs_100Rnd_762x54mmR", "rhs_100Rnd_762x54mmR_7BZ3", "rhs_100Rnd_762x54mmR_7N13"], [], ""], 3,
     ["rhs_weap_fnmag", "", _militiaAttachments, _militiaMGOptics, ["rhsusf_100Rnd_762x51", "rhsusf_100Rnd_762x51_m80a1epr"], [], ""], 7
 ]];
 
-_militiaMarksmanOptics = ["", 10];
+private _militiaMarksmanOptics = ["", 10];
 _militiaLoadoutData set ["marksmanRifles", [
     ["rhs_weap_m14", "", _militiaAttachments, _militiaMarksmanOptics, ["rhsusf_20Rnd_762x51_m80_Mag"], [], "rhsusf_acc_harris_swivel"], 10,
     ["rhs_weap_svdp", "", "", "", ["rhs_10Rnd_762x54mmR_7N1","rhs_10Rnd_762x54mmR_7N14"], [], ""], 5

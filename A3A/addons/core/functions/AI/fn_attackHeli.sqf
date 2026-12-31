@@ -16,7 +16,6 @@ Arguments:
 // so basically we still need a monitor function to recreate the waypoint?
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #pragma hemtt ignore_variables ["_thisScript"]
 
 params ["_vehicle", "_group", "_targPos"];

@@ -18,7 +18,6 @@ Example:
 [] call SCRT_fnc_rivals_calculateActivity;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params [["_silent", false]];
 

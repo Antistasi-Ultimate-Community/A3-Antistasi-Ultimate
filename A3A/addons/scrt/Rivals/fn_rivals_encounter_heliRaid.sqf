@@ -1,6 +1,5 @@
 #include "Constants.inc"
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params [["_overridePosition", []]];
 
@@ -44,16 +43,15 @@ private _fnc_notifyPlayers = {
 
 
 		if (_vehicles findIf {canMove _x && {alive _x && {(position _x) distance2D _originPosition < 600}}} != -1) then {
-			{ 
+			private _targets = (call BIS_fnc_listPlayers) select {side _x in [teamPlayer, civilian] && {(position _x) distance2D _originPosition < 125}};
+			[
+				"RivalsActivityDetected", 
 				[
-					"RivalsActivityDetected", 
-					[
-						format [localize "STR_rivals_activity_header",  A3A_faction_riv get "name"], 
-						format [localize "STR_rivals_activity_heli_raid_description",  A3A_faction_riv get "name"]
-					]
-				] remoteExec ["BIS_fnc_showNotification", _x];
-			} forEach ((call BIS_fnc_listPlayers) select {side _x in [teamPlayer, civilian] && {(position _x) distance2D _originPosition < 125}});
-			(selectRandom _vehicles) setVariable ["isNotified", true];
+					format[localize "STR_rivals_activity_header", A3A_faction_riv get "name"], 
+					format[localize "STR_rivals_activity_heli_raid_description", A3A_faction_riv get "name"]
+				]
+			] remoteExec["BIS_fnc_showNotification", _targets];
+			selectRandom _vehicles setVariable["isNotified", true];
 		};
 	};
 };

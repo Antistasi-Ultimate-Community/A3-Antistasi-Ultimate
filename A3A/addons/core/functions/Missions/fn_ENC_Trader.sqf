@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
@@ -7,7 +6,7 @@ if (!isServer && hasInterface) exitWith{};
 
 Info("Trader Mission Init.");
 
-_positionX = getMarkerPos _markerX;
+private _positionX = getMarkerPos _markerX;
 
 private _traderPosition = [
     _positionX, //center
@@ -21,7 +20,7 @@ private _traderPosition = [
     [_positionX, _positionX] //default position
 ] call BIS_fnc_findSafePos;
 
-_radGrad = [_traderPosition, 0] call BIS_fnc_terrainGradAngle;
+private _radGrad = [_traderPosition, 0] call BIS_fnc_terrainGradAngle;
 
 private _outOfBounds = _traderPosition findIf { (_x < 0) || {_x > worldSize}} != -1;
 
@@ -74,7 +73,7 @@ _smokeEffect setParticleClass "BigDestructionSmoke";
 [traderX] remoteExecCall ["SCRT_fnc_trader_setStockType", 0];
 [traderX] remoteExecCall ["SCRT_fnc_trader_addVehicleMarketAction", 0, true];
 
-_worldName = [] call SCRT_fnc_misc_getWorldName;
+private _worldName = [] call SCRT_fnc_misc_getWorldName;
 
 private _taskId = "TRADER" + str A3A_taskCount;
 
@@ -116,15 +115,15 @@ waitUntil {
 traderPosition = _traderPosition;
 publicVariable "traderPosition";
 
-_traderMarker = createMarkerLocal ["TraderMarker", _traderPosition];
-_traderMarker setMarkerTypeLocal "A3AU_dealer_mrk";
-_traderMarker setMarkerSizeLocal [1, 1];
-_traderMarker setMarkerTextLocal "";
-_traderMarker setMarkerColorLocal "ColorUNKNOWN";
-_traderMarker setMarkerAlpha 1;
-traderMarker = _traderMarker;
-sidesX setVariable [traderMarker,teamPlayer,true];
+traderMarker = createMarkerLocal ["TraderMarker", _traderPosition];
+traderMarker setMarkerTypeLocal "A3AU_dealer_mrk";
+traderMarker setMarkerSizeLocal [1, 1];
+traderMarker setMarkerTextLocal "";
+traderMarker setMarkerColorLocal "ColorUNKNOWN";
+traderMarker setMarkerAlpha 1;
 publicVariable "traderMarker";
+
+sidesX setVariable [traderMarker,teamPlayer,true];
 
 isTraderQuestAssigned = false;
 isTraderQuestCompleted = true;

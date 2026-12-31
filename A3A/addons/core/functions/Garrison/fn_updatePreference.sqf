@@ -8,7 +8,6 @@
 *
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Debug_1("Updating preferences now, tierWar is %1",tierWar);
 
 //No need to update the preferences
@@ -18,12 +17,12 @@ for "_i" from (tierPreference + 1) to tierWar do
 {
   if(_i in airportUpdateTiers) then
   {
-    _preference = garrison getVariable ["Airport_preference", []];
+    private _preference = garrison getVariable ["Airport_preference", []];
     //Update vehicle types
     [_preference] call A3A_fnc_updateVehicles;
 
     //Add new vehicles
-    _index = airportUpdateTiers findIf {_x == _i};
+    private _index = airportUpdateTiers findIf {_x == _i};
     if(_index % 2 == 0) then
     {
       _preference pushBack ["LAND_LIGHT", -1, "SQUAD"];
@@ -46,12 +45,12 @@ for "_i" from (tierPreference + 1) to tierWar do
 
   if(_i in milbaseUpdateTiers) then
   {
-    _preference = garrison getVariable ["MilitaryBase_preference", []];
+    private _preference = garrison getVariable ["MilitaryBase_preference", []];
     //Update vehicle types
     [_preference] call A3A_fnc_updateVehicles;
 
     //Add new vehicles
-    _index = milbaseUpdateTiers findIf {_x == _i};
+    private _index = milbaseUpdateTiers findIf {_x == _i};
     if(_index % 2 == 0) then
     {
       _preference pushBack ["LAND_LIGHT", -1, "SQUAD"];
@@ -74,12 +73,12 @@ for "_i" from (tierPreference + 1) to tierWar do
 
   if(_i in outpostUpdateTiers) then
   {
-    _preference = garrison getVariable ["Outpost_preference", []];
+    private _preference = garrison getVariable ["Outpost_preference", []];
     //Update vehicle types
     [_preference] call A3A_fnc_updateVehicles;
 
     //Add new vehicles
-    _index = outpostUpdateTiers findIf {_x == _i};
+    private _index = outpostUpdateTiers findIf {_x == _i};
     if(_index % 2 == 0) then
     {
       _preference pushBack ["LAND_LIGHT", -1, "SQUAD"];
@@ -100,7 +99,7 @@ for "_i" from (tierPreference + 1) to tierWar do
   if(_i in cityUpdateTiers) then
   {
     //Update preferences of cities
-    _preference = garrison getVariable ["City_preference", []];
+    private _preference = garrison getVariable ["City_preference", []];
     _preference pushBack ["LAND_LIGHT", -1, "GROUP"];
 
     if(true || debug) then
@@ -111,14 +110,14 @@ for "_i" from (tierPreference + 1) to tierWar do
     garrison setVariable ["City_preference", _preference, true];
 
     //Update statics percentage
-    _index = cityUpdateTiers findIf {_x == _i};
+    private _index = cityUpdateTiers findIf {_x == _i};
     garrison setVariable ["City_statics", (cityStaticsTiers select _index), true];
   };
 
   if(_i in otherUpdateTiers) then
   {
     //Update preferences of other sites
-    _preference = garrison getVariable ["Other_preference", []];
+    private _preference = garrison getVariable ["Other_preference", []];
     //Update vehicle types
     [_preference] call A3A_fnc_updateVehicles;
 
@@ -132,7 +131,7 @@ for "_i" from (tierPreference + 1) to tierWar do
     garrison setVariable ["Other_preference", _preference, true];
 
     //Update statics percentage
-    _index = otherUpdateTiers findIf {_x == _i};
+    private _index = otherUpdateTiers findIf {_x == _i};
     garrison setVariable ["Other_statics", (otherStaticsTiers select _index), true];
   };
 

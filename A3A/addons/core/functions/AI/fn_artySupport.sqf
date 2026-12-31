@@ -1,15 +1,12 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 if (hcSelected player isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select"] call A3A_fnc_customHint;};
 
 private ["_groups","_artyArray","_artyRoundsArr","_hasAmmunition","_areReady","_hasArtillery","_areAlive","_soldierX","_veh","_typeAmmunition","_typeArty","_positionTel","_artyArrayDef1","_artyRoundsArr1","_piece","_isInRange","_positionTel2","_rounds","_roundsMax","_markerX","_size","_forcedX","_textX","_mrkFinal","_mrkFinal2","_timeX","_eta","_countX","_pos","_ang"];
 
 _groups = hcSelected player;
-_fdc = leader (_groups select 0);
-_unitsX = [];
-{_groupX = _x;
-{_unitsX pushBack _x} forEach units _groupX;
-} forEach _groups;
+private _fdc = leader (_groups select 0);
+private _unitsX = [];
+_groups apply { _unitsX append units _x };
 typeAmmunition = "";
 _artyArray = [];
 _artyRoundsArr = [];
@@ -155,7 +152,7 @@ if (_typeArty != "BARRAGE") then
 #ifdef UseDoomGUI
 	ERROR("Disabled due to UseDoomGUI Switch.")
 #else
-		_nul = createDialog "roundsNumber";
+		createDialog "roundsNumber";
 #endif
 		}
 	else

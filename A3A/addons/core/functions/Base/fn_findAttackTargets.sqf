@@ -12,7 +12,6 @@ Return Value:
         [targetMarker, sourceMarker, value, localThreat, flyoverThreat, countLandAttackBases]
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_targetSide", "_side"];
 
@@ -98,7 +97,7 @@ private _finalWeights = [];
         _baseValue * (tierWar / 5);                                                // Invaders more likely to care at high tiers
     } else {
         private _baseValue = call {
-            if (_x in outposts) exitWith { [20, 25] select (count (_radioTowers inAreaArray _x) > 0) };
+            if (_x in outposts) exitWith { [20, 25] select (_radioTowers inAreaArray _x isNotEqualTo []) };
             if (_x == "Synd_HQ") exitWith { 60 };
             if (_x in seaports) exitWith { 20 };
             if (_x in milbases) exitWith { 40 };

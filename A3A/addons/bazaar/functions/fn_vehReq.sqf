@@ -14,8 +14,9 @@
 // Like Antistasi, a requirement is capped at how many of that facility the
 // map has (a map with no seaports never blocks on seaports). Unlike it, a
 // destroyed site does not count until it is rebuilt.
+#include "..\script_component.hpp"
 params [["_cat", "", [""]]];
-if ((missionNamespace getVariable ["ABZ_vehRequirements", 0]) == 1) exitWith {
+if (!(missionNamespace getVariable [QGVAR(vehRequirements), true])) exitWith {
 	[true, format ["<t color='#a0ffa0'>%1</t>", localize "STR_A3U_Bazaar_Notify_NoFacilityReq"], localize "STR_A3U_Bazaar_Notify_NoFacilityReq"]
 };
 if (!(call ABZ_fnc_isAntistasi) || {isNil "sidesX"}) exitWith { [true, "", ""] };

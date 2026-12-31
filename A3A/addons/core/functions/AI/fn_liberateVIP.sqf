@@ -1,7 +1,7 @@
 params ["_unit", "_playerX"];
 
 if ((side _playerX) isEqualTo civilian) exitWith {
-    _failMessage = selectRandom [
+    private _failMessage = selectRandom [
         "STR_antistasi_actions_talk_with_civ_fail_notundercover1",
         "STR_antistasi_actions_talk_with_civ_fail_notundercover2"
     ];

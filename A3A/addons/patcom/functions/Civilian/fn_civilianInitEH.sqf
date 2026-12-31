@@ -20,7 +20,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_unit"];
 
 _unit setSkill 0;
@@ -78,7 +77,7 @@ _unit addEventHandler ["Killed", {
             if (_victim getVariable "unitType" == FactionGet(civ,"unitWorker")) then {_killer addRating 1000};
             [-10,_killer] call A3A_fnc_addScorePlayer;
         };
-        _multiplier = 1;
+        private _multiplier = 1;
         if ((_victim getVariable "unitType") == FactionGet(civ,"unitPress")) then {_multiplier = 3};
         switch (true) do {
             //Must be group, in case they're undercover.

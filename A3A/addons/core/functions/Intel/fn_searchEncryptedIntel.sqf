@@ -20,7 +20,6 @@ Example: [_intel, objNull, _actionID] call A3A_fnc_searchEncryptedIntel;
 License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [["_intel", objNull, [objNull]], "", ["_id", -1, [0]]];
 
 if (isNull _intel || _id isEqualTo -1) exitWith {Error_2("Invalid arguments | Intel obj: %1 | Action ID: %2",_intel,_id)};
@@ -77,9 +76,8 @@ while {_pointSum <= _neededPoints} do {
     if({[_x] call A3A_fnc_canFight} count _playerList == 0) exitWith
     {
         _pointSum = 0;
-        {
-            [petros,"hint",localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec ["A3A_fnc_commsMP",_x]
-        } forEach ([50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits);
+        private _targets = [50,0,_intel,teamPlayer] call A3A_fnc_distanceUnits;
+        [petros, "hint", localize "STR_hints_intel_no_one_in_range", localize "STR_intel_search_intel_header"] remoteExec["A3A_fnc_commsMP", _targets];
     };
 
     //action not needed, random chance increasing over time to add a action to do

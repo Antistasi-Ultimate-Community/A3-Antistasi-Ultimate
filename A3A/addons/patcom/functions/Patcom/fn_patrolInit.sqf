@@ -20,7 +20,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 // This Hashmap acts as a blacklist to remove unwanted buildings
 PATCOM_Building_Blacklist = createHashMap;

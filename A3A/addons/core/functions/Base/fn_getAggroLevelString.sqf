@@ -1,6 +1,5 @@
 params ["_level"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if(_level == 1) exitWith {localize "STR_info_bar_aggr_1"};
 if(_level == 2) exitWith {localize "STR_info_bar_aggr_2"};

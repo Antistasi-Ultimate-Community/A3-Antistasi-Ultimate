@@ -9,7 +9,6 @@
 	4. Object (default objNull): Killer vehicle. Used for passthrough to reaction functions
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_veh", "_sideEnemy", ["_captured", false], ["_killer", objNull]];
 
 private _type = typeOf _veh;

@@ -17,7 +17,6 @@ Examples:
     [Occupants, getposATL _rebelUnit, "attack", 1, 0, 300] remoteExec ["A3A_fnc_requestArtillery", 2];
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_target", "_resPool", "_precision", "_reveal", "_delay"];        // might not be a unit, so we can't just use caller
 

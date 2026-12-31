@@ -23,7 +23,6 @@ Return array:
     <ARRAY> Array of cargo groups created
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_base", "_target", "_resPool", "_vehCount", "_vehAttackCount", ["_tierMod", 0], ["_troopType", "Normal"], ["_tanksOnly", false]];
 private _targpos = if (_target isEqualType []) then { _target } else { markerPos _target };
@@ -81,6 +80,9 @@ for "_i" from 1 to _vehCount do {
 
     sleep 10;
 };
+
+// With TRE, one wheeled vehicle may carry a radio jammer
+[_vehicles] call A3A_fnc_addEWJammer;
 
 _vehicles spawn {
     sleep 60;

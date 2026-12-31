@@ -23,7 +23,6 @@ Return Value:
 
 #include "..\..\dialogues\ids.inc"
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_mode", "_params"];
 
@@ -40,7 +39,7 @@ switch (_mode) do
         private _mainMarkers = (markersX - controlsX - ["Synd_HQ"]);
         private _mrkDangerZone = [];
         {
-            _mrk = createMarkerLocal [format ["dangerzone%1", count _mrkDangerZone], markerPos _x];
+            private _mrk = createMarkerLocal [format ["dangerzone%1", count _mrkDangerZone], markerPos _x];
             _mrk setMarkerShapeLocal "ELLIPSE";
             _mrk setMarkerSizeLocal [500,500];
             _mrk setMarkerTypeLocal "hd_warning";

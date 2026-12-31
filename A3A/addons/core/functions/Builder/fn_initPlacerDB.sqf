@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 #include "placerDefines.hpp"
-FIX_LINE_NUMBERS()
 
 /*
 Author: [Killerswin2]
@@ -88,8 +87,8 @@ A3A_building_EHDB = createHashMapFromArray[
 		// Finished so release
 		private _remMoney = (A3A_building_EHDB get AVAILABLE_MONEY);
 		[A3A_building_EHDB get TEAMLEADER_BOX, player, false, _remMoney] remoteExecCall ["A3A_fnc_lockBuilderBox", 2];
-		{deleteVehicle _x} forEach A3A_boundingCircle;
-		{deleteVehicle _x} forEach (A3A_building_EHDB get BUILD_OBJECT_TEMP_OBJECT_ARRAY);
+		deleteVehicle A3A_boundingCircle;
+		deleteVehicle(A3A_building_EHDB get BUILD_OBJECT_TEMP_OBJECT_ARRAY);
 		{
 			_x params["_actionName", "_eventType", "_ehID"];
 			removeUserActionEventHandler[_actionName, _eventType, _ehID];

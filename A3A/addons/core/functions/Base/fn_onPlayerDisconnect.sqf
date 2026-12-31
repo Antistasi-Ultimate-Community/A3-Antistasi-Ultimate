@@ -1,6 +1,5 @@
 // Context: server
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_unit", "_id", "_uid"];
 

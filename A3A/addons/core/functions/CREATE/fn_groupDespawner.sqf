@@ -29,7 +29,7 @@ private _fnc_distCheckRebel = {
 	false;
 };
 
-_fnc_distCheck = [_fnc_distCheckRebel, _fnc_distCheckEnemy] select (_checkNonRebel);
+private _fnc_distCheck = [_fnc_distCheckRebel, _fnc_distCheckEnemy] select (_checkNonRebel);
 
 while {units _group isNotEqualTo []} do
 {

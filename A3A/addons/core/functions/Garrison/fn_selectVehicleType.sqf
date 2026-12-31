@@ -9,7 +9,6 @@ params ["_preference", "_side"];
 *     _result : STRING : The className of the selected vehicle (also empty string or "Empty")
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _faction = Faction(_side);
 
 Verbose_2("SelectVehicleType: Selecting vehicle now, preferred is %1, side is %2",_preference,_side);

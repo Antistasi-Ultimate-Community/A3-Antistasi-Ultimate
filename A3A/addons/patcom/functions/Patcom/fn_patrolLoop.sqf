@@ -32,7 +32,6 @@
         that new radius allowing them to venture out further and more dynamically.
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params [
     "_group",
     ["_patrolType", "Patrol_Area"], 

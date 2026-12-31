@@ -35,35 +35,35 @@ _addToArray = {
 
 //recursion function to check all sub containers
 _unloadContainer = {
-	_container_sub = _this;
+	private _container_sub = _this;
 
 	//magazines(exl. loaded ones)
-	_mags = [magazinesAmmoCargo _container_sub, magazinesAmmo _container_sub] select (_isPlayer);
+	private _mags = [magazinesAmmoCargo _container_sub, magazinesAmmo _container_sub] select (_isPlayer);
 	{
-		_item = _x select 0;
-		_amount = _x select 1;
-		_index = _item call jn_fnc_arsenal_itemType;
+		private _item = _x select 0;
+		private _amount = _x select 1;
+		private _index = _item call jn_fnc_arsenal_itemType;
 		[_array,_index,_item,_amount]call _addToArray;
 	} forEach _mags;
 
 	//items
-	_items = [itemCargo _container_sub, (items _container_sub) + (assignedItems player)] select (_isPlayer);
+	private _items = [itemCargo _container_sub, (items _container_sub) + (assignedItems player)] select (_isPlayer);
 	{
-		_item = _x;
-		_index = _item call jn_fnc_arsenal_itemType;
+		private _item = _x;
+		private _index = _item call jn_fnc_arsenal_itemType;
 		[_array,_index,_item,1]call _addToArray;
 	} forEach _items;
 
 	//backpacks
-	_backpacks = [backpackCargo _container_sub, [backpack _container_sub]] select (_isPlayer);
+	private _backpacks = [backpackCargo _container_sub, [backpack _container_sub]] select (_isPlayer);
 	{
-		_item = _x call A3A_fnc_basicBackpack;
-		_index = IDC_RSCDISPLAYARSENAL_TAB_BACKPACK;
+		private _item = _x call A3A_fnc_basicBackpack;
+		private _index = IDC_RSCDISPLAYARSENAL_TAB_BACKPACK;
 		[_array,_index,_item,1]call _addToArray;
 	} forEach _backpacks;
 
 	//weapons and attachmetns
-	_attItems = [weaponsItemsCargo _container_sub, weaponsItems _container_sub] select (_isPlayer);
+	private _attItems = [weaponsItemsCargo _container_sub, weaponsItems _container_sub] select (_isPlayer);
 	// [["arifle_TRG21_GL_F","","","optic_dms",["ammo"],""]]
 	{
 		{
@@ -97,9 +97,9 @@ _unloadContainer = {
 	//sub containers;
 	if (_isPlayer) then {
 		{
-			_item = _x;
+			private _item = _x;
 			if (_x isNotEqualTo "") then {
-				_index = _item call jn_fnc_arsenal_itemType;
+				private _index = _item call jn_fnc_arsenal_itemType;
 				[_array,_index,_item,1]call _addToArray;
 			};
 		} forEach [uniform _container_sub, vest _container_sub, headgear _container_sub, goggles _container_sub];

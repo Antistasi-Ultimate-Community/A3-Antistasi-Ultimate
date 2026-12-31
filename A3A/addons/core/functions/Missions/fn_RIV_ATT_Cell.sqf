@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_marker"];
 
@@ -8,7 +7,7 @@ if (!isServer and hasInterface) exitWith {};
 
 private _fnc_createLight = {
     params [["_position", []]];
-    if (_position isEqualTo []) exitWith {};
+    if (_position isEqualTo []) exitWith { objNull };
 
     private _light = createVehicle ["#lightpoint", _position, [], 0 , "CAN_COLLIDE"];
     [_light, 8.4] remoteExecCall ["setLightBrightness", 0, _light];
@@ -96,7 +95,7 @@ if (_damagedBuildings isNotEqualTo []) then {
             private _fire = createVehicle ["test_EmptyObjectForFireBig", _damagedBuildingPos, [], 0 , "CAN_COLLIDE"];
             _fire setPosASL _realRoofHeightAsl;
 
-            private _light = [(position _fire)] call _fnc_createLight;
+            private _light = [position _fire] call _fnc_createLight;
             _effects append [_light, _fire];
         };
         _damagedBuilding animate ["door_1A_move",1];
@@ -309,7 +308,7 @@ for "_i" from 0 to _wreckCount do {
     } else {
         private _fire = createVehicle ["test_EmptyObjectForFireBig", _position, [], 0 , "CAN_COLLIDE"];
 
-        private _light = [(position _fire)] call _fnc_createLight;
+        private _light = [position _fire] call _fnc_createLight;
         _effects append [_light, _fire];
     };
 };
@@ -440,7 +439,7 @@ if (_emptyPos isNotEqualTo []) then {
 
 private _direction = random 360;
 //fake loot container for findEmptyPosition as it can't work with dynamic objects
-_lootContainer = ["Land_PaperBox_closed_F", (AGLToASL _lootContainerPosition)] call BIS_fnc_createSimpleObject;
+private _lootContainer = ["Land_PaperBox_closed_F", (AGLToASL _lootContainerPosition)] call BIS_fnc_createSimpleObject;
 private _lootContainerPosition = position _lootContainer;
 
 private _propsCount = round (random [1,2,4]);
@@ -609,8 +608,8 @@ switch(true) do {
 
 sleep 60;
 
-{deleteVehicle _x} forEach _effects;
-{deleteVehicle _x} forEach _props;
+deleteVehicle _effects;
+deleteVehicle _props;
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 

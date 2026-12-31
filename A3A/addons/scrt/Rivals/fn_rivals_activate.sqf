@@ -16,7 +16,6 @@ Example:
 [] remoteExecCall ["SCRT_fnc_rivals_activate", 2];
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 
 #include "Constants.inc"

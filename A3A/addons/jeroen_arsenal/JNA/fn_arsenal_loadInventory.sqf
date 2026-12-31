@@ -1,71 +1,63 @@
 #include "..\defineCommon.inc"
 
 //items that need to be removed from arsenal
-_arrayPlaced = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
-_arrayTaken = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
-_arrayMissing = [];
-_arrayReplaced = [];
+private _arrayPlaced = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
+private _arrayTaken = [[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
+private _arrayMissing = [];
+private _arrayReplaced = [];
 
-_addToArray = {
-	private ["_array","_index","_item","_amount"];
-	_array = _this select 0;
-	_index = _this select 1;
-	_item = _this select 2;
-	_amount = _this select 3;
+private _addToArray = {
+	params["_array","_index","_item","_amount"];
 
 	if!(_index == -1 || _item isEqualTo ""||_amount == 0)then{
 		_array set [_index,[_array select _index,[_item,_amount]] call jn_fnc_arsenal_addToArray];
 	};
 };
 
-_removeFromArray = {
-	private ["_array","_index","_item","_amount"];
-	_array = _this select 0;
-	_index = _this select 1;
-	_item = _this select 2;
-	_amount = _this select 3;
+private _removeFromArray = {
+	params["_array","_index","_item","_amount"];
 
 	if!(_index == -1 || _item isEqualTo ""|| _amount == 0)then{
 		_array set [_index,[_array select _index,[_item,_amount]] call jn_fnc_arsenal_removeFromArray];
 	};
 };
 
-_addArrays = {
-	_array1 = +(_this select 0);
-	_array2 = +(_this select 1);
+private _addArrays = {
+	private _array1 = +(_this select 0);
+	private _array2 = +(_this select 1);
 	{
-		_index = _foreachindex;
+		private _index = _foreachindex;
 		{
-			_item = _x select 0;
-			_amount = _x select 1;
+			private _item = _x select 0;
+			private _amount = _x select 1;
 			[_array1,_index,_item,_amount]call _addToArray;
 		} forEach _x;
 	} forEach _array2;
 	_array1;
 };
 
-_subtractArrays = {
-	_array1 = +(_this select 0);
-	_array2 = +(_this select 1);
+private _subtractArrays = {
+	private _array1 = +(_this select 0);
+	private _array2 = +(_this select 1);
 	{
-		_index = _foreachindex;
+		private _index = _foreachindex;
 		{
-			_item = _x select 0;
-			_amount = _x select 1;
+			private _item = _x select 0;
+			private _amount = _x select 1;
 			[_array1,_index,_item,_amount]call _removeFromArray;
 		} forEach _x;
 	} forEach _array2;
 	_array1;
 };
 
-_isItemBino = {
+private _isItemBino = {
 	getNumber(configFile >> "CfgWeapons" >> _this >> "type") == 4096;
 };
 
 //name that needed to be loaded
-_saveName = _this;
-_saveData = profileNamespace getVariable ["bis_fnc_saveInventory_data",[]];
-_inventory = [];
+private _saveName = _this;
+private _saveData = profileNamespace getVariable ["bis_fnc_saveInventory_data",[]];
+private _inventory = [];
 {
 	if(_x isEqualType "STRING" && {_x == _saveName})exitWith{
 		_inventory = _saveData select (_foreachindex + 1);
@@ -81,22 +73,22 @@ _inventory = [];
 
 	//["30Rnd_65x39_caseless_green",30,false,-1,"Uniform"]
 
-	_loaded = _x select 2;
+	private _loaded = _x select 2;
 	if(_loaded)then{
-		_item = _x select 0;
-		_amount = _x select 1;
-		_index = _item call jn_fnc_arsenal_itemType;
+		private _item = _x select 0;
+		private _amount = _x select 1;
+		private _index = _item call jn_fnc_arsenal_itemType;
 		//no need to remove because uniform, vest and backpack get replaced.
 		[_arrayPlaced,_index,_item,_amount]call _addToArray;
 	};
 }forEach magazinesAmmoFull player;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// assinged items
-_assignedItems_old = assignedItems player + [headgear player] + [goggles player];
+private _assignedItems_old = assignedItems player + [headgear player] + [goggles player];
 {
-	_item = _x;
-	_amount = 1;
-	_index = _item call jn_fnc_arsenal_itemType;
+	private _item = _x;
+	private _amount = 1;
+	private _index = _item call jn_fnc_arsenal_itemType;
 
 	if (_item call _isItemBino) then {
 		player removeWeaponGlobal _item;
@@ -108,32 +100,32 @@ _assignedItems_old = assignedItems player + [headgear player] + [goggles player]
 } forEach _assignedItems_old - [""];
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////  weapon attachments
-_attachments = primaryWeaponItems player + secondaryWeaponItems player + handgunItems player;
+private _attachments = primaryWeaponItems player + secondaryWeaponItems player + handgunItems player;
 {
-	_item = _x;
-	_amount = 1;
-	_index = _item call jn_fnc_arsenal_itemType;
+	private _item = _x;
+	private _amount = 1;
+	private _index = _item call jn_fnc_arsenal_itemType;
 	[_arrayPlaced,_index,_item,_amount]call _addToArray;
 } forEach _attachments;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////	weapons
-_weapons = [primaryWeapon player, secondaryWeapon player, handgunWeapon player];
+private _weapons = [primaryWeapon player, secondaryWeapon player, handgunWeapon player];
 {
-	_item = _x;
-	_amount = 1;
-	_index = _foreachindex;
+	private _item = _x;
+	private _amount = 1;
+	private _index = _foreachindex;
 	player removeWeaponGlobal _item;
 	[_arrayPlaced,_index,_item,_amount]call _addToArray;
 } forEach _weapons;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////	uniform backpack vest (inc itmes)
-_uniform_old = uniform player;
-_vest_old = vest player;
-_backpack_old = backpack player;
+private _uniform_old = uniform player;
+private _vest_old = vest player;
+private _backpack_old = backpack player;
 
 //remove items from containers
 {
-	_array = (_x call jn_fnc_arsenal_cargoToArray);
+	private _array = (_x call jn_fnc_arsenal_cargoToArray);
 	//remove because they where already added
 	_arrayPlaced = [_arrayPlaced, _array] call _addArrays;
 } forEach [uniformContainer player, vestContainer player, backpackContainer player];
@@ -150,20 +142,20 @@ removeBackpack player;
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////  ADD
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-_isMember = player call A3A_fnc_isMember;
-_availableItems = [jna_dataList, _arrayPlaced] call _addArrays;
-_itemCounts =+ _availableItems;
+private _isMember = player call A3A_fnc_isMember;
+private _availableItems = [jna_dataList, _arrayPlaced] call _addArrays;
+private _itemCounts =+ _availableItems;
 // reduce available items by guest limits for non-members
 {
-	_index = _foreachindex;
-	_subArray = _x;
-	_isMagArray = (_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG) || (_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL);
-	_arrayMin = jna_minItemMember select _index;
+	private _index = _foreachindex;
+	private _subArray = _x;
+	private _isMagArray = (_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG) || (_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL);
+	private _arrayMin = jna_minItemMember select _index;
 	{
-		_item = _x select 0;
-		_amount = (_x select 1);
+		private _item = _x select 0;
+		private _amount = (_x select 1);
 		if (_amount != -1 && !_isMember) then {
-			_itemMin = A3A_arsenalLimits getOrDefault [_item, _arrayMin];
+			private _itemMin = A3A_arsenalLimits getOrDefault [_item, _arrayMin];
 			if (_isMagArray) then { _itemMin = _itemMin * getNumber (configFile >> "CfgMagazines" >> _item >> "count") };
 			_subArray set [_foreachindex, [_item, (_amount - _itemMin) max 0]];
 		};
@@ -172,11 +164,11 @@ _itemCounts =+ _availableItems;
 } forEach _availableItems;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////  assinged items
-_assignedItems = ((_inventory select 9) + [_inventory select 3] + [_inventory select 4] + [_inventory select 5]);					//todo add binocular batterys
+private _assignedItems = ((_inventory select 9) + [_inventory select 3] + [_inventory select 4] + [_inventory select 5]);					//todo add binocular batterys
 {
-	_item = _x;
-	_amount = 1;
-	_index = _item call jn_fnc_arsenal_itemType;
+	private _item = _x;
+	private _amount = 1;
+	private _index = _item call jn_fnc_arsenal_itemType;
 
 	if(_index == -1) then {
 		_arrayMissing = [_arrayMissing,[_item,_amount]] call jn_fnc_arsenal_addToArray;
@@ -206,7 +198,7 @@ _assignedItems = ((_inventory select 9) + [_inventory select 3] + [_inventory se
             _item = _sightname
         };
 
-		_isBino = _item call _isItemBino;
+		private _isBino = _item call _isItemBino;
 
 		call {
 			if ([_itemCounts select _index, _item] call jn_fnc_arsenal_itemCount == -1) exitWith {
@@ -255,7 +247,7 @@ _weapons = [_inventory select 6,_inventory select 7,_inventory select 8];
 				player addMagazine [_itemMag, _amountMag];
 			};
 
-			_amountMagAvailable = [_availableItems select _indexMag, _itemMag] call jn_fnc_arsenal_itemCount;
+			private _amountMagAvailable = [_availableItems select _indexMag, _itemMag] call jn_fnc_arsenal_itemCount;
 			if (_amountMagAvailable > 0) then {
 				if (_amountMagAvailable < _amountMag) then {
 					_arrayMissing = [_arrayMissing,[_itemMag,_amountMag]] call jn_fnc_arsenal_addToArray;
@@ -286,11 +278,11 @@ _weapons = [_inventory select 6,_inventory select 7,_inventory select 8];
 
 		//add attachments
 		{
-			_itemAcc = _x;
+			private _itemAcc = _x;
 			if(_itemAcc isNotEqualTo "")then{
-				_amountAcc = 1;
+				private _amountAcc = 1;
 
-				_indexAcc = _itemAcc call jn_fnc_arsenal_itemType;
+				private _indexAcc = _itemAcc call jn_fnc_arsenal_itemType;
 
 				call {
 					if ((_indexAcc != -1) AND ([_itemCounts select _indexAcc, _itemAcc] call jn_fnc_arsenal_itemCount == -1)) exitWith {
@@ -320,16 +312,16 @@ _weapons = [_inventory select 6,_inventory select 7,_inventory select 8];
 removeBackpack player;
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////  vest, uniform and backpack
-_uniform = _inventory select 0 select 0;
-_vest = _inventory select 1 select 0;
-_backpack = _inventory select 2 select 0;
+private _uniform = _inventory select 0 select 0;
+private _vest = _inventory select 1 select 0;
+private _backpack = _inventory select 2 select 0;
 
-_uniformItems = _inventory select 0 select 1;
-_vestItems = _inventory select 1 select 1;
-_backpackItems = _inventory select 2 select 1;
+private _uniformItems = _inventory select 0 select 1;
+private _vestItems = _inventory select 1 select 1;
+private _backpackItems = _inventory select 2 select 1;
 
 //add containers
-_containers = [_uniform,_vest,_backpack];
+private _containers = [_uniform,_vest,_backpack];
 private _removeContainerFuncs = [{removeUniform player;},{removeVest player;},{removeBackpackGlobal player;}];
 private _addContainerFuncs = [
                               {player forceAddUniform (_this select 0);},
@@ -337,16 +329,16 @@ private _addContainerFuncs = [
                               {player addBackpack (_this select 0);}
 														 ];
 {
-	_item = _x;
+	private _item = _x;
 	if(_item isNotEqualTo "")then{
-		_amount = 1;
-		_index = [
+		private _amount = 1;
+		private _index = [
 			IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,
 			IDC_RSCDISPLAYARSENAL_TAB_VEST,
 			IDC_RSCDISPLAYARSENAL_TAB_BACKPACK
 		] select _foreachindex;
 		
-		_addContainerFunc = (_addContainerFuncs select _foreachindex);
+		private _addContainerFunc = (_addContainerFuncs select _foreachindex);
 		
 		call {
 			if ([_itemCounts select _index, _item] call jn_fnc_arsenal_itemCount == -1) exitWith {
@@ -358,7 +350,7 @@ private _addContainerFuncs = [
 				[_arrayTaken,_index,_item,_amount] call _addToArray;
 				[_availableItems,_index,_item,_amount] call _removeFromArray;
 			} else {
-				_oldItem = [_uniform_old,_vest_old,_backpack_old] select _foreachindex;
+				private _oldItem = [_uniform_old,_vest_old,_backpack_old] select _foreachindex;
 				if (_oldItem isNotEqualTo "") then {
 					[_oldItem] call _addContainerFunc;
 					_arrayReplaced = [_arrayReplaced,[_item,_oldItem]] call jn_fnc_arsenal_addToArray;
@@ -372,7 +364,7 @@ private _addContainerFuncs = [
 } forEach _containers;
 
 // because addItemCargo doesn't enable grenades
-_addItemToContainer = {
+private _addItemToContainer = {
 	params ["_containerIndex", "_item"];
 	switch (_containerIndex) do {
 		case 0: { player addItemToUniform _item };
@@ -383,20 +375,20 @@ _addItemToContainer = {
 
 //add items to containers
 {
-	_container = call (_x select 0);
-	_items = _x select 1;
-	_containerIndex = _forEachIndex;
+	private _container = call (_x select 0);
+	private _items = _x select 1;
+	private _containerIndex = _forEachIndex;
 
 	{
-		_item = _x;
-		_index = _item call jn_fnc_arsenal_itemType;
+		private _item = _x;
+		private _index = _item call jn_fnc_arsenal_itemType;
 		if(_index == -1)then{
-			_amount = 1; // we will never know the ammo count in the magazines anymore :c
+			private _amount = 1; // we will never know the ammo count in the magazines anymore :c
 			_arrayMissing = [_arrayMissing,[_item,_amount]] call jn_fnc_arsenal_addToArray;
 		} else {
-			_amountAvailable = [_availableItems select _index, _item] call jn_fnc_arsenal_itemCount;
+			private _amountAvailable = [_availableItems select _index, _item] call jn_fnc_arsenal_itemCount;
 			if (_index == IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL) then {
-				_amount = getNumber (configFile >> "CfgMagazines" >> _item >> "count");
+				private _amount = getNumber (configFile >> "CfgMagazines" >> _item >> "count");
 				call {
 					if ([_itemCounts select _index, _item] call jn_fnc_arsenal_itemCount == -1) exitWith {
 						_container addMagazineAmmoCargo  [_item,1, _amount];
@@ -412,7 +404,7 @@ _addItemToContainer = {
 					_container addMagazineAmmoCargo  [_item,1, _amount];
 				};
 			} else {
-				_amount = 1;
+				private _amount = 1;
 				call {
 					if ([_itemCounts select _index, _item] call jn_fnc_arsenal_itemCount == -1) exitWith {
 						[_containerIndex, _item] call _addItemToContainer;
@@ -453,8 +445,8 @@ private _lookupConfigName = {
 	_class;
 };
 
-_arrayAdd = [_arrayPlaced, _arrayTaken] call _subtractArrays; //remove items that where not added
-_arrayRemove = [_arrayTaken, _arrayPlaced] call _subtractArrays;
+private _arrayAdd = [_arrayPlaced, _arrayTaken] call _subtractArrays; //remove items that where not added
+private _arrayRemove = [_arrayTaken, _arrayPlaced] call _subtractArrays;
 
 _arrayAdd call jn_fnc_arsenal_addItem;
 _arrayRemove call jn_fnc_arsenal_removeItem;
@@ -462,11 +454,11 @@ _arrayRemove call jn_fnc_arsenal_removeItem;
 //create text for missing and replaced items
 //we could use ingame names here but some items might not be ingame(disabled mod), but if you feel like it you can still add it.
 
-_reportTotal = "";
-_reportReplaced = "";
+private _reportTotal = "";
+private _reportReplaced = "";
 {
-	_nameNew = [_x select 0] call _lookupConfigName;
-	_nameOld = [_x select 1] call _lookupConfigName;
+	private _nameNew = [_x select 0] call _lookupConfigName;
+	private _nameOld = [_x select 1] call _lookupConfigName;
 	_reportReplaced = _reportReplaced + _nameOld + " has been kept, because there is no " + _nameNew + "\n";
 } forEach _arrayReplaced;
 
@@ -474,10 +466,10 @@ if(_reportReplaced isNotEqualTo "")then{
 	_reportTotal = ("These items were not in the Arsenal, so the originals have been kept:\n" + _reportReplaced+"\n");
 };
 
-_reportMissing = "";
+private _reportMissing = "";
 {
-	_name = [_x select 0] call _lookupConfigName;
-	_amount = _x select 1;
+	private _name = [_x select 0] call _lookupConfigName;
+	private _amount = _x select 1;
 	_reportMissing = _reportMissing + _name + " (" + (str _amount) + "x)\n";
 }forEach _arrayMissing;
 

@@ -36,8 +36,6 @@ if ((_formationSet # 1) < serverTime) then {
 
 if (_formationSet # 0) exitWith {};
 
-private _locationPos = [];
-
 //Vehicular groups in "SAFE" behaviour will move in convoys
 if (!isNull objectParent _unit && {behaviour _unit == "SAFE"}) exitWith {
     _group setFormation "FILE";

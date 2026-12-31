@@ -148,7 +148,19 @@ class CfgPatches {
             "A3AP_SelfReviveKit"
         };
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"A3A_events"};
+        requiredAddons[] = {
+            "cba_main",
+            "A3_Characters_F",
+            "A3_Data_F",
+            "A3_Structures_F_Civ_InfoBoards",
+            "A3_Structures_F_EPA_Items_Tools",
+            "A3_Structures_F_Items_Tools",
+            "A3_Structures_F_Mil_Helipads",
+            "A3_Supplies_F_Exp_Ammoboxes",
+            "A3_Ui_F",
+            "A3_Weapons_F",
+            "A3_Weapons_F_Ammoboxes"
+        };
         skipWhenAnyAddonPresent[] = {"a3uebet_main"};
         author = AUTHOR;
         authors[] = { AUTHORS };
@@ -159,35 +171,20 @@ class CfgPatches {
 
 #include "CfgDebriefing.hpp"
 #include "CfgEventHandlers.hpp"
+#include "CfgFunctions.hpp"
 #include "CfgSounds.hpp" 
 // Base AI unit definitions
 #include "CfgVehicles.hpp"
 #include "CfgMarkers.hpp"
 #include "CfgWeapons.hpp"
 #include "CfgWorlds.hpp"
+
 class A3A {
     #include "IntelMessages.hpp"
     #include "Templates.hpp"
     #include "UtilityItems.hpp"
     #include "Params.hpp"
-
-#if __A3_DEBUG__
-    #include "CfgFunctions.hpp"
-#endif
 };
-#if __A3_DEBUG__
-    class CfgFunctions {
-        class A3A {
-            class debug {
-                file = QPATHTOFOLDER(functions\debug);
-                class prepFunctions { preInit = 1; };
-                class runPostInitFuncs { postInit = 1; };
-            };
-        };
-    };
-#else
-    #include "CfgFunctions.hpp"
-#endif
 
 // Load external member list if present
 #pragma hemtt flag pe23_ignore_has_include

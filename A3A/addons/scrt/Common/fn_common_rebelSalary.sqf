@@ -17,8 +17,6 @@ Example:
 [_resAdd] call SCRT_fnc_common_rebelSalary;
 */
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 
 params ["_resAdd"];
 
@@ -37,7 +35,7 @@ if(_rebels isEqualTo []) exitWith {
 private _rebelsCount = count _rebels;
 private _totalSalary = _resAdd / 4;
 
-_nul = [_totalSalary, _rebelsCount, _rebels] spawn {
+[_totalSalary, _rebelsCount, _rebels] spawn {
 	params ["_totalSalary", "_rebelsCount", "_rebels"];
 	private _incomePerPlayer = round(_totalSalary / _rebelsCount);
 	if (!finite _incomePerPlayer) then { _incomePerPlayer = 300; };
@@ -57,8 +55,6 @@ _nul = [_totalSalary, _rebelsCount, _rebels] spawn {
 		
 		[petros, "income", _paycheckText] remoteExec ["A3A_fnc_commsMP", _x];
 	} forEach _rebels;
-
-	terminate _thisScript;
 };
 
 _resAdd = _resAdd - _totalSalary;

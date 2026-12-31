@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_varname"];
 A3A_saveTarget params ["_serverID", "_campaignID", "_worldName"];

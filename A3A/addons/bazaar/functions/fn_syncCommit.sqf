@@ -14,4 +14,4 @@ if (_now isEqualTo ABZ_saveStampLast) exitWith {};
 ABZ_saveStampLast = _now;
 ABZ_saveDirty = false;
 isNil { call ABZ_fnc_save };
-Info("[ABZ] Antistasi saved - Bazaar state committed with it");
+Info("Antistasi saved - Bazaar state committed with it");

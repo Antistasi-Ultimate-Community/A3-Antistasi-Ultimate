@@ -1,6 +1,5 @@
 params ["_data", "_side"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 /*  Creates a single line of a garrison from given preference data
 *   Params:
 *     _data : ARRAY : Single element from the preference array

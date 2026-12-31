@@ -11,7 +11,6 @@ Arguments:
     <SCALAR> Optional, delay in seconds before sending vehicles (Default: Auto-calculated)
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _lowCiv = Faction(civilian) getOrDefault ["attributeLowCiv", false];
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
@@ -168,5 +167,5 @@ forcedSpawn = forcedSpawn - [_mrkDest]; publicVariable "forcedSpawn";
 
 // When the city marker is despawned, get rid of the civilians
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};
-{deleteVehicle _x} forEach _civilians;
+deleteVehicle _civilians;
 {deleteGroup _x} forEach _civGroups;

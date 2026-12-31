@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #define MONEY_AMOUNT 500
 
 private _resourcesFIA = server getVariable "resourcesFIA";

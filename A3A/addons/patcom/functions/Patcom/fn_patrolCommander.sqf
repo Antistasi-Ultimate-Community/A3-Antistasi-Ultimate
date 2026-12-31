@@ -27,7 +27,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_group"];
 
 // We exit here if the group is empty. It's a waste of performance to handle empty groups.

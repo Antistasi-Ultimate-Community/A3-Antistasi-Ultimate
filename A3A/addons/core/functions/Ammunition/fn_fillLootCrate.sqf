@@ -146,7 +146,7 @@ private _fnc_pickRandomFromAProbablyNotInB = {
 //Pick a weapon for the crate. Pick carefully, unless in CHAOS MODE, in which case, we just pick totally at random.
 private _fnc_pickWeapon = {
 	private _category = selectRandomWeighted _weaponLootWeighting;
-	if (isNil "_category") exitWith {};
+	if (isNil "_category") exitWith { nil };
 
 	Verbose_1("Selected Weapon Category: %1",_category);
 	//Category is in format [allX, unlockedX];
@@ -189,8 +189,8 @@ if (_crateWepTypeMax != 0) then {
 			if (_loot in allShotguns) then { _magazines = [_magazines select 0] };		// prevent doomsday
 
 			for "_i" from 0 to _amount do {
-				_magazine = selectRandom _magazines;
-				_magAmount = if ((getText (configFile >> "CfgMagazines" >> _magazine >> "ammo") isKindOf "MissileBase")) then {
+				private _magazine = selectRandom _magazines;
+				private _magAmount = if ((getText (configFile >> "CfgMagazines" >> _magazine >> "ammo") isKindOf "MissileBase")) then {
 					floor random 3;
 				} else {
 					floor random [1,6,1]
@@ -232,7 +232,7 @@ if (_crateAmmoTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateAmmoTypeMax do {
 		_available = (lootMagazine - _unlocks - itemCargo _crate);
 		_available = _available - A3U_forbiddenItems;
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Ammo Left in Loot List");
 		}
@@ -248,7 +248,7 @@ if (_crateExplosiveTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateExplosiveTypeMax do {
 		_available = (lootExplosive - _unlocks - itemCargo _crate);
 		_available = _available - A3U_forbiddenItems;
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Explosives Left in Loot List");
 		}
@@ -264,7 +264,7 @@ if (_crateAttachmentTypeMax != 0) then {
 	for "_i" from 0 to (_crateAttachmentTypeMax call _fnc_pickNumberOfTypes) do {
 		_available = (lootAttachment - _unlocks - itemCargo _crate);
 		_available = _available - A3U_forbiddenItems;
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Attachment Left in Loot List");
 		}
@@ -279,7 +279,7 @@ if (_crateAttachmentTypeMax != 0) then {
 if (_crateBackpackTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateBackpackTypeMax do {
 		_available = (lootBackpack - _unlocks - itemCargo _crate - A3U_forbiddenItems);
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Backpacks Left in Loot List");
 		}
@@ -294,7 +294,7 @@ if (_crateBackpackTypeMax != 0) then {
 if (_crateHelmetTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateHelmetTypeMax do {
 		_available = (lootHelmet - _unlocks - itemCargo _crate - A3U_forbiddenItems);
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Helmets Left in Loot List");
 		}
@@ -309,7 +309,7 @@ if (_crateHelmetTypeMax != 0) then {
 if (_crateVestTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateVestTypeMax do {
 		_available = (lootVest - _unlocks - itemCargo _crate - A3U_forbiddenItems);
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Vests Left in Loot List");
 		}
@@ -324,7 +324,7 @@ if (_crateVestTypeMax != 0) then {
 if (_crateDeviceTypeMax != 0) then {
 	for "_i" from 0 to floor random _crateDeviceTypeMax do {
 		_available = (lootDevice - _unlocks - itemCargo _crate - A3U_forbiddenItems);
-		_loot = selectRandom _available;
+		private _loot = selectRandom _available;
 		if (isNil "_loot") then {
             Debug("No Device Bags Left in Loot List");
 		}

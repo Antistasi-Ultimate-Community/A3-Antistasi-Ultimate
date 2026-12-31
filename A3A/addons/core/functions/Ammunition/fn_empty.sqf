@@ -23,7 +23,7 @@ private _moneyEarned = 0;
 //money parse
 {
 	if(_x in arrayMoney) then {
-		_moneyIndex = arrayMoney find _x;
+		private _moneyIndex = arrayMoney find _x;
 		if(_moneyIndex != -1) then {
 			_moneyEarned = _moneyEarned + (arrayMoneyAmount select _moneyIndex);
 		};
@@ -31,11 +31,11 @@ private _moneyEarned = 0;
 } forEach _ammunition;
 
 if(_moneyEarned > 0) then {
-	_allPlayers = call BIS_fnc_listPlayers;
-    _playersCount = count _allPlayers;
+	private _allPlayers = call BIS_fnc_listPlayers;
+    private _playersCount = count _allPlayers;
     
     if(_playersCount > 0) then {
-        _incomePerPlayer = round(_moneyEarned / _playersCount);
+        private _incomePerPlayer = round(_moneyEarned / _playersCount);
         { 
         	if(side _x == teamPlayer) then {
 				[_incomePerPlayer,_x] call A3A_fnc_addMoneyPlayer;

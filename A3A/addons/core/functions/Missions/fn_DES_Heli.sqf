@@ -13,7 +13,6 @@ if (!isServer and hasInterface) exitWith{};
 
 private _missionOrigin = _this select 0;
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_missionOrigin"];
 
@@ -56,7 +55,7 @@ private _isAttackHeli = _typeVehH in ((_faction get "vehiclesHelisAttack") + (_f
 //refining crash spawn position, to avoid exploding on spawn or "Armaing" during mission
 private _flatPos = [_posCrashOrigin, 0, 1000, 0, 0, 0.1] call BIS_fnc_findSafePos;
 private _posCrash = _flatPos findEmptyPosition [0,100,_typeVehH];
-if (count _posCrash == 0) then {_posCrash = _posCrashOrigin};//if no pos use _posCrashOrigin
+if (_posCrash isEqualTo []) then {_posCrash = _posCrashOrigin};//if no pos use _posCrashOrigin
 {[_x,true] remoteExec ["hideObjectGlobal",2]} forEach (nearestTerrainObjects [_posCrash,["tree","bush", "ROCKS"],50]);
 Debug_2("Crash Location: %1, Aircraft: %2",_posCrash,_typeVehH);
 
@@ -170,7 +169,7 @@ _groups pushBack _groupVehR;
 _vehicles pushBack _vehR;
 
 //moving to crash site
-_reapirTruckWP = _groupVehR addWaypoint [_posCrash, 0];
+private _reapirTruckWP = _groupVehR addWaypoint [_posCrash, 0];
 _reapirTruckWP setWaypointType "MOVE";
 _reapirTruckWP setWaypointBehaviour "SAFE";
 Debug_3("Transport Vehicle: %1, Crew: %2, Waypoint: %3",_typeVeh,_vehCrewR,_posCrash);
@@ -181,7 +180,7 @@ Debug_3("Waiting until %1 is destroyed or %2 has reached %1, or mission expires 
 ///////////////////////////
 
 //creating local for spawning heli crew/cuard
-_mrkCrash = createMarkerLocal [format ["%1patrolarea", floor random 100], _posCrash];
+private _mrkCrash = createMarkerLocal [format ["%1patrolarea", floor random 100], _posCrash];
 _mrkCrash setMarkerShapeLocal "RECTANGLE";
 _mrkCrash setMarkerSizeLocal [20,20];
 _mrkCrash setMarkerTypeLocal "hd_warning";
@@ -218,7 +217,7 @@ if !(_typeVehH in (_faction get "vehiclesHelisLight")) then {
 
 //spawning pilots
 _typeGroup = [_faction get "unitPilot", _faction get "unitPilot"];
-_pilots = [_posCrash,_sideX,_typeGroup] call A3A_fnc_spawnGroup;
+private _pilots = [_posCrash,_sideX,_typeGroup] call A3A_fnc_spawnGroup;
 {[_x,""] call A3A_fnc_NATOinit} forEach units _pilots;
 _groups pushBack _pilots;
 [_heli, _sideX] call A3A_fnc_AIVEHinit;
@@ -265,7 +264,7 @@ if (_vehR distance _heli < 50) then {
         _heli setDamage 0.2;
         _heli setFuel 0.4;
         private _emitterArray = _smoke getVariable "effects"; //get rid of smoke effects spawned by smoke obj & smoke obj
-        {deleteVehicle _x} forEach _emitterArray;
+        deleteVehicle _emitterArray;
         deleteVehicle _smoke;
         deleteVehicle _crater;
 
@@ -384,7 +383,7 @@ Info("Downed Heli mission completed");
 //get rid of smoke effects spawned by smoke obj & smoke obj, if still there
 if (!isNull _smoke) then {
     private _emitterArray = _smoke getVariable "effects";
-    {deleteVehicle _x} forEach _emitterArray;
+    deleteVehicle _emitterArray;
     deleteVehicle _smoke;
 };
 

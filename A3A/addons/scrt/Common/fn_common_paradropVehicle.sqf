@@ -24,7 +24,6 @@ Example:
 */
 
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params
 [
@@ -164,7 +163,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
             (time - _startTime > 30) 
             || ((position _apc) select 2) < 2 
             || {isNull _parachute
-            || {(count (lineIntersectsWith [getPosASL _apc, (getPosASL _apc) vectorAdd [0, 0, -0.5], _apc, _parachute])) > 0 }}
+            || {lineIntersectsWith[getPosASL _apc, getPosASL _apc vectorAdd[0,0,-0.5], _apc, _parachute] isNotEqualTo [] }}
         };
 
         _parachute disableCollisionWith _apc;
@@ -263,4 +262,4 @@ if ([_plane, _groupPilot, _targetPosition] call A3A_fnc_checkAndSpawnAttack) exi
 private _wp2 = _groupPilot addWaypoint [_originPosition, -1];
 _wp2 setWaypointType "MOVE";
 _wp2 setWaypointSpeed "FULL";
-_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); {deleteVehicle _x} forEach thisList"];
+_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; deleteVehicle (vehicle this); deleteVehicle thisList"];

@@ -330,9 +330,9 @@ _sfLoadoutData set ["helmets", ["E22_H_HelmetHBK_desert_F", 2.5, "E22_H_HelmetHB
 _sfLoadoutData set ["slHat", ["E22_H_HelmetHBK_desert_F", 2.5, "E22_H_HelmetHBK_desert_headset_F", 2.5, "E22_H_Cap_desert_F", 5, "E22_H_Booniehat_desert_F", 4, "E22_H_Watchcap_black_hs_F", 3, "E22_H_HelmetHBK_desert_F", 2]];
 _sfLoadoutData set ["binoculars", ["Rangefinder"]];
 
-_sfRifleOptics = ["JCA_optic_ACOG_sand", 4, "JCA_optic_IHO_sand_magnifier", 2, "JCA_optic_MROS_sand_magnifier", 2];
-_sfSlRifleOptics = ["JCA_optic_ACOG_sand", 5.5, "JCA_optic_AICO_sand", 3.5, "JCA_optic_CRBS_sand", 4.5];
-_sfAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2];
+private _sfRifleOptics = ["JCA_optic_ACOG_sand", 4, "JCA_optic_IHO_sand_magnifier", 2, "JCA_optic_MROS_sand_magnifier", 2];
+private _sfSlRifleOptics = ["JCA_optic_ACOG_sand", 5.5, "JCA_optic_AICO_sand", 3.5, "JCA_optic_CRBS_sand", 4.5];
+private _sfAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2];
 
 _sfLoadoutData set ["slRifles", [
     ["JCA_arifle_HK433_black_F", "JCA_muzzle_snds_556_advanced_sand", _sfAttachments, _sfSlRifleOptics, ["JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_PMAG"], [], ""], 6,
@@ -357,7 +357,7 @@ _sfLoadoutData set ["grenadeLaunchers", [
     ["JCA_arifle_M4A4_GL_sand_F", "JCA_muzzle_snds_556_advanced_sand", _sfAttachments, _sfRifleOptics, ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell", "UGL_FlareGreen_Illumination_F"], ""], 3.5
 ]];
 
-_sfSMGOptics = ["JCA_optic_AHO_sand", 8, "JCA_optic_ROS_black", 4, "JCA_optic_MROS_sand", 6];
+private _sfSMGOptics = ["JCA_optic_AHO_sand", 8, "JCA_optic_ROS_black", 4, "JCA_optic_MROS_sand", 6];
 _sfLoadoutData set ["SMGs", [
     ["JCA_smg_MP5_VFG_black_F", "JCA_muzzle_snds_9MM_enhanced_sand", _sfAttachments, _sfSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 6,
     ["JCA_smg_MP5_VFG_sand_F", "JCA_muzzle_snds_9MM_enhanced_sand", _sfAttachments, _sfSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 4,
@@ -365,12 +365,12 @@ _sfLoadoutData set ["SMGs", [
     ["JCA_smg_UMP_VFG_sand_F", "JCA_muzzle_snds_45_tactical_sand", _sfAttachments, _sfSMGOptics, ["JCA_25Rnd_45ACP_UMP_Mag"], [], ""], 4
 ]];
 
-_sfMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
+private _sfMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
 _sfLoadoutData set ["machineGuns", [
     ["E22_LMG_04_black_F", "JCA_muzzle_snds_556_advanced_sand", _sfAttachments, _sfMGOptics, ["E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_Red_F"], [], "JCA_bipod_04_sand"], 10
 ]];
 
-_sfMarksmanOptics = ["JCA_optic_AICO_sand", 10, "JCA_optic_CRBS_sand", 5];
+private _sfMarksmanOptics = ["JCA_optic_AICO_sand", 10, "JCA_optic_CRBS_sand", 5];
 _sfLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR10_VFG_black_F", "JCA_muzzle_snds_762_tactical_sand", "", _sfMarksmanOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 3,
     ["JCA_arifle_SR10_VFG_sand_F", "JCA_muzzle_snds_762_tactical_sand", "", _sfMarksmanOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 3,
@@ -378,7 +378,7 @@ _sfLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR25_sand_F", "JCA_muzzle_snds_762_tactical_sand", "", _sfMarksmanOptics, ["JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_SMAG"], [], "JCA_bipod_04_sand"], 3.5
 ]];
 
-_sfSniperOptics = ["JCA_optic_MRPS_sand", 10, "JCA_optic_HPPO_sand", 5, "JCA_optic_HPCS_sand", 5];
+private _sfSniperOptics = ["JCA_optic_MRPS_sand", 10, "JCA_optic_HPPO_sand", 5, "JCA_optic_HPCS_sand", 5];
 _sfLoadoutData set ["sniperRifles", [
     ["JCA_srifle_AWM_black_F", "JCA_muzzle_snds_AWM_sand", "", _sfSniperOptics, ["JCA_5Rnd_338LM_AWM_Mag"], [], "JCA_bipod_04_sand"], 10,
     ["JCA_srifle_AWM_sand_F", "JCA_muzzle_snds_AWM_sand", "", _sfSniperOptics, ["JCA_5Rnd_338LM_AWM_Mag"], [], "JCA_bipod_04_sand"], 5
@@ -399,9 +399,9 @@ _eliteLoadoutData set ["backpacks", ["E22_B_Kitbag_desert", 6, "E22_B_CombatPack
 _eliteLoadoutData set ["helmets", ["E22_H_HelmetHBK_desert_F", 5, "E22_H_HelmetHBK_desert_headset_F", 5]];
 _eliteLoadoutData set ["slHat", ["E22_H_HelmetHBK_desert_F", 5, "E22_H_HelmetHBK_desert_headset_F", 5]];
 
-_eliteRifleOptics = ["JCA_optic_ACOG_sand", 4, "JCA_optic_IHO_sand_magnifier", 4, "JCA_optic_MROS_sand_magnifier", 4, "", 4];
-_eliteSlRifleOptics = ["JCA_optic_ACOG_sand", 5.5, "JCA_optic_AICO_sand", 3.5, "JCA_optic_CRBS_sand", 4.5, "", 2];
-_eliteAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2, "", 2];
+private _eliteRifleOptics = ["JCA_optic_ACOG_sand", 4, "JCA_optic_IHO_sand_magnifier", 4, "JCA_optic_MROS_sand_magnifier", 4, "", 4];
+private _eliteSlRifleOptics = ["JCA_optic_ACOG_sand", 5.5, "JCA_optic_AICO_sand", 3.5, "JCA_optic_CRBS_sand", 4.5, "", 2];
+private _eliteAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2, "", 2];
 
 _eliteLoadoutData set ["slRifles", [
     ["JCA_arifle_M4A4_AFG_black_F", "", _eliteAttachments, _eliteSlRifleOptics, ["JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_PMAG"], [], ""], 3,
@@ -432,7 +432,7 @@ _eliteLoadoutData set ["grenadeLaunchers", [
     ["JCA_arifle_M4A4_GL_sand_F", "", _eliteAttachments, _eliteRifleOptics, ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell", "UGL_FlareGreen_Illumination_F"], ""], 3.5
 ]];
 
-_eliteSMGOptics = ["JCA_optic_AHO_sand", 4, "JCA_optic_IHO_sand", 4, "JCA_optic_ARO_sand", 6];
+private _eliteSMGOptics = ["JCA_optic_AHO_sand", 4, "JCA_optic_IHO_sand", 4, "JCA_optic_ARO_sand", 6];
 _eliteLoadoutData set ["SMGs", [
     ["JCA_smg_MP5_FL_black_F", "", _eliteAttachments, _eliteSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 1.5,
     ["JCA_smg_MP5_FL_sand_F", "", _eliteAttachments, _eliteSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 1.5,
@@ -448,12 +448,12 @@ _eliteLoadoutData set ["SMGs", [
     ["JCA_smg_UMP_VFG_sand_F", "", _eliteAttachments, _eliteSMGOptics, ["JCA_25Rnd_45ACP_UMP_Mag"], [], ""], 4
 ]];
 
-_eliteMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
+private _eliteMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
 _eliteLoadoutData set ["machineGuns", [
     ["E22_LMG_04_black_F", "", _eliteAttachments, _eliteMGOptics, ["E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_Red_F"], [], "JCA_bipod_04_sand"], 10
 ]];
 
-_eliteMarksmanOptics = ["JCA_optic_AICO_sand", 10, "JCA_optic_CRBS_sand", 5];
+private _eliteMarksmanOptics = ["JCA_optic_AICO_sand", 10, "JCA_optic_CRBS_sand", 5];
 _eliteLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR10_VFG_black_F", "", "", _eliteMarksmanOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 3,
     ["JCA_arifle_SR10_VFG_sand_F", "", "", _eliteMarksmanOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 3,
@@ -461,7 +461,7 @@ _eliteLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR25_sand_F", "", "", _eliteMarksmanOptics, ["JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_SMAG"], [], "JCA_bipod_04_sand"], 3.5
 ]];
 
-_eliteSniperOptics = ["JCA_optic_MRPS_sand", 10, "JCA_optic_HPPO_sand", 5, "JCA_optic_HPCS_sand", 5];
+private _eliteSniperOptics = ["JCA_optic_MRPS_sand", 10, "JCA_optic_HPPO_sand", 5, "JCA_optic_HPCS_sand", 5];
 _eliteLoadoutData set ["sniperRifles", [
     ["JCA_arifle_SR25_black_F", "", "", _eliteSniperOptics, ["JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_SMAG"], [], "JCA_bipod_04_sand"], 5,
     ["JCA_arifle_SR25_sand_F", "", "", _eliteSniperOptics, ["JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_SMAG"], [], "JCA_bipod_04_sand"], 3.5,
@@ -486,9 +486,9 @@ _militaryLoadoutData set ["backpacks", ["E22_B_Kitbag_desert", 4, "E22_B_CombatP
 _militaryLoadoutData set ["helmets", ["E22_H_HelmetHBK_desert_F", 5, "E22_H_HelmetHBK_desert_headset_F", 5, "E22_H_Cap_desert_F", 3, "E22_H_Booniehat_desert_F", 1, "E22_H_Watchcap_black_hs_F", 2]];
 _militaryLoadoutData set ["binoculars", ["Rangefinder"]];
 
-_militaryRifleOptics = ["JCA_optic_ACOG_sand", 4, "JCA_optic_IHO_sand_magnifier", 2, "JCA_optic_MROS_sand_magnifier", 2, "", 4];
-_militarySlRifleOptics = ["JCA_optic_ACOG_sand", 5.5, "JCA_optic_AHO_sand", 3.5, "JCA_optic_ACOG_sand", 4.5, "", 2];
-_militaryAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2, "", 4];
+private _militaryRifleOptics = ["JCA_optic_ACOG_sand", 4, "JCA_optic_IHO_sand_magnifier", 2, "JCA_optic_MROS_sand_magnifier", 2, "", 4];
+private _militarySlRifleOptics = ["JCA_optic_ACOG_sand", 5.5, "JCA_optic_AHO_sand", 3.5, "JCA_optic_ACOG_sand", 4.5, "", 2];
+private _militaryAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2, "", 4];
 
 _militaryLoadoutData set ["slRifles", [
     ["JCA_arifle_M4A4_AFG_black_F", "", _militaryAttachments, _militarySlRifleOptics, ["JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_PMAG"], [], ""], 6,
@@ -519,7 +519,7 @@ _militaryLoadoutData set ["grenadeLaunchers", [
     ["JCA_arifle_M4A4_GL_sand_F", "", _militaryAttachments, _militaryRifleOptics, ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag"], ["1Rnd_HE_Grenade_shell", "UGL_FlareGreen_F", "1Rnd_SmokeGreen_Grenade_shell", "UGL_FlareGreen_Illumination_F"], ""], 1.5
 ]];
 
-_militarySMGOptics = ["JCA_optic_AHO_sand", 4, "JCA_optic_IHO_sand", 4, "JCA_optic_ARO_sand", 6];
+private _militarySMGOptics = ["JCA_optic_AHO_sand", 4, "JCA_optic_IHO_sand", 4, "JCA_optic_ARO_sand", 6];
 _militaryLoadoutData set ["SMGs", [
     ["JCA_smg_MP5_FL_black_F", "", _militaryAttachments, _militarySMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 3,
     ["JCA_smg_MP5_FL_sand_F", "", _militaryAttachments, _militarySMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 1.5,
@@ -535,12 +535,12 @@ _militaryLoadoutData set ["SMGs", [
     ["JCA_smg_UMP_VFG_sand_F", "", _militaryAttachments, _militarySMGOptics, ["JCA_25Rnd_45ACP_UMP_Mag"], [], ""], 1.5
 ]];
 
-_militaryMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
+private _militaryMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
 _militaryLoadoutData set ["machineGuns", [
     ["E22_LMG_04_black_F", "", _militaryAttachments, _militaryMGOptics, ["E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_Red_F"], [], "JCA_bipod_04_sand"], 10
 ]];
 
-_militaryMarksmanOptics = ["JCA_optic_AICO_sand", 10, "JCA_optic_CRBS_sand", 5];
+private _militaryMarksmanOptics = ["JCA_optic_AICO_sand", 10, "JCA_optic_CRBS_sand", 5];
 _militaryLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR10_VFG_black_F", "", "", _militaryMarksmanOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 5,
     ["JCA_arifle_SR10_VFG_sand_F", "", "", _militaryMarksmanOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 3.5,
@@ -548,7 +548,7 @@ _militaryLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR25_sand_F", "", "", _militaryMarksmanOptics, ["JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_PMAG","JCA_20Rnd_762x51_SMAG"], [], "JCA_bipod_04_sand"], 1.5
 ]];
 
-_militarySniperOptics = ["JCA_optic_MRPS_sand", 10, "JCA_optic_HPPO_sand", 5, "JCA_optic_HPCS_sand", 5];
+private _militarySniperOptics = ["JCA_optic_MRPS_sand", 10, "JCA_optic_HPPO_sand", 5, "JCA_optic_HPCS_sand", 5];
 _militaryLoadoutData set ["sniperRifles", [
     ["JCA_arifle_SR10_VFG_black_F", "", "", _militarySniperOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 5,
     ["JCA_arifle_SR10_VFG_sand_F", "", "", _militarySniperOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 3.5,
@@ -567,8 +567,8 @@ _policeLoadoutData set ["uniforms", ["E22_U_CombatUniform_01_navy_shortsleeve_gl
 _policeLoadoutData set ["vests", ["JCA_V_CarrierRigKBT_01_compact_black_F", 4, "JCA_V_CarrierRigKBT_01_light_black_F", 2]];
 _policeLoadoutData set ["helmets", ["E22_H_Beret_01_JTF_blue_F", 10, "E22_H_Cap_navy_F", 10, "JCA_H_Beret_01_headset_black_F", 10]];
 
-_policeSMGOptics = ["JCA_optic_ARO_black", 3, "", 4];
-_policeAttachments = ["JCA_acc_flashlight_MP5_black", 6, "", 4];
+private _policeSMGOptics = ["JCA_optic_ARO_black", 3, "", 4];
+private _policeAttachments = ["JCA_acc_flashlight_MP5_black", 6, "", 4];
 _policeLoadoutData set ["SMGs", [
     ["JCA_smg_MP5_FL_black_F", "", _policeAttachments, _policeSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 3,
     ["JCA_smg_MP5_AFG_black_F", "", _policeAttachments, _policeSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 2,
@@ -590,9 +590,9 @@ _militiaLoadoutData set ["Hvests", ["JCA_V_CarrierRigKBT_01_command_sand_F", 10]
 _militiaLoadoutData set ["backpacks", ["E22_B_Kitbag_desert", 4, "E22_B_CombatPack_desert", 4, "B_TacticalPack_blk", 2]];
 _militiaLoadoutData set ["helmets", ["E22_H_Cap_desert_F", 5, "E22_H_Booniehat_desert_F", 4, "E22_H_Watchcap_black_hs_F", 3, "E22_H_HelmetHBK_desert_F", 2]];
 
-_militiaRifleOptics = ["JCA_optic_ACOG_sand", 2, "JCA_optic_IHO_sand_magnifier", 2, "JCA_optic_MROS_sand_magnifier", 2, "", 8];
-_militiaSlRifleOptics = ["optic_ACO_grn", 3.5, "JCA_optic_ACOG_sand", 4.5, "", 2];
-_militiaAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2, "", 6];
+private _militiaRifleOptics = ["JCA_optic_ACOG_sand", 2, "JCA_optic_IHO_sand_magnifier", 2, "JCA_optic_MROS_sand_magnifier", 2, "", 8];
+private _militiaSlRifleOptics = ["optic_ACO_grn", 3.5, "JCA_optic_ACOG_sand", 4.5, "", 2];
+private _militiaAttachments = ["JCA_acc_DualMount_sand_Pointer", 4, "JCA_acc_LaserModule_sand_Pointer", 4, "JCA_acc_flashlight_tactical_sand", 2, "", 6];
 
 _militiaLoadoutData set ["slRifles", [
     ["JCA_arifle_M4A4_AFG_black_F", "", _militiaAttachments, _militiaSlRifleOptics, ["JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_PMAG"], [], ""], 6,
@@ -619,7 +619,7 @@ _militiaLoadoutData set ["grenadeLaunchers", [
     ["JCA_arifle_M4A1_GL_sand_F", "", _militiaAttachments, _militiaRifleOptics, ["JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_EMAG", "JCA_30Rnd_556x45_PMAG"], ["UGL_FlareWhite_F", "UGL_FlareWhite_F", "1Rnd_SmokeRed_Grenade_shell", "1Rnd_SmokeGreen_Grenade_shell", "1Rnd_SmokeBlue_Grenade_shell"], ""], 2
 ]];
 
-_militiaSMGOptics = ["JCA_optic_ARO_sand", 3, "JCA_optic_CRO_sand", 3, "", 7];
+private _militiaSMGOptics = ["JCA_optic_ARO_sand", 3, "JCA_optic_CRO_sand", 3, "", 7];
 _militiaLoadoutData set ["SMGs", [
     ["JCA_smg_MP5_FL_black_F", "", _militiaAttachments, _militiaSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 3,
     ["JCA_smg_MP5_FL_sand_F", "", _militiaAttachments, _militiaSMGOptics, ["JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag", "JCA_30Rnd_9x19_MP5_Mag"], [], ""], 1,
@@ -635,17 +635,17 @@ _militiaLoadoutData set ["SMGs", [
     ["JCA_smg_UMP_VFG_sand_F", "", _militiaAttachments, _militiaSMGOptics, ["JCA_25Rnd_45ACP_UMP_Mag"], [], ""], 0.5
 ]];
 
-_militiaMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
+private _militiaMGOptics = ["JCA_optic_ROS_black", 3.5, "", 8.5];
 _militiaLoadoutData set ["machineGuns", [
     ["E22_LMG_04_black_F", "", _militiaAttachments, _militiaMGOptics, ["E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_F", "E22_120Rnd_M30JLSW_Box_Red_F"], [], "JCA_bipod_04_sand"], 10
 ]];
 
-_militiaMarksmanOptics = ["JCA_optic_AICO_sand", 3, "JCA_optic_ACOG_sand", 3, "JCA_optic_CRBS_sand", 6];
+private _militiaMarksmanOptics = ["JCA_optic_AICO_sand", 3, "JCA_optic_ACOG_sand", 3, "JCA_optic_CRBS_sand", 6];
 _militiaLoadoutData set ["marksmanRifles", [
     ["JCA_arifle_SR10_AFG_sand_F", "", _militiaAttachments, _militiaMarksmanOptics, ["10Rnd_Mk14_762x51_Mag","10Rnd_Mk14_762x51_Mag","10Rnd_Mk14_762x51_Mag"], [], "bipod_03_F_blk"], 10
 ]];
 
-_militiaSniperOptics = ["JCA_optic_MRPS_sand", 10];
+private _militiaSniperOptics = ["JCA_optic_MRPS_sand", 10];
 _militiaLoadoutData set ["sniperRifles", [
     ["JCA_arifle_SR10_VFG_black_F", "", "", _militiaSniperOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 10,
     ["JCA_arifle_SR10_VFG_sand_F", "", "", _militiaSniperOptics, ["JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_SMAG","JCA_20Rnd_762x51_PMAG"], [], "JCA_bipod_04_sand"], 5

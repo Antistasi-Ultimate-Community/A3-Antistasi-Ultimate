@@ -9,7 +9,6 @@ Return value:
     <BOOL> false if no valid attack was found
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side"];
 

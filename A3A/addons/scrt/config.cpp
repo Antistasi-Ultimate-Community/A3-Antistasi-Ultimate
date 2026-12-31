@@ -18,11 +18,4 @@ class CfgPatches {
 #include "UILayouts\commanderMenu.hpp"
 #include "UILayouts\rebelMenu.hpp"
 #include "UILayouts\menu.hpp"
-
-#if __A3_DEBUG__
-    class A3A {
-        #include "CfgFunctions.hpp"
-    };
-#else
-    #include "CfgFunctions.hpp"
-#endif
+#include "CfgFunctions.hpp"

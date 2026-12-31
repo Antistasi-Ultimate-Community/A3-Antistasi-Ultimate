@@ -15,7 +15,6 @@ Arguments:
 
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_supportName", "_side", "_sleepTime", "_targetPos", "_airport", "_resPool", "_planeType", "_bombType", "_reveal"];
 
@@ -104,6 +103,6 @@ if (time >_timeOut) then {
     [_plane] spawn A3A_fnc_vehDespawner;
 } else {
     Info_1("Cleaning up %1",_supportName);
-    { deleteVehicle _x } forEach units _group;
+    deleteVehicle units _group;
     deleteVehicle _plane;
 };

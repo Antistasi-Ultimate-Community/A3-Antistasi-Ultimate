@@ -7,12 +7,12 @@ private _textX = "";
 
 for "_i" from 0 to (count hcArray) - 1 do {
 	_textX = format ["%1HC %2 AI<br/><br/>",_textX, _i];
-	_west = 0;
-	_east = 0;
-	_indep = 0;
-	_civ = 0;
-	_total = 0;
-	_client = hcArray select _i;
+	private _west = 0;
+	private _east = 0;
+	private _indep = 0;
+	private _civ = 0;
+	private _total = 0;
+	private _client = hcArray select _i;
 	{
 	if (owner _x == _client) then
 		{

@@ -5,9 +5,8 @@ params [["_unit", player]];
 Info("IMS Stealth Kill EH Added");
 
 _unit setVariable ["IMS_EventHandler_StealthKill",{
-    _unit = _this select 0;
-    _victim = _this select 1;
-    _weapon = _this select 2;
+    params["_unit", "_victim", "_weapon"];
+
     if (captive _unit) then 
     {
         private _units = [];

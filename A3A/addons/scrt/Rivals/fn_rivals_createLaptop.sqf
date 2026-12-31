@@ -1,4 +1,3 @@
-#pragma hemtt ignore_variables ["_thisScript"]
 params ["_unit"]; 
 
 private _position = [(position _unit), 1, (random 360)] call SCRT_fnc_misc_extendPosition;
@@ -11,7 +10,7 @@ private _laptop = [
 ] call SCRT_fnc_misc_createBelonging;
 [_laptop, "Intel_Rivals_Laptop"] remoteExec ["A3A_fnc_flagaction", [teamPlayer,civilian], _laptop];
 
-_nul = _laptop spawn {
+_laptop spawn {
 	while {alive _this} do {
 		sleep 60;
 	
@@ -20,8 +19,6 @@ _nul = _laptop spawn {
 			deleteVehicle _this;
 		};
 	};
-
-	terminate _thisScript;
 };
 
 _laptop

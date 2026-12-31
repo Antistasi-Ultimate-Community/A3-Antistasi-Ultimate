@@ -11,7 +11,6 @@ Arguments:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug_1("CASApproach called with %1",_this);
 

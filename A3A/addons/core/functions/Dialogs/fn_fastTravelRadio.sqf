@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Trace_1(QFUNCMAIN(fastTravelRadio),_this);
 #define HIDEMAP() (if (visibleMap) then {openMap false})
@@ -60,7 +59,18 @@ if (!isNil "A3A_FFPun_Jailed" && {(getPlayerUID player) in A3A_FFPun_Jailed}) ex
 private _units = units _groupX;
 
 if (_units findIf {
-	!isNull objectParent _x and ((!isPlayer (driver vehicle _x) && isNull (driver vehicle _x)) or !canMove vehicle _x or vehicle _x isKindOf "Boat")
+	private _vehicle = objectParent _x;
+	private _driver = driver _vehicle;
+
+	(!isNull _vehicle) && {
+		_vehicle isKindOf "Boat" || !canMove _vehicle || {
+			if !(_vehicle isKindOf "StaticWeapon") then[{
+				!isPlayer _driver && isNull _driver
+			}, {
+				isNull objectParent leader _groupX || { objectParent leader _groupX isNotEqualTo attachedTo _vehicle }
+			}]
+		}
+	}
 } != -1) exitWith {
 	[localize "STR_A3A_Dialogs_fast_travel_header", localize "STR_A3A_Dialogs_fast_travel_no_multiple"] call SCRT_fnc_misc_deniedHint;
 };
@@ -182,12 +192,6 @@ if (!_esHC) then {
 		sleep 1;
 		_timePassed = _timePassed + 1;
 	};
-};
-private _exit = false;
-if (limitedFT == 1 or limitedFT == 2) then {
-	_vehicles = [];
-	{if (!isNull objectParent _x) then {_vehicles pushBackUnique (vehicle _x)}} forEach units _groupX;
-	{if ((vehicle _x) in _vehicles) exitWith {_checkForPlayer = true}} forEach (call A3A_fnc_playableUnits);
 };
 
 if (_checkForPlayer and !_isValidTargetLocation) exitWith {

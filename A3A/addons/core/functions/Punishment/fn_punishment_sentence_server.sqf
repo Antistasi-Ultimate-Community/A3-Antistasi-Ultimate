@@ -28,7 +28,6 @@ License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Comm
 */
 params ["_UID","_timeTotal"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 _timeTotal = 5*(floor (_timeTotal/5)); // Rounds up so the loop lines up.
 private _sentenceEndTime = (floor serverTime) + _timeTotal;
@@ -71,7 +70,7 @@ private _detainee = _varspace getVariable ["player",objNull];
 
     };
     if (_disconnected) then {
-        _playerStats = format["Player: %1 [%2], _timeTotal: %3", _name, _UID, str _timeTotal];
+        private _playerStats = format["Player: %1 [%2], _timeTotal: %3", _name, _UID, str _timeTotal];
         Info_1("DISCONNECTED/DIED WHILE PUNISHED | %1",_playerStats);
         systemChat format[localize "STR_antistasi_schat_disconnect_ff", _name];
         [_UID,"remove"] call A3A_fnc_punishment_oceanGulag;

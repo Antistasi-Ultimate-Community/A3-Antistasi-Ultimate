@@ -12,7 +12,6 @@
     [] call A3U_fnc_grabBlackMarketVehicles;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _blackMarketStock = createHashMap;
 private _blackMarketConds = createHashMap;

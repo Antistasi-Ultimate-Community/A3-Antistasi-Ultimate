@@ -19,7 +19,6 @@ Example:
 */
 
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 #define GATE 100
 

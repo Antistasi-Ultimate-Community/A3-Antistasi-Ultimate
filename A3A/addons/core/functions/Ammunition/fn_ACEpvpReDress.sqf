@@ -1,6 +1,6 @@
 //Function is not Obsolete yet due to Modsets without Loadouts
 {
-_item = _x select 0;
+private _item = _x select 0;
 for "_i" from 1 to (_x select 1) do
 	{
 	player addItemToVest _item
@@ -14,7 +14,7 @@ if (A3A_hasACEMedical) then
 	if !([player] call A3A_fnc_isMedic) then
 		{
 		{
-		_item = _x select 0;
+		private _item = _x select 0;
 		for "_i" from 1 to (_x select 1) do
 			{
 			player addItemToUniform _item
@@ -24,7 +24,7 @@ if (A3A_hasACEMedical) then
 	else
 		{
 		{
-		_item = _x select 0;
+		private _item = _x select 0;
 		for "_i" from 1 to (_x select 1) do
 			{
 			player addItemToBackpack _item

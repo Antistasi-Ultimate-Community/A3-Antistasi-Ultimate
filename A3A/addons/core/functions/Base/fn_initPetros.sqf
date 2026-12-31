@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 
-FIX_LINE_NUMBERS()
 Info("initPetros started");
 scriptName "fn_initPetros";
 
@@ -83,12 +82,7 @@ petros addEventHandler
 [
     "HandleDamage",
     {
-    _part = _this select 1;
-    _damage = _this select 2;
-    _injurer = _this select 3;
-
-    _victim = _this select 0;
-    _instigator = _this select 6;
+    params ["_victim", "_part", "_damage", "_injurer", "", "", "_instigator"];
     if (isPlayer _injurer) then
     {
         _damage = (_this select 0) getHitPointDamage (_this select 7);
@@ -106,7 +100,7 @@ petros addEventHandler
                 }
                 else
                 {
-                    _overall = (petros getVariable ["overallDamage",0]) + (_damage - 1);
+                    private _overall = (petros getVariable ["overallDamage",0]) + (_damage - 1);
                     if (_overall > 1) then
                     {
                         petros removeAllEventHandlers "HandleDamage";
@@ -128,12 +122,13 @@ petros addMPEventHandler ["MPKilled",
     removeAllActions petros;
     if (!isServer) exitWith {};
 
-    _killer = _this select 1;
+    params["","_killer"];
+
     if ((side _killer == Invaders) or (side _killer == Occupants) and !(isPlayer _killer) and !(isNull _killer)) then
     {
         garrison setVariable ["Synd_HQ", [], true];
-        _hr = server getVariable "hr";
-        _res = server getVariable "resourcesFIA";
+        private _hr = server getVariable ["hr", 0];
+        private _res = server getVariable ["resourcesFIA", 0];
         [-1*(round(_hr*0.9)), -1*(round(_res*0.9))] spawn A3A_fnc_resourcesFIA;
         [] spawn A3A_fnc_petrosDeathMonitor;
     }

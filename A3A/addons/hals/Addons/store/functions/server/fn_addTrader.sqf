@@ -35,7 +35,6 @@ try {
 	{
 		if (!isClass (configFile >> "cfgHALsAddons" >> "cfgHALsStore" >> "stores" >> _x)) then {
 			throw ["Invalid Trader type", __LINE__];
-			Error_2("Broken Entry: %1. Full Entry: %2",_x,_traderType);
 		};
 	} forEach _traderType;
 
@@ -61,11 +60,11 @@ try {
 
 	{
 		private _category = _x;
-		_configCategory = configFile >> "cfgHALsAddons" >> "cfgHALsStore" >> "categories" >> _category;
-		_items = "true" configClasses (_configCategory) apply {configName _x};
+		private _configCategory = configFile >> "cfgHALsAddons" >> "cfgHALsStore" >> "categories" >> _category;
+		private _items = "true" configClasses (_configCategory) apply {configName _x};
 
-		_duplicateClass = {_classes find _x > -1} count _items > 0;
-		_duplicateItem = (count (_items arrayIntersect _items) isNotEqualTo count _items);
+		private _duplicateClass = _items findIf {_classes find _x > -1} != -1;
+		private _duplicateItem = (count (_items arrayIntersect _items) isNotEqualTo count _items);
 		// if (_duplicateClass || _duplicateItem) then {
 			// throw [format ["Duplicate items [category: %1, type: %2]", toUpper _x, toUpper (_traderType select 0)], __LINE__];
 		// };

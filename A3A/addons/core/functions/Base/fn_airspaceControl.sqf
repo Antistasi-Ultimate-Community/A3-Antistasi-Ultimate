@@ -4,7 +4,6 @@
 
 params ["_vehicle"];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 /*  Handles the airspace control of any player aircraft, breaking undercover and calling support
 
     Execution on: Any

@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (isRemoteExecuted and remoteExecutedOwner != owner A3A_setupPlayer) exitWith {
     Error_1("Wrong player (%1) attempted to start game, ignoring",remoteExecutedOwner);

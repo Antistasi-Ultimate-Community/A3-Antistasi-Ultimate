@@ -82,7 +82,7 @@
 //       Loadouts       //
 //////////////////////////
 
-_uniforms = [
+private _uniforms = [
         "gm_ge_ff_uniform_man_80_orn",
         "gm_gc_civ_uniform_pilot_80_blk",
         "gm_gc_civ_uniform_man_03_80_blu",
@@ -90,11 +90,11 @@ _uniforms = [
         "gm_gc_civ_uniform_man_03_80_gry"
     ];
 
-_postUni = ["gm_ge_dbp_uniform_suit_80_blu"];
+private _postUni = ["gm_ge_dbp_uniform_suit_80_blu"];
 
-_wokerUni = [ "gm_gc_civ_uniform_man_04_80_blu", "gm_gc_civ_uniform_man_04_80_gry"];
+private _wokerUni = [ "gm_gc_civ_uniform_man_04_80_blu", "gm_gc_civ_uniform_man_04_80_gry"];
 
-_civHats = ["gm_ge_headgear_winterhat_80_oli", "gm_ge_headgear_hat_beanie_blk"];
+private _civHats = ["gm_ge_headgear_winterhat_80_oli", "gm_ge_headgear_hat_beanie_blk"];
 
 private _vipUniforms = [
     "gm_gc_army_uniform_dress_80_gry",

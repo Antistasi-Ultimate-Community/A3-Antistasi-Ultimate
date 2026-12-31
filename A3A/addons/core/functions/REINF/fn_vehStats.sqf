@@ -32,13 +32,13 @@ if (_this select 0 == "mount") exitWith {
 		_groupX = _x;
 		_veh = objNull;
 		{
-			_owner = _x getVariable "owner";
+			private _owner = _x getVariable "owner";
 			if (!isNil "_owner") then {if (_owner == _groupX) exitWith {_veh = _x}};
 		} forEach vehicles;
 
 		if !(isNull _veh) then {
-			_transporte = true;
-			if (count allTurrets [_veh, false] > 0) then {_transporte = false};
+			private _transporte = true;
+			if (allTurrets [_veh,false] isNotEqualTo []) then {_transporte = false};
 			if (_transporte) then {
 				if (leader _groupX in _veh) then {
 					_textX = format [localize "STR_A3A_reinf_vehStat_dismounting_1",groupId _groupX,_textX];
@@ -79,19 +79,19 @@ if ({_x call A3A_fnc_typeOfSoldier == "ATMan"} count _unitsX > 0) then {_textX =
 if ({_x call A3A_fnc_typeOfSoldier == "AAMan"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_at",_textX]};
 if (!(isNull(_groupX getVariable ["mortarsX",objNull])) or ({_x call A3A_fnc_typeOfSoldier == "StaticMortar"} count _unitsX > 0)) then
 	{
-	if ({vehicle _x isKindOf "StaticWeapon"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_mortar",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_mortar",_textX]};
+	if (_unitsX findIf {vehicle _x isKindOf "StaticWeapon"} != -1) then {_textX = format [localize "STR_A3A_reinf_vehStat_mortar",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_mortar",_textX]};
 	}
 else
 	{
 	if ({_x call A3A_fnc_typeOfSoldier == "StaticGunner"} count _unitsX > 0) then
 		{
-		if ({vehicle _x isKindOf "StaticWeapon"} count _unitsX > 0) then {_textX = format [localize "STR_A3A_reinf_vehStat_static",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_static",_textX]};
+		if (_unitsX findIf {vehicle _x isKindOf "StaticWeapon"} != -1) then {_textX = format [localize "STR_A3A_reinf_vehStat_static",_textX]} else {_textX = format [localize "STR_A3A_reinf_vehStat_no_static",_textX]};
 		};
 	};
 
 _veh = objNull;
 {
-_owner = _x getVariable "owner";
+private _owner = _x getVariable "owner";
 if (!isNil "_owner") then {if (_owner == _groupX) exitWith {_veh = _x}};
 } forEach vehicles;
 if (isNull _veh) then
@@ -110,7 +110,7 @@ if !(isNull _veh) then
 	else
 		{
 		if (!canMove _veh) then {_textX = format ["%1DISABLED<br/>",_textX]};
-		if (count allTurrets [_veh, false] > 0) then
+		if (allTurrets [_veh,false] isNotEqualTo []) then
 			{
 			if (!canFire _veh) then {_textX = format [localize "STR_A3A_reinf_vehStat_current_gun_disabled",_textX]};
 			if (someAmmo _veh) then {_textX = format [localize "STR_A3A_reinf_vehStat_ammo",_textX]};

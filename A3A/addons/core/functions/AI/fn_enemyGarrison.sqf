@@ -10,7 +10,6 @@ Parameters:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #pragma hemtt ignore_variables ["_thisScript"]
 
 params ["_group", "_marker"];
@@ -80,5 +79,5 @@ if (leader _group getVariable ["A3A_resPool", "legacy"] == "legacy") then {
     _group deleteGroupWhenEmpty true; 
     _group setVariable ["A3A_despawnerHandle", _thisScript];
     while {spawner getVariable _marker != 2} do { sleep 10 };
-    { deleteVehicle _x } forEach units _group;
+    deleteVehicle units _group;
 };

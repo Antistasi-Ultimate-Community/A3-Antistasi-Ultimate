@@ -16,7 +16,6 @@ params ["_mortar", "_crewGroup", "_supportName", "_sleepTime"];
 */
 
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 Info_1("Sleep time: %1",str _sleepTime);
 
@@ -53,7 +52,7 @@ _mortar setVariable ["Callsign", _supportName, true];
 Info_1("Number of rounds: %1",str _numberOfRounds);
 
 //A function to repeatedly fire onto a target without loops by using an EH
-_fn_executeMortarFire =
+private _fn_executeMortarFire =
 {
     params ["_mortar"];
 
@@ -104,15 +103,14 @@ if (count _targetList > 0) then {
 	private _target = _targetList select 0;
 	private _targetParams = _target select 0;
 	private _targetPos = _targetParams select 0;
-	{ 
-		[
-			"RivalsActivityDetected", 
-			[
-				format [localize "STR_rivals_activity_header",  A3A_faction_riv get "name"], 
-				format [localize "STR_rivals_activity_roving_mortar_description", A3A_faction_riv get "name"]
-			]
-		] remoteExec ["BIS_fnc_showNotification", _x];
-	} forEach ((call BIS_fnc_listPlayers) select {side _x in [teamPlayer, civilian] && {(position _x) distance _targetPos < 100}});
+    private _targets = (call BIS_fnc_listPlayers) select {side _x in [teamPlayer, civilian] && {(position _x) distance _targetPos < 100}};
+    [
+        "RivalsActivityDetected", 
+        [
+            format[localize "STR_rivals_activity_header", A3A_faction_riv get "name"], 
+            format[localize "STR_rivals_activity_roving_mortar_description", A3A_faction_riv get "name"]
+        ]
+    ] remoteExec["BIS_fnc_showNotification", _targets];
 };
 
 _mortar setVariable ["CurrentlyFiring", false, true];
@@ -173,9 +171,8 @@ while {_timeAlive > 0} do
     //Mortar somehow destroyed
     if
     (
-        !(alive _mortar) ||
-        {({alive _x} count (units _crewGroup)) == 0 ||
-        {_mortar getVariable ["Stolen", false]}}
+        !alive _mortar || _mortar getVariable ["Stolen", false] ||
+        { units _crewGroup findIf { alive _x } == -1 }
     ) exitWith
     {
         ["TaskSucceeded", ["", format [localize "STR_notifiers_roving_mortar_crew_killed", A3A_faction_riv get "name"]]] remoteExec ["BIS_fnc_showNotification", teamPlayer];
@@ -202,7 +199,7 @@ _crewGroup setBehaviour "SAFE";
 
 _mortar setVariable ['isFireMissionEnded', true];
 
-if({alive _x} count (units _crewGroup) != 0) then
+if((units _crewGroup) findIf {alive _x} != -1) then
 {
     //Crew left, activating despawner
     [_crewGroup] spawn A3A_fnc_groupDespawner;

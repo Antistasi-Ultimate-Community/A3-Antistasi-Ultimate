@@ -6,13 +6,13 @@ private _e = [_id] call ABZ_fnc_vendorEntry;
 if (_e isEqualTo []) exitWith {};
 
 private _n = (_e select 8) + 1;
-private _every = round (missionNamespace getVariable ["ABZ_relocateEvery", 3]);
+private _every = round (missionNamespace getVariable [QGVAR(relocateEvery), 3]);
 // (not while a smuggling run is headed his way - he waits for the crate)
 if (_every > 0 && {(_n mod _every) == 0} && {(ABZ_runs findIf { (_x select 4) == _id }) < 0}) exitWith { [_id] call ABZ_fnc_vendorRelocate };
 
 private _oldStock = _e select 6;
 _e set [6, [_e] call ABZ_fnc_rollStock];
-_e set [7, time + 60 * (missionNamespace getVariable ["ABZ_rotationMinutes", 90])];
+_e set [7, time + 60 * (missionNamespace getVariable [QGVAR(rotationMinutes), 90])];
 _e set [8, _n];
 [_e] call ABZ_fnc_entryPad;
 _e set [12, [_e, _oldStock] call ABZ_fnc_rollJob];	// never a job for what was on the table a moment ago
@@ -29,5 +29,5 @@ if (missionNamespace getVariable ["ABZ_announce", true]) then {
 	};
 	["ABZ_chat", [format [localize "STR_A3U_Bazaar_Chat_FreshStock", _e select 5, _e select 1, _jobTxt]]] call CBA_fnc_globalEvent;
 };
-Info_4("[ABZ] Trader %1 (#%2) restocked at %3 (%4 slots)",_e select 5,_id,_e select 1,count (_e select 6));
+Info_4("Trader %1 (#%2) restocked at %3 (%4 slots)",_e select 5,_id,_e select 1,count (_e select 6));
 call ABZ_fnc_queueSave;

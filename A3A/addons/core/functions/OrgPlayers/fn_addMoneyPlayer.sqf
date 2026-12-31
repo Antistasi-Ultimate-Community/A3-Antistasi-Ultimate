@@ -10,7 +10,7 @@ _player setVariable ["moneyX",_storedMoney, true];
 
 if (_moneyToAdd > 1) then {
 	if (!_isSilent) then {
-		_textX = format [
+		private _textX = format [
 			"<br/><br/><br/><br/><br/><br/>%1 <t color='#00FF00'>+%2%3</t>", 
 			(localize "STR_antistasi_actions_common_notifications_money_found_title"), 
 			_moneyToAdd,

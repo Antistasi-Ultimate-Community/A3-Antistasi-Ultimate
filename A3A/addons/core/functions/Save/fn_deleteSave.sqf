@@ -1,6 +1,5 @@
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_serverID", "_campaignID", "_worldname", ["_gametype", "Greenfor"]];
 
@@ -61,7 +60,7 @@ if (!isNil "_saveDataHM") then {
 
 // Remove this campaign from the save list, if present
 private _saveList = [_namespace getVariable "antistasiUltimate2SavedGames"] param [0, [], [[]]];
-_saveIndex = _saveList findIf { _x#0 == _campaignID };
+private _saveIndex = _saveList findIf { _x#0 == _campaignID };
 _saveList deleteAt _saveIndex;
 _namespace setVariable ["antistasiUltimate2SavedGames", _saveList];
 

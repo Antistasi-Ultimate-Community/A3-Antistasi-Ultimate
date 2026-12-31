@@ -1,3 +1,4 @@
+#pragma hemtt ignore_variables ["_primaryPrimaryMags","_primarySecondaryMags","_handgunPrimaryMags","_handgunSecondaryMags","_launcherPrimaryMags","_launcherSecondaryMags"]
 /*
     File: fn_loadout_build.sqf
     Author: Spoffy
@@ -19,7 +20,6 @@
         [parameter] call vn_fnc_myFunction
 */
 #include "..\..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_template", "_loadoutDataForTemplate"];
 
@@ -262,7 +262,7 @@ private _fnc_addItem = {
 
 	if (_data isEqualTo []) exitWith {};
 
-	private _item =	selectRandom _data;
+	private _item = [_data] call _fnc_parseItemArray;
 	if (_item isEqualType []) then {
 		_item set [1, _amount];
 		_itemSets pushBack [_item];

@@ -1,5 +1,6 @@
 // SERVER: will this trader deal with this player right now?
 // Returns "" when yes, otherwise the reason to show the player.
+#include "..\script_component.hpp"
 if (!isServer) exitWith { "Server only." };
 params [["_player", objNull, [objNull]], ["_e", [], [[]]]];
 
@@ -18,7 +19,7 @@ private _why = [_player, _e select 11] call ABZ_fnc_undercoverOk;
 if (_why != "") exitWith { _why };
 
 // enemies close to the stall, or further out but watching you
-private _r = missionNamespace getVariable ["ABZ_enemyRadius", 60];
+private _r = missionNamespace getVariable [QGVAR(enemyRadius), 60];
 private _eyes = [];
 if (_r > 0) then {
 	_eyes = ([_stall, _r] call ABZ_fnc_enemiesNear) select {

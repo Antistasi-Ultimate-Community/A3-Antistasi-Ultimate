@@ -60,7 +60,7 @@ class FSM
                          "" \n
                          "if (isNull _vehicle || count _route == 0) exitWith {};" \n
                          "" \n
-                         "private _destination = _route select (count _route - 1);" \n
+                         "private _destination = _route select -1;" \n
                          "private _accuracy = 50;" \n
                          "" \n
                          "private _splitCrew = [_vehicle] call A3A_fnc_splitVehicleCrewIntoOwnGroups;" \n

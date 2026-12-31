@@ -11,36 +11,7 @@
         index or -1 if not found
 */
 
-#define INITTYPES\
-		_types = [];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,["AssaultRifle","MachineGun","SniperRifle","Shotgun","Rifle","SubmachineGun"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,["Launcher","MissileLauncher","RocketLauncher"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_HANDGUN,["Handgun"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,["Uniform"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_VEST,["Vest"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_BACKPACK,["Backpack"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_HEADGEAR,["Headgear"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_GOGGLES,["Glasses"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_NVGS,["NVGoggles"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_BINOCULARS,["Binocular","LaserDesignator"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_MAP,["Map"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_GPS,["GPS","UAVTerminal"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_RADIO,["Radio"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_COMPASS,["Compass"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_WATCH,["Watch"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_FACE,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_VOICE,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_INSIGNIA,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,["AccessorySights"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,["AccessoryMuzzle"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,["AccessoryPointer"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD,["AccessoryBipod"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,[]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL,["Magazine"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW,["Throwable"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT,["Placeable"]];\
-		_types set [IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC,["MiscItem"]];
-
+		
 // weapon types
 #define TYPE_WEAPON_PRIMARY 1
 #define TYPE_WEAPON_HANDGUN 2
@@ -200,7 +171,34 @@ private _itemCategory = switch true do {
 
 if (_itemCategory == "Junk") exitWith {-1};
 
-INITTYPES
+private _types = [];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_PRIMARYWEAPON,["AssaultRifle","MachineGun","SniperRifle","Shotgun","Rifle","SubmachineGun"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_SECONDARYWEAPON,["Launcher","MissileLauncher","RocketLauncher"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_HANDGUN,["Handgun"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_UNIFORM,["Uniform"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_VEST,["Vest"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_BACKPACK,["Backpack"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_HEADGEAR,["Headgear"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_GOGGLES,["Glasses"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_NVGS,["NVGoggles"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_BINOCULARS,["Binocular","LaserDesignator"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_MAP,["Map"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_GPS,["GPS","UAVTerminal"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_RADIO,["Radio"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_COMPASS,["Compass"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_WATCH,["Watch"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_FACE,[]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_VOICE,[]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_INSIGNIA,[]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_ITEMOPTIC,["AccessorySights"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_ITEMMUZZLE,["AccessoryMuzzle"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_ITEMACC,["AccessoryPointer"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_ITEMBIPOD,["AccessoryBipod"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_CARGOMAG,[]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_CARGOMAGALL,["Magazine"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_CARGOTHROW,["Throwable"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_CARGOPUT,["Placeable"]];
+_types set[IDC_RSCDISPLAYARSENAL_TAB_CARGOMISC,["MiscItem"]];
 
 {
 	if (_itemCategory in _x) exitWith {_return = _foreachindex;};

@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 #include "placerDefines.hpp"
-FIX_LINE_NUMBERS()
 /* ----------------------------------------------------------------------------
 Function: A3A_fnc_initBuilderCollisionHelper
 

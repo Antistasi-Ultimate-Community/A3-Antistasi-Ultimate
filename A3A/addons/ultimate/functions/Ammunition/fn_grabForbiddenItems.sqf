@@ -12,7 +12,6 @@
     [] call A3U_fnc_grabForbiddenItems;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _forbiddenItems = [];
 private _inheritedForbiddenItems = [];

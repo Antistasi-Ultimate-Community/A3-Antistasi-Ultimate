@@ -26,7 +26,6 @@ Example:
 [] call A3A_fnc_moveHQ;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 private _possible = [] call A3A_fnc_canMoveHQ;
 if !(_possible#0) exitWith {};
 

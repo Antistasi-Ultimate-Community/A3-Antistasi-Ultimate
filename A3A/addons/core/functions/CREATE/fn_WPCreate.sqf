@@ -27,7 +27,6 @@ params
     ["_group", grpNull, [grpNull]]
 ];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 Debug_3("Creating waypoints for group %1 from %2 to %3",_group,_origin,_destination);
 

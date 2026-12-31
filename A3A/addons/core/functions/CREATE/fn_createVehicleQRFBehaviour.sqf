@@ -17,7 +17,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_vehicle", "_crewGroup", "_cargoGroup", "_posDestination", "_markerOrigin", "_landPosBlacklist", ["_isAirdrop", false], "_resPool"];
 
 _vehicle setVehicleRadar 0;
@@ -40,7 +39,7 @@ if (_vehicle isKindOf "Air" || _vehType in FactionGet(all,"vehiclesDropPod")) th
         if (_vtol && _isAirdrop) then {
             [_vehicle, _cargoGroup, _posDestination, _markerOrigin, _resPool] spawn SCRT_fnc_common_paradropVehicle;
         } else {
-            _landPos = [_posDestination, [200, 300] select (_vtol), [400, 600] select (_vtol), _minObjectDistance, 0, 0.12, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+            private _landPos = [_posDestination, [200, 300] select (_vtol), [400, 600] select (_vtol), _minObjectDistance, 0, 0.12, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
             private _posOrigin = getMarkerPos _markerOrigin;
             _posOrigin set [2, 50];
 
@@ -85,7 +84,7 @@ if (_vehicle isKindOf "Air" || _vehType in FactionGet(all,"vehiclesDropPod")) th
     };
     if (_vehType in FactionGet(all,"vehiclesHelisAttack") + FactionGet(all,"vehiclesHelisLightAttack")) exitWith 
     {   //Attack helicopter
-        _landPosAttackheli = [_posDestination, 400, 800, _minObjectDistance, 0, 0.12, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
+        private _landPosAttackheli = [_posDestination, 400, 800, _minObjectDistance, 0, 0.12, 0, [], [[0,0,0],[0,0,0]]] call BIS_fnc_findSafePos;
         private _posOrigin = getMarkerPos _markerOrigin;
         _posOrigin set [2, 50];
 

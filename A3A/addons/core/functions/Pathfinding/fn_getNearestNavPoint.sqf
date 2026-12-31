@@ -19,7 +19,6 @@ Example:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_pos"];
 if (_pos isEqualType "") exitWith { _this call A3A_fnc_getMarkerNavPoint };

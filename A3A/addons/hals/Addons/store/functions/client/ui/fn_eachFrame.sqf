@@ -36,11 +36,11 @@ addMissionEventHandler ["EachFrame", {
 	};
 
 	if (diag_tickTime > missionNamespace getVariable ["#HALs_store_nextUpdateTick", diag_tickTime]) then {
-		_containers = [uniform player, vest player, backpack player];
-		_oldContainers = missionNamespace getVariable ["#HALs_store_containers", []];
+		private _containers = [uniform player, vest player, backpack player];
+		private _oldContainers = missionNamespace getVariable ["#HALs_store_containers", []];
 		
-		_money = [player] call HALs_money_fnc_getFunds;
-		_oldMoney = missionNamespace getVariable ["#HALs_store_money", [player] call HALs_money_fnc_getFunds];
+		private _money = [player] call HALs_money_fnc_getFunds;
+		private _oldMoney = missionNamespace getVariable ["#HALs_store_money", [player] call HALs_money_fnc_getFunds];
 
 		if (_money != _oldMoney) then {
 			missionNamespace setVariable ["#HALs_store_money", _money];

@@ -4,7 +4,7 @@ _podX allowDamage false;
 _podX lock 2;
 _podX setVehicleLock "LOCKED";
 
-_landPos = _positionX getPos [_dist,random 360];
+private _landPos = _positionX getPos [_dist,random 360];
 
 _podX = typeOf _pod createVehicle position _x;
 _podX setPos [((_landpos select 0) + random 30),((_landpos select 1) - random 30), 3000];
@@ -17,8 +17,8 @@ _x moveInAny _podX;
 [_podX] call SCRT_fnc_effect_orbitalDropEffect;
 _podX setVelocity [0,0,-1];
 
-_bomb = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
-_bomb setPosWorld (position _podX); 
+private _bomb = "DemoCharge_Remote_Ammo_Scripted" createVehicle [0,0,0];
+_bomb setPosWorld getPosASL _podX; 
 _bomb setDamage 1;
 
 sleep 0.05;

@@ -5,7 +5,8 @@
 //   Gentle: Rare items from war tier 3, Exotic from 5; Rare crates from 4, Exotic crates from 6
 //   Strict: Rare items from war tier 4, Exotic from 7; Rare crates from 6, Exotic crates from 8
 // Outside Antistasi (no war tier) there is no gate.
-private _mode = missionNamespace getVariable ["ABZ_progression", 0];
+#include "..\script_component.hpp"
+private _mode = missionNamespace getVariable [QGVAR(progression), 0];
 if (!(_mode isEqualType 0) || {_mode <= 0} || {!(call ABZ_fnc_isAntistasi)}) exitWith { [3, 3] };
 private _t = missionNamespace getVariable ["tierWar", 1];
 if !(_t isEqualType 0) then { _t = 1 };

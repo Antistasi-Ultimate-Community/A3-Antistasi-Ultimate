@@ -1,6 +1,5 @@
 #include "Constants.inc"
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 Info("Police vs Invaders Event Init.");
 
@@ -67,7 +66,7 @@ private _fnc_spawnPoliceForces = {
         private _vehicleType = selectRandom _vehicleTypes;
         private _vehData = [_spawnPos, random 360, _vehicleType, _side] call A3A_fnc_spawnVehicle;
         private _vehicle = _vehData select 0;
-        _crewGroup = _vehData select 2;
+        private _crewGroup = _vehData select 2;
         [_vehicle, _side] call A3A_fnc_AIVEHinit;
         [_vehicle, ["BeaconsStart", 1]] remoteExecCall ["animate", 0, _vehicle];
         private _typeCargoGroup = [_vehicleType, Occupants] call A3A_fnc_cargoSeats;
@@ -123,7 +122,7 @@ private _fnc_spawnForces = {
         private _vehicleType = selectRandom _vehicleTypes;
         private _vehData = [_spawnPos, random 360, _vehicleType, Rivals] call A3A_fnc_RivalsSpawnVehicle;
         private _vehicle = _vehData select 0;
-        _crewGroup = _vehData select 2;
+        private _crewGroup = _vehData select 2;
         [_vehicle, Rivals] call A3A_fnc_AIVEHinit;
         private _group = [_spawnPos, Rivals, _unitGroupType, true] call A3A_fnc_RivalsSpawnGroup;
 

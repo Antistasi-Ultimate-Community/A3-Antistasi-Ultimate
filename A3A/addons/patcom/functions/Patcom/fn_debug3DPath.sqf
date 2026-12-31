@@ -19,7 +19,7 @@
             private _PathEH = _x addEventHandler ["PathCalculated", {
                 _this spawn A3A_fnc_debug3DPath;
             }];
-        } foreach (units _group);
+        } forEach (units _group);
 
     Notes:
         To use this you have to attach a PathCalculated eventHandler.

@@ -16,7 +16,6 @@ Return value:
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_target", ["_returnAll", false]];
 

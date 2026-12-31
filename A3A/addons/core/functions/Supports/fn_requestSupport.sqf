@@ -16,7 +16,6 @@ Examples:
     [Occupants, _enemyUnit, getposATL _injured, 4, 0.75] call A3A_fnc_requestSupport;
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_target", "_caller", "_precision", "_reveal"];        // might not be a unit, so we can't just use caller
 
@@ -35,7 +34,7 @@ call {
     private _hqDist = _target distance2D markerPos "Synd_HQ";
     private _bunker = markerPos "Synd_HQ" nearObjects ["Land_Bunker_01_tall_F", 50] isNotEqualTo [];
     private _maxSpot = (500 + random 1000) * ([0.5, 1] select _bunker);
-    _hqSpot = (1 + random 1) * linearConversion [0, _maxSpot, _hqDist, 1, 0, true]; 
+    private _hqSpot = (1 + random 1) * linearConversion [0, _maxSpot, _hqDist, 1, 0, true]; 
     if (_hqSpot <= 0) exitWith {};
 
     if (_side == Invaders) then {

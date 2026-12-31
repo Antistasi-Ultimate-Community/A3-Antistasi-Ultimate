@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_markerX", "_antennaDead"];
 
@@ -46,7 +45,7 @@ if (spawner getVariable _markerX != 2) then {
 	_veh allowDamage true;
 
 	for "_i" from 1 to 3 do {
-		_unit = [_groupX, FactionGet(occ,"unitCrew"), _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
+		private _unit = [_groupX, FactionGet(occ,"unitCrew"), _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
 		[_unit,""] call A3A_fnc_NATOinit;
 		sleep 2;
 	};

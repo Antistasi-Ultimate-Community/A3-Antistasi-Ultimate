@@ -9,8 +9,6 @@ params["_marker", "_isLarge"];
 *       Nothing
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
-#pragma hemtt ignore_variables ["_thisScript"]
 
 private _intelSize = ["medium", "large"] select (_isLarge);
 ServerDebug_2("Spawning %2 intel on marker %1",_marker,_intelSize);
@@ -180,16 +178,15 @@ private _ehId = _building addEventHandler ["Killed", {
 	_building removeEventHandler ["Killed",_thisEventHandler];
 }];
 
-_nil = [_marker, _desk, _intel, _building, _ehId] spawn {
+[_marker, _desk, _intel, _building, _ehId] spawn {
 	params ["_marker", "_desk", "_intel", "_building", "_ehId"];
 	waitUntil {sleep 10; (spawner getVariable _marker == 2)};
 	deleteVehicle _desk;
 	if(!isNil "_intel") then {
-		_bomb = _intel getVariable ["trapBomb", objNull];
+		private _bomb = _intel getVariable ["trapBomb", objNull];
 		deleteVehicle _bomb;
 		deleteVehicle _intel;
 	};
 
 	_building removeEventHandler ["Killed", _ehId];
-	terminate _thisScript;
 };

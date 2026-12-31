@@ -29,7 +29,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (isNil {areRivalsDiscovered}) exitWith {
 	private _message = localize "STR_A3U_Zeus_Misc_Dialog_NotAntistasiUltimate";
@@ -47,7 +46,7 @@ switch (_unitFaction) do {
 			private _faction = A3A_faction_reb;
 			_unit setUnitLoadout selectRandom (((_faction get "loadouts") get (format ["%1_%2", _unitPrefix, _unitType])) select 0);
 		};
-		[_unit, false] call A3A_fnc_fiaInit;
+		[_unit, false] spawn A3A_fnc_fiaInit;
 	};
 	case ("occ");
 	case ("inv");
@@ -59,7 +58,7 @@ switch (_unitFaction) do {
 		if (_unitFaction isEqualTo "civ") then {
 			[_unit] spawn A3A_fnc_civilianInitEH
 		} else {
-			[_unit, "", false] call A3A_fnc_NATOinit
+			[_unit, "", false] spawn A3A_fnc_NATOinit
 		};
 	};
 	default {

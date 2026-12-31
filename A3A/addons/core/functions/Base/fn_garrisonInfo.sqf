@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params["_siteX"];
 
@@ -27,7 +26,7 @@ private _units = [ [],[],[],[],[],[],[],[],[],[],[] ];
     }) pushBack _x;
 } forEach _garrison;
 
-_textX = format [
+format[
     "<br/><br/>Garrison units: %1%15<br/><br/>Squad Leaders: %2<br/>%14: %3<br/>Riflemen: %4<br/>Autoriflemen: %5<br/>Medics: %6<br/>Grenadiers: %7<br/>Marksmen: %8<br/>AT Men: %9<br/>AT Specialists: %10<br />AA Specialists: %11<br />Other: %12<br/>Static Weap: %13"
     , count _garrison
     , count (_units#0)
@@ -45,5 +44,3 @@ _textX = format [
     , _estatic
     , if (_limit != -1) then {format ["/%1", _limit]} else {""}
 ];
-
-_textX

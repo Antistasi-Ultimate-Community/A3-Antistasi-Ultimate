@@ -39,19 +39,17 @@ if !(_objectX isKindOf "House") then {
 	private _arr = _groupX getVariable ["usedForCover",[]];
 	_arr pushBack _objectX;
 	_groupX setVariable ["usedForCover",_arr];
-	[_objectX,_groupX] spawn {
+
+	[{
 		params ["_objectX", "_groupX"];
-		sleep 60;
-		private ["_objectX","_groupX","_arr"];
-		if (!(isNull _groupX) and {!(isNull _objectX)}) then {
+		if (!isNull _groupX && !isNull _objectX) then {
 			private _arr = _groupX getVariable ["usedForCover",[]];
 			_arr = _arr - [_objectX];
 			_groupX setVariable ["usedForCover",_arr];
 		};
-	};
+	}, [_objectX, _groupX], 60] call CBA_fnc_waitAndExecute;
 };
 private _posEnemy = position _enemyX;
 private _pos = _posEnemy getPos [(_objectX distance _posEnemy) + 2, _posEnemy getDir _objectX];
-
 
 _pos

@@ -34,7 +34,6 @@
         
 */
 // #include "..\..\..\script_component.hpp"
-// FIX_LINE_NUMBERS()
 params ["_faction", "_templatePath"];
 private _failedLoadouts = createHashMap;
 private _loadoutsValid = true;
@@ -104,8 +103,4 @@ private _standardTraits = createHashMapFromArray [
     } forEach _traits;
 } forEach (_faction get "loadouts");
 
-if (count _failedLoadouts isNotEqualTo 0) then {
-    private _failedText = _templatePath+" Loadout validation failed for loadouts:"+endl + ((_failedLoadouts apply {_x +": "+endl + (_y joinString endl) + endl}) joinString endl);
-    // Error(_failedText);//ToDo split this in to 1k messages, ending before a new loadout
-};
 _loadoutsValid

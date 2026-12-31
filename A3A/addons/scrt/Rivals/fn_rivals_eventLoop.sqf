@@ -11,7 +11,6 @@
 */
 
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 if(!isServer) exitWith {};
 if (!areRivalsEnabled) exitWith {};

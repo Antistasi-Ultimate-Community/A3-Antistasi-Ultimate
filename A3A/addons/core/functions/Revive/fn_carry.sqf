@@ -24,8 +24,8 @@ _carry setVariable ["helped",_carrier,true];
 [_carry,"remove"] remoteExec ["A3A_fnc_flagaction",0,_carry];
 _carry attachTo [_carrier, [0,1.1,0.092]];
 _carry setDir 180;
-_timeOut = time + 60;
-_action = _carrier addAction [format [localize "STR_antistasi_actions_release_carry",name _carry], {_this#0 setVariable ["A3A_cancelCarry", true]},nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])"];
+private _timeOut = time + 60;
+private _action = _carrier addAction [format [localize "STR_antistasi_actions_release_carry",name _carry], {_this#0 setVariable ["A3A_cancelCarry", true]},nil,0,false,true,"","(isPlayer _this) and (_this == _this getVariable ['owner',objNull])"];
 
 waitUntil {sleep 0.5; 
 	(!alive _carry) or 

@@ -14,7 +14,6 @@
 	|----
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 outlw_MR_bulletTime = 0.8; // Seconds per individual bullet.
 outlw_MR_beltTime = 4; // Seconds per belt magazine.

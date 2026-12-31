@@ -1,4 +1,3 @@
-#pragma hemtt ignore_variables ["_thisScript"]
 params ["_squadLeader", "_caller", "_searchAction"];
 
 /*  Searches a squadleader for small intel
@@ -119,11 +118,6 @@ waitUntil {sleep 0.5; time > _bTimeOut};
 
 private _belongings = _squadLeader getVariable ["A3A_belongings", []];
 if (_belongings isNotEqualTo []) then {
-    _nil = [_belongings] spawn {
-        params ["_props"];
-        sleep random [30,45,60];
-        {deleteVehicle _x} forEach _props;
-        terminate _thisScript;
-    };
+    [{ deleteVehicle _this }, _belongings, random[30,45,60]] call CBA_fnc_waitAndExecute;
 };
 _squadLeader setVariable ["A3A_belongings", nil];

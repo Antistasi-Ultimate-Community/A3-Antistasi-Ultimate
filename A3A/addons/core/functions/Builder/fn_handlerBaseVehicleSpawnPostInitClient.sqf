@@ -53,9 +53,7 @@ _object getVariable QGVAR(associatedObjects) pushBack _helper;
 
 _object addEventHandler["Deleted", {
     params["_object"];
-    _object getVariable QGVAR(associatedObjects) apply {
-        deleteVehicle _x;
-    };
+    deleteVehicle(_object getVariable QGVAR(associatedObjects));
 }];
 
 // Object created in base builder preview

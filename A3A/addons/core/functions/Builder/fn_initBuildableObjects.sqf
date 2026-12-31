@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 /*
 Author: [Killerswin2]
     creates the buildable object list on clients.

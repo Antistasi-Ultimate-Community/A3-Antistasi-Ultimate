@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
@@ -66,14 +65,14 @@ _groupX setCombatMode "YELLOW";
 waitUntil {
 	sleep 1; 
 	((spawner getVariable _markerX == 2)) or 
-	({alive _x} count units _groupX == 0) or (!(_markerX in aapostsFIA))
+	(units _groupX findIf {alive _x} == -1) or (!(_markerX in aapostsFIA))
 };
 
-if ({alive _x} count units _groupX == 0) then {
+if (units _groupX findIf {alive _x} == -1) then {
 	aapostsFIA = aapostsFIA - [_markerX]; publicVariable "aapostsFIA";
 	markersX = markersX - [_markerX]; publicVariable "markersX";
 	sidesX setVariable [_markerX,nil,true];
-	_nul = [5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
+	[5,0,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	deleteMarker _markerX;
 	["TaskFailed", ["", (localize "STR_notifiers_emplacement_lost")]] remoteExec ["BIS_fnc_showNotification", 0];
 };
@@ -84,14 +83,9 @@ if (!isNull _veh) then {
     deleteVehicle _veh;
 };
 
-{ 
-    deleteVehicle _x 
-} forEach units _groupX;
+deleteVehicle units _groupX;
 deleteGroup _groupX;
-
-{
-	deleteVehicle _x;
-} forEach _props;
+deleteVehicle _props;
 
 [CBA_EVENT_SERVER_SPAWN_LOCATION, [_markerX, "RebelAaEmpl", false]] call FUNCMAIN(triggerLocalEvent);
 

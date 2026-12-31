@@ -20,7 +20,6 @@
     License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_group"];
 
 _group setVariable ["PATCOM_ArtilleryBattery", true, true];

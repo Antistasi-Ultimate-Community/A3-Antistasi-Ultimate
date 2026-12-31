@@ -12,6 +12,7 @@
 //   15 the offer was taken this rotation
 // _oldRows: the table this trader had until a moment ago (a relocation) -
 // the new job never asks for any of it (fn_rollJob)
+#include "..\script_component.hpp"
 params [["_id", -1, [0]], ["_exclude", [], [[]]], ["_oldRows", [], [[]]]];
 
 private _town = [_exclude] call ABZ_fnc_vendorPick;
@@ -20,7 +21,7 @@ _town params ["_tname", "_center"];
 
 private _pos = [_center] call ABZ_fnc_vendorPos;
 private _dir = _pos getDir _center;
-private _rot = 60 * (missionNamespace getVariable ["ABZ_rotationMinutes", 90]);
+private _rot = 60 * (missionNamespace getVariable [QGVAR(rotationMinutes), 90]);
 
 private _e = [_id, _tname, _pos, _dir, call ABZ_fnc_civClass, selectRandom (call ABZ_fnc_vendorNames), [], time + _rot, 0, "ok", 0, _center, [], [], -1, false];
 _e set [6, [_e] call ABZ_fnc_rollStock];

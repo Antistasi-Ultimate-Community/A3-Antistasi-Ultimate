@@ -1,5 +1,4 @@
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (rallyPointSpawnCount isEqualTo 0) exitWith  
 { 
@@ -31,9 +30,7 @@ if (!isNil "isRallyPointPlaced" && {isRallyPointPlaced}) then {
     isRallyPointPlaced = false;
     publicVariable "isRallyPointPlaced";
 
-    {
-        deleteVehicle _x;
-    } forEach rallyProps;
+    deleteVehicle rallyProps;
 
     rallyProps = nil;
     publicVariable "rallyProps";

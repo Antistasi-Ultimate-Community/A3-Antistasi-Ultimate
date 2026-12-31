@@ -11,7 +11,6 @@ if (!isServer) exitWith {};
 */
 #define CHECK_DELAY 0.25
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if !assert(params[
     ["_marker", nil, [""]],

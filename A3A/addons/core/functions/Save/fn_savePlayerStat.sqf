@@ -1,7 +1,6 @@
 params ["_playerUID", "_varName", "_varValue"];
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 private _abort = false;
 

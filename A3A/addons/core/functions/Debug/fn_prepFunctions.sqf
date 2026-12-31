@@ -60,7 +60,7 @@ private _headerDefault = switch _debug do {
 };
 
 //compile function (credit to BI: Karel Moricky)
-_fncCompile = {
+private _fncCompile = {
     //      Func name,  file,      headerType
     params ["_fncVar", "_fncPath", "_fncHeader"];
 

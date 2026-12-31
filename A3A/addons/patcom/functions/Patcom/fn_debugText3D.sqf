@@ -22,7 +22,6 @@
     License: MIT License
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_Unit", "_Text", ["_Timer", 10], ["_color", "Green"]];
 
 if !(alive _Unit) exitWith {};

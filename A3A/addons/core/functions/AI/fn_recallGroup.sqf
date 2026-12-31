@@ -5,8 +5,8 @@ _x forceSpeed -1;
 _x setVariable ["maneuvering",false];
 if (_x == leader _x) then
 	{
-	_wp = currentWaypoint group _x;
-	_dest = waypointPosition [group _x,_wp];
+	private _wp = currentWaypoint group _x;
+	private _dest = waypointPosition [group _x,_wp];
 	_x doMove _dest;
 	}
 else

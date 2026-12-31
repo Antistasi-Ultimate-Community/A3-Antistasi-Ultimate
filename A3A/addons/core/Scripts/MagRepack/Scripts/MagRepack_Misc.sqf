@@ -1,9 +1,9 @@
 
 outlw_MR_modifierCheck =
 {
-	_shift = _this select 2;
-	_ctrl = _this select 3;
-	_alt = _this select 4;
+	private _shift = _this select 2;
+	private _ctrl = _this select 3;
+	private _alt = _this select 4;
 
 	if (outlw_MR_shift && {!_shift}) then
 	{
@@ -23,8 +23,8 @@ outlw_MR_modifierCheck =
 };
 outlw_MR_keyDown =
 {
-	_isWounded = player getVariable ["incapacitated", false];
-	_key = _this select 1;
+	private _isWounded = player getVariable ["incapacitated", false];
+	private _key = _this select 1;
 	
 	if (_key == outlw_MR_keybinding && {_this call outlw_MR_modifierCheck}) then
 	{
@@ -57,7 +57,7 @@ outlw_MR_getIDCs =
 	private ["_this", "_config", "_ctrlCount", "_returnList", "_ctrl", "_n"];
 	
 	_config = _this select 0;
-	_filter = {true};
+	private _filter = {true};
 	
 	if (count _this > 1) then
 	{
@@ -247,11 +247,11 @@ outlw_MR_uniqueMags =
 	_magAmmoCaps = _this select 2;
 	
 	_returnMagTypes = [];
-	_returnAmmoCounts = [];
+	private _returnAmmoCounts = [];
 	_returnAmmoCaps = [];
 	_returnMagCounts = [];
 	
-	_isUnique = true;
+	private _isUnique = true;
 	_a = 0;
 	_p = 0;
 	

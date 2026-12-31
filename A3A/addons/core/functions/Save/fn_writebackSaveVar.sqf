@@ -14,7 +14,6 @@ Arguments:
         <STRING> worldname
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_varName", "_varValue", "_saveTarget"];
 

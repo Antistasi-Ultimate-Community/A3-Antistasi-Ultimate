@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Mission: Rescue Rebel Informer
 if (!isServer and hasInterface) exitWith{};
@@ -128,7 +127,7 @@ _searchHeliVeh setPilotLight true;
 _searchHeliVeh setCollisionLight true;
 
 if(_searchHeliClass in (_faction get "vehiclesHelisLight")) then {
-    _heliLoiterWaypoint = _heliVehicleGroup addWaypoint [_positionX, 0];
+    private _heliLoiterWaypoint = _heliVehicleGroup addWaypoint [_positionX, 0];
     _heliLoiterWaypoint setWaypointType "LOITER";
     _heliLoiterWaypoint setWaypointBehaviour "SAFE";
     [_heliVehicleGroup, 0] setWaypointLoiterRadius 400;
@@ -278,7 +277,7 @@ Info("Roadblocks have spawned.");
 ////////////
 //Pursuers
 ////////////
-_mrk = createMarkerLocal [format ["%1patrolarea", floor random 1000], _positionX];
+private _mrk = createMarkerLocal [format ["%1patrolarea", floor random 1000], _positionX];
 _mrk setMarkerShapeLocal "RECTANGLE";
 _mrk setMarkerSizeLocal [300,300];
 _mrk setMarkerTypeLocal "hd_warning";
@@ -443,9 +442,7 @@ if (!isNil "_informerMarker") then {
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 
-{
-    deleteVehicle _x;
-} forEach (_effects + _props + [_informer]);
+deleteVehicle(_effects + _props + [_informer]);
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 

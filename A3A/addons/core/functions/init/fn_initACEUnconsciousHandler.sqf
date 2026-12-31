@@ -7,7 +7,6 @@
 
 scriptName "initACEUnconsciousHandler.sqf";
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 Info("initACEUnconsciousHandler started");
 
 ["ace_unconscious", {

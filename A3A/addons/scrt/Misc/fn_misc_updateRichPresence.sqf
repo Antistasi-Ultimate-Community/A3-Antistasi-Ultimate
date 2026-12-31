@@ -10,7 +10,6 @@
 // ["UpdateEndTimestamp",[1,30]] // 1 Hour 30 Mins until mission end
 
 #include "..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params [
     ["_updateArray", ["UpdateState", format ["In Mission"]]]

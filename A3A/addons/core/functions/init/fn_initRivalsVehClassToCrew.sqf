@@ -26,7 +26,6 @@ Example:
         //        ^-returned loadout to be used                        ^-----Default load-outs if veh not in templates-----^
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 
 

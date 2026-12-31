@@ -22,7 +22,6 @@ Return array:
     <ARRAY> Array of cargo groups created
 */
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_side", "_base", "_target", "_resPool", "_vehCount", "_vehAttackCount", ["_tierMod", 0], ["_troopType", "Specops"], ["_isGuaranteedAirdrop", false]];
 private _targpos = if (_target isEqualType []) then { _target } else { markerPos _target };
@@ -63,7 +62,6 @@ for "_i" from 1 to _vehCount do {
             _vehicles pushBack (_vehData#0);
             _crewGroups pushBack (_vehData#1);
             if !(isNull (_vehData#2)) then { _cargoGroups pushBack (_vehData#2) };
-            _landPosBlacklist = (_vehData#3);
 
             private _vehCost = A3A_vehicleResourceCosts getOrDefault [_transportPlaneType, 0];
             private _crewCost = 10 * (count units (_vehData#1) + count units (_vehData#2));
@@ -83,7 +81,6 @@ for "_i" from 1 to _vehCount do {
             _vehicles pushBack (_vehData#0);
             _crewGroups pushBack (_vehData#1);
             if !(isNull (_vehData#2)) then { _cargoGroups pushBack (_vehData#2) };
-            _landPosBlacklist = (_vehData#3);
 
             private _vehCost = A3A_vehicleResourceCosts getOrDefault [_vehType, 0];
             private _crewCost = 10 * (count units (_vehData#1) + count units (_vehData#2));

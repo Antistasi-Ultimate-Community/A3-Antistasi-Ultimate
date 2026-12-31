@@ -21,7 +21,6 @@
 */
 
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_markerX", ["_maxResourceCivilians", 4]];
 
 private _civNonHuman = Faction(civilian) getOrDefault ["attributeCivNonHuman", false];
@@ -60,8 +59,10 @@ for "_i" from 1 to _maxResourceCivilians do {
     sleep 0.5;
     _civUnit addEventHandler ["Killed",
         {
-            if (({alive _x} count (units group (_this select 0))) == 0) then {
-                private _markerX = (_this select 0) getVariable "markerX";
+            params["_unit"];
+
+            if (units group _unit findIf { alive _x } == -1) then {
+                private _markerX = _unit getVariable "markerX";
                 private _nameX = [_markerX] call A3A_fnc_localizar;
                 destroyedSites pushBackUnique _markerX;
                 publicVariable "destroyedSites";

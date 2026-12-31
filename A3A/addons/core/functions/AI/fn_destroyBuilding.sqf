@@ -13,7 +13,7 @@ _engineerX doMove (getPos _building);
 
 while {true} do {
 	if !([_engineerX] call A3A_fnc_canFight) exitWith {};
-	_arrayObjs = lineIntersectsObjs [(eyePos _engineerX),(_engineerX modelToWorld [0,3,0]),objNull,_engineerX,false,32];
+	private _arrayObjs = lineIntersectsObjs[eyePos _engineerX, _engineerX modelToWorldWorld[0, 3, 0], objNull, _engineerX, false, 32];
 	if (_building in _arrayObjs) exitWith {};
 	if (_engineerX distance _building < 3) exitWith {};
 	sleep 1;
@@ -37,7 +37,11 @@ private _mag = (magazines _engineerX select {(_x call BIS_fnc_itemType) select 0
 _engineerX removeMagazineGlobal _mag;
 if (_engineerX != leader _engineerX) then {_engineerX doMove (getPos (leader _engineerX))} else {_engineerX call A3A_fnc_recallGroup};
 private _timeOut = time + 60;
-waitUntil {sleep 5; ({(side _x == _side) and (_x distance _building < 20)} count allUnits == 0) or (time > _timeOut) or !(alive _engineerX)};
+waitUntil [
+    {!alive _engineerX || {allUnits findIf {(side _x == _side) && {_x distance _building < 20}} == -1}},
+    60,
+    5
+];
 
 if (time <= _timeOut) then {_mineX setDamage 1};
 _engineerX enableAI "TARGET";

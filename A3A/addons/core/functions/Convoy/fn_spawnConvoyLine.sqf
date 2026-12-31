@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_data", "_side", "_pos", "_dir"];
 
 private _vehicleType = _data select 0;

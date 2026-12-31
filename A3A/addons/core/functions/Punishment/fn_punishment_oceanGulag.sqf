@@ -27,7 +27,6 @@ License: MIT License, Copyright (c) 2019 Barbolani & The Official Antistasi Comm
 */
 params ["_UID",["_operation","add",[""]]];
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 if (!isServer) exitWith {
     Error("NOT SERVER");

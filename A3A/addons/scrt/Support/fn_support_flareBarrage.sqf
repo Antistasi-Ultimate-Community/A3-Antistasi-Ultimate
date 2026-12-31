@@ -8,9 +8,7 @@ if(!isNil "petros" && {alive petros}) then {
 private _timeOut = time + 30;
 waitUntil {sleep 1; time > _timeOut };
 
-{
-    [petros, "support", localize "STR_comms_mp_flares"] remoteExec ["A3A_fnc_commsMP", _x];
-} forEach ([500, _positionOrigin] call SCRT_fnc_common_getNearPlayers);
+[petros, "support", localize "STR_comms_mp_flares"] remoteExec["A3A_fnc_commsMP", [500, _positionOrigin] call SCRT_fnc_common_getNearPlayers];
 
 private _flareModel = selectRandom (A3A_faction_reb get "flares");
 

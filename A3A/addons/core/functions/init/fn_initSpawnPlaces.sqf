@@ -1,10 +1,9 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 #define SPACING     1
 
 params ["_marker", "_placementMarker"];
 scopeName "main";
-private ["_vehicleMarker", "_heliMarker", "_hangarMarker", "_mortarMarker", "_planeMarker", "_flagMarker", "_ammoMarker", "_markerPrefix", "_markerSplit", "_first", "_fullName"];
+private["_mainMarker","_samMarker","_vehicleMarker", "_heliMarker", "_hangarMarker", "_mortarMarker", "_planeMarker", "_flagMarker", "_ammoMarker", "_markerPrefix", "_markerSplit", "_first", "_fullName"];
 
 _vehicleMarker = [];
 _heliMarker = [];
@@ -251,28 +250,26 @@ _mortarSpawns = [];
   _mortarSpawns pushBack [_pos, 0];
 } forEach _mortarMarker;
 
-_samSpawns = [];
+private _samSpawns = [];
 {
   _pos = getMarkerPos _x;
   _pos set [2, ((_pos select 2) + 0.1) max 0.1];
   _samSpawns pushBack [_pos, 0];
 } forEach _samMarker;
 
-_flagSpawns = [];
+private _flagSpawns = [];
 {
   _pos = getMarkerPos _x;
   _pos set [2, ((_pos select 2) + 0.1) max 0.1];
   _flagSpawns pushBack [_pos, 0];
 } forEach _flagMarker;
 
-_ammoSpawns = [];
+private _ammoSpawns = [];
 {
   _pos = getMarkerPos _x;
   _pos set [2, ((_pos select 2) + 0.1) max 0.1];
   _ammoSpawns pushBack [_pos, 0];
 } forEach _ammoMarker;
-
-_spawns = [_vehicleSpawns, _heliSpawns, _planeSpawns, _mortarSpawns, _samSpawns, _flagSpawns, _ammoSpawns]; // ? What is this supposed to do or be used for?
 
 //Debug_2("%1 set to %2", _marker, [_vehicleSpawns, _heliSpawns, _planeSpawns, _mortarSpawns]);
 

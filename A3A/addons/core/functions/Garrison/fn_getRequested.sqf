@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 params ["_marker"];
 
 /*  Returns the units of a garrison that needs to be reinforced on the given marker

@@ -1,5 +1,4 @@
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 if (count paradropAttendants == 0) exitWith {
     [

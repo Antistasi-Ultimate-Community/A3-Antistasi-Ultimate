@@ -1,6 +1,5 @@
 #include "..\..\script_component.hpp"
 #include "..\..\dialogues\ids.inc"
-FIX_LINE_NUMBERS()
 /* ----------------------------------------------------------------------------
 Function: A3A_fnc_onExtendersWarningDialogLoad
 

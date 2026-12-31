@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 //Mission: Ambush Officer
 if (!isServer && hasInterface) exitWith{};

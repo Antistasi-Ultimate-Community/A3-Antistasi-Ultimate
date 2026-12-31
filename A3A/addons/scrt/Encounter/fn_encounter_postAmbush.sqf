@@ -1,6 +1,5 @@
 #include "Constants.inc"
 #include "..\defines.inc"
-FIX_LINE_NUMBERS()
 
 Info("Post Ambush Vehicle Event Init.");
 
@@ -117,7 +116,7 @@ _crashedVehicle setFuel 0;
 _vehicles pushBack _crashedVehicle;
 
 for "_i" from 0 to (random [3,5,6]) do {
-    _firePosition = [
+    private _firePosition = [
         _roadPosition, 
         2,
         25,
@@ -165,7 +164,7 @@ waitUntil {
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
-{deleteVehicle _x} forEach _others;
+deleteVehicle _others;
 
 isEventInProgress = false;
 publicVariableServer "isEventInProgress";

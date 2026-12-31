@@ -1,5 +1,4 @@
 #include "..\..\script_component.hpp"
-FIX_LINE_NUMBERS()
 
 params ["_typeX", "_site"];
 
@@ -180,32 +179,32 @@ if (_typeX == "rem") then {
 		30
 	] spawn SCRT_fnc_ui_showMessage;
 } else {
+	if (EGVAR(ultimate,useAdvancedGarrisonManager)) exitWith {
+		[_site] call ESFUNC(ultimate,garrison_manager,openManager);
+	};
+
 	positionXGarr = _site;
 	[localize "STR_garrison_garrison_header", format ["Info%1",[_site] call A3A_fnc_garrisonInfo]] call A3A_fnc_customHint;
 	createDialog "garrisonRecruit";
 	sleep 1;
 	disableSerialization;
 
-	_display = findDisplay 100;
+	private _display = findDisplay 100;
 
-	if (str (_display) != "no display") then {
-		_ChildControl = _display displayCtrl 104;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitRifle"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 105;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitMG"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 126;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitMedic"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 107;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitSL"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 108;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitLAT"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 109;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitGL"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 110;
-		_ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitSniper"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 111;
-        _ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitAT"), A3A_faction_civ get "currencySymbol"];
-		_ChildControl = _display displayCtrl 112;
-        _ChildControl  ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get "unitAA"), A3A_faction_civ get "currencySymbol"];
+	if (!isNull _display) then {
+		[
+			[104, "unitRifle"],
+			[105, "unitMG"],
+			[107, "unitSL"],
+			[108, "unitLAT"],
+			[109, "unitGL"],
+			[110, "unitSniper"],
+			[111, "unitAT"],
+			[112, "unitAA"],
+			[126, "unitMedic"]
+		] apply {
+			_x params ["_idc", "_unitType"];
+			_display displayCtrl _idc ctrlSetTooltip format [localize "STR_dialog_cost_hire_no_HR",server getVariable (A3A_faction_reb get _unitType), A3A_faction_civ get "currencySymbol"];
+		};
 	};
 };

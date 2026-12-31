@@ -1,8 +1,9 @@
-#pragma hemtt ignore_variables ["_thisScript"]
+#include "..\..\script_component.hpp"
+
 params ["_cured", "_medic"];
 
 private _player = isPlayer _medic;
-private _inPlayerGroup = if !(_player) then {{isPlayer _x} count (units group _medic) > 0} else {false};
+private _inPlayerGroup = if !(_player) then {(units group _medic) findIf {isPlayer _x} != -1} else {false};
 private _isMedic = [_medic] call A3A_fnc_isMedic;
 
 if (captive _medic) then { _medic setCaptive false };         // medic is will be local
@@ -106,12 +107,7 @@ waitUntil {
 private _props = _cured getVariable ["A3A_medProps", []];
 
 if (_props isNotEqualTo []) then {
-    _nil = [_props] spawn {
-        params ["_props"];
-        sleep random [30,45,60];
-        {deleteVehicle _x} forEach _props;
-        terminate _thisScript;
-    };
+    [{ deleteVehicle _this }, _props, random[30, 45, 60]] call CBA_fnc_waitAndExecute;
 };
 _cured setVariable ["A3A_medProps", nil];
 
@@ -169,5 +165,9 @@ if ((_sideX != side (group _medic)) and ((_sideX == Occupants) or (_sideX == Inv
     sleep 2;
 };
 _cured setVariable ["incapacitated",false,true];        // why is this applied later? check
+
+if (isPlayer _cured) then {
+    [CBA_EVENT_CLIENT_PLAYER_REVIVED, [_medic, _cured], _cured] call FUNCMAIN(triggerTargetEvent);
+};
 
 true;
