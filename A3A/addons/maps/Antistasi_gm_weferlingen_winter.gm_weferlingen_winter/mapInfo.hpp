@@ -35,7 +35,19 @@ class gm_weferlingen_winter {
 		"land_gm_euro_fuelpump_01_e", "land_gm_euro_fuelpump_02_e", "land_gm_euro_fuelpump_02_w", "land_gm_euro_fuelpump_01_w"
 	}; 
 	milAdministrations[] = {
-		{10406.1,7737.36,0},{12996.4,8564.98,0},{5799.19,14052.7,0},{5597.17,3529.38,0},{17041.6,5117.57,0}
+		{10406.1,7737.36,0}, // Grasleben
+		{12996.4,8564.98,0}, // Weferlingen
+		{5799.19,14052.7,0}, // Papenrode
+		{5597.17,3529.38,0}, // Barmke
+		{17041.6,5117.57,0}, // Eschenrode
+		{5320.19,18793.9,0}, // Velpke
+		{3957,16312.9,0},    // Klein Twülpstedt
+		{3844.47,15294.2,0}, // Groß Twülpstedt
+		{9265.54,16250.7,0}, // Bahrdorf
+		{13084.2,13423.2,0}, // Saalsdorf
+		{13764,16182,0},     // Lockstedt
+		{17127.3,17933.3,0}, // Rätzlingen
+		{17542.5,12001.3,0}  // Klinze
 	};
 	climate = "arctic";
 	buildObjects[] = {
