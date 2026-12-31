@@ -36,7 +36,7 @@
         name = "Mercantile (Temperate)";
         file = "TKE_Inv_MB_Temperate";
         priority = 107;
-        climate[] = {"temperate"};
+        climate[] = {"temperate", "tropical"};
     };
     class TKE_Inv_MB_Void : TKE_Inv_MB
     {
