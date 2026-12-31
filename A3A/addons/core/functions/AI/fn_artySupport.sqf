@@ -28,11 +28,7 @@ _areAlive = false;
 			{
 				_areAlive = true;
 				
-				#ifdef UseDoomGUI
-					ERROR("Disabled due to UseDoomGUI Switch.")
-				#else
-					createDialog "mortarType";
-				#endif
+				createDialog "mortarType";
 				
 				waitUntil {!dialog or !(isNil "typeAmmunition")};
 				if !(isNil "typeAmmunition") then
@@ -72,11 +68,7 @@ hcShowBar true;
 if (_typeAmmunition != "2Rnd_155mm_Mo_LG") then
 	{
 	closeDialog 0;
-#ifdef UseDoomGUI
-	ERROR("Disabled due to UseDoomGUI Switch.")
-#else
 	createDialog "strikeType";
-#endif
 	}
 else
 	{
@@ -149,11 +141,7 @@ if (_typeArty != "BARRAGE") then
 	if (_typeAmmunition != "2Rnd_155mm_Mo_LG") then
 		{
 		closeDialog 0;
-#ifdef UseDoomGUI
-	ERROR("Disabled due to UseDoomGUI Switch.")
-#else
 		createDialog "roundsNumber";
-#endif
 		}
 	else
 		{

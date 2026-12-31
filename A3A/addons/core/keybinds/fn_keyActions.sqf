@@ -18,12 +18,8 @@ switch (_key) do {
         if (clientOwner in (server getVariable ["jna_playersInArsenal",[]])) exitWith {};
         if (!isNull curatorCamera) exitWith {};
         GVAR(keys_battleMenu) = true; //used to block certain actions when menu is open
-    #ifdef UseDoomGUI
-        ERROR("Disabled due to UseDoomGUI Switch.")
-    #else
         closeDialog 0;
         createDialog "radioComm";
-    #endif
         [] spawn { sleep 1; GVAR(keys_battleMenu) = false; };
     };
 
@@ -38,9 +34,6 @@ switch (_key) do {
     };
 
     case QGVAR(infoBar): {
-    #ifdef UseDoomGUI
-        ERROR("Disabled due to UseDoomGUI Switch.")
-    #else
         if (isNull (uiNamespace getVariable "H8erHUD")) exitWith {};
 
         private _display = uiNamespace getVariable "H8erHUD";
@@ -55,7 +48,6 @@ switch (_key) do {
             ["KEYS", false] call A3A_fnc_disableInfoBar;
             [localize "STR_antistasi_dialogs_toggle_info_bar_title", format [localize "STR_antistasi_dialogs_toggle_info_bar_body_on", _keyName] , false] call A3A_fnc_customHint;
         };
-    #endif
     };
 
     case QGVAR(earPlugs): {

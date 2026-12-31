@@ -22,10 +22,6 @@ Example:
 if (isNil "A3A_InfoBarRegistre") exitWith {};
 private _state = count A3A_InfoBarRegistre isEqualTo 0;
 
-#ifdef UseDoomGUI
-    ERROR("Disabled due to UseDoomGUI Switch.")
-#else
-    private _display = uiNamespace getVariable "H8erHUD";
-#endif
+private _display = uiNamespace getVariable "H8erHUD";
 private _control = _display displayCtrl 1001;
 _control ctrlShow _state;

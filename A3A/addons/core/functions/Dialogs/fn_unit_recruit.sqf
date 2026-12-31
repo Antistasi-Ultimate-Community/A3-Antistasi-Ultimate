@@ -1,10 +1,6 @@
 #include "..\..\script_component.hpp"
 
-#ifdef UseDoomGUI
-    ERROR("Disabled due to UseDoomGUI Switch.")
-#else
-	createDialog "unitRecruit";
-#endif
+createDialog "unitRecruit";
 
 sleep 1;
 

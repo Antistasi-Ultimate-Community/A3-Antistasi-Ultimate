@@ -46,13 +46,8 @@ switch _typeX do
     case "petros":
     {
         petros addAction [
-            format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_request_mission"], {
-                #ifdef UseDoomGUI
-                    ERROR("Disabled due to UseDoomGUI Switch.")
-                #else
-                    createDialog "missionMenu";
-                #endif
-            },
+            format ["<img image='\A3\ui_f\data\igui\cfg\simpleTasks\types\talk_ca.paa' size='1.6' shadow=2 /> <t>%1</t>", localize "STR_antistasi_actions_request_mission"],
+            { createDialog "missionMenu"; },
             nil,0,false,true,"","([_this] call A3A_fnc_isMember or _this == theBoss) and (petros == leader group petros)",4
         ];
         petros addAction [localize "STR_antistasi_actions_move_this_asset", A3A_fnc_carryItem,nil,0,false,true,"","(_this == theBoss) and (petros == leader group petros) and (isNull objectParent _this) and !(call A3A_fnc_isCarrying)"];
@@ -227,9 +222,6 @@ switch _typeX do
     };
     case "SDKFlag":
     {
-#ifdef UseDoomGUI
-        if (true) exitWith { ERROR("Disabled due to UseDoomGUI Switch.") };
-#endif
         removeAllActions _flag;
         if (playerRecruitAI isEqualTo 1) then {
             _flag addAction [

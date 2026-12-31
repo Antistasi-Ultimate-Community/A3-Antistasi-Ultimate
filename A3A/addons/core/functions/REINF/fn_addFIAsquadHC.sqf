@@ -153,11 +153,7 @@ if (_isInfantry and (_costs + _vehCost) > server getVariable "resourcesFIA") exi
     [_formatX, _idFormat, _special, objNull] spawn A3A_fnc_spawnHCGroup;
 };
 
-#ifdef UseDoomGUI
-    ERROR("Disabled due to UseDoomGUI Switch.")
-#else
-    createDialog "vehQuery";
-#endif
+createDialog "vehQuery";
 
 sleep 1;
 disableSerialization;
