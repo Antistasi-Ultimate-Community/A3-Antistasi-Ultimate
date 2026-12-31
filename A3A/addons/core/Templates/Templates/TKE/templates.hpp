@@ -45,7 +45,7 @@
         name = "UCN (Temperate)";
         file = "TKE_Occ_UCN_Temperate";
         priority = 119;
-        climate[] = {"temperate"};
+        climate[] = {"temperate", "tropical"};
     };
     class TKE_Occ_UCMC : TKE_Occ_UCN_Arid
     {
@@ -84,7 +84,7 @@
         name = "MD (Temperate)";
         file = "TKE_Inv_MD_Temperate";
         priority = 119;
-        climate[] = {"temperate"};
+        climate[] = {"temperate", "tropical"};
     };
     class TKE_Inv_MD_Arctic : TKE_Inv_MD_Arid
     {
