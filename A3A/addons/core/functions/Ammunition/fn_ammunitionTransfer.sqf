@@ -11,8 +11,7 @@ Parameters:
 
 Optional:
     2: _deleteSource - whether to delete the source after transfer <BOOL> (default: false)
-    3: _refundPrice - funds to add after deleting the source <NUMBER>
-        (default: 0, requires `_deleteSource` to be true)
+    3: _refundPrice - funds to add after deleting the source <NUMBER> (default: 0)
 
 Returns:
     Nothing
@@ -123,13 +122,14 @@ _backpacksFinal apply {
     _destination addBackpackCargoGlobal[_x, _y];
 };
 
+// Refund box price
+if !(isNil "_refundPrice" || { _refundPrice == 0 }) then {
+    [0, _refundPrice] spawn A3A_fnc_resourcesFIA;
+};
+
 // Wrap up
 if (_deleteSource) then {
     deleteVehicle _source;
-
-    if !(isNil "_refundPrice") then {
-        [0, _refundPrice] spawn A3A_fnc_resourcesFIA;
-    };
 } else {
     clearBackpackCargoGlobal _source;
     clearItemCargoGlobal _source;
