@@ -49,7 +49,7 @@ private _roadPosition = getPos (_road select 0);
 
 private _truckClass = selectRandom ((_faction get "vehiclesAmmoTrucks") + (_faction get "vehiclesRepairTrucks") + (_faction get "vehiclesFuelTrucks") + (_faction get "vehiclesMedical"));
 
-if (_truckClass == "") exitWith {
+if (isNil "_truckClass" || {_truckClass == ""}) exitWith {
     Error("No trucks, problems with template, aborting Vehicle Move Event.");
     [VEH_MOVE] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
 };

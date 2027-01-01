@@ -68,7 +68,7 @@ private _vehicleClass = if (_isFia) then {
     selectRandom ((_faction get "vehiclesAPCs") +  (_faction get "vehiclesIFVs") + (_faction get "vehiclesLightTanks") + (_faction get "vehiclesLightArmed"));
 };
 
-if (_vehicleClass == "") exitWith {
+if (isNil "_vehicleClass" || {_vehicleClass == ""}) exitWith {
     Error("No vehicle class, aborting.");
     isEventInProgress = false;
     publicVariableServer "isEventInProgress";
@@ -76,7 +76,7 @@ if (_vehicleClass == "") exitWith {
 
 private _MedicalVehicleClass = selectRandom ((_faction get "vehiclesMedical") + (_faction get "vehiclesHelisTransport")); // Get a random medical vehicle class
 
-if (_MedicalVehicleClass == "") exitWith {
+if (isNil "_MedicalVehicleClass" || {_MedicalVehicleClass == ""}) exitWith {
     Error("No medical vehicle class, aborting.");
     isEventInProgress = false;
     publicVariableServer "isEventInProgress";

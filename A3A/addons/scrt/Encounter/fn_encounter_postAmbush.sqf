@@ -62,7 +62,7 @@ private _vehicleClass = if (_isFia) then {
     selectRandom ((_faction get "vehiclesAPCs") +  (_faction get "vehiclesIFVs") + (_faction get "vehiclesLightTanks") + (_faction get "vehiclesLightArmed"));
 };
 
-if (_vehicleClass == "") exitWith {
+if (isNil "_vehicleClass" || {_vehicleClass == ""}) exitWith {
     Error("No vehicle class, aborting.");
     isEventInProgress = false;
     publicVariableServer "isEventInProgress";

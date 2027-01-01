@@ -127,7 +127,7 @@ private _convoySpacing = 15;
         };
     };
 
-    if (_vehicleClass == "") then { continue };
+    if (isNil "_vehicleClass" || {_vehicleClass == ""}) then { continue };
 
     // Create vehicle with current direction
     private _vehicle = createVehicle [
