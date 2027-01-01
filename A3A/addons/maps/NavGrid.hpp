@@ -73,4 +73,3 @@ class NavGrid {
 	zimma = QPATHTOFOLDER(Antistasi_zimma.zimma\navGrid.sqf);
 	midland = QPATHTOFOLDER(Antistasi_midland.midland\navGrid.sqf);
 };
-};
