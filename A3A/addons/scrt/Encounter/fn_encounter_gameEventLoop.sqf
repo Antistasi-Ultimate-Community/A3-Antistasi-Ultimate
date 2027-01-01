@@ -24,7 +24,7 @@ private _isEventProcced = false;
 while {true} do {
     waitUntil {!isNil "A3A_activePlayerCount"};
 
-    if (isEventInProgress || {A3A_activePlayerCount == 0}) then { 
+    if (!areRandomEventsEnabled || {isEventInProgress} || {A3A_activePlayerCount == 0}) then { 
         sleep 450; 
         continue;
     };
