@@ -28,7 +28,11 @@ if (leader _group distance2D markerPos _marker > 500) then {
 
 // Remove from other AI script
 private _AIScriptHandle = _group getVariable "A3A_AIScriptHandle";
-if (!isNil "_AIScriptHandle") then { terminate _AIScriptHandle; _group setVariable ["A3A_AIScriptHandle", nil]; };
+if (!isNil "_AIScriptHandle") then {
+    // attackDrillAI runs as an FSM (number handle), other AI scripts are spawned
+    if (_AIScriptHandle isEqualType 0) then { _AIScriptHandle setFSMVariable ["_abort", true] } else { terminate _AIScriptHandle };
+    _group setVariable ["A3A_AIScriptHandle", nil];
+};
 
 // Remove from despawner
 private _despawnerHandle = _group getVariable "A3A_despawnerHandle";
