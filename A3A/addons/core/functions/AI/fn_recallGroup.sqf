@@ -1,5 +1,5 @@
 private _groupX = _this;
-private _array = if (_groupX isEqualType grpNull) then {((units _groupX) - [_groupX getVariable ["mortarX",objNull]])} else {[_groupX]};
+private _array = if (_groupX isEqualType grpNull) then {((units _groupX) - [_groupX getVariable ["mortarsX",objNull]])} else {[_groupX]};
 {
 _x forceSpeed -1;
 _x setVariable ["maneuvering",false];
