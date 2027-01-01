@@ -71,4 +71,6 @@ class NavGrid {
 	IslaPera = QPATHTOFOLDER(Antistasi_IslaPera.IslaPera\navGrid.sqf);
 	brf_sumava_winter = QPATHTOFOLDER(Antistasi_brf_sumava_winter.brf_sumava_winter\navGrid.sqf);
 	zimma = QPATHTOFOLDER(Antistasi_zimma.zimma\navGrid.sqf);
+	midland = QPATHTOFOLDER(Antistasi_midland.midland\navGrid.sqf);
+};
 };

@@ -71,4 +71,5 @@ class mapInfo {
 	#include "Antistasi_IslaPera.IslaPera\mapInfo.hpp"
 	#include "Antistasi_brf_sumava_winter.brf_sumava_winter\mapInfo.hpp"
 	#include "Antistasi_zimma.zimma\mapInfo.hpp"
+	#include "Antistasi_midland.midland\mapInfo.hpp"
 };
