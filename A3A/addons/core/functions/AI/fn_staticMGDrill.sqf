@@ -4,6 +4,8 @@
     The crew carries the static in backpacks, assembles it when a target is seen beyond 150m,
     packs it up again when targets are gone or the gunner is ordered to move, and rejoins the
     group's flankers when the crew or static is lost.
+    A deployed mortar fires 3-round HE salvos at enemies the group leader has spotted, waiting for
+    each salvo to land before re-checking the target, and skips any target with a non-enemy unit within 50m.
 
     Parameters:
     0. <ARRAY<OBJECT>> Static gunner ("StaticGunner" or "StaticMortar") and assistant ("StaticBase")

@@ -6,49 +6,63 @@ item1[] = {"Evaluate",2,250,300.000000,0.000000,390.000000,50.000000,0.000000,"E
 item2[] = {"Assembling",2,250,600.000000,0.000000,690.000000,50.000000,0.000000,"Assembling"};
 item3[] = {"Deploying",2,250,900.000000,0.000000,990.000000,50.000000,0.000000,"Deploying"};
 item4[] = {"Deployed",2,250,0.000000,250.000000,90.000000,300.000000,0.000000,"Deployed"};
-item5[] = {"Dismounting",2,250,300.000000,250.000000,390.000000,300.000000,0.000000,"Dismounting"};
-item6[] = {"Packing_Up",2,250,600.000000,250.000000,690.000000,300.000000,0.000000,"Packing Up"};
-item7[] = {"Packed",2,250,900.000000,250.000000,990.000000,300.000000,0.000000,"Packed"};
-item8[] = {"Disband",1,250,0.000000,500.000000,90.000000,550.000000,0.000000,"Disband"};
-item9[] = {"Begin",8,218,230.000000,120.000000,320.000000,170.000000,0.000000,"Begin"};
-item10[] = {"Crew_Lost",4,218,150.000000,370.000000,240.000000,420.000000,100.000000,"Crew or static lost"};
-item11[] = {"Target_Spotted",4,218,470.000000,120.000000,560.000000,170.000000,50.000000,"Target > 150m, packed"};
-item12[] = {"Ordered_To_Move",4,218,340.000000,245.000000,430.000000,295.000000,40.000000,"Mounted, ordered to move"};
-item13[] = {"No_Targets",4,218,510.000000,245.000000,600.000000,295.000000,30.000000,"Mounted, no targets"};
-item14[] = {"Stay_Mounted",4,218,230.000000,245.000000,320.000000,295.000000,20.000000,"Stay mounted"};
-item15[] = {"Stay_Packed",8,218,600.000000,245.000000,690.000000,295.000000,0.000000,"Stay packed"};
-item16[] = {"Assembled",4,218,770.000000,120.000000,860.000000,170.000000,10.000000,"Assembled"};
-item17[] = {"Assembly_Failed",4,218,790.000000,245.000000,880.000000,295.000000,0.000000,"Assembly failed"};
-item18[] = {"Next_Check",4,218,660.000000,120.000000,750.000000,170.000000,0.000000,"Check elapsed"};
-item19[] = {"Dismounted",4,218,530.000000,370.000000,620.000000,420.000000,10.000000,"Dismounted"};
-item20[] = {"Gunner_Died",4,218,150.000000,370.000000,240.000000,420.000000,0.000000,"Gunner died"};
-link0[] = {0,9};
-link1[] = {1,10};
-link2[] = {1,11};
-link3[] = {1,12};
-link4[] = {1,13};
-link5[] = {1,14};
-link6[] = {1,15};
-link7[] = {2,16};
-link8[] = {2,17};
-link9[] = {3,18};
-link10[] = {4,18};
-link11[] = {5,19};
-link12[] = {5,20};
-link13[] = {6,18};
-link14[] = {7,18};
-link15[] = {9,1};
-link16[] = {10,8};
-link17[] = {11,2};
-link18[] = {12,5};
-link19[] = {13,6};
-link20[] = {14,4};
-link21[] = {15,7};
-link22[] = {16,3};
-link23[] = {17,7};
-link24[] = {18,1};
-link25[] = {19,6};
-link26[] = {20,4};
+item5[] = {"Firing",2,250,300.000000,250.000000,390.000000,300.000000,0.000000,"Firing"};
+item6[] = {"Observing",2,250,600.000000,250.000000,690.000000,300.000000,0.000000,"Observing"};
+item7[] = {"Dismounting",2,250,900.000000,250.000000,990.000000,300.000000,0.000000,"Dismounting"};
+item8[] = {"Packing_Up",2,250,0.000000,500.000000,90.000000,550.000000,0.000000,"Packing Up"};
+item9[] = {"Packed",2,250,300.000000,500.000000,390.000000,550.000000,0.000000,"Packed"};
+item10[] = {"Disband",1,250,600.000000,500.000000,690.000000,550.000000,0.000000,"Disband"};
+item11[] = {"Begin",8,218,170.000000,120.000000,260.000000,170.000000,0.000000,"Begin"};
+item12[] = {"Crew_Lost",4,218,490.000000,370.000000,580.000000,420.000000,100.000000,"Crew or static lost"};
+item13[] = {"Target_Spotted",4,218,510.000000,120.000000,600.000000,170.000000,50.000000,"Target > 150m, packed"};
+item14[] = {"Ordered_To_Move",4,218,680.000000,245.000000,770.000000,295.000000,40.000000,"Mounted, ordered to move"};
+item15[] = {"No_Targets",4,218,150.000000,370.000000,240.000000,420.000000,30.000000,"Mounted, no targets"};
+item16[] = {"Fire_Mission",4,218,320.000000,245.000000,410.000000,295.000000,25.000000,"Mortar target spotted"};
+item17[] = {"Stay_Mounted",4,218,190.000000,245.000000,280.000000,295.000000,20.000000,"Stay mounted"};
+item18[] = {"Stay_Packed",8,218,360.000000,370.000000,450.000000,420.000000,0.000000,"Stay packed"};
+item19[] = {"Assembled",4,218,830.000000,120.000000,920.000000,170.000000,10.000000,"Assembled"};
+item20[] = {"Assembly_Failed",4,218,450.000000,370.000000,540.000000,420.000000,0.000000,"Assembly failed"};
+item21[] = {"Next_Check",4,218,620.000000,120.000000,710.000000,170.000000,0.000000,"Check elapsed"};
+item22[] = {"Salvo_Fired",4,218,490.000000,370.000000,580.000000,420.000000,10.000000,"Salvo fired"};
+item23[] = {"Crew_Down",4,218,510.000000,245.000000,600.000000,295.000000,10.000000,"Crew or static lost"};
+item24[] = {"Rounds_Landed",4,218,530.000000,245.000000,620.000000,295.000000,0.000000,"Rounds landed"};
+item25[] = {"Dismounted",4,218,450.000000,495.000000,540.000000,545.000000,10.000000,"Dismounted"};
+item26[] = {"Gunner_Died",4,218,470.000000,370.000000,560.000000,420.000000,0.000000,"Gunner died"};
+link0[] = {0,11};
+link1[] = {1,12};
+link2[] = {1,13};
+link3[] = {1,14};
+link4[] = {1,15};
+link5[] = {1,16};
+link6[] = {1,17};
+link7[] = {1,18};
+link8[] = {2,19};
+link9[] = {2,20};
+link10[] = {3,21};
+link11[] = {4,21};
+link12[] = {5,22};
+link13[] = {6,23};
+link14[] = {6,24};
+link15[] = {7,25};
+link16[] = {7,26};
+link17[] = {8,21};
+link18[] = {9,21};
+link19[] = {11,1};
+link20[] = {12,10};
+link21[] = {13,2};
+link22[] = {14,7};
+link23[] = {15,8};
+link24[] = {16,5};
+link25[] = {17,4};
+link26[] = {18,9};
+link27[] = {19,3};
+link28[] = {20,9};
+link29[] = {21,1};
+link30[] = {22,6};
+link31[] = {23,1};
+link32[] = {24,1};
+link33[] = {25,8};
+link34[] = {26,4};
 globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-500.000000,1300.000000,1100.000000,-300.000000,1112,884,1};
 window[] = {2,-1,-1,-32000,-32000,915,156,1596,156,3,1130};
 *//*%FSM</HEAD>*/
@@ -70,14 +84,20 @@ class FSM
                          "private _backpckG = backpack _gunner;" \n
                          "private _backpckA = backpack _helperX;" \n
                          "private _enemyX = objNull;" \n
-                         "private _nextTick = 0;"/*%FSM</STATEINIT""">*/;
+                         "private _nextTick = 0;" \n
+                         "private _holdUntil = 0;" \n
+                         "private _fireStart = 0;" \n
+                         "private _flightTime = 0;" \n
+                         "private _impactTime = 0;" \n
+                         "private _fireTarget = [];" \n
+                         "private _shell = """";"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
                                 /*%FSM<LINK "Begin">*/
                                 class Begin
                                 {
-                                        itemno = 9;
+                                        itemno = 11;
                                         priority = 0.000000;
                                         to="Evaluate";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -115,6 +135,33 @@ class FSM
                          "    {" \n
                          "        _enemyX = ((_objectivesX select 0) select 4);" \n
                          "    };" \n
+                         "};" \n
+                         "" \n
+                         "// AI never fires indirect on its own, so pick a mortar target the leader has spotted" \n
+                         "_fireTarget = [];" \n
+                         "if (_isMortar && {_mounted} && {alive _veh} && {gunner _veh == _gunner}) then" \n
+                         "{" \n
+                         "    // Use the most damaging loaded round (HE rather than smoke/flares)" \n
+                         "    _shell = """";" \n
+                         "    private _bestHit = 20;" \n
+                         "    {" \n
+                         "        private _hit = getNumber (configFile >> ""CfgAmmo"" >> getText (configFile >> ""CfgMagazines"" >> _x >> ""ammo"") >> ""hit"");" \n
+                         "        if (_hit > _bestHit) then { _bestHit = _hit; _shell = _x };" \n
+                         "    } forEach ((magazinesAmmo _veh) select {_x select 1 > 0} apply {_x select 0});" \n
+                         "    if (_shell == """") exitWith {};" \n
+                         "" \n
+                         "    private _leader = leader _groupX;" \n
+                         "    private _enemySides = side _groupX call BIS_fnc_enemySides;" \n
+                         "    {" \n
+                         "        // Aim at where the squad thinks the enemy is, not its true position" \n
+                         "        private _aimPos = [(_x select 0) select 0, (_x select 0) select 1, 0];" \n
+                         "        if (_leader knowsAbout (_x select 4) >= 1.4" \n
+                         "            && {_aimPos inRangeOfArtillery [[_veh], _shell]}" \n
+                         "            && {((allUnits inAreaArray [_aimPos, 50, 50]) findIf {!(side group _x in _enemySides)}) == -1}) exitWith" \n
+                         "        {" \n
+                         "            _fireTarget = _aimPos;" \n
+                         "        };" \n
+                         "    } forEach _objectivesX;" \n
                          "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
@@ -122,7 +169,7 @@ class FSM
                                 /*%FSM<LINK "Crew_Lost">*/
                                 class Crew_Lost
                                 {
-                                        itemno = 10;
+                                        itemno = 12;
                                         priority = 100.000000;
                                         to="Disband";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -133,7 +180,7 @@ class FSM
                                 /*%FSM<LINK "Target_Spotted">*/
                                 class Target_Spotted
                                 {
-                                        itemno = 11;
+                                        itemno = 13;
                                         priority = 50.000000;
                                         to="Assembling";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -144,31 +191,42 @@ class FSM
                                 /*%FSM<LINK "Ordered_To_Move">*/
                                 class Ordered_To_Move
                                 {
-                                        itemno = 12;
+                                        itemno = 14;
                                         priority = 40.000000;
                                         to="Dismounting";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"!(isNull _enemyX) && {_mounted} && {_gunner getVariable [""maneuvering"",false]} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _holdUntil && {!(isNull _enemyX)} && {_mounted} && {_gunner getVariable [""maneuvering"",false]} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
                                 /*%FSM<LINK "No_Targets">*/
                                 class No_Targets
                                 {
-                                        itemno = 13;
+                                        itemno = 15;
                                         priority = 30.000000;
                                         to="Packing_Up";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
-                                        condition=/*%FSM<CONDITION""">*/"isNull _enemyX && {_mounted} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _holdUntil && {isNull _enemyX} && {_mounted} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"[_gunner] orderGetIn false;" \n
                          "[_gunner] allowGetIn false;" \n
                          "moveOut _gunner;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
+                                /*%FSM<LINK "Fire_Mission">*/
+                                class Fire_Mission
+                                {
+                                        itemno = 16;
+                                        priority = 25.000000;
+                                        to="Firing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_fireTarget isNotEqualTo []"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
                                 /*%FSM<LINK "Stay_Mounted">*/
                                 class Stay_Mounted
                                 {
-                                        itemno = 14;
+                                        itemno = 17;
                                         priority = 20.000000;
                                         to="Deployed";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -179,7 +237,7 @@ class FSM
                                 /*%FSM<LINK "Stay_Packed">*/
                                 class Stay_Packed
                                 {
-                                        itemno = 15;
+                                        itemno = 18;
                                         priority = 0.000000;
                                         to="Packed";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -217,7 +275,7 @@ class FSM
                                 /*%FSM<LINK "Assembled">*/
                                 class Assembled
                                 {
-                                        itemno = 16;
+                                        itemno = 19;
                                         priority = 10.000000;
                                         to="Deploying";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -228,7 +286,7 @@ class FSM
                                 /*%FSM<LINK "Assembly_Failed">*/
                                 class Assembly_Failed
                                 {
-                                        itemno = 17;
+                                        itemno = 20;
                                         priority = 0.000000;
                                         to="Packed";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -256,14 +314,15 @@ class FSM
                          "[_veh, side _groupX] call A3A_fnc_AIVEHinit;" \n
                          "_mounted = true;" \n
                          "if (_isMortar) then {_groupX setVariable [""mortarsX"",_gunner]};" \n
-                         "_nextTick = time + 75;        // stay put for at least a minute after setting up"/*%FSM</STATEINIT""">*/;
+                         "_holdUntil = time + 60;        // stay put for at least a minute after setting up" \n
+                         "_nextTick = time + 15;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
                                 /*%FSM<LINK "Next_Check">*/
                                 class Next_Check
                                 {
-                                        itemno = 18;
+                                        itemno = 21;
                                         priority = 0.000000;
                                         to="Evaluate";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -286,7 +345,7 @@ class FSM
                                 /*%FSM<LINK "Next_Check">*/
                                 class Next_Check
                                 {
-                                        itemno = 18;
+                                        itemno = 21;
                                         priority = 0.000000;
                                         to="Evaluate";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -297,11 +356,73 @@ class FSM
                         };
                 };
                 /*%FSM</STATE>*/
+                /*%FSM<STATE "Firing">*/
+                class Firing
+                {
+                        name = "Firing";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"// Fire in short orders so the target and the friendly-fire check are re-run between them" \n
+                         "_veh doArtilleryFire [_fireTarget, _shell, 3];" \n
+                         "_fireStart = time;" \n
+                         "_flightTime = _veh getArtilleryETA [_fireTarget, _shell];" \n
+                         "if (_flightTime < 0) then { _flightTime = 20 };        // -1 if ETA can't be computed"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Salvo_Fired">*/
+                                class Salvo_Fired
+                                {
+                                        itemno = 22;
+                                        priority = 10.000000;
+                                        to="Observing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _fireStart + 3 && {unitReady _gunner || {!alive _gunner} || {!alive _veh} || {time > _fireStart + 45}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Observing">*/
+                class Observing
+                {
+                        name = "Observing";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"// Wait for the last round to land before deciding whether to keep firing" \n
+                         "_impactTime = time + _flightTime + 2;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Crew_Down">*/
+                                class Crew_Down
+                                {
+                                        itemno = 23;
+                                        priority = 10.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _gunner) || {!alive _veh}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Rounds_Landed">*/
+                                class Rounds_Landed
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _impactTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
                 /*%FSM<STATE "Dismounting">*/
                 class Dismounting
                 {
                         name = "Dismounting";
-                        itemno = 5;
+                        itemno = 7;
                         init = /*%FSM<STATEINIT""">*/"[_gunner] orderGetIn false;" \n
                          "[_gunner] allowGetIn false;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
@@ -310,7 +431,7 @@ class FSM
                                 /*%FSM<LINK "Dismounted">*/
                                 class Dismounted
                                 {
-                                        itemno = 19;
+                                        itemno = 25;
                                         priority = 10.000000;
                                         to="Packing_Up";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -321,7 +442,7 @@ class FSM
                                 /*%FSM<LINK "Gunner_Died">*/
                                 class Gunner_Died
                                 {
-                                        itemno = 20;
+                                        itemno = 26;
                                         priority = 0.000000;
                                         to="Deployed";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -336,7 +457,7 @@ class FSM
                 class Packing_Up
                 {
                         name = "Packing_Up";
-                        itemno = 6;
+                        itemno = 8;
                         init = /*%FSM<STATEINIT""">*/"_mounted = false;" \n
                          "_gunner addBackpackGlobal _backpckG;" \n
                          "_helperX addBackpackGlobal _backpckA;" \n
@@ -351,7 +472,7 @@ class FSM
                                 /*%FSM<LINK "Next_Check">*/
                                 class Next_Check
                                 {
-                                        itemno = 18;
+                                        itemno = 21;
                                         priority = 0.000000;
                                         to="Evaluate";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -366,7 +487,7 @@ class FSM
                 class Packed
                 {
                         name = "Packed";
-                        itemno = 7;
+                        itemno = 9;
                         init = /*%FSM<STATEINIT""">*/"_nextTick = time + 15;"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
@@ -374,7 +495,7 @@ class FSM
                                 /*%FSM<LINK "Next_Check">*/
                                 class Next_Check
                                 {
-                                        itemno = 18;
+                                        itemno = 21;
                                         priority = 0.000000;
                                         to="Evaluate";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
@@ -389,7 +510,7 @@ class FSM
                 class Disband
                 {
                         name = "Disband";
-                        itemno = 8;
+                        itemno = 10;
                         init = /*%FSM<STATEINIT""">*/"// Hand the crew back to the attack drill as regular flankers" \n
                          "if (alive _gunner) then" \n
                          "{" \n
