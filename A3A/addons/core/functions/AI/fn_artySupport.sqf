@@ -1,87 +1,61 @@
 #include "..\..\script_component.hpp"
 if (hcSelected player isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select"] call A3A_fnc_customHint;};
 
-private ["_groups","_artyArray","_artyRoundsArr","_hasAmmunition","_areReady","_hasArtillery","_areAlive","_soldierX","_veh","_typeAmmunition","_typeArty","_positionTel","_artyArrayDef1","_artyRoundsArr1","_piece","_isInRange","_positionTel2","_rounds","_roundsMax","_markerX","_size","_forcedX","_textX","_mrkFinal","_mrkFinal2","_timeX","_eta","_countX","_pos","_ang"];
+private ["_typeArty","_positionTel","_artyArrayDef1","_artyRoundsArr1","_isInRange","_positionTel2","_rounds","_roundsMax","_markerX","_size","_forcedX","_textX","_mrkFinal","_mrkFinal2","_timeX","_eta","_countX","_pos","_ang"];
 
-_groups = hcSelected player;
+private _groups = hcSelected player;
 private _fdc = leader (_groups select 0);
 private _unitsX = [];
+private _vehicles = [];
 _groups apply { _unitsX append units _x };
-typeAmmunition = "";
-_artyArray = [];
-_artyRoundsArr = [];
+_unitsX apply {
+	private _veh = objectParent _x;
+	if (!isNull _veh && {"Artillery" in getArray (configOf _veh >> "availableForSupportTypes")}) then {
+		_vehicles pushBackUnique _veh;
+	};
+};
 
-_hasAmmunition = 0;
-_areReady = false;
-_hasArtillery = false;
-_areAlive = false;
+if (_vehicles isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select_2"] call A3A_fnc_customHint;};
+_vehicles = _vehicles select {canFire _x};
+if (_vehicles isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_capability"] call A3A_fnc_customHint;};
 
-{
-	_soldierX = _x;
-	_veh = vehicle _soldierX;
-	if ((_veh != _soldierX) and (not(_veh in _artyArray))) then
-	{
-		if (( "Artillery" in (getArray (configOf _veh >> "availableForSupportTypes")))) then
-		{
-			_hasArtillery = true;
-			if ((canFire _veh) and (alive _veh) and (isNil "typeAmmunition")) then
-			{
-				_areAlive = true;
-				
-				#ifdef UseDoomGUI
-					ERROR("Disabled due to UseDoomGUI Switch.")
-				#else
-					createDialog "mortarType";
-				#endif
-				
-				waitUntil {!dialog or !(isNil "typeAmmunition")};
-				if !(isNil "typeAmmunition") then
-				{
-					_typeAmmunition = typeAmmunition;
-					{
-						if (_x select 0 == _typeAmmunition) then
-						{
-							_hasAmmunition = _hasAmmunition + 1;
-						};
-					} forEach magazinesAmmo _veh;
-				};
-				if (_hasAmmunition > 0) then
-				{
-					if (unitReady _veh) then
-					{
-						_areReady = true;
-						_artyArray pushBack _veh;
-						_artyRoundsArr pushBack (((magazinesAmmo _veh) select 0)select 1);
-					};
-				};
-			};
+typeAmmunition = nil;
+createDialog "mortarType";
+waitUntil {!dialog or {!isNil "typeAmmunition"}};
+if (isNil "typeAmmunition") exitWith {};
+private _typeAmmunition = missionNamespace getVariable ["typeAmmunition", ""];
+typeAmmunition = nil;
+if (_typeAmmunition isEqualTo "") exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_modset"] call A3A_fnc_customHint;};
+
+private _artyArray = [];
+private _artyRoundsArr = [];
+private _hasAmmunition = false;
+_vehicles apply {
+	private _veh = _x;
+	private _ammo = magazinesAmmo _veh select {(_x # 0) isEqualTo _typeAmmunition && {(_x # 1) > 0}};
+	if (_ammo isNotEqualTo [] && {canFire _veh}) then {
+		_hasAmmunition = true;
+		if (unitReady _veh) then {
+			_artyArray pushBack _veh;
+			private _roundsLeft = 0;
+			_ammo apply { _roundsLeft = _roundsLeft + (_x # 1) };
+			_artyRoundsArr pushBack _roundsLeft;
 		};
 	};
-} forEach _unitsX;
+};
 
-if (!_hasArtillery) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_must_select_2"] call A3A_fnc_customHint;};
-if (!_areAlive) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_capability"] call A3A_fnc_customHint;};
-if ((_hasAmmunition < 2) and (!_areReady)) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_ammo"] call A3A_fnc_customHint;};
-if (!_areReady) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_busy"] call A3A_fnc_customHint;};
-if (_typeAmmunition == "") exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_modset"] call A3A_fnc_customHint;};
-if (isNil "_typeAmmunition") exitWith {};
+if (!_hasAmmunition) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_no_ammo"] call A3A_fnc_customHint;};
+if (_artyArray isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_busy"] call A3A_fnc_customHint;};
 
 hcShowBar false;
 hcShowBar true;
 
-if (_typeAmmunition != "2Rnd_155mm_Mo_LG") then
-	{
+if (_typeAmmunition != "2Rnd_155mm_Mo_LG") then {
 	closeDialog 0;
-#ifdef UseDoomGUI
-	ERROR("Disabled due to UseDoomGUI Switch.")
-#else
 	createDialog "strikeType";
-#endif
-	}
-else
-	{
+} else {
 	typeArty = "NORMAL";
-	};
+};
 
 waitUntil {!dialog or (!isNil "typeArty")};
 
@@ -108,16 +82,12 @@ _positionTel = positionTel;
 _artyArrayDef1 = [];
 _artyRoundsArr1 = [];
 
-for "_i" from 0 to (count _artyArray) - 1 do
-	{
-	_piece = _artyArray select _i;
-	_isInRange = _positionTel inRangeOfArtillery [[_piece], ((getArtilleryAmmo [_piece]) select 0)];
-	if (_isInRange) then
-		{
-		_artyArrayDef1 pushBack _piece;
-		_artyRoundsArr1 pushBack (_artyRoundsArr select _i);
-		};
-	};
+{
+	_isInRange = _positionTel inRangeOfArtillery [[_x], _typeAmmunition];
+	if (!_isInRange) then { continue };
+	_artyArrayDef1 pushBack _x;
+	_artyRoundsArr1 pushBack (_artyRoundsArr select _forEachIndex);
+} forEach _artyArray;
 
 if (_artyArrayDef1 isEqualTo []) exitWith {[localize "STR_A3A_ai_artySupport_header", localize "STR_A3A_ai_artySupport_out_of_bounds"] call A3A_fnc_customHint;};
 
@@ -126,8 +96,7 @@ _mrkFinal setMarkerShapeLocal "ICON";
 _mrkFinal setMarkerTypeLocal "hd_destroy";
 _mrkFinal setMarkerColorLocal "ColorRed";
 
-if (_typeArty == "BARRAGE") then
-	{
+if (_typeArty == "BARRAGE") then {
 	_mrkFinal setMarkerTextLocal (localize "STR_markers_arty_barrage_starting_pos");
 	positionTel = [];
 
@@ -140,59 +109,46 @@ if (_typeArty == "BARRAGE") then
 	onMapSingleClick "";
 
 	_positionTel2 = positionTel;
-	};
+};
 
 if ((_typeArty == "BARRAGE") and (isNil "_positionTel2")) exitWith {deleteMarkerLocal _mrkFinal};
 
-if (_typeArty != "BARRAGE") then
-	{
-	if (_typeAmmunition != "2Rnd_155mm_Mo_LG") then
-		{
+if (_typeArty != "BARRAGE") then {
+	if (_typeAmmunition != "2Rnd_155mm_Mo_LG") then {
 		closeDialog 0;
-#ifdef UseDoomGUI
-	ERROR("Disabled due to UseDoomGUI Switch.")
-#else
 		createDialog "roundsNumber";
-#endif
-		}
-	else
-		{
+	} else {
 		roundsX = 1;
-		};
-	waitUntil {!dialog or (!isNil "roundsX")};
 	};
+	waitUntil {!dialog or (!isNil "roundsX")};
+};
 
 if ((isNil "roundsX") and (_typeArty != "BARRAGE")) exitWith {deleteMarkerLocal _mrkFinal};
 
-if (_typeArty != "BARRAGE") then
-	{
+if (_typeArty != "BARRAGE") then {
 	_mrkFinal setMarkerTextLocal (localize "STR_markers_arty_strike");
 	_rounds = roundsX;
 	_roundsMax = _rounds;
 	roundsX = nil;
-	}
-else
-	{
+} else {
 	_rounds = round (_positionTel distance _positionTel2) / 10;
 	_roundsMax = _rounds;
-	};
+};
 
 _markerX = [markersX,_positionTel] call BIS_fnc_nearestPosition;
 _size = [_markerX] call A3A_fnc_sizeMarker;
 _forcedX = false;
 
-if ((not(_markerX in forcedSpawn)) and (_positionTel distance (getMarkerPos _markerX) < _size) and ((spawner getVariable _markerX != 0))) then
-	{
+if ((not(_markerX in forcedSpawn)) and (_positionTel distance (getMarkerPos _markerX) < _size) and ((spawner getVariable _markerX != 0))) then {
 	_forcedX = true;
 	forcedSpawn pushBack _markerX;
 	publicVariable "forcedSpawn";
-	};
+};
 
 _textX = format [localize "STR_chats_mortar_barrage", mapGridPosition _positionTel, round _rounds];
 [theBoss,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 
-if (_typeArty == "BARRAGE") then
-	{
+if (_typeArty == "BARRAGE") then {
 	_mrkFinal2 = createMarkerLocal [format ["Arty%1", random 100], _positionTel2];
 	_mrkFinal2 setMarkerShapeLocal "ICON";
 	_mrkFinal2 setMarkerTypeLocal "hd_destroy";
@@ -200,7 +156,7 @@ if (_typeArty == "BARRAGE") then
 	_mrkFinal2 setMarkerTextLocal (localize "STR_markers_arty_barrage_ending_pos");
 	_ang = [_positionTel,_positionTel2] call BIS_fnc_dirTo;
 	sleep 5;
-	_eta = (_artyArrayDef1 select 0) getArtilleryETA [_positionTel, ((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0)];
+	_eta = (_artyArrayDef1 select 0) getArtilleryETA [_positionTel, _typeAmmunition];
 	_timeX = time + _eta;
 	_textX = format [localize "STR_chats_mortar_barrage_confirm",round _eta];
 	[_fdc,"sideChat",_textX]remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
@@ -213,78 +169,45 @@ if (_typeArty == "BARRAGE") then
 		waitUntil {sleep 1; time > (_timeX + 5)}; // getArtilleryETA usually seems to underestimate impact time
 		[player,"sideChat",localize "STR_chats_splash_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 		};
-	}
-else
-	{
+} else {
 	sleep 5;
-	_eta = (_artyArrayDef1 select 0) getArtilleryETA [_positionTel, ((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0)];
+	_eta = (_artyArrayDef1 select 0) getArtilleryETA [_positionTel, _typeAmmunition];
 	_timeX = time + _eta - 5;
 	if (isNil "_timeX") exitWith {
-        #define ARTILLERY_ERROR_INFORMATION [_positionTel, ((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0)]
-        Error_4("Params: %1,%2,%3,%4",_artyArrayDef1 select 0,_positionTel,((getArtilleryAmmo [(_artyArrayDef1 select 0)]) select 0),(_artyArrayDef1 select 0) getArtilleryETA ARTILLERY_ERROR_INFORMATION);
+        Error_4("Params: %1,%2,%3,%4",_artyArrayDef1 select 0,_positionTel,_typeAmmunition,_eta);
     };
 	_textX = format [localize "STR_chats_mortar_barrage_confirm",round _eta,_roundsMax - _rounds];
 	[_fdc,"sideChat",_textX] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-	};
+};
 
 _pos = _positionTel getPos [random 10, random 360];
 
-for "_i" from 0 to (count _artyArrayDef1) - 1 do
-	{
-	if (_rounds > 0) then
-		{
-		_piece = _artyArrayDef1 select _i;
-		_countX = _artyRoundsArr1 select _i;
-		
-		[_fdc,"sideChat",localize "STR_chats_shot_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-		[] spawn { sleep 1; [player,"sideChat",localize "STR_chats_shot_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]] };
+{
+	if (_rounds isEqualTo 0) exitWith {};
+	_countX = (_artyRoundsArr1 select _forEachIndex) min _rounds;
 
-		if (_countX >= _rounds) then
-			{
-			if (_typeArty != "BARRAGE") then
-				{
-				_piece commandArtilleryFire [_pos,_typeAmmunition,_rounds];
-				}
-			else
-				{
-				for "_r" from 1 to _rounds do
-					{
-					_piece commandArtilleryFire [_pos,_typeAmmunition,1];
-					sleep 2;
-					_pos = _pos getPos [10, _ang + 5 - (random 10)];
-					};
-				};
-			_rounds = 0;
-			}
-		else
-			{
-			if (_typeArty != "BARRAGE") then
-				{
-				_piece commandArtilleryFire [_pos getPos [random 10,random 360],_typeAmmunition,_countX];
-				}
-			else
-				{
-				for "_r" from 1 to _countX do
-					{
-					_piece commandArtilleryFire [_pos,_typeAmmunition,1];
-					sleep 2;
-					_pos = _pos getPos [10, _ang + 5 - (random 10)];
-					};
-					
-				};
-			_rounds = _rounds - _countX;
-			};
+	[_fdc,"sideChat",localize "STR_chats_shot_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+	[] spawn { sleep 1; [player,"sideChat",localize "STR_chats_shot_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]] };
+
+	if (_typeArty != "BARRAGE") then {
+		_pos = _pos getPos [random 10, random 360];
+		[_x, [_pos, _typeAmmunition, _countX]] remoteExec ["doArtilleryFire", _x];
+	} else {
+		for "_r" from 1 to _countX do {
+			[_x, [_pos, _typeAmmunition, 1]] remoteExec ["doArtilleryFire", _x];
+			_pos = _pos getPos [10, _ang + 5 - (random 10)];
 		};
 	};
+	_rounds = _rounds - _countX;
+} forEach _artyArrayDef1;
 
-if (_typeArty != "BARRAGE") then
-	{
+if (_typeArty != "BARRAGE") then {
 	[_fdc,"sideChat",localize "STR_chats_rounds_complete"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 	waitUntil {sleep 1; time > (_timeX - 5)}; // splash over (warning) 5s before ETA
 	[_fdc,"sideChat",localize "STR_chats_splash_over"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 	waitUntil {sleep 1; time > (_timeX + 5)}; // getArtilleryETA usually seems to underestimate impact time
 	[player,"sideChat",localize "STR_chats_splash_out"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
-	};
+};
 sleep 10;
 deleteMarkerLocal _mrkFinal;
 if (_typeArty == "BARRAGE") then {deleteMarkerLocal _mrkFinal2};
