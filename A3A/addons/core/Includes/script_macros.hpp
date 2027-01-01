@@ -128,7 +128,7 @@ Author:
 // More or less alias macros for PATHTOF, but used everywhere in Antistasi to
 // especially locate UI resources etc. Keep it as an alias to avoid changing
 // hundreds of files.
-#define PATHTOFOLDER(var1) PATHTOF_SYS(PREFIX,COMPONENT,var1)
+#define PATHTOFOLDER(var1) PATHTOF_SYS(PREFIX,COMPONENT_PATH_FRAGMENT,var1)
 #define QPATHTOFOLDER(var1) QUOTE(PATHTOFOLDER(var1))
 
 #define EPATHTOFOLDER(var1,var2) PATHTOF_SYS(PREFIX,var1,var2)
