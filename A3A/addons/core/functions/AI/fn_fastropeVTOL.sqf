@@ -187,7 +187,7 @@ if (canMove _veh) then {
 if !(_reinf) then {
 	private _wp2 = _groupX addWaypoint [(position (leader _groupX)), 0];
 	_wp2 setWaypointType "MOVE";
-	_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) spawn A3A_fnc_attackDrillAI"];
+	_wp2 setWaypointStatements ["true", "if !(local this) exitWith {}; (group this) call A3A_fnc_attackDrillAI"];
 	_wp2 = _groupX addWaypoint [_positionX, 1];
 	_wp2 setWaypointType "MOVE";
 	_wp2 setWaypointStatements ["true","if !(local this) exitWith {}; {if (side _x != side this) then {this reveal [_x,4]}} forEach allUnits"];

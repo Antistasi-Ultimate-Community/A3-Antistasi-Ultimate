@@ -231,7 +231,7 @@ class FSM
                          "	// Move cargo group towards centre of outpost" \n
                          "	private _wp2 = _cargoGroup addWaypoint [_destination, 10];" \n
                          "	_wp2 setWaypointType ""MOVE"";" \n
-                         "	_wp2 setWaypointStatements [""true"", ""if !(local this) exitWith {}; (group this) spawn A3A_fnc_attackDrillAI;""];" \n
+                         "	_wp2 setWaypointStatements [""true"", ""if !(local this) exitWith {}; (group this) call A3A_fnc_attackDrillAI;""];" \n
                          "	_cargoGroup setCurrentWaypoint _wp2;" \n
                          "};" \n
                          "" \n

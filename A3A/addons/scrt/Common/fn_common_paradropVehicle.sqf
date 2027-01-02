@@ -200,7 +200,7 @@ if(_plane getVariable ["dropPosReached", false] && {!(_plane getVariable ["plane
         _wp2 setWaypointCombatMode "RED";
         _wp2 setWaypointSpeed "FULL";
         _wp2 setWaypointBehaviour "COMBAT";
-        _groupJumper spawn A3A_fnc_attackDrillAI;
+        _groupJumper call A3A_fnc_attackDrillAI;
     };
 
     sleep 1;

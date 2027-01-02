@@ -182,7 +182,7 @@ if ((units _cargoGroup select {alive _x}) isNotEqualTo []) then {
     private _cargoWP2 = _cargoGroup addWaypoint [_posDestination, 50];
     _cargoWP2 setWaypointType "SAD";
     _cargoWP2 setWaypointBehaviour "COMBAT";
-    _cargoGroup spawn A3A_fnc_attackDrillAI;
+    _cargoGroup call A3A_fnc_attackDrillAI;
 };
 
 if(!alive _helicopter || {!canMove _helicopter || {!alive _driver}}) exitWith {};

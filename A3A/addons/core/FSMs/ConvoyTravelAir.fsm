@@ -218,7 +218,7 @@ class FSM
                          "	{ unassignVehicle _x } forEach units _cargoGroup;" \n
                          "	private _wp2 = _cargoGroup addWaypoint [_destPos, 10];" \n
                          "	_wp2 setWaypointType ""MOVE"";" \n
-                         "	_wp2 setWaypointStatements [""true"", ""if !(local this) exitWith {}; (group this) spawn A3A_fnc_attackDrillAI;""];" \n
+                         "	_wp2 setWaypointStatements [""true"", ""if !(local this) exitWith {}; (group this) call A3A_fnc_attackDrillAI;""];" \n
                          "	_cargoGroup setCurrentWaypoint _wp2;" \n
                          "};"/*%FSM</STATEINIT""">*/;
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
