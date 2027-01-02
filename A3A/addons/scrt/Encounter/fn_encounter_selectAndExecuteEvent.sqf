@@ -19,9 +19,35 @@ Info("Event condition has been procced, selecting event...");
 
 // Removed CIV_CONVOY 20/07/26, wasted groups
 private _events = [
-	[CIV_HELI, CIV_PLANE, POLICE, POLICE_SKIRMISH, POLICE_HOSTAGE, VEH_MOVE, VEH_PATROL, VEH_POSTAMBUSH, VEH_POSTAMBUSHCONVOY, VEH_POSTBATTLE, VEH_REPAIR, VEH_MEDEVAC, VEH_SLINGLOADTRANSPORT, SKIRMISH_FRONTLINE, SPECOPS_AIRDROP],
-	([CIV_HELI, CIV_PLANE, POLICE, POLICE_SKIRMISH, POLICE_HOSTAGE, VEH_MOVE, VEH_PATROL, VEH_POSTAMBUSH, VEH_POSTAMBUSHCONVOY, VEH_POSTBATTLE, VEH_REPAIR, VEH_MEDEVAC, VEH_SLINGLOADTRANSPORT, SKIRMISH_FRONTLINE, SPECOPS_AIRDROP] select { _x != _excludeId })
-] select (_excludeId isNotEqualTo 0);
+	CIV_HELI, CIV_PLANE, POLICE, POLICE_SKIRMISH, POLICE_HOSTAGE,
+	VEH_MOVE, VEH_PATROL, VEH_POSTAMBUSH, VEH_POSTAMBUSHCONVOY, VEH_POSTBATTLE,
+	VEH_REPAIR, VEH_MEDEVAC, VEH_SLINGLOADTRANSPORT, SKIRMISH_FRONTLINE, SPECOPS_AIRDROP
+];
+
+_events = _events - [_excludeId];
+
+// Remove events without supporting vehicles
+if ((A3A_faction_civ getOrDefault ["vehiclesCivHeli", []]) isEqualTo []) then {
+	_events = _events - [CIV_HELI];
+};
+if ((A3A_faction_civ getOrDefault ["vehiclesCivPlanes", []]) isEqualTo []) then {
+	_events = _events - [CIV_PLANE];
+};
+if ((A3A_faction_occ getOrDefault ["vehiclesPolice", []]) isEqualTo []) then {
+	_events = _events - [POLICE, POLICE_SKIRMISH, POLICE_HOSTAGE];
+};
+if (((A3A_faction_occ getOrDefault ["vehiclesHelisTransport", []]) + (A3A_faction_inv getOrDefault ["vehiclesHelisTransport", []])) isEqualTo []) then {
+	_events = _events - [VEH_SLINGLOADTRANSPORT];
+};
+if (((A3A_faction_occ getOrDefault ["vehiclesPlanesTransport", []]) + (A3A_faction_inv getOrDefault ["vehiclesPlanesTransport", []])) isEqualTo []) then {
+	_events = _events - [SPECOPS_AIRDROP];
+};
+
+if (_events isEqualTo []) exitWith {
+	Warning("No random events available for active faction templates, aborting.");
+	isEventInProgress = false;
+	publicVariableServer "isEventInProgress";
+};
 
 private _weight = 1 / (count _events); 
 private _eventsWithWeights = flatten (_events apply { [_x, _weight] });
