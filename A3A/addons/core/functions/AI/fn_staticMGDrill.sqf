@@ -21,7 +21,7 @@ Author:
     Creep'nCrunch / jwoodruff40
 ---------------------------------------------------------------------------- */
 
-params ["_units", [], [[]]];
+params [["_units", [], [[]]]];
 
 private ["_gunner","_helperX"];
 private _isMortar = false;
