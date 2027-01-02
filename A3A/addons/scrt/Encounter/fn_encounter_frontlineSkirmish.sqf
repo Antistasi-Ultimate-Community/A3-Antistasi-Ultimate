@@ -61,8 +61,9 @@ private _fnc_spawngroups = {
 		[_vehicle, Occupants] call A3A_fnc_AIVEHinit;
 		_vehiclegroup setBehaviourStrong "AWARE";
 		units _vehiclegroup join _InfGroup;
-		if (_difficult) then {
-			private _UAVtype = selectRandom (_faction get "uavsPortable");
+		private _uavPool = _faction getOrDefault ["uavsPortable", []];
+		if (_difficult && {_uavPool isNotEqualTo []}) then {
+			private _UAVtype = selectRandom _uavPool;
 			private _uav = createVehicle [_UAVtype, _skirmishpositionActuall, [], 0, "FLY"];
 			[_side, _uav] call A3A_fnc_createVehicleCrew;
 			[_uav, _side] call A3A_fnc_AIVEHinit;

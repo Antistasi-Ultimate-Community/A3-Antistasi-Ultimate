@@ -38,6 +38,12 @@ private _side = sidesX getVariable [_outpost, sideUnknown];
 private _faction = Faction(_side);
 private _outpostPosition = getMarkerPos _outpost;
 
+private _planePool = _faction getOrDefault ["vehiclesPlanesTransport", []];
+if (_planePool isEqualTo []) exitWith {
+    Error("No transport plane class, aborting.");
+    [SPECOPS_AIRDROP] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
+};
+
 if (_outpostPosition isEqualTo []) exitWith {
     Info("No spawn positions in proximity, aborting SpecOps Airdrop Event.");
     isEventInProgress = false;
@@ -94,34 +100,36 @@ if(_smokes isNotEqualTo []) then {
     private _height = random [200, 300, 400];
     private _direction = [_initialPlanePosition, _AirDropPosition] call BIS_fnc_DirTo;
 
-    private _planeType = selectRandom (_faction get "vehiclesPlanesTransport");
+    private _planeType = selectRandom _planePool;
     private _planeData = [[_initialPlanePosition select 0, _initialPlanePosition select 1, _height], _direction, _planeType, _side] call A3A_fnc_spawnVehicle;
-    _planeVeh = _planeData select 0;
-    _planeVeh setPosATL [getPosATL _planeVeh select 0, getPosATL _planeVeh select 1, _height];
-    _planeVeh disableAI "TARGET";
-    _planeVeh disableAI "AUTOTARGET";
-    _planeVeh flyInHeight 80;
+    if (!isNil "_planeData" && {!isNull (_planeData select 0)}) then {
+        _planeVeh = _planeData select 0;
+        _planeVeh setPosATL [getPosATL _planeVeh select 0, getPosATL _planeVeh select 1, _height];
+        _planeVeh disableAI "TARGET";
+        _planeVeh disableAI "AUTOTARGET";
+        _planeVeh flyInHeight 80;
 
-    private _minAltASL = ATLToASL [_AirDropPosition select 0, _AirDropPosition select 1, 0];
-    _planeVeh flyInHeightASL [(_minAltASL select 2) +100, (_minAltASL select 2) +100, (_minAltASL select 2) +100];
+        private _minAltASL = ATLToASL [_AirDropPosition select 0, _AirDropPosition select 1, 0];
+        _planeVeh flyInHeightASL [(_minAltASL select 2) +100, (_minAltASL select 2) +100, (_minAltASL select 2) +100];
 
-    private _planeGroup = _planeData select 2;
-    _groups pushBack _planeGroup;
+        private _planeGroup = _planeData select 2;
+        _groups pushBack _planeGroup;
 
-    driver _planeVeh setCaptive true;
+        driver _planeVeh setCaptive true;
 
-    private _smokes = _AirDropPosition nearObjects ["SmokeShell", 200];
-    private _dropPosition = _AirDropPosition;
+        private _smokes = _AirDropPosition nearObjects ["SmokeShell", 200];
+        private _dropPosition = _AirDropPosition;
 
-    if(_smokes isNotEqualTo []) then {
-        private _smoke = _smokes select 0;
-        _dropPosition = position _smoke;
+        if(_smokes isNotEqualTo []) then {
+            private _smoke = _smokes select 0;
+            _dropPosition = position _smoke;
+        };
+
+        private _wp1 = group _planeVeh addWaypoint [_dropPosition, 0];
+        _wp1 setWaypointType "MOVE";
+        //_wp1 setWaypointSpeed "LIMITED";
+        _wp1 setWaypointBehaviour "CARELESS";
     };
-
-    private _wp1 = group _planeVeh addWaypoint [_dropPosition, 0];
-    _wp1 setWaypointType "MOVE";
-    //_wp1 setWaypointSpeed "LIMITED";
-    _wp1 setWaypointBehaviour "CARELESS";
 };
 
 waitUntil {
@@ -142,12 +150,16 @@ private _box1 = objNull;
 private _box2 = objNull;
 if(alive _planeVeh) then {
     
-    private _boxType = selectRandom [
+    private _boxTypes = [
         "CargoNet_01_barrels_F",
         "Land_FoodSacks_01_cargo_brown_F",
-        "CargoNet_01_box_F",
-        (selectRandom (_faction get "vehiclesLightArmed"))
-    ]; //change the boxes
+        "CargoNet_01_box_F"
+    ];
+    private _lightArmedPool = _faction getOrDefault ["vehiclesLightArmed", []];
+    if (_lightArmedPool isNotEqualTo []) then {
+        _boxTypes pushBack (selectRandom _lightArmedPool);
+    };
+    private _boxType = selectRandom _boxTypes; //change the boxes
 
     _planeVeh allowDamage false;
     sleep 1;
