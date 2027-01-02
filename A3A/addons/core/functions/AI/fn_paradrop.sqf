@@ -176,7 +176,7 @@ if !(_isReinforcement) then {
 
         private _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
         _wpClear setWaypointType "SAD";
-        _groupJumper spawn A3A_fnc_attackDrillAI;
+        _groupJumper call A3A_fnc_attackDrillAI;
     };
 };
 
@@ -199,5 +199,5 @@ if !(_isReinforcement) then
 {
     private _wpClear = _groupJumper addWaypoint [_targetPosition, 0];
     _wpClear setWaypointType "SAD";
-    _groupJumper spawn A3A_fnc_attackDrillAI;
+    _groupJumper call A3A_fnc_attackDrillAI;
 };

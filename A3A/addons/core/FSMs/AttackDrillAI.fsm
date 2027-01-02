@@ -1,0 +1,756 @@
+/*%FSM<COMPILE "scriptedFSM.cfg, AttackDrillAI">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,302.393188,-276.208313,392.393188,-226.208344,0.000000,"Start"};
+item1[] = {"Sense",2,250,410.119751,-21.298798,500.119751,28.701202,0.000000,"Sense"};
+item2[] = {"Assess",2,250,1334.326538,-39.903656,1424.326538,10.096359,0.000000,"Assess"};
+item3[] = {"Patrol",2,250,1941.627563,497.038208,2031.628052,547.038208,0.000000,"Patrol"};
+item4[] = {"Assault",2,250,1350.778442,487.723297,1440.778564,537.723267,0.000000,"Assault"};
+item5[] = {"Assault_Close",2,250,862.422852,504.826904,952.422729,554.826904,0.000000,"Assault Close"};
+item6[] = {"Hide",2,250,606.832947,497.798767,696.832947,547.798767,0.000000,"Hide"};
+item7[] = {"No_Contact",2,250,398.073059,490.687866,488.073059,540.687866,0.000000,"No Contact"};
+item8[] = {"Refresh",2,250,252.514465,491.193481,342.514465,541.193542,0.000000,"Refresh"};
+item9[] = {"Player_Led",2,250,-84.326630,-11.872314,5.673370,38.127686,0.000000,"Player Led"};
+item10[] = {"Ended",1,250,-145.846832,668.089966,-55.846832,718.089966,0.000000,"Ended"};
+item11[] = {"Player_leader",4,218,212.216095,-163.918213,302.216095,-113.918213,10.000000,"Player leader"};
+item12[] = {"Begin",8,218,408.237854,-155.480560,498.237854,-105.480560,0.000000,"Begin"};
+item13[] = {"Enemies_known",4,218,650.215759,-29.507233,740.215759,20.492767,10.000000,"Enemies known"};
+item14[] = {"No_enemies",8,218,400.945557,307.373108,490.945557,357.373108,0.000000,"No enemies"};
+item15[] = {"Hide__threat_gon",4,218,1622.693115,309.576935,1750.703369,378.159760,60.000000,"Hide: threat gone"};
+item16[] = {"Hide__still_thre",4,218,517.094849,298.584381,653.551880,369.701202,55.000000,"Hide: still threatened"};
+item17[] = {"Patrol__enemy__",4,218,993.570679,298.584534,1127.492920,371.390747,50.000000,"Patrol: enemy < 50m"};
+item18[] = {"Patrol__enemy___1",4,218,1464.978516,311.254669,1606.503662,371.390778,45.000000,"Patrol: enemy < 150m"};
+item19[] = {"Patrol__no_close",4,218,2064.213379,304.508942,2214.185059,375.625763,40.000000,"Patrol: no close enemy"};
+item20[] = {"Assault__enemy_",4,218,831.937744,304.497253,979.375549,368.856812,35.000000,"Assault: enemy < 50m"};
+item21[] = {"Assault__enemy__1",4,218,1923.124878,307.887604,2059.581543,374.781067,30.000000,"Assault: enemy > 150m"};
+item22[] = {"Assault__in_rang",4,218,1321.656006,307.875885,1447.132324,368.011932,25.000000,"Assault: in range"};
+item23[] = {"Close__enemy___1",4,218,1773.073242,303.664246,1912.064209,378.159821,20.000000,"Close: enemy > 150m"};
+item24[] = {"Close__enemy___5",4,218,1158.089844,298.584503,1301.304199,363.788666,15.000000,"Close: enemy > 50m"};
+item25[] = {"Close__enemy___5_1",4,218,680.741211,303.652435,821.422058,368.011871,10.000000,"Close: enemy < 50m"};
+item26[] = {"Unknown_task",8,218,2225.517578,307.042877,2329.877441,375.625763,0.000000,"Unknown task"};
+item27[] = {"__0s_elapsed",4,218,1198.494019,868.854736,1288.494019,918.854736,0.000000,"30s elapsed"};
+item28[] = {"Group_gone",4,218,29.834381,492.547363,119.834381,542.547363,50.000000,"Group gone"};
+item29[] = {"Update",8,218,277.557556,307.251526,367.557556,357.251526,0.000000,"Update"};
+item30[] = {"Group_deleted",4,218,-146.339539,130.934021,-56.339539,180.934021,50.000000,"Group deleted"};
+item31[] = {"AI_leader",4,218,-1.820587,128.423401,88.179413,178.423401,0.000000,"AI leader"};
+link0[] = {0,11};
+link1[] = {0,12};
+link2[] = {1,13};
+link3[] = {1,14};
+link4[] = {2,15};
+link5[] = {2,16};
+link6[] = {2,17};
+link7[] = {2,18};
+link8[] = {2,19};
+link9[] = {2,20};
+link10[] = {2,21};
+link11[] = {2,22};
+link12[] = {2,23};
+link13[] = {2,24};
+link14[] = {2,25};
+link15[] = {2,26};
+link16[] = {3,27};
+link17[] = {4,27};
+link18[] = {5,27};
+link19[] = {6,27};
+link20[] = {7,27};
+link21[] = {8,11};
+link22[] = {8,28};
+link23[] = {8,29};
+link24[] = {9,30};
+link25[] = {9,31};
+link26[] = {11,9};
+link27[] = {12,1};
+link28[] = {13,2};
+link29[] = {14,7};
+link30[] = {15,3};
+link31[] = {16,6};
+link32[] = {17,5};
+link33[] = {18,4};
+link34[] = {19,3};
+link35[] = {20,5};
+link36[] = {21,3};
+link37[] = {22,4};
+link38[] = {23,3};
+link39[] = {24,4};
+link40[] = {25,5};
+link41[] = {26,3};
+link42[] = {27,8};
+link43[] = {28,10};
+link44[] = {29,1};
+link45[] = {30,10};
+link46[] = {31,1};
+globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-251.918213,2383.460693,1232.699951,-553.076782,2131,1444,1};
+window[] = {2,-1,-1,-1,-1,1019,260,1700,260,3,2149};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "AttackDrillAI";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"// Started by A3A_fnc_attackDrillAI with termination allowed. Other scripts stop this FSM via: terminate _handle;" \n
+                         "private _groupX = _this;" \n
+                         "private _objectivesX = _groupX call A3A_fnc_enemyList;" \n
+                         "_groupX setVariable [""objectivesX"",_objectivesX];" \n
+                         "_groupX setVariable [""taskX"",""Patrol""];" \n
+                         "private _sideX = side _groupX;" \n
+                         "private _mortarsX = [];" \n
+                         "private _mgs = [];" \n
+                         "private _movable = [leader _groupX];" \n
+                         "private _baseOfFire = [leader _groupX];" \n
+                         "private _flankers = [];" \n
+                         "" \n
+                         "// Split the group into roles" \n
+                         "{" \n
+                         "    if (alive _x) then" \n
+                         "    {" \n
+                         "        private _result = _x call A3A_fnc_typeOfSoldier;" \n
+                         "        _x setVariable [""maneuvering"",false];" \n
+                         "        if (_result == ""Normal"") then" \n
+                         "        {" \n
+                         "            _movable pushBack _x;" \n
+                         "            _flankers pushBack _x;" \n
+                         "        }" \n
+                         "        else" \n
+                         "        {" \n
+                         "            if (_result == ""StaticMortar"") then" \n
+                         "            {" \n
+                         "                _mortarsX pushBack _x;" \n
+                         "            }" \n
+                         "            else" \n
+                         "            {" \n
+                         "                if (_result == ""StaticGunner"") then" \n
+                         "                {" \n
+                         "                    _mgs pushBack _x;" \n
+                         "                };" \n
+                         "                _movable pushBack _x;" \n
+                         "                _baseOfFire pushBack _x;" \n
+                         "            };" \n
+                         "        };" \n
+                         "    };" \n
+                         "} forEach (units _groupX);" \n
+                         "" \n
+                         "if (count _mortarsX == 1) then" \n
+                         "{" \n
+                         "    _mortarsX append ((units _groupX) select {_x getVariable [""typeOfSoldier"",""""] == ""StaticBase""});" \n
+                         "    if (count _mortarsX > 1) then" \n
+                         "    {" \n
+                         "        _mortarsX call A3A_fnc_staticMGDrill;" \n
+                         "    }" \n
+                         "    else" \n
+                         "    {" \n
+                         "        _movable pushBack (_mortarsX select 0);" \n
+                         "        _flankers pushBack (_mortarsX select 0);" \n
+                         "    };" \n
+                         "};" \n
+                         "if (count _mgs == 1) then" \n
+                         "{" \n
+                         "    _mgs append ((units _groupX) select {_x getVariable [""typeOfSoldier"",""""] == ""StaticBase""});" \n
+                         "    if (count _mgs == 2) then" \n
+                         "    {" \n
+                         "        _mgs call A3A_fnc_staticMGDrill;" \n
+                         "    }" \n
+                         "    else" \n
+                         "    {" \n
+                         "        _movable pushBack (_mgs select 0);" \n
+                         "        _flankers pushBack (_mgs select 0);" \n
+                         "    };" \n
+                         "};" \n
+                         "" \n
+                         "_groupX setVariable [""movable"",_movable];" \n
+                         "_groupX setVariable [""baseOfFire"",_baseOfFire];" \n
+                         "_groupX setVariable [""flankers"",_flankers];" \n
+                         "if (side _groupX == teamPlayer) then {_groupX setVariable [""autoRearmed"",time + 300]};" \n
+                         "{" \n
+                         "    if (!isNull objectParent _x) then" \n
+                         "    {" \n
+                         "        if !(vehicle _x isKindOf ""Air"") then" \n
+                         "        {" \n
+                         "            if ((assignedVehicleRole _x) select 0 == ""Cargo"") then" \n
+                         "            {" \n
+                         "                if (isNull(_groupX getVariable [""transporte"",objNull])) then {_groupX setVariable [""transporte"",vehicle _x]};" \n
+                         "            };" \n
+                         "        };" \n
+                         "    };" \n
+                         "} forEach units _groupX;" \n
+                         "" \n
+                         "private _LeaderX = leader _groupX;" \n
+                         "private _nearX = objNull;" \n
+                         "private _dist = 1e10;" \n
+                         "private _air = objNull;" \n
+                         "private _tank = objNull;" \n
+                         "private _numNearFriends = 0;" \n
+                         "private _numObjectives = 0;" \n
+                         "private _taskX = ""Patrol"";" \n
+                         "private _engage = false;" \n
+                         "private _nextTick = 0;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Player_leader">*/
+                                class Player_leader
+                                {
+                                        itemno = 11;
+                                        priority = 10.000000;
+                                        to="Player_Led";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isPlayer (leader _groupX)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Begin">*/
+                                class Begin
+                                {
+                                        itemno = 12;
+                                        priority = 0.000000;
+                                        to="Sense";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Sense">*/
+                class Sense
+                {
+                        name = "Sense";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"_movable = _movable select {[_x] call A3A_fnc_canFight};" \n
+                         "_baseOfFire = _baseOfFire select {[_x] call A3A_fnc_canFight};" \n
+                         "_flankers = _flankers select {[_x] call A3A_fnc_canFight};" \n
+                         "_objectivesX = _groupX call A3A_fnc_enemyList;" \n
+                         "_groupX setVariable [""objectivesX"",_objectivesX];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Enemies_known">*/
+                                class Enemies_known
+                                {
+                                        itemno = 13;
+                                        priority = 10.000000;
+                                        to="Assess";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_objectivesX isNotEqualTo []"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "No_enemies">*/
+                                class No_enemies
+                                {
+                                        itemno = 14;
+                                        priority = 0.000000;
+                                        to="No_Contact";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Assess">*/
+                class Assess
+                {
+                        name = "Assess";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_air = objNull;" \n
+                         "_tank = objNull;" \n
+                         "{" \n
+                         "    private _eny = assignedVehicle (_x select 4);" \n
+                         "    if (_eny isKindOf ""Tank"" and canFire _eny and count (weapons _eny) > 1) exitWith { _tank = _eny };" \n
+                         "    if (_eny isKindOf ""Air"" and canFire _eny and count (weapons _eny) > 1) exitWith { _air = _eny };" \n
+                         "} forEach _objectivesX;" \n
+                         "_LeaderX = leader _groupX;" \n
+                         "private _allNearFriends = units side _groupX inAreaArray [getPosATL _LeaderX, distanceSPWN/2, distanceSPWN/2];" \n
+                         "{" \n
+                         "    private _unit = _x;" \n
+                         "    {" \n
+                         "        private _objectiveX = _x select 4;" \n
+                         "        if (_LeaderX knowsAbout _objectiveX >= 1.4) then" \n
+                         "        {" \n
+                         "            private _know = _unit knowsAbout _objectiveX;" \n
+                         "            if (_know < 1.2) then {_unit reveal [_objectiveX,(_know + 0.2)]};" \n
+                         "        };" \n
+                         "    } forEach _objectivesX;" \n
+                         "} forEach (_allNearFriends select {_x == leader _x}) - [_LeaderX];" \n
+                         "_numNearFriends = count _allNearFriends;" \n
+                         "_numObjectives = count _objectivesX;" \n
+                         "_taskX = _groupX getVariable [""taskX"",""Patrol""];" \n
+                         "_nearX = _groupX call A3A_fnc_nearEnemy;" \n
+                         "_dist = _nearX distance _LeaderX;        // 1e10 when _nearX is null" \n
+                         "" \n
+                         "// Support calls may work here, but disabled for now" \n
+                         "if (!isNull _air || {!isNull _tank} || {_numObjectives > 2 * _numNearFriends and !isNull _nearX}) then" \n
+                         "{" \n
+                         "    //[_groupX, _air/_tank/_nearX] spawn A3A_fnc_callForSupport;" \n
+                         "    _groupX setVariable [""taskX"",""Hide""];" \n
+                         "    _taskX = ""Hide"";" \n
+                         "};" \n
+                         "" \n
+                         "private _transporte = _groupX getVariable [""transporte"",objNull];" \n
+                         "if (isNull _transporte) then" \n
+                         "{" \n
+                         "    {" \n
+                         "        private _veh = vehicle _x;" \n
+                         "        if (_veh != _x && {!(_veh isKindOf ""Air"")} && {(assignedVehicleRole _x) select 0 == ""Cargo""}) exitWith" \n
+                         "        {" \n
+                         "            _groupX setVariable [""transporte"",_veh];" \n
+                         "            _transporte = _veh;" \n
+                         "        };" \n
+                         "    } forEach units _groupX;" \n
+                         "};" \n
+                         "// Don't kick the squad out of its vehicle on contact if the player ordered it to mount (fn_vehStats / fn_addSquadVeh)" \n
+                         "if (!(isNull _transporte) and !(_groupX getVariable [""A3A_forceMount"",false])) then" \n
+                         "{" \n
+                         "    if !(_transporte isKindOf ""Tank"") then" \n
+                         "    {" \n
+                         "        private _driver = driver _transporte;" \n
+                         "        if !(isNull _driver) then { [_driver] allowGetIn false };" \n
+                         "    };" \n
+                         "    (units _groupX select {(assignedVehicleRole _x) select 0 == ""Cargo""}) allowGetIn false;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Hide__threat_gon">*/
+                                class Hide__threat_gon
+                                {
+                                        itemno = 15;
+                                        priority = 60.000000;
+                                        to="Patrol";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Hide"" && {isNull _tank} && {isNull _air} && {_numObjectives <= 2 * _numNearFriends}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Hide__still_thre">*/
+                                class Hide__still_thre
+                                {
+                                        itemno = 16;
+                                        priority = 55.000000;
+                                        to="Hide";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Hide"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Patrol__enemy__">*/
+                                class Patrol__enemy__
+                                {
+                                        itemno = 17;
+                                        priority = 50.000000;
+                                        to="Assault_Close";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Patrol"" && {!isNull _nearX} && {_dist < 50}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Patrol__enemy___1">*/
+                                class Patrol__enemy___1
+                                {
+                                        itemno = 18;
+                                        priority = 45.000000;
+                                        to="Assault";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Patrol"" && {!isNull _nearX} && {_dist < 150}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Patrol__no_close">*/
+                                class Patrol__no_close
+                                {
+                                        itemno = 19;
+                                        priority = 40.000000;
+                                        to="Patrol";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Patrol"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Assault__enemy_">*/
+                                class Assault__enemy_
+                                {
+                                        itemno = 20;
+                                        priority = 35.000000;
+                                        to="Assault_Close";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Assault"" && {_dist < 50}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Assault__enemy__1">*/
+                                class Assault__enemy__1
+                                {
+                                        itemno = 21;
+                                        priority = 30.000000;
+                                        to="Patrol";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Assault"" && {_dist > 150}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Assault__in_rang">*/
+                                class Assault__in_rang
+                                {
+                                        itemno = 22;
+                                        priority = 25.000000;
+                                        to="Assault";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""Assault"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Close__enemy___1">*/
+                                class Close__enemy___1
+                                {
+                                        itemno = 23;
+                                        priority = 20.000000;
+                                        to="Patrol";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""AssaultClose"" && {_dist > 150}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Close__enemy___5">*/
+                                class Close__enemy___5
+                                {
+                                        itemno = 24;
+                                        priority = 15.000000;
+                                        to="Assault";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""AssaultClose"" && {_dist > 50}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Close__enemy___5_1">*/
+                                class Close__enemy___5_1
+                                {
+                                        itemno = 25;
+                                        priority = 10.000000;
+                                        to="Assault_Close";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_taskX == ""AssaultClose"""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Unknown_task">*/
+                                class Unknown_task
+                                {
+                                        itemno = 26;
+                                        priority = 0.000000;
+                                        to="Patrol";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Patrol">*/
+                class Patrol
+                {
+                        name = "Patrol";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"_groupX setVariable [""taskX"",""Patrol""];" \n
+                         "_nextTick = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Refresh";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Assault">*/
+                class Assault
+                {
+                        name = "Assault";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_groupX setVariable [""taskX"",""Assault""];" \n
+                         "if (_engage && {!isNull _nearX}) then" \n
+                         "{" \n
+                         "    {" \n
+                         "        [_x,_nearX] call A3A_fnc_suppressingFire;" \n
+                         "    } forEach (_baseOfFire select {(_x getVariable [""typeOfSoldier"",""""] == ""MGMan"") or (_x getVariable [""typeOfSoldier"",""""] == ""StaticGunner"")});" \n
+                         "" \n
+                         "    if (sunOrMoon < 1) then" \n
+                         "    {" \n
+                         "        private _noNvgIndex = (units _groupX) findIf { private _currentHMD = hmd _x; _currentHMD == """" || {_currentHMD in dummyNVGs}};" \n
+                         "        if (_noNvgIndex != -1) then {" \n
+                         "            if (([_LeaderX] call A3A_fnc_canFight) and (primaryWeapon _LeaderX in allGrenadeLaunchers)) then {" \n
+                         "                [_LeaderX, _sideX, _nearX] spawn A3A_fnc_useFlares;        // suspends, can't be called from an FSM" \n
+                         "            } else {" \n
+                         "                {" \n
+                         "                    [_x,_nearX] call A3A_fnc_suppressingFire;" \n
+                         "                } forEach (_baseOfFire select {(_x getVariable [""typeOfSoldier"",""""] == ""Normal"") and (count (getArray (configFile >> ""CfgWeapons"" >> primaryWeapon _x >> ""muzzles"")) == 2)});" \n
+                         "            };" \n
+                         "        };" \n
+                         "    };" \n
+                         "};" \n
+                         "_nextTick = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Refresh";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Assault_Close">*/
+                class Assault_Close
+                {
+                        name = "Assault_Close";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"_groupX setVariable [""taskX"",""AssaultClose""];" \n
+                         "if (_engage && {!isNull _nearX}) then" \n
+                         "{" \n
+                         "    _flankers = _flankers select {!(_x getVariable [""maneuvering"",false])};" \n
+                         "    if (_flankers isNotEqualTo []) then" \n
+                         "    {" \n
+                         "        {" \n
+                         "            [_x,_x,_nearX] spawn A3A_fnc_chargeWithSmoke;" \n
+                         "        } forEach (_baseOfFire select {(_x getVariable [""typeOfSoldier"",""""] == ""Normal"")});" \n
+                         "        if ([getPosASL _nearX] call A3A_fnc_isBuildingPosition) then" \n
+                         "        {" \n
+                         "            private _engineerX = objNull;" \n
+                         "            private _building = nearestBuilding _nearX;" \n
+                         "            if !(_building getVariable [""assaulted"",false]) then" \n
+                         "            {" \n
+                         "                {" \n
+                         "                    if ((_x call A3A_fnc_typeOfSoldier == ""Engineer"") and {_x != leader _x} and {!(_x getVariable [""maneuvering"",true])} and {_x distance _nearX < 50}) exitWith {_engineerX = _x};" \n
+                         "                } forEach _baseOfFire;" \n
+                         "                if !(isNull _engineerX) then" \n
+                         "                {" \n
+                         "                    [_engineerX,_nearX,_building] spawn A3A_fnc_destroyBuilding;" \n
+                         "                }" \n
+                         "                else" \n
+                         "                {" \n
+                         "                    [[_flankers,_nearX] call BIS_fnc_nearestPosition,_nearX,_building] spawn A3A_fnc_assaultBuilding;" \n
+                         "                };" \n
+                         "            };" \n
+                         "        }" \n
+                         "        else" \n
+                         "        {" \n
+                         "            [_flankers,_nearX] spawn A3A_fnc_doFlank;" \n
+                         "        };" \n
+                         "    };" \n
+                         "};" \n
+                         "_nextTick = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Refresh";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Hide">*/
+                class Hide
+                {
+                        name = "Hide";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"_groupX setVariable [""taskX"",""Hide""];" \n
+                         "_movable = _movable select {!(_x getVariable [""maneuvering"",false])};" \n
+                         "_movable spawn A3A_fnc_hideInBuilding;" \n
+                         "_nextTick = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Refresh";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "No_Contact">*/
+                class No_Contact
+                {
+                        name = "No_Contact";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"if (_groupX getVariable [""taskX"",""Patrol""] != ""Patrol"") then" \n
+                         "{" \n
+                         "    if (_groupX getVariable [""taskX"",""Patrol""] == ""Hide"") then {_groupX call A3A_fnc_recallGroup};" \n
+                         "    _groupX setVariable [""taskX"",""Patrol""];" \n
+                         "};" \n
+                         "if (side _groupX == teamPlayer) then" \n
+                         "{" \n
+                         "    if (time >= _groupX getVariable [""autoRearm"",time]) then" \n
+                         "    {" \n
+                         "        _groupX setVariable [""autoRearm"",time + 120];" \n
+                         "        // Staggered rearm needs to suspend, so it runs outside the FSM" \n
+                         "        (_movable select {!(_x getVariable [""maneuvering"",false])}) spawn {" \n
+                         "            {[_x] spawn A3A_fnc_autoRearm; sleep 1} forEach _this;" \n
+                         "        };" \n
+                         "    };" \n
+                         "};" \n
+                         "if (!isNull(_groupX getVariable [""transporte"",objNull]) and !(_groupX getVariable [""A3A_forceDismount"",false])) then" \n
+                         "{" \n
+                         "    (units _groupX select {isNull objectParent _x}) allowGetIn true;" \n
+                         "};" \n
+                         "_nextTick = time + 30;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
+                                {
+                                        itemno = 27;
+                                        priority = 0.000000;
+                                        to="Refresh";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Refresh">*/
+                class Refresh
+                {
+                        name = "Refresh";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"// Static drills may have moved units into the group's role lists since the last update" \n
+                         "_movable = (_groupX getVariable [""movable"",[]]) select {alive _x};" \n
+                         "if ((_movable isEqualTo []) or (isNull _groupX)) exitWith {};" \n
+                         "_groupX setVariable [""movable"",_movable];" \n
+                         "_baseOfFire = (_groupX getVariable [""baseOfFire"",[]]) select {alive _x};" \n
+                         "_groupX setVariable [""baseOfFire"",_baseOfFire];" \n
+                         "_flankers = (_groupX getVariable [""flankers"",[]]) select {alive _x};" \n
+                         "_groupX setVariable [""flankers"",_flankers];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Group_gone">*/
+                                class Group_gone
+                                {
+                                        itemno = 28;
+                                        priority = 50.000000;
+                                        to="Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"(_movable isEqualTo []) or (isNull _groupX)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Player_leader">*/
+                                class Player_leader
+                                {
+                                        itemno = 11;
+                                        priority = 10.000000;
+                                        to="Player_Led";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isPlayer (leader _groupX)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Update">*/
+                                class Update
+                                {
+                                        itemno = 29;
+                                        priority = 0.000000;
+                                        to="Sense";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Player_Led">*/
+                class Player_Led
+                {
+                        name = "Player_Led";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Group_deleted">*/
+                                class Group_deleted
+                                {
+                                        itemno = 30;
+                                        priority = 50.000000;
+                                        to="Ended";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isNull _groupX"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "AI_leader">*/
+                                class AI_leader
+                                {
+                                        itemno = 31;
+                                        priority = 0.000000;
+                                        to="Sense";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!isPlayer (leader _groupX)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Ended">*/
+                class Ended
+                {
+                        name = "Ended";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/""/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Ended",
+        };
+};
+/*%FSM</COMPILE>*/

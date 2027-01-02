@@ -1,0 +1,547 @@
+/*%FSM<COMPILE "scriptedFSM.cfg, StaticMGDrill">*/
+/*%FSM<HEAD>*/
+/*
+item0[] = {"Start",0,250,302.045105,-205.768250,392.045105,-155.768250,0.000000,"Start"};
+item1[] = {"Evaluate",2,250,300.000000,0.000000,390.000000,50.000000,0.000000,"Evaluate"};
+item2[] = {"Assembling",2,250,820.870605,237.860535,910.870605,287.860535,0.000000,"Assembling"};
+item3[] = {"Deploying",2,250,599.842773,470.057526,689.842773,520.057556,0.000000,"Deploying"};
+item4[] = {"Deployed",2,250,435.133789,236.785370,525.133789,286.785370,0.000000,"Deployed"};
+item5[] = {"Firing",2,250,13.057129,225.458771,103.057129,275.458771,0.000000,"Firing"};
+item6[] = {"Observing",2,250,-352.385925,319.847839,-262.385925,369.847839,0.000000,"Observing"};
+item7[] = {"Dismounting",2,250,594.179260,236.785370,684.179260,286.785370,0.000000,"Dismounting"};
+item8[] = {"Packing_Up",2,250,163.293121,490.561035,253.293121,540.561035,0.000000,"Packing Up"};
+item9[] = {"Packed",2,250,512.375488,606.659729,602.375488,656.659729,0.000000,"Packed"};
+item10[] = {"Disband",1,250,986.995361,212.113281,1076.995361,262.113281,0.000000,"Disband"};
+item11[] = {"Begin",8,218,299.313049,-98.982712,389.313049,-48.982712,0.000000,"Begin"};
+item12[] = {"Crew_or_static_l",4,218,972.328369,96.271637,1088.757202,163.261658,100.000000,"Crew or static lost"};
+item13[] = {"Target___150m__p",4,218,804.494080,101.122101,932.249695,169.999939,50.000000,"Target > 150m, packed"};
+item14[] = {"Mounted__ordered",4,218,567.676758,95.865265,717.141846,173.238098,40.000000,"Mounted, ordered to move"};
+item15[] = {"Mounted__no_targ",4,218,141.505188,103.822777,259.821899,173.644440,30.000000,"Mounted, no targets"};
+item16[] = {"Mortar_target_sp",4,218,-0.923004,105.304138,119.281517,176.069733,25.000000,"Mortar target spotted"};
+item17[] = {"Stay_mounted",4,218,423.140839,105.304077,534.850342,166.630768,20.000000,"Stay mounted"};
+item18[] = {"Stay_packed",8,218,292.983765,110.429993,410.356567,170.812805,0.000000,"Stay packed"};
+item19[] = {"Assembled",4,218,768.647034,326.712067,872.805420,389.926483,10.000000,"Assembled"};
+item20[] = {"Assembly_failed",4,218,878.526611,319.029877,992.124023,386.963776,0.000000,"Assembly failed"};
+item21[] = {"Check_elapsed",4,218,298.133484,305.946503,416.450195,375.768188,0.000000,"Check elapsed"};
+item22[] = {"Salvo_fired",4,218,0.120605,308.647125,109.942322,376.581024,10.000000,"Salvo fired"};
+item23[] = {"Crew_or_static_l",4,218,-319.680115,103.416382,-203.251190,171.350311,10.000000,"Crew or static lost"};
+item24[] = {"Rounds_landed",4,218,-439.375946,107.191933,-334.273743,166.630829,0.000000,"Rounds landed"};
+item25[] = {"Dismounted",4,218,642.553650,324.155731,757.094788,387.370209,10.000000,"Dismounted"};
+item26[] = {"Gunner_died",4,218,522.858032,324.693207,636.455322,388.851532,0.000000,"Gunner died"};
+link0[] = {0,11};
+link1[] = {1,12};
+link2[] = {1,13};
+link3[] = {1,14};
+link4[] = {1,15};
+link5[] = {1,16};
+link6[] = {1,17};
+link7[] = {1,18};
+link8[] = {2,19};
+link9[] = {2,20};
+link10[] = {3,21};
+link11[] = {4,21};
+link12[] = {5,22};
+link13[] = {6,23};
+link14[] = {6,24};
+link15[] = {7,25};
+link16[] = {7,26};
+link17[] = {8,21};
+link18[] = {9,21};
+link19[] = {11,1};
+link20[] = {12,10};
+link21[] = {13,2};
+link22[] = {14,7};
+link23[] = {15,8};
+link24[] = {16,5};
+link25[] = {17,4};
+link26[] = {18,9};
+link27[] = {19,3};
+link28[] = {20,9};
+link29[] = {21,1};
+link30[] = {22,6};
+link31[] = {23,1};
+link32[] = {24,1};
+link33[] = {25,8};
+link34[] = {26,4};
+globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-706.709106,1093.290771,1057.525513,-342.475952,1907,1444,1};
+window[] = {2,-1,-1,-1,-1,1019,260,1700,260,3,1925};
+*//*%FSM</HEAD>*/
+class FSM
+{
+        fsmName = "StaticMGDrill";
+        class States
+        {
+                /*%FSM<STATE "Start">*/
+                class Start
+                {
+                        name = "Start";
+                        itemno = 0;
+                        init = /*%FSM<STATEINIT""">*/"// Gunner/helper/static type are resolved by A3A_fnc_staticMGDrill before this FSM starts" \n
+                         "params [""_gunner"", ""_helperX"", ""_isMortar"", ""_typeVehX""];" \n
+                         "private _groupX = group _gunner;" \n
+                         "private _mounted = false;" \n
+                         "private _veh = objNull;" \n
+                         "private _backpckG = backpack _gunner;" \n
+                         "private _backpckA = backpack _helperX;" \n
+                         "private _enemyX = objNull;" \n
+                         "private _nextTick = 0;" \n
+                         "private _holdUntil = 0;" \n
+                         "private _fireStart = 0;" \n
+                         "private _flightTime = 0;" \n
+                         "private _impactTime = 0;" \n
+                         "private _fireTarget = [];" \n
+                         "private _shell = """";"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Begin">*/
+                                class Begin
+                                {
+                                        itemno = 11;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Evaluate">*/
+                class Evaluate
+                {
+                        name = "Evaluate";
+                        itemno = 1;
+                        init = /*%FSM<STATEINIT""">*/"private _objectivesX = _groupX getVariable [""objectivesX"",[]];" \n
+                         "_enemyX = objNull;" \n
+                         "if (_objectivesX isNotEqualTo [] and (((_objectivesX select 0) select 4) distance _gunner > 150)) then" \n
+                         "{" \n
+                         "    if !(_isMortar) then" \n
+                         "    {" \n
+                         "        {" \n
+                         "            private _eny = _x select 4;" \n
+                         "            if !(_eny isKindOf ""Tank"") then" \n
+                         "            {" \n
+                         "                if (([objNull, ""VIEW""] checkVisibility [eyePos _eny, eyePos _gunner]) > 0) then" \n
+                         "                {" \n
+                         "                    _enemyX = _eny;" \n
+                         "                };" \n
+                         "            };" \n
+                         "            if !(isNull _enemyX) exitWith {};" \n
+                         "        } forEach _objectivesX;" \n
+                         "    }" \n
+                         "    else" \n
+                         "    {" \n
+                         "        _enemyX = ((_objectivesX select 0) select 4);" \n
+                         "    };" \n
+                         "};" \n
+                         "" \n
+                         "// AI never fires indirect on its own, so pick a mortar target the leader has spotted" \n
+                         "_fireTarget = [];" \n
+                         "if (_isMortar && {_mounted} && {alive _veh} && {gunner _veh == _gunner}) then" \n
+                         "{" \n
+                         "    // Use the most damaging loaded round (HE rather than smoke/flares)" \n
+                         "    _shell = """";" \n
+                         "    private _bestHit = 20;" \n
+                         "    {" \n
+                         "        private _hit = getNumber (configFile >> ""CfgAmmo"" >> getText (configFile >> ""CfgMagazines"" >> _x >> ""ammo"") >> ""hit"");" \n
+                         "        if (_hit > _bestHit) then { _bestHit = _hit; _shell = _x };" \n
+                         "    } forEach ((magazinesAmmo _veh) select {_x select 1 > 0} apply {_x select 0});" \n
+                         "    if (_shell == """") exitWith {};" \n
+                         "" \n
+                         "    private _leader = leader _groupX;" \n
+                         "    private _enemySides = side _groupX call BIS_fnc_enemySides;" \n
+                         "    {" \n
+                         "        // Aim at where the squad thinks the enemy is, not its true position" \n
+                         "        private _aimPos = [(_x select 0) select 0, (_x select 0) select 1, 0];" \n
+                         "        if (_leader knowsAbout (_x select 4) >= 1.4" \n
+                         "            && {_aimPos inRangeOfArtillery [[_veh], _shell]}" \n
+                         "            && {((allUnits inAreaArray [_aimPos, 50, 50]) findIf {!(side group _x in _enemySides)}) == -1}) exitWith" \n
+                         "        {" \n
+                         "            _fireTarget = _aimPos;" \n
+                         "        };" \n
+                         "    } forEach _objectivesX;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Crew_or_static_l">*/
+                                class Crew_or_static_l
+                                {
+                                        itemno = 12;
+                                        priority = 100.000000;
+                                        to="Disband";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _gunner) || {!(alive _helperX) && !_mounted} || {!(isNull _veh) && !(alive _veh)}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Target___150m__p">*/
+                                class Target___150m__p
+                                {
+                                        itemno = 13;
+                                        priority = 50.000000;
+                                        to="Assembling";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(isNull _enemyX) && {!_mounted} && {!(_gunner getVariable [""maneuvering"",false])} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mounted__ordered">*/
+                                class Mounted__ordered
+                                {
+                                        itemno = 14;
+                                        priority = 40.000000;
+                                        to="Dismounting";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _holdUntil && {!(isNull _enemyX)} && {_mounted} && {_gunner getVariable [""maneuvering"",false]} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mounted__no_targ">*/
+                                class Mounted__no_targ
+                                {
+                                        itemno = 15;
+                                        priority = 30.000000;
+                                        to="Packing_Up";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _holdUntil && {isNull _enemyX} && {_mounted} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"[_gunner] orderGetIn false;" \n
+                                         "[_gunner] allowGetIn false;" \n
+                                         "moveOut _gunner;"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Mortar_target_sp">*/
+                                class Mortar_target_sp
+                                {
+                                        itemno = 16;
+                                        priority = 25.000000;
+                                        to="Firing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_fireTarget isNotEqualTo []"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Stay_mounted">*/
+                                class Stay_mounted
+                                {
+                                        itemno = 17;
+                                        priority = 20.000000;
+                                        to="Deployed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"_mounted"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Stay_packed">*/
+                                class Stay_packed
+                                {
+                                        itemno = 18;
+                                        priority = 0.000000;
+                                        to="Packed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/""/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Assembling">*/
+                class Assembling
+                {
+                        name = "Assembling";
+                        itemno = 2;
+                        init = /*%FSM<STATEINIT""">*/"_gunner setVariable [""maneuvering"",true];" \n
+                         "_gunner playMoveNow selectRandom medicAnims;" \n
+                         "_gunner setVariable [""timeToBuild"",time + 30];" \n
+                         "_gunner addEventHandler [""AnimDone""," \n
+                         "{" \n
+                         "    private _gunner = _this select 0;" \n
+                         "    if ((time > _gunner getVariable [""timeToBuild"",0]) or !([_gunner] call A3A_fnc_canFight)) then" \n
+                         "    {" \n
+                         "        _gunner removeEventHandler [""AnimDone"",_thisEventHandler];" \n
+                         "        _gunner setVariable [""maneuvering"",false];" \n
+                         "    }" \n
+                         "    else" \n
+                         "    {" \n
+                         "        _gunner playMoveNow selectRandom medicAnims;" \n
+                         "    };" \n
+                         "}];"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Assembled">*/
+                                class Assembled
+                                {
+                                        itemno = 19;
+                                        priority = 10.000000;
+                                        to="Deploying";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_gunner getVariable [""maneuvering"",false]) && {[_gunner] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_gunner setVariable [""timeToBuild"",nil];"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Assembly_failed">*/
+                                class Assembly_failed
+                                {
+                                        itemno = 20;
+                                        priority = 0.000000;
+                                        to="Packed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(_gunner getVariable [""maneuvering"",false]) || {!alive _gunner}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/"_gunner setVariable [""timeToBuild"",nil];"/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Deploying">*/
+                class Deploying
+                {
+                        name = "Deploying";
+                        itemno = 3;
+                        init = /*%FSM<STATEINIT""">*/"_veh = _typeVehX createVehicle [0,0,1000];" \n
+                         "_veh setPos position (_gunner);" \n
+                         "removeBackpackGlobal _gunner;" \n
+                         "removeBackpackGlobal _helperX;" \n
+                         "_groupX addVehicle _veh;" \n
+                         "_gunner assignAsGunner _veh;" \n
+                         "[_gunner] orderGetIn true;" \n
+                         "[_gunner] allowGetIn true;" \n
+                         "_gunner moveInGunner _veh;" \n
+                         "[_veh, side _groupX] call A3A_fnc_AIVEHinit;" \n
+                         "_mounted = true;" \n
+                         "if (_isMortar) then {_groupX setVariable [""mortarsX"",_gunner]};" \n
+                         "_holdUntil = time + 60;        // stay put for at least a minute after setting up" \n
+                         "_nextTick = time + 15;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Deployed">*/
+                class Deployed
+                {
+                        name = "Deployed";
+                        itemno = 4;
+                        init = /*%FSM<STATEINIT""">*/"_nextTick = time + 15;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Firing">*/
+                class Firing
+                {
+                        name = "Firing";
+                        itemno = 5;
+                        init = /*%FSM<STATEINIT""">*/"// Fire in short orders so the target and the friendly-fire check are re-run between them" \n
+                         "_veh doArtilleryFire [_fireTarget, _shell, 3];" \n
+                         "_fireStart = time;" \n
+                         "_flightTime = _veh getArtilleryETA [_fireTarget, _shell];" \n
+                         "if (_flightTime < 0) then { _flightTime = 20 };        // -1 if ETA can't be computed"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Salvo_fired">*/
+                                class Salvo_fired
+                                {
+                                        itemno = 22;
+                                        priority = 10.000000;
+                                        to="Observing";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time > _fireStart + 3 && {unitReady _gunner || {!alive _gunner} || {!alive _veh} || {time > _fireStart + 45}}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Observing">*/
+                class Observing
+                {
+                        name = "Observing";
+                        itemno = 6;
+                        init = /*%FSM<STATEINIT""">*/"// Wait for the last round to land before deciding whether to keep firing" \n
+                         "_impactTime = time + _flightTime + 2;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Crew_or_static_l">*/
+                                class Crew_or_static_l
+                                {
+                                        itemno = 23;
+                                        priority = 10.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _gunner) || {!alive _veh}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Rounds_landed">*/
+                                class Rounds_landed
+                                {
+                                        itemno = 24;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _impactTime"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Dismounting">*/
+                class Dismounting
+                {
+                        name = "Dismounting";
+                        itemno = 7;
+                        init = /*%FSM<STATEINIT""">*/"[_gunner] orderGetIn false;" \n
+                         "[_gunner] allowGetIn false;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Dismounted">*/
+                                class Dismounted
+                                {
+                                        itemno = 25;
+                                        priority = 10.000000;
+                                        to="Packing_Up";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"isNull objectParent _gunner && {alive _gunner}"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                                /*%FSM<LINK "Gunner_died">*/
+                                class Gunner_died
+                                {
+                                        itemno = 26;
+                                        priority = 0.000000;
+                                        to="Deployed";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"!(alive _gunner)"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Packing_Up">*/
+                class Packing_Up
+                {
+                        name = "Packing_Up";
+                        itemno = 8;
+                        init = /*%FSM<STATEINIT""">*/"_mounted = false;" \n
+                         "_gunner addBackpackGlobal _backpckG;" \n
+                         "_helperX addBackpackGlobal _backpckA;" \n
+                         "deleteVehicle _veh;" \n
+                         "_veh = objNull;" \n
+                         "_gunner call A3A_fnc_recallGroup;" \n
+                         "if (_isMortar) then {_groupX setVariable [""mortarsX"",objNull]};" \n
+                         "_nextTick = time + 15;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Packed">*/
+                class Packed
+                {
+                        name = "Packed";
+                        itemno = 9;
+                        init = /*%FSM<STATEINIT""">*/"_nextTick = time + 15;"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
+                                {
+                                        itemno = 21;
+                                        priority = 0.000000;
+                                        to="Evaluate";
+                                        precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
+                                        condition=/*%FSM<CONDITION""">*/"time >= _nextTick"/*%FSM</CONDITION""">*/;
+                                        action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
+                                };
+                                /*%FSM</LINK>*/
+                        };
+                };
+                /*%FSM</STATE>*/
+                /*%FSM<STATE "Disband">*/
+                class Disband
+                {
+                        name = "Disband";
+                        itemno = 10;
+                        init = /*%FSM<STATEINIT""">*/"// Hand the crew back to the attack drill as regular flankers" \n
+                         "if (alive _gunner) then" \n
+                         "{" \n
+                         "    [_gunner] orderGetIn false;" \n
+                         "    [_gunner] allowGetIn false;" \n
+                         "    moveOut _gunner;" \n
+                         "    _gunner setVariable [""maneuvering"",false];" \n
+                         "    private _flankers = _groupX getVariable [""flankers"",[]];" \n
+                         "    _flankers pushBack _gunner;" \n
+                         "    _groupX setVariable [""flankers"",_flankers];" \n
+                         "    _gunner call A3A_fnc_recallGroup;" \n
+                         "};" \n
+                         "if (alive _helperX) then" \n
+                         "{" \n
+                         "    _helperX setVariable [""maneuvering"",false];" \n
+                         "    private _flankers = _groupX getVariable [""flankers"",[]];" \n
+                         "    _flankers pushBack _helperX;" \n
+                         "    _groupX setVariable [""flankers"",_flankers];" \n
+                         "    _helperX call A3A_fnc_recallGroup;" \n
+                         "};"/*%FSM</STATEINIT""">*/;
+                        precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
+                        class Links
+                        {
+                        };
+                };
+                /*%FSM</STATE>*/
+        };
+        initState="Start";
+        finalStates[] =
+        {
+                "Disband",
+        };
+};
+/*%FSM</COMPILE>*/
