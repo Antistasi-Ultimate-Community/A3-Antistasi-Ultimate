@@ -1,19 +1,28 @@
 #include "..\..\script_component.hpp"
-/*
-    Starts the attack drill FSM (FSMs\AttackDrillAI.fsm) for an AI group.
-    The FSM splits the group into roles, starts static weapon drills and then cycles the group
-    between Patrol, Assault, AssaultClose and Hide (group var "taskX") every 30 seconds.
+/* ----------------------------------------------------------------------------
+Function: A3A_fnc_attackDrillAI
 
-    Parameters:
-    0. <GROUP> Group to run the attack drill on
+Description:
+    Starts the attack drill FSM for an AI group. The FSM splits the group into roles, starts static weapon drills and then cycles the group
+    between Patrol, Assault, AssaultClose and Hide every 30 seconds.
 
-    Returns: <NUMBER> FSM handle, or nothing if the group already runs an AI script
+Parameters:
+    0: _groupX - Group to run the attack drill on <GROUP>
+
+Optional:
+
+Returns:
+    <NUMBER> FSM handle, or nothing if the group already runs an AI script
 
     The handle is stored in group var "A3A_AIScriptHandle". The FSM is started with termination
     allowed, so it can be stopped with: terminate _handle;
 
-    Environment: Any
-*/
+Environment:
+    Server, Unscheduled (FSM itself runs in Scheduled environment) 
+
+Author:
+    Creep'nCrunch / jwoodruff40
+---------------------------------------------------------------------------- */
 
 private _groupX = _this;
 if !(isNil {_groupX getVariable "A3A_AIScriptHandle"}) exitWith {};			// hmm
