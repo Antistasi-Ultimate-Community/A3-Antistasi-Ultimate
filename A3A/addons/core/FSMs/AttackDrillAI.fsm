@@ -1,38 +1,38 @@
 /*%FSM<COMPILE "scriptedFSM.cfg, AttackDrillAI">*/
 /*%FSM<HEAD>*/
 /*
-item0[] = {"Start",0,250,0.000000,0.000000,90.000000,50.000000,0.000000,"Start"};
-item1[] = {"Sense",2,250,300.000000,0.000000,390.000000,50.000000,0.000000,"Sense"};
-item2[] = {"Assess",2,250,600.000000,0.000000,690.000000,50.000000,0.000000,"Assess"};
-item3[] = {"Patrol",2,250,900.000000,0.000000,990.000000,50.000000,0.000000,"Patrol"};
-item4[] = {"Assault",2,250,0.000000,250.000000,90.000000,300.000000,0.000000,"Assault"};
-item5[] = {"AssaultClose",2,250,300.000000,250.000000,390.000000,300.000000,0.000000,"Assault Close"};
-item6[] = {"Hide",2,250,600.000000,250.000000,690.000000,300.000000,0.000000,"Hide"};
-item7[] = {"No_Contact",2,250,900.000000,250.000000,990.000000,300.000000,0.000000,"No Contact"};
-item8[] = {"Refresh",2,250,0.000000,500.000000,90.000000,550.000000,0.000000,"Refresh"};
-item9[] = {"Player_Led",2,250,300.000000,500.000000,390.000000,550.000000,0.000000,"Player Led"};
-item10[] = {"Ended",1,250,600.000000,500.000000,690.000000,550.000000,0.000000,"Ended"};
-item11[] = {"Player_Leader",4,218,170.000000,370.000000,260.000000,420.000000,10.000000,"Player leader"};
-item12[] = {"Begin",8,218,190.000000,120.000000,280.000000,170.000000,0.000000,"Begin"};
-item13[] = {"Enemies_Known",4,218,510.000000,120.000000,600.000000,170.000000,10.000000,"Enemies known"};
-item14[] = {"No_Enemies",8,218,680.000000,245.000000,770.000000,295.000000,0.000000,"No enemies"};
-item15[] = {"Threat_Gone",4,218,750.000000,120.000000,840.000000,170.000000,60.000000,"Hide: threat gone"};
-item16[] = {"Still_Threatened",4,218,620.000000,245.000000,710.000000,295.000000,55.000000,"Hide: still threatened"};
-item17[] = {"Contact_Close",4,218,490.000000,245.000000,580.000000,295.000000,50.000000,"Patrol: enemy < 50m"};
-item18[] = {"Contact",4,218,360.000000,245.000000,450.000000,295.000000,45.000000,"Patrol: enemy < 150m"};
-item19[] = {"Keep_Patrolling",4,218,830.000000,120.000000,920.000000,170.000000,40.000000,"Patrol: no close enemy"};
-item20[] = {"Closed_In",4,218,450.000000,245.000000,540.000000,295.000000,35.000000,"Assault: enemy < 50m"};
-item21[] = {"Lost_Contact",4,218,770.000000,120.000000,860.000000,170.000000,30.000000,"Assault: enemy > 150m"};
-item22[] = {"Keep_Assaulting",4,218,340.000000,245.000000,430.000000,295.000000,25.000000,"Assault: in range"};
-item23[] = {"Close_Lost_Contact",4,218,810.000000,120.000000,900.000000,170.000000,20.000000,"Close: enemy > 150m"};
-item24[] = {"Fell_Back",4,218,380.000000,245.000000,470.000000,295.000000,15.000000,"Close: enemy > 50m"};
-item25[] = {"Keep_Closing",4,218,450.000000,245.000000,540.000000,295.000000,10.000000,"Close: enemy < 50m"};
-item26[] = {"Unknown_Task",8,218,770.000000,120.000000,860.000000,170.000000,0.000000,"Unknown task"};
-item27[] = {"Next_Update",4,218,490.000000,370.000000,580.000000,420.000000,0.000000,"30s elapsed"};
-item28[] = {"Group_Gone",4,218,360.000000,620.000000,450.000000,670.000000,50.000000,"Group gone"};
-item29[] = {"Update",8,218,230.000000,370.000000,320.000000,420.000000,0.000000,"Update"};
-item30[] = {"Group_Deleted",4,218,450.000000,620.000000,540.000000,670.000000,50.000000,"Group deleted"};
-item31[] = {"AI_Leader",4,218,320.000000,370.000000,410.000000,420.000000,0.000000,"AI leader"};
+item0[] = {"Start",0,250,302.393188,-276.208313,392.393188,-226.208344,0.000000,"Start"};
+item1[] = {"Sense",2,250,410.119751,-21.298798,500.119751,28.701202,0.000000,"Sense"};
+item2[] = {"Assess",2,250,1334.326538,-39.903656,1424.326538,10.096359,0.000000,"Assess"};
+item3[] = {"Patrol",2,250,1941.627563,497.038208,2031.628052,547.038208,0.000000,"Patrol"};
+item4[] = {"Assault",2,250,1350.778442,487.723297,1440.778564,537.723267,0.000000,"Assault"};
+item5[] = {"Assault_Close",2,250,862.422852,504.826904,952.422729,554.826904,0.000000,"Assault Close"};
+item6[] = {"Hide",2,250,606.832947,497.798767,696.832947,547.798767,0.000000,"Hide"};
+item7[] = {"No_Contact",2,250,398.073059,490.687866,488.073059,540.687866,0.000000,"No Contact"};
+item8[] = {"Refresh",2,250,252.514465,491.193481,342.514465,541.193542,0.000000,"Refresh"};
+item9[] = {"Player_Led",2,250,-84.326630,-11.872314,5.673370,38.127686,0.000000,"Player Led"};
+item10[] = {"Ended",1,250,-145.846832,668.089966,-55.846832,718.089966,0.000000,"Ended"};
+item11[] = {"Player_leader",4,218,212.216095,-163.918213,302.216095,-113.918213,10.000000,"Player leader"};
+item12[] = {"Begin",8,218,408.237854,-155.480560,498.237854,-105.480560,0.000000,"Begin"};
+item13[] = {"Enemies_known",4,218,650.215759,-29.507233,740.215759,20.492767,10.000000,"Enemies known"};
+item14[] = {"No_enemies",8,218,400.945557,307.373108,490.945557,357.373108,0.000000,"No enemies"};
+item15[] = {"Hide__threat_gon",4,218,1622.693115,309.576935,1750.703369,378.159760,60.000000,"Hide: threat gone"};
+item16[] = {"Hide__still_thre",4,218,517.094849,298.584381,653.551880,369.701202,55.000000,"Hide: still threatened"};
+item17[] = {"Patrol__enemy__",4,218,993.570679,298.584534,1127.492920,371.390747,50.000000,"Patrol: enemy < 50m"};
+item18[] = {"Patrol__enemy___1",4,218,1464.978516,311.254669,1606.503662,371.390778,45.000000,"Patrol: enemy < 150m"};
+item19[] = {"Patrol__no_close",4,218,2064.213379,304.508942,2214.185059,375.625763,40.000000,"Patrol: no close enemy"};
+item20[] = {"Assault__enemy_",4,218,831.937744,304.497253,979.375549,368.856812,35.000000,"Assault: enemy < 50m"};
+item21[] = {"Assault__enemy__1",4,218,1923.124878,307.887604,2059.581543,374.781067,30.000000,"Assault: enemy > 150m"};
+item22[] = {"Assault__in_rang",4,218,1321.656006,307.875885,1447.132324,368.011932,25.000000,"Assault: in range"};
+item23[] = {"Close__enemy___1",4,218,1773.073242,303.664246,1912.064209,378.159821,20.000000,"Close: enemy > 150m"};
+item24[] = {"Close__enemy___5",4,218,1158.089844,298.584503,1301.304199,363.788666,15.000000,"Close: enemy > 50m"};
+item25[] = {"Close__enemy___5_1",4,218,680.741211,303.652435,821.422058,368.011871,10.000000,"Close: enemy < 50m"};
+item26[] = {"Unknown_task",8,218,2225.517578,307.042877,2329.877441,375.625763,0.000000,"Unknown task"};
+item27[] = {"__0s_elapsed",4,218,1198.494019,868.854736,1288.494019,918.854736,0.000000,"30s elapsed"};
+item28[] = {"Group_gone",4,218,29.834381,492.547363,119.834381,542.547363,50.000000,"Group gone"};
+item29[] = {"Update",8,218,277.557556,307.251526,367.557556,357.251526,0.000000,"Update"};
+item30[] = {"Group_deleted",4,218,-146.339539,130.934021,-56.339539,180.934021,50.000000,"Group deleted"};
+item31[] = {"AI_leader",4,218,-1.820587,128.423401,88.179413,178.423401,0.000000,"AI leader"};
 link0[] = {0,11};
 link1[] = {0,12};
 link2[] = {1,13};
@@ -54,8 +54,8 @@ link17[] = {4,27};
 link18[] = {5,27};
 link19[] = {6,27};
 link20[] = {7,27};
-link21[] = {8,28};
-link22[] = {8,11};
+link21[] = {8,11};
+link22[] = {8,28};
 link23[] = {8,29};
 link24[] = {9,30};
 link25[] = {9,31};
@@ -80,8 +80,8 @@ link43[] = {28,10};
 link44[] = {29,1};
 link45[] = {30,10};
 link46[] = {31,1};
-globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-500.000000,1300.000000,1100.000000,-300.000000,1112,884,1};
-window[] = {2,-1,-1,-32000,-32000,915,156,1596,156,3,1130};
+globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-251.918213,2383.460693,1232.699951,-553.076782,2131,1444,1};
+window[] = {2,-1,-1,-1,-1,1019,260,1700,260,3,2149};
 *//*%FSM</HEAD>*/
 class FSM
 {
@@ -192,8 +192,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Player_Leader">*/
-                                class Player_Leader
+                                /*%FSM<LINK "Player_leader">*/
+                                class Player_leader
                                 {
                                         itemno = 11;
                                         priority = 10.000000;
@@ -230,8 +230,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Enemies_Known">*/
-                                class Enemies_Known
+                                /*%FSM<LINK "Enemies_known">*/
+                                class Enemies_known
                                 {
                                         itemno = 13;
                                         priority = 10.000000;
@@ -241,8 +241,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "No_Enemies">*/
-                                class No_Enemies
+                                /*%FSM<LINK "No_enemies">*/
+                                class No_enemies
                                 {
                                         itemno = 14;
                                         priority = 0.000000;
@@ -319,8 +319,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Threat_Gone">*/
-                                class Threat_Gone
+                                /*%FSM<LINK "Hide__threat_gon">*/
+                                class Hide__threat_gon
                                 {
                                         itemno = 15;
                                         priority = 60.000000;
@@ -330,8 +330,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Still_Threatened">*/
-                                class Still_Threatened
+                                /*%FSM<LINK "Hide__still_thre">*/
+                                class Hide__still_thre
                                 {
                                         itemno = 16;
                                         priority = 55.000000;
@@ -341,19 +341,19 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Contact_Close">*/
-                                class Contact_Close
+                                /*%FSM<LINK "Patrol__enemy__">*/
+                                class Patrol__enemy__
                                 {
                                         itemno = 17;
                                         priority = 50.000000;
-                                        to="AssaultClose";
+                                        to="Assault_Close";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_taskX == ""Patrol"" && {!isNull _nearX} && {_dist < 50}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Contact">*/
-                                class Contact
+                                /*%FSM<LINK "Patrol__enemy___1">*/
+                                class Patrol__enemy___1
                                 {
                                         itemno = 18;
                                         priority = 45.000000;
@@ -363,8 +363,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Keep_Patrolling">*/
-                                class Keep_Patrolling
+                                /*%FSM<LINK "Patrol__no_close">*/
+                                class Patrol__no_close
                                 {
                                         itemno = 19;
                                         priority = 40.000000;
@@ -374,19 +374,19 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Closed_In">*/
-                                class Closed_In
+                                /*%FSM<LINK "Assault__enemy_">*/
+                                class Assault__enemy_
                                 {
                                         itemno = 20;
                                         priority = 35.000000;
-                                        to="AssaultClose";
+                                        to="Assault_Close";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_taskX == ""Assault"" && {_dist < 50}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Lost_Contact">*/
-                                class Lost_Contact
+                                /*%FSM<LINK "Assault__enemy__1">*/
+                                class Assault__enemy__1
                                 {
                                         itemno = 21;
                                         priority = 30.000000;
@@ -396,8 +396,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Keep_Assaulting">*/
-                                class Keep_Assaulting
+                                /*%FSM<LINK "Assault__in_rang">*/
+                                class Assault__in_rang
                                 {
                                         itemno = 22;
                                         priority = 25.000000;
@@ -407,8 +407,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Close_Lost_Contact">*/
-                                class Close_Lost_Contact
+                                /*%FSM<LINK "Close__enemy___1">*/
+                                class Close__enemy___1
                                 {
                                         itemno = 23;
                                         priority = 20.000000;
@@ -418,8 +418,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Fell_Back">*/
-                                class Fell_Back
+                                /*%FSM<LINK "Close__enemy___5">*/
+                                class Close__enemy___5
                                 {
                                         itemno = 24;
                                         priority = 15.000000;
@@ -429,19 +429,19 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_engage = false;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Keep_Closing">*/
-                                class Keep_Closing
+                                /*%FSM<LINK "Close__enemy___5_1">*/
+                                class Close__enemy___5_1
                                 {
                                         itemno = 25;
                                         priority = 10.000000;
-                                        to="AssaultClose";
+                                        to="Assault_Close";
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"_taskX == ""AssaultClose"""/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"_engage = true;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Unknown_Task">*/
-                                class Unknown_Task
+                                /*%FSM<LINK "Unknown_task">*/
+                                class Unknown_task
                                 {
                                         itemno = 26;
                                         priority = 0.000000;
@@ -464,8 +464,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Update">*/
-                                class Next_Update
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
                                 {
                                         itemno = 27;
                                         priority = 0.000000;
@@ -508,8 +508,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Update">*/
-                                class Next_Update
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
                                 {
                                         itemno = 27;
                                         priority = 0.000000;
@@ -522,10 +522,10 @@ class FSM
                         };
                 };
                 /*%FSM</STATE>*/
-                /*%FSM<STATE "AssaultClose">*/
-                class AssaultClose
+                /*%FSM<STATE "Assault_Close">*/
+                class Assault_Close
                 {
-                        name = "AssaultClose";
+                        name = "Assault_Close";
                         itemno = 5;
                         init = /*%FSM<STATEINIT""">*/"_groupX setVariable [""taskX"",""AssaultClose""];" \n
                          "if (_engage && {!isNull _nearX}) then" \n
@@ -565,8 +565,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Update">*/
-                                class Next_Update
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
                                 {
                                         itemno = 27;
                                         priority = 0.000000;
@@ -591,8 +591,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Update">*/
-                                class Next_Update
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
                                 {
                                         itemno = 27;
                                         priority = 0.000000;
@@ -634,8 +634,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Update">*/
-                                class Next_Update
+                                /*%FSM<LINK "__0s_elapsed">*/
+                                class __0s_elapsed
                                 {
                                         itemno = 27;
                                         priority = 0.000000;
@@ -664,8 +664,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Group_Gone">*/
-                                class Group_Gone
+                                /*%FSM<LINK "Group_gone">*/
+                                class Group_gone
                                 {
                                         itemno = 28;
                                         priority = 50.000000;
@@ -675,8 +675,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Player_Leader">*/
-                                class Player_Leader
+                                /*%FSM<LINK "Player_leader">*/
+                                class Player_leader
                                 {
                                         itemno = 11;
                                         priority = 10.000000;
@@ -709,8 +709,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Group_Deleted">*/
-                                class Group_Deleted
+                                /*%FSM<LINK "Group_deleted">*/
+                                class Group_deleted
                                 {
                                         itemno = 30;
                                         priority = 50.000000;
@@ -720,8 +720,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "AI_Leader">*/
-                                class AI_Leader
+                                /*%FSM<LINK "AI_leader">*/
+                                class AI_leader
                                 {
                                         itemno = 31;
                                         priority = 0.000000;

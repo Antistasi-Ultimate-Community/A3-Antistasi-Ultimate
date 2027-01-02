@@ -1,33 +1,33 @@
 /*%FSM<COMPILE "scriptedFSM.cfg, StaticMGDrill">*/
 /*%FSM<HEAD>*/
 /*
-item0[] = {"Start",0,250,0.000000,0.000000,90.000000,50.000000,0.000000,"Start"};
+item0[] = {"Start",0,250,302.045105,-205.768250,392.045105,-155.768250,0.000000,"Start"};
 item1[] = {"Evaluate",2,250,300.000000,0.000000,390.000000,50.000000,0.000000,"Evaluate"};
-item2[] = {"Assembling",2,250,600.000000,0.000000,690.000000,50.000000,0.000000,"Assembling"};
-item3[] = {"Deploying",2,250,900.000000,0.000000,990.000000,50.000000,0.000000,"Deploying"};
-item4[] = {"Deployed",2,250,0.000000,250.000000,90.000000,300.000000,0.000000,"Deployed"};
-item5[] = {"Firing",2,250,300.000000,250.000000,390.000000,300.000000,0.000000,"Firing"};
-item6[] = {"Observing",2,250,600.000000,250.000000,690.000000,300.000000,0.000000,"Observing"};
-item7[] = {"Dismounting",2,250,900.000000,250.000000,990.000000,300.000000,0.000000,"Dismounting"};
-item8[] = {"Packing_Up",2,250,0.000000,500.000000,90.000000,550.000000,0.000000,"Packing Up"};
-item9[] = {"Packed",2,250,300.000000,500.000000,390.000000,550.000000,0.000000,"Packed"};
-item10[] = {"Disband",1,250,600.000000,500.000000,690.000000,550.000000,0.000000,"Disband"};
-item11[] = {"Begin",8,218,170.000000,120.000000,260.000000,170.000000,0.000000,"Begin"};
-item12[] = {"Crew_Lost",4,218,490.000000,370.000000,580.000000,420.000000,100.000000,"Crew or static lost"};
-item13[] = {"Target_Spotted",4,218,510.000000,120.000000,600.000000,170.000000,50.000000,"Target > 150m, packed"};
-item14[] = {"Ordered_To_Move",4,218,680.000000,245.000000,770.000000,295.000000,40.000000,"Mounted, ordered to move"};
-item15[] = {"No_Targets",4,218,150.000000,370.000000,240.000000,420.000000,30.000000,"Mounted, no targets"};
-item16[] = {"Fire_Mission",4,218,320.000000,245.000000,410.000000,295.000000,25.000000,"Mortar target spotted"};
-item17[] = {"Stay_Mounted",4,218,190.000000,245.000000,280.000000,295.000000,20.000000,"Stay mounted"};
-item18[] = {"Stay_Packed",8,218,360.000000,370.000000,450.000000,420.000000,0.000000,"Stay packed"};
-item19[] = {"Assembled",4,218,830.000000,120.000000,920.000000,170.000000,10.000000,"Assembled"};
-item20[] = {"Assembly_Failed",4,218,450.000000,370.000000,540.000000,420.000000,0.000000,"Assembly failed"};
-item21[] = {"Next_Check",4,218,620.000000,120.000000,710.000000,170.000000,0.000000,"Check elapsed"};
-item22[] = {"Salvo_Fired",4,218,490.000000,370.000000,580.000000,420.000000,10.000000,"Salvo fired"};
-item23[] = {"Crew_Down",4,218,510.000000,245.000000,600.000000,295.000000,10.000000,"Crew or static lost"};
-item24[] = {"Rounds_Landed",4,218,530.000000,245.000000,620.000000,295.000000,0.000000,"Rounds landed"};
-item25[] = {"Dismounted",4,218,450.000000,495.000000,540.000000,545.000000,10.000000,"Dismounted"};
-item26[] = {"Gunner_Died",4,218,470.000000,370.000000,560.000000,420.000000,0.000000,"Gunner died"};
+item2[] = {"Assembling",2,250,820.870605,237.860535,910.870605,287.860535,0.000000,"Assembling"};
+item3[] = {"Deploying",2,250,599.842773,470.057526,689.842773,520.057556,0.000000,"Deploying"};
+item4[] = {"Deployed",2,250,435.133789,236.785370,525.133789,286.785370,0.000000,"Deployed"};
+item5[] = {"Firing",2,250,13.057129,225.458771,103.057129,275.458771,0.000000,"Firing"};
+item6[] = {"Observing",2,250,-352.385925,319.847839,-262.385925,369.847839,0.000000,"Observing"};
+item7[] = {"Dismounting",2,250,594.179260,236.785370,684.179260,286.785370,0.000000,"Dismounting"};
+item8[] = {"Packing_Up",2,250,163.293121,490.561035,253.293121,540.561035,0.000000,"Packing Up"};
+item9[] = {"Packed",2,250,512.375488,606.659729,602.375488,656.659729,0.000000,"Packed"};
+item10[] = {"Disband",1,250,986.995361,212.113281,1076.995361,262.113281,0.000000,"Disband"};
+item11[] = {"Begin",8,218,299.313049,-98.982712,389.313049,-48.982712,0.000000,"Begin"};
+item12[] = {"Crew_or_static_l",4,218,972.328369,96.271637,1088.757202,163.261658,100.000000,"Crew or static lost"};
+item13[] = {"Target___150m__p",4,218,804.494080,101.122101,932.249695,169.999939,50.000000,"Target > 150m, packed"};
+item14[] = {"Mounted__ordered",4,218,567.676758,95.865265,717.141846,173.238098,40.000000,"Mounted, ordered to move"};
+item15[] = {"Mounted__no_targ",4,218,141.505188,103.822777,259.821899,173.644440,30.000000,"Mounted, no targets"};
+item16[] = {"Mortar_target_sp",4,218,-0.923004,105.304138,119.281517,176.069733,25.000000,"Mortar target spotted"};
+item17[] = {"Stay_mounted",4,218,423.140839,105.304077,534.850342,166.630768,20.000000,"Stay mounted"};
+item18[] = {"Stay_packed",8,218,292.983765,110.429993,410.356567,170.812805,0.000000,"Stay packed"};
+item19[] = {"Assembled",4,218,768.647034,326.712067,872.805420,389.926483,10.000000,"Assembled"};
+item20[] = {"Assembly_failed",4,218,878.526611,319.029877,992.124023,386.963776,0.000000,"Assembly failed"};
+item21[] = {"Check_elapsed",4,218,298.133484,305.946503,416.450195,375.768188,0.000000,"Check elapsed"};
+item22[] = {"Salvo_fired",4,218,0.120605,308.647125,109.942322,376.581024,10.000000,"Salvo fired"};
+item23[] = {"Crew_or_static_l",4,218,-319.680115,103.416382,-203.251190,171.350311,10.000000,"Crew or static lost"};
+item24[] = {"Rounds_landed",4,218,-439.375946,107.191933,-334.273743,166.630829,0.000000,"Rounds landed"};
+item25[] = {"Dismounted",4,218,642.553650,324.155731,757.094788,387.370209,10.000000,"Dismounted"};
+item26[] = {"Gunner_died",4,218,522.858032,324.693207,636.455322,388.851532,0.000000,"Gunner died"};
 link0[] = {0,11};
 link1[] = {1,12};
 link2[] = {1,13};
@@ -63,8 +63,8 @@ link31[] = {23,1};
 link32[] = {24,1};
 link33[] = {25,8};
 link34[] = {26,4};
-globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-500.000000,1300.000000,1100.000000,-300.000000,1112,884,1};
-window[] = {2,-1,-1,-32000,-32000,915,156,1596,156,3,1130};
+globals[] = {0.000000,0,0,0,0,640,480,1,36,6316128,1,-706.709106,1093.290771,1057.525513,-342.475952,1907,1444,1};
+window[] = {2,-1,-1,-1,-1,1019,260,1700,260,3,1925};
 *//*%FSM</HEAD>*/
 class FSM
 {
@@ -166,8 +166,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Crew_Lost">*/
-                                class Crew_Lost
+                                /*%FSM<LINK "Crew_or_static_l">*/
+                                class Crew_or_static_l
                                 {
                                         itemno = 12;
                                         priority = 100.000000;
@@ -177,8 +177,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Target_Spotted">*/
-                                class Target_Spotted
+                                /*%FSM<LINK "Target___150m__p">*/
+                                class Target___150m__p
                                 {
                                         itemno = 13;
                                         priority = 50.000000;
@@ -188,8 +188,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Ordered_To_Move">*/
-                                class Ordered_To_Move
+                                /*%FSM<LINK "Mounted__ordered">*/
+                                class Mounted__ordered
                                 {
                                         itemno = 14;
                                         priority = 40.000000;
@@ -199,8 +199,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "No_Targets">*/
-                                class No_Targets
+                                /*%FSM<LINK "Mounted__no_targ">*/
+                                class Mounted__no_targ
                                 {
                                         itemno = 15;
                                         priority = 30.000000;
@@ -208,12 +208,12 @@ class FSM
                                         precondition = /*%FSM<CONDPRECONDITION""">*/""/*%FSM</CONDPRECONDITION""">*/;
                                         condition=/*%FSM<CONDITION""">*/"time >= _holdUntil && {isNull _enemyX} && {_mounted} && {[_gunner] call A3A_fnc_canFight} && {[_helperX] call A3A_fnc_canFight}"/*%FSM</CONDITION""">*/;
                                         action=/*%FSM<ACTION""">*/"[_gunner] orderGetIn false;" \n
-                         "[_gunner] allowGetIn false;" \n
-                         "moveOut _gunner;"/*%FSM</ACTION""">*/;
+                                         "[_gunner] allowGetIn false;" \n
+                                         "moveOut _gunner;"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Fire_Mission">*/
-                                class Fire_Mission
+                                /*%FSM<LINK "Mortar_target_sp">*/
+                                class Mortar_target_sp
                                 {
                                         itemno = 16;
                                         priority = 25.000000;
@@ -223,8 +223,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Stay_Mounted">*/
-                                class Stay_Mounted
+                                /*%FSM<LINK "Stay_mounted">*/
+                                class Stay_mounted
                                 {
                                         itemno = 17;
                                         priority = 20.000000;
@@ -234,8 +234,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Stay_Packed">*/
-                                class Stay_Packed
+                                /*%FSM<LINK "Stay_packed">*/
+                                class Stay_packed
                                 {
                                         itemno = 18;
                                         priority = 0.000000;
@@ -283,8 +283,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/"_gunner setVariable [""timeToBuild"",nil];"/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Assembly_Failed">*/
-                                class Assembly_Failed
+                                /*%FSM<LINK "Assembly_failed">*/
+                                class Assembly_failed
                                 {
                                         itemno = 20;
                                         priority = 0.000000;
@@ -319,8 +319,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Check">*/
-                                class Next_Check
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
                                 {
                                         itemno = 21;
                                         priority = 0.000000;
@@ -342,8 +342,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Check">*/
-                                class Next_Check
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
                                 {
                                         itemno = 21;
                                         priority = 0.000000;
@@ -369,8 +369,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Salvo_Fired">*/
-                                class Salvo_Fired
+                                /*%FSM<LINK "Salvo_fired">*/
+                                class Salvo_fired
                                 {
                                         itemno = 22;
                                         priority = 10.000000;
@@ -393,8 +393,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Crew_Down">*/
-                                class Crew_Down
+                                /*%FSM<LINK "Crew_or_static_l">*/
+                                class Crew_or_static_l
                                 {
                                         itemno = 23;
                                         priority = 10.000000;
@@ -404,8 +404,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Rounds_Landed">*/
-                                class Rounds_Landed
+                                /*%FSM<LINK "Rounds_landed">*/
+                                class Rounds_landed
                                 {
                                         itemno = 24;
                                         priority = 0.000000;
@@ -439,8 +439,8 @@ class FSM
                                         action=/*%FSM<ACTION""">*/""/*%FSM</ACTION""">*/;
                                 };
                                 /*%FSM</LINK>*/
-                                /*%FSM<LINK "Gunner_Died">*/
-                                class Gunner_Died
+                                /*%FSM<LINK "Gunner_died">*/
+                                class Gunner_died
                                 {
                                         itemno = 26;
                                         priority = 0.000000;
@@ -469,8 +469,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Check">*/
-                                class Next_Check
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
                                 {
                                         itemno = 21;
                                         priority = 0.000000;
@@ -492,8 +492,8 @@ class FSM
                         precondition = /*%FSM<STATEPRECONDITION""">*/""/*%FSM</STATEPRECONDITION""">*/;
                         class Links
                         {
-                                /*%FSM<LINK "Next_Check">*/
-                                class Next_Check
+                                /*%FSM<LINK "Check_elapsed">*/
+                                class Check_elapsed
                                 {
                                         itemno = 21;
                                         priority = 0.000000;
