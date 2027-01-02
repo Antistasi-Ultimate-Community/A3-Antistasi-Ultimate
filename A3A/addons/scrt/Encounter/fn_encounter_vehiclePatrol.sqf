@@ -58,7 +58,7 @@ private _vehicleClass = if (_isFia) then {
     selectRandom ((_faction get "vehiclesAPCs") +  (_faction get "vehiclesIFVs") + (_faction get "vehiclesLightTanks") + (_faction get "vehiclesAirPatrol") + (_faction get "vehiclesHelisLightAttack"));
 };
 
-if (_vehicleClass == "") exitWith {
+if (isNil "_vehicleClass" || {_vehicleClass == ""}) exitWith {
     Info("No vehicle class, aborting Vehicle Patrol Event.");
     [VEH_PATROL] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
 };

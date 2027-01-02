@@ -5,9 +5,9 @@ params [["_overridePosition", []]];
 
 Info("Helicopter raid random event init.");
 
-if ((A3A_faction_riv get "vehiclesRivalsHelis") isEqualTo []) exitWith {
+if ((A3A_faction_riv getOrDefault ["vehiclesRivalsHelis", []]) isEqualTo []) exitWith {
 	Info("No helicopters defined, rerolling another event.");
-    [HELIRAID] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
+    [HELIRAID] remoteExecCall ["SCRT_fnc_rivals_selectAndExecuteEvent", 2];
 };
 
 private _originPosition = nil;

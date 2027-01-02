@@ -33,7 +33,7 @@ if ((_potentialOutposts isEqualTo []) && (_potentialControl isEqualTo [])) exitW
 
 private _outpost = locationNull;
 
-if ((random 100 <= 40) && _potentialControl isNotEqualTo []) then {
+if ((_potentialOutposts isEqualTo []) || {(random 100 <= 40) && {_potentialControl isNotEqualTo []}}) then {
  	_outpost = selectRandom _potentialControl;
 } else {
 	_outpost = selectRandom _potentialOutposts;
@@ -55,10 +55,17 @@ private _spawnPosition = selectRandom _potentialspawnPosition;
 
 private _actualspawnPosition = getMarkerPos _spawnPosition;
 
-private _HeliClass = selectRandom (_faction get "vehiclesHelisTransport");
-private _ammoBoxType = _faction get "ammobox";
+private _heliPool = _faction getOrDefault ["vehiclesHelisTransport", []];
+private _ammoBoxType = _faction getOrDefault ["ammobox", ""];
 
-if (_HeliClass == "") exitWith {
+if (_heliPool isEqualTo []) exitWith {
+    Error("No transport helicopter class, aborting.");
+    [VEH_SLINGLOADTRANSPORT] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
+};
+
+private _HeliClass = selectRandom _heliPool;
+
+if (isNil "_HeliClass" || {_HeliClass == ""}) exitWith {
     Error("No Helicopters, problem with template, aborting Heli slingload cargo Event.");
     isEventInProgress = false;
     publicVariableServer "isEventInProgress";
@@ -68,46 +75,24 @@ if (_HeliClass isKindOf "Heli_Transport_04_base_F") then {
 	_HeliClass = "O_Heli_Transport_04_F";
 };
 
-private _heliVehicleData = [_actualspawnPosition, 90, _HeliClass, _side] call A3A_fnc_spawnVehicle;
-
-private _heliVehicle = _heliVehicleData select 0;
-private _lootCrateTest = [_ammoBoxType, _actualspawnPosition, 20, 5, true] call A3A_fnc_safeVehicleSpawn;
-if !(_heliVehicle canSlingLoad _lootCrateTest) exitWith {
+if !(_HeliClass canSlingLoad _ammoBoxType) exitWith {
     Info("Your heli can't do shit, rerolling.");
     [VEH_SLINGLOADTRANSPORT] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
 };
-deleteVehicle _lootCrateTest;
+
 ///new
 private _specOpsArray = if (_difficult) then {selectRandom (_faction get "groupSpecOpsRandom")} else {selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)};
 
-private _lootcrateType = "";
 private _csatPods = ["Land_Pod_Heli_Transport_04_covered_F" , "Land_Pod_Heli_Transport_04_bench_F" , "Land_Pod_Heli_Transport_04_medevac_F" , "Land_Pod_Heli_Transport_04_repair_F", "Land_Pod_Heli_Transport_04_fuel_F" , "Land_Pod_Heli_Transport_04_ammo_F" , "Land_Pod_Heli_Transport_04_box_F"];
 private _regPods = ["B_Slingload_01_Cargo_F", "B_Slingload_01_Ammo_F", "B_Slingload_01_Medevac_F", "B_Slingload_01_Repair_F", "B_Slingload_01_Fuel_F"];
+private _cargoVehicles = (_faction get "vehiclesLightUnarmed") + (_faction get "vehiclesLightArmed") + (_faction get "vehiclesAirborne") + (_faction get "vehiclesAA") + (_faction get "vehiclesLightTanks") + (_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesIFVs");
 private _lootCrate = objNull;
-private _attempts = 15;
 
 if (_HeliClass == "O_Heli_Transport_04_F") then {
-	while {_attempts != 0} do {
-		private _csatPods = ["Land_Pod_Heli_Transport_04_covered_F" , "Land_Pod_Heli_Transport_04_bench_F" , "Land_Pod_Heli_Transport_04_medevac_F" , "Land_Pod_Heli_Transport_04_repair_F", "Land_Pod_Heli_Transport_04_fuel_F" , "Land_Pod_Heli_Transport_04_ammo_F" , "Land_Pod_Heli_Transport_04_box_F"];
-		_lootcrateType = selectRandom ((_faction get "vehiclesLightUnarmed") + (_faction get "vehiclesLightArmed") + (_faction get "vehiclesAirborne") + (_faction get "vehiclesAA") + (_faction get "vehiclesLightTanks") + 
-		(_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesIFVs") + _csatPods);
-		_lootCrate = _lootcrateType createVehicle _actualspawnPosition;
-		deleteVehicle _lootCrate;
-		if (_heliVehicle canSlingLoad _lootCrate) exitWith {
-			deleteVehicle _lootCrate;
-		};
-		deleteVehicle _lootCrate;
-		_attempts = _attempts - 1;
-		sleep 0.08;
-	};
-	deleteVehicle _lootCrate;
-	{
-		deleteGroup group _x;
-		_heliVehicle deleteVehicleCrew _x;
-	} forEach crew _heliVehicle;
-	deleteVehicle _heliVehicle;
-	if (_HeliClass canSlingLoad _lootcrateType) then {
-		if (_lootcrateType == "Land_Pod_Heli_Transport_04_box_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_ammo_F") then{
+	private _slingloadableCargo = (_cargoVehicles + _csatPods) select { _HeliClass canSlingLoad _x };
+	if (_slingloadableCargo isNotEqualTo []) then {
+		private _lootcrateType = selectRandom _slingloadableCargo;
+		if (_lootcrateType == "Land_Pod_Heli_Transport_04_box_F" || _lootcrateType == "Land_Pod_Heli_Transport_04_ammo_F") then {
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
 			[_lootCrate] spawn A3A_fnc_fillLootCrate;
 			[_lootCrate] call A3A_Logistics_fnc_addLoadAction;
@@ -121,20 +106,19 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 			private _heliInfGroup = [_actualspawnPosition, _side, _specOpsArray] call A3A_fnc_spawnGroup;
 			_groups pushBack _heliInfGroup;
 			{
-    			_x assignAsCargo _lootCrate; 
-    			_x moveInCargo _lootCrate; 
-    			[_x] join _heliInfGroup;
-    			[_x] call A3A_fnc_NATOinit;
+				_x assignAsCargo _lootCrate; 
+				_x moveInCargo _lootCrate; 
+				[_x] join _heliInfGroup;
+				[_x] call A3A_fnc_NATOinit;
 			} forEach units _heliInfGroup;
 			{
-			private _index = _lootCrate getCargoIndex _x;
+				private _index = _lootCrate getCargoIndex _x;
 				if (_index == -1) then {
-    			deleteVehicle _x;
+					deleteVehicle _x;
 				};
-			}forEach units _heliInfGroup;
+			} forEach units _heliInfGroup;
 		};
 		if !(_lootcrateType in _csatPods) then {
-			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
 			private _unitType = [_side, _lootCrate] call A3A_fnc_crewTypeForVehicle;
 			private _group = [_side, _lootCrate, _unitType] call A3A_fnc_createVehicleCrew;
 		};
@@ -146,23 +130,9 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 		_lootCrate addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
 	};
 } else {
-	while {_attempts != 0 } do {
-		private _regPods = ["B_Slingload_01_Cargo_F", "B_Slingload_01_Ammo_F", "B_Slingload_01_Medevac_F", "B_Slingload_01_Repair_F", "B_Slingload_01_Fuel_F"];
-		_lootcrateType = selectRandom ((_faction get "vehiclesLightUnarmed") + (_faction get "vehiclesLightArmed") + (_faction get "vehiclesAirborne") + 
-		(_faction get "vehiclesAA") + (_faction get "vehiclesLightTanks") + (_faction get "vehiclesMilitiaAPCs") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesIFVs") + _regPods);
-		_lootCrate = _lootcrateType createVehicle _actualspawnPosition;
-		deleteVehicle _lootCrate;
-		if (_heliVehicle canSlingLoad _lootCrate) exitWith {
-			deleteVehicle _lootCrate;
-		};
-		deleteVehicle _lootCrate;
-		_attempts = _attempts - 1;
-		sleep 0.08;
-	};
-	deleteVehicle _lootCrate;
-	deleteVehicleCrew _heliVehicle;
-	deleteVehicle _heliVehicle;
-	if (_HeliClass canSlingLoad _lootcrateType) then {
+	private _slingloadableCargo = (_cargoVehicles + _regPods) select { _HeliClass canSlingLoad _x };
+	if (_slingloadableCargo isNotEqualTo []) then {
+		private _lootcrateType = selectRandom _slingloadableCargo;
 		if (_lootcrateType == "B_Slingload_01_Cargo_F" || _lootcrateType == "B_Slingload_01_Ammo_F") then {
 			_lootCrate = [_lootcrateType, _actualspawnPosition, 40, 5, true] call A3A_fnc_safeVehicleSpawn;
 			[_lootCrate, _side] call A3A_fnc_AIVEHinit;
@@ -187,13 +157,24 @@ if (_HeliClass == "O_Heli_Transport_04_F") then {
 };
 sleep 1;
 private _heliVehicleData = [_actualspawnPosition, 90, _HeliClass, _side] call A3A_fnc_spawnVehicle;
+if (isNil "_heliVehicleData" || {isNull (_heliVehicleData select 0)}) exitWith {
+	Error_1("Failed to spawn helicopter %1, aborting Heli slingload cargo Event.",_HeliClass);
+	if (!isNull _lootCrate) then {
+		deleteVehicleCrew _lootCrate;
+		deleteVehicle _lootCrate;
+	};
+	{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
+	{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
+	isEventInProgress = false;
+	publicVariableServer "isEventInProgress";
+};
 
 _heliVehicleData params ["_heliVehicle", "_heliVehicleCrew", "_heliGroup"];
 _heliVehicle setSlingLoad _lootCrate;
 _lootCrate allowDamage false; ///not sure about this
 _heliVehicle setVelocity [20,0,0];
 //_lootCrate addEventHandler ["GetOut", {private _lootCrate = _this select 0; _lootCrate allowDamage true; if ((isTouchingGround _lootCrate)) then {_lootCrate}}]; ///not sure about this either
-if (getSlingLoad _heliVehicle  == objNull) then {
+if (isNull (getSlingLoad _heliVehicle)) then {
 	sleep 5;
 	private _wpbug = _heliGroup addWaypoint [_lootCrate, -1];
 	_wpbug setWaypointSpeed "NORMAL";
@@ -255,26 +236,37 @@ if (_outpost in _potentialControl) then {
 	[_InfGroup, "Patrol_Attack", 0, 50, 100, true, _outpostPosition, true] call A3A_fnc_patrolLoop;
 };
 
-//private _timeOut = time + 1800;
-waitUntil { sleep 2; getSlingLoad _heliVehicle  == objNull || getPos _lootCrate select 2 < 3};
-private _smokeGrenade = selectRandom allSmokeGrenades; //notife player where sweet loot has landed
-private _smoke = _smokeGrenade createVehicle (getPosATL _lootCrate);
-_smoke attachTo [_lootCrate, [0,0,0] ];
+private _timeOut = time + 1800;
+waitUntil {
+	sleep 2;
+	time > _timeOut
+	|| {isNull _heliVehicle}
+	|| {!alive _heliVehicle}
+	|| {isNull _lootCrate}
+	|| {!alive _lootCrate}
+	|| {isNull (getSlingLoad _heliVehicle)}
+	|| {(getPos _lootCrate select 2) < 3}
+};
+if (!isNull _lootCrate && {alive _lootCrate}) then {
+	private _smokeGrenade = selectRandom allSmokeGrenades; //notife player where sweet loot has landed
+	private _smoke = _smokeGrenade createVehicle (getPosATL _lootCrate);
+	_smoke attachTo [_lootCrate, [0,0,0]];
 
-private _chemLight = "Chemlight_green"; //notife player where box is (during night)
-private _light = _chemLight createVehicle (getPosATL _lootCrate);
-_light attachTo [_lootCrate, [0,0,0]];
-sleep 5;
-detach _smoke;
-detach _light;
+	private _chemLight = "Chemlight_green"; //notife player where box is (during night)
+	private _light = _chemLight createVehicle (getPosATL _lootCrate);
+	_light attachTo [_lootCrate, [0,0,0]];
+	sleep 5;
+	detach _smoke;
+	detach _light;
 
-_lootCrate allowDamage true;
+	_lootCrate allowDamage true;
+};
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 sleep 360;
 if (_outpost in _potentialControl) then {
 	_groups pushBack _InfGroup;
 };
-if (_lootCrate distance2D _wpDropPos < 50) then {
+if (!isNull _lootCrate && {_lootCrate distance2D _wpDropPos < 50}) then {
 	_vehicles pushBack _lootCrate;
 	{[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 	{[_x] spawn A3A_fnc_groupDespawner} forEach _groups;

@@ -58,7 +58,7 @@ private _roadPosition = getPos _road;
 
 private _vehicleClass = selectRandom arrayCivVeh;
 
-if (_vehicleClass == "" || {_vehicleClass == "not_supported"}) exitWith {
+if (isNil "_vehicleClass" || {_vehicleClass == ""} || {_vehicleClass == "not_supported"}) exitWith {
     Error("No vehicle class, aborting event.");
     isRivalEventInProgress = false;
     publicVariableServer "isRivalEventInProgress";

@@ -10,22 +10,28 @@ private _player = selectRandom (call SCRT_fnc_misc_getRebelPlayers);
 
 if (isNil "_player") exitWith {
     Error("No players found, aborting.");
-    isEventInProgress = false;
-    publicVariableServer "isEventInProgress";
+    isRivalEventInProgress = false;
+    publicVariableServer "isRivalEventInProgress";
+    rivalEventCooldown = 300;
+    publicVariableServer "rivalEventCooldown";
 };
 
 if (gameMode in [2, 3]) exitWith {
 	Info("Reb vs Occ/Reb vs Occ and Inv detected, aborting.");
-	isEventInProgress = false;
-	publicVariableServer "isEventInProgress";
+	isRivalEventInProgress = false;
+	publicVariableServer "isRivalEventInProgress";
+	rivalEventCooldown = 300;
+	publicVariableServer "rivalEventCooldown";
 };
 
 private _cities = citiesX select {sidesX getVariable [_x, sideUnknown] != teamPlayer && {spawner getVariable _x != 2} && {!(_x in destroyedSites)}};
 
 if (_cities isEqualTo []) exitWith {
     Info("No neutral cities available, aborting event.");
-    isEventInProgress = false;
-    publicVariableServer "isEventInProgress";
+    isRivalEventInProgress = false;
+    publicVariableServer "isRivalEventInProgress";
+    rivalEventCooldown = 300;
+    publicVariableServer "rivalEventCooldown";
 };
 
 private _city = selectRandom _cities;
@@ -160,6 +166,9 @@ waitUntil {
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 
-isEventInProgress = false;
-publicVariableServer "isEventInProgress";
+isRivalEventInProgress = false;
+publicVariableServer "isRivalEventInProgress";
+
+rivalEventCooldown = [] call SCRT_fnc_rivals_getEventCooldown;
+publicVariableServer "rivalEventCooldown";
 Info("Police vs Rivals Event cleanup complete.");

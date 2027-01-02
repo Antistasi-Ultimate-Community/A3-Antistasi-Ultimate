@@ -10,14 +10,18 @@ private _player = selectRandom (call SCRT_fnc_misc_getRebelPlayers);
 
 if (isNil "_player") exitWith {
     Error("No players found, aborting.");
-    isEventInProgress = false;
-    publicVariableServer "isEventInProgress";
+    isRivalEventInProgress = false;
+    publicVariableServer "isRivalEventInProgress";
+    rivalEventCooldown = 300;
+    publicVariableServer "rivalEventCooldown";
 };
 
 if (gameMode in [2, 3]) exitWith {
 	Info("Reb vs Occ/Reb vs Occ and Inv detected, aborting.");
-	isEventInProgress = false;
-	publicVariableServer "isEventInProgress";
+	isRivalEventInProgress = false;
+	publicVariableServer "isRivalEventInProgress";
+	rivalEventCooldown = 300;
+	publicVariableServer "rivalEventCooldown";
 };
 
 private _originPosition = position _player;
@@ -26,8 +30,10 @@ Info_2("%1 will be used as center of the event at %2 position.",name _player,str
 private _potentialOutposts = (outposts + resourcesX + factories + citiesX) select { sidesX getVariable [_x, sideUnknown] == Occupants && {(getMarkerPos _x) distance2D _player < distanceSPWN*2.5}}; ///add a check for HQ
 if (_potentialOutposts isEqualTo []) exitWith {
     Info("No outposts in proximity, aborting Skirmish fronline Event.");
-    isEventInProgress = false;
-    publicVariableServer "isEventInProgress";
+    isRivalEventInProgress = false;
+    publicVariableServer "isRivalEventInProgress";
+    rivalEventCooldown = 300;
+    publicVariableServer "rivalEventCooldown";
 };
 private _FrontlineOutpost = selectRandom _potentialOutposts;
 
@@ -72,8 +78,9 @@ private _fnc_spawngroups = {
 		[_vehicle, Occupants] call A3A_fnc_AIVEHinit;
 		_vehiclegroup setBehaviourStrong "AWARE";
 		units _vehiclegroup join _InfGroup;
-		if (_difficult) then {
-			private _UAVtype = selectRandom (_faction get "uavsPortable");
+		private _uavPool = _faction getOrDefault ["uavsPortable", []];
+		if (_difficult && {_uavPool isNotEqualTo []}) then {
+			private _UAVtype = selectRandom _uavPool;
 			private _uav = createVehicle [_UAVtype, _skirmishpositionActuall, [], 0, "FLY"];
 			[_side, _uav] call A3A_fnc_createVehicleCrew;
 			[_uav, _side] call A3A_fnc_AIVEHinit;
@@ -173,7 +180,10 @@ waitUntil {time > _timeOut && (call SCRT_fnc_misc_getRebelPlayers) inAreaArray [
 {[_x] spawn A3A_fnc_groupDespawner} forEach _InfGroups;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _Rivalsgroups;
 
-isEventInProgress = false;
-publicVariableServer "isEventInProgress";
+isRivalEventInProgress = false;
+publicVariableServer "isRivalEventInProgress";
+
+rivalEventCooldown = [] call SCRT_fnc_rivals_getEventCooldown;
+publicVariableServer "rivalEventCooldown";
 
 Info("Frontline skirmish clean up event complete.");

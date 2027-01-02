@@ -2,11 +2,14 @@ if (!isServer and hasInterface) exitWith{};
 
 private ["_pos","_side","_newPos","_road"];
 
-params ["_veh", "_text", ["_stuckHacks", true]];
+params [["_veh", objNull, [objNull]], ["_text", "", [""]], ["_stuckHacks", true, [true]]];
+
+if (isNull _veh) exitWith {};
 
 private _convoy = (_text == (localize "STR_marker_convoy_objective")) or (_text == (localize "STR_marker_convoy_objective_space")) or (_text == (localize "STR_marker_mission_vehicle")) or (_text == (localize "STR_marker_supply_box"));
 
-waitUntil {sleep 1; (not(isNull driver _veh)) or _convoy};
+waitUntil {sleep 1; isNull _veh || {!alive _veh} || {!isNull driver _veh} || {_convoy}};
+if (!alive _veh) exitWith {};
 
 if (debug) then {revealX = true};
 

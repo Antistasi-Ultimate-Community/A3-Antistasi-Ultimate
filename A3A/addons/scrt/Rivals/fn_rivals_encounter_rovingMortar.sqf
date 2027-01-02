@@ -196,7 +196,7 @@ waitUntil { sleep 5; (time > _timeOut) || (_mortar getVariable ['isFireMissionEn
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 
 //usually overriden position means that encounter used as support or task event (yeah,it's dirty)
-if (isNil "_overridePosition") then {
+if (_overridePosition isEqualTo []) then {
     isRivalEventInProgress = false;
     publicVariableServer "isRivalEventInProgress";
 
