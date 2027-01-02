@@ -22,13 +22,28 @@ if (gameMode == 3) exitWith {nil};
  
 isRivalEventInProgress = true;
 
-private _events = [
-	[CARDEMO, UAVGRENADE, ROVINGMORTAR, HELIRAID , SKIRMISH_OCCVSRIV , SKIRMISH_POLICEVSRIV],
-	([CARDEMO, UAVGRENADE, ROVINGMORTAR, HELIRAID ,SKIRMISH_OCCVSRIV , SKIRMISH_POLICEVSRIV] select { _x != _excludeId })
-] select (_excludeId isNotEqualTo 0);
+private _events = [CARDEMO, UAVGRENADE, ROVINGMORTAR, HELIRAID, SKIRMISH_OCCVSRIV, SKIRMISH_POLICEVSRIV] - [_excludeId];
 
-if ((A3A_faction_riv get "vehiclesRivalsUavs") isEqualTo []) then {
-	_events deleteAt (_events find UAVGRENADE); 
+if ((A3A_faction_riv getOrDefault ["vehiclesRivalsUavs", []]) isEqualTo []) then {
+	_events = _events - [UAVGRENADE];
+};
+if ((A3A_faction_riv getOrDefault ["vehiclesRivalsHelis", []]) isEqualTo []) then {
+	_events = _events - [HELIRAID];
+};
+if (A3U_disableMortars || {(A3A_faction_riv getOrDefault ["staticMortars", []]) isEqualTo []}) then {
+	_events = _events - [ROVINGMORTAR];
+};
+if (gameMode in [2, 3]) then {
+	_events = _events - [SKIRMISH_OCCVSRIV, SKIRMISH_POLICEVSRIV];
+};
+if ((A3A_faction_occ getOrDefault ["vehiclesPolice", []]) isEqualTo []) then {
+	_events = _events - [SKIRMISH_POLICEVSRIV];
+};
+
+if (_events isEqualTo []) exitWith {
+	Info("No eligible Rivals events available for active faction templates, aborting.");
+	isRivalEventInProgress = false;
+	publicVariableServer "isRivalEventInProgress";
 };
 
 private _weight = 1 / (count _events); 

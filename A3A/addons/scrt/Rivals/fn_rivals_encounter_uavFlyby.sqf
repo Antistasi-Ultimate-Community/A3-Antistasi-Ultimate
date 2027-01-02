@@ -5,9 +5,9 @@ params [["_overridePosition", []]];
 
 Info("UAV Flyby random event init.");
 
-if ((A3A_faction_riv get "vehiclesRivalsUavs") isEqualTo []) exitWith {
+if ((A3A_faction_riv getOrDefault ["vehiclesRivalsUavs", []]) isEqualTo []) exitWith {
 	Info("No supported UAVs, rerolling another event.");
-    [UAVGRENADE] remoteExecCall ["SCRT_fnc_encounter_selectAndExecuteEvent", 2];
+    [UAVGRENADE] remoteExecCall ["SCRT_fnc_rivals_selectAndExecuteEvent", 2];
 };
 
 private _originPosition = nil;
