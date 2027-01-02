@@ -9,14 +9,14 @@
 
     Returns: <NUMBER> FSM handle, or nothing if the group already runs an AI script
 
-    The handle is stored in group var "A3A_AIScriptHandle". Stop it with:
-    _handle setFSMVariable ["_abort", true];
+    The handle is stored in group var "A3A_AIScriptHandle". The FSM is started with termination
+    allowed, so it can be stopped with: terminate _handle;
 
     Environment: Any
 */
 
 private _groupX = _this;
 if !(isNil {_groupX getVariable "A3A_AIScriptHandle"}) exitWith {};			// hmm
-private _fsm = _groupX execFSM QPATHTOFOLDER(FSMs\AttackDrillAI.fsm);
+private _fsm = _groupX execFSM [QPATHTOFOLDER(FSMs\AttackDrillAI.fsm), true];
 _groupX setVariable ["A3A_AIScriptHandle", _fsm];
 _fsm

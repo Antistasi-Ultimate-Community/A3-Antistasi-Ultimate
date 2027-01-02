@@ -10,7 +10,7 @@
     Parameters:
     0. <ARRAY<OBJECT>> Static gunner ("StaticGunner" or "StaticMortar") and assistant ("StaticBase")
 
-    Returns: <NUMBER> FSM handle
+    Returns: <NUMBER> FSM handle (can be stopped with: terminate _handle;)
 
     Environment: Any
 */
@@ -22,4 +22,4 @@ private _isMortar = false;
 private _faction = Faction(side group _gunner);
 private _typeVehX = selectRandom (if !(_isMortar) then { _faction get "staticMGs" } else { _faction get "staticMortars" });
 
-[_gunner, _helperX, _isMortar, _typeVehX] execFSM QPATHTOFOLDER(FSMs\StaticMGDrill.fsm);
+[_gunner, _helperX, _isMortar, _typeVehX] execFSM [QPATHTOFOLDER(FSMs\StaticMGDrill.fsm), true];
